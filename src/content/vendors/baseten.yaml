@@ -72,6 +72,9 @@ sources:
   - field: notes
     url: https://docs.baseten.co/hosting-options/self-hosted
     verified: "2026-11-24"
+  - field: isolation
+    url: https://docs.baseten.co/hosting-options/self-hosted
+    verified: "2026-12-01"
 
 deployment_models:
   - dedicated-deployment
@@ -122,6 +125,14 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://docs.baseten.co/deployment/regional-deployments
   verified: "2026-11-24"
+
+
+# Isolation checked 2026-12-01: Self-hosted "runs the Baseten workload plane
+# in your own cloud account. Inference payloads stay inside your VPC".
+isolation:
+  level: customer-vpc
+  evidence_url: https://docs.baseten.co/hosting-options/self-hosted
+  verified: "2026-12-01"
 
 notes: >-
   Baseten documents a Single-tenant hosting option (dedicated, fully managed

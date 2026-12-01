@@ -49,6 +49,9 @@ sources:
   - field: notes
     url: https://huggingface.co/privacy
     verified: "2026-10-17"
+  - field: isolation
+    url: https://huggingface.co/docs/inference-endpoints/security
+    verified: "2026-12-01"
 
 deployment_models:
   - dedicated-endpoints
@@ -84,6 +87,14 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://huggingface.co/privacy
   verified: "2026-10-17"
+
+
+# Isolation checked 2026-12-01: AWS PrivateLink gives "a private connection,
+# without exposing it to the internet".
+isolation:
+  level: isolated-network
+  evidence_url: https://huggingface.co/docs/inference-endpoints/security
+  verified: "2026-12-01"
 
 notes: >-
   Deploys Hub models on managed instances across AWS, Azure, and GCP with

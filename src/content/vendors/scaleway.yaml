@@ -72,6 +72,9 @@ sources:
   - field: notes
     url: https://www.scaleway.com/en/generative-apis/
     verified: "2026-10-19"
+  - field: isolation
+    url: https://www.scaleway.com/en/docs/generative-apis/how-to/dedicated-deployment-with-private-network/
+    verified: "2026-12-01"
 
 deployment_models:
   - serverless-api
@@ -106,6 +109,14 @@ sovereignty:
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-10-22).
 sovereign_for:
   - EU
+
+
+# Isolation checked 2026-12-01: "How to attach a Private Network to a
+# dedicated Generative APIs deployment".
+isolation:
+  level: isolated-network
+  evidence_url: https://www.scaleway.com/en/docs/generative-apis/how-to/dedicated-deployment-with-private-network/
+  verified: "2026-12-01"
 
 notes: >-
   Generative APIs Dedicated Deployment (formerly Managed Inference) runs

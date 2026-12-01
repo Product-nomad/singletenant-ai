@@ -48,6 +48,9 @@ sources:
   - field: notes
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
     verified: "2026-10-17"
+  - field: isolation
+    url: https://docs.api.nvidia.com/nim/docs/run-anywhere
+    verified: "2026-12-01"
 
 deployment_models:
   - self-hosted-containers
@@ -85,6 +88,14 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
   verified: "2026-10-17"
+
+
+# Isolation checked 2026-12-01: NIM deploys foundation models "on any cloud or
+# data center".
+isolation:
+  level: on-premises
+  evidence_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
+  verified: "2026-12-01"
 
 notes: >-
   NIM containers self-host inference microservices, licensed for production
