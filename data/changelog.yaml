@@ -2,6 +2,20 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-01"
+  type: added
+  vendors:
+    - rightnow-ai
+  summary: >-
+    RightNow AI added. Its Dedicated product serves Hugging Face models on
+    replicas held for one workspace, per GPU hour, on Lambda servers in the US.
+    Zero retention is stated in its docs, not its DPA, and its SOC 2 Type II
+    report predates the GPU servers. Its shared per-token API is not covered.
+  sources:
+    - https://www.rightnowai.co/dedicated
+    - https://www.rightnowai.co/open-models/privacy-policy
+    - https://www.rightnowai.co/open-models/security
+
 - date: "2026-11-28"
   type: corrected
   vendors:
