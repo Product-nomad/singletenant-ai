@@ -3,6 +3,22 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-01"
+  type: updated
+  vendors:
+    - aws-bedrock-provisioned
+    - azure-openai-ptu
+    - databricks-model-serving
+  summary: >-
+    Three profiles re-verified field by field. Bedrock Provisioned Throughput
+    and Databricks Model Serving now list Canada (ca-central-1) and Brazil
+    (sa-east-1) as regions. The Databricks "formerly Mosaic AI" rename and the
+    Azure "formerly Azure AI Foundry" wording were removed because the vendors'
+    pages no longer state them. Everything else was confirmed.
+  sources:
+    - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
+    - https://docs.databricks.com/aws/en/resources/feature-region-support
+
+- date: "2026-12-01"
   type: added
   vendors:
     - rightnow-ai
