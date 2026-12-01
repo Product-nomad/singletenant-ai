@@ -34,8 +34,7 @@ Newton as owner. The single source is `src/lib/authorship.mjs`: bylines, `/about
 and the JSON-LD `creditText` (author = the Organization, founder Simon, because schema.org has no AI author type).
 
 **Open follow-ups:** Astro 5 to 7 upgrade (clears the last 6 npm advisories; 48h route); a `single-tenant`
-deployment-model value plus label for Baseten's documented Single-tenant option; check whether AWS Service Terms 1.24.2 (cross-region inference for generative AI services) weakens
-Bedrock PT's "contractual" residency (monthly review); the vendor now styles itself "Runpod" (site says "RunPod");
+deployment-model value plus label for Baseten's documented Single-tenant option; the vendor now styles itself "Runpod" (site says "RunPod");
 Phase 2 items 4 to 8 are all live (About, compare-page sources, /data/, structured data, llms.txt). Astro 7 upgrade in #31 (48h).
 
 **Monetisation stage gates** (`OWNERSHIP.md`): stage 0 now (no ads, affiliates or tracking). Stage 1, contextual

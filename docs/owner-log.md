@@ -4,6 +4,21 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01 (later): re-verified Azure OpenAI PTU, AWS Bedrock PT, Databricks (interactive)
+
+The three skipped on 28 Nov, done by hand with `render-text.mjs` (docx DPA and collapsed FAQs read in full).
+- **Azure:** all facts confirmed (deployment types, PTU hourly billing and 1-month/1-year reservations, SOC 2 /
+  ISO 27001 / C5 platform pages, FedRAMP High listing Azure OpenAI, DPA November 2026: Geo storage, HIPAA BA, GDPR).
+  "formerly Azure AI Foundry" dropped from the note (no longer on the Foundry page). Parent jurisdiction now sourced
+  to the DPA (Microsoft Corporation, Redmond, USA); the privacy statement no longer shows the address unexpanded.
+- **AWS Bedrock:** all confirmed. Regions gain CA and BR (ca-central-1, sa-east-1 in the PT table). Service Terms
+  1.24.2 (cross-region inference) covers services with Bedrock-powered features, not Bedrock PT: no change, and
+  the STATE follow-up is closed.
+- **Databricks:** all confirmed; regions gain CA and BR (GPU serving and provisioned throughput). The `renamed`
+  field (from Mosaic AI Model Serving) removed: the docs no longer state it.
+- `src/schemas/jurisdictions.mjs`: BR and CA added.
+
+**Freshness after this:** 10 profiles dated 2026-10-17.
 ## 2026-12-01: autopilot repairs and vendor discovery (interactive)
 
 **Why:** Simon asked why RightNow AI wasn't found before its co-founder emailed. Nothing searched for new vendors: the
