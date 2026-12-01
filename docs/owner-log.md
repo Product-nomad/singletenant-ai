@@ -4,6 +4,15 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01 (night): Lighthouse, compare pages, outreach drafts (interactive)
+
+- **Lighthouse 13.6.0, live, headless:** home, `/vendors/baseten/` and `/compare/baseten-vs-together-ai/` score 100 in
+  all four categories, mobile and desktop. `/vendors/`: mobile performance 82, desktop 92, from one layout shift
+  (0.40) when the deferred script un-hid the matrix filters. Fixed with an inline reveal straight after the form;
+  local re-run 100, CLS 0. Regression test added.
+- **Compare pages:** each pair's key differences now include the isolation level of both vendors.
+- **Outreach:** 13 vendor emails drafted for Simon in the Google Doc "singletenant.ai: vendor outreach drafts
+  (1 Dec 2026)" (Drive `1bh5o4nXDsw5gpborX4uzl9LPupqOBTNfC503ClkN89U`), one per gap; hyperscalers left out. Nothing sent.
 ## 2026-12-01 (evening): candidate assessment, Exoscale Dedicated Inference (interactive)
 
 First in the candidate queue. **Qualifies; added on the 48-hour route.** Product page (moved to

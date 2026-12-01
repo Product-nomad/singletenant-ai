@@ -154,6 +154,10 @@ const pricingLabel = (model: string) =>
 
     <p class="matrix-count" data-matrix-count aria-live="polite"></p>
   </form>
+  {/* Reveal the filters while the page is still parsing, before first paint,
+      so the table doesn't jump down when the module script loads (it caused a
+      0.40 layout shift on mobile). Without JS the bar stays hidden. */}
+  <script is:inline>document.currentScript.previousElementSibling.hidden = false;</script>
 
   {collapsible && (
     <button type="button" class="cols-toggle" data-cols-toggle aria-pressed="false" hidden>
