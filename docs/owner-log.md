@@ -4,6 +4,22 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01 (later still): isolation level on every profile (interactive)
+
+The editorial policy promised a per-vendor isolation level "added to every profile at once". Done: schema field
+`isolation` (six levels plus `unknown`, required on every profile, evidence and an `isolation` source on the same date),
+shown on profiles, the matrix and compare pages, and exported in the dataset. Each level was read on 2026-12-01 from the
+vendor's own page and quoted in a YAML comment. The level is the most isolated option the vendor documents; the policy
+now says cheaper options may sit lower.
+
+Judgement calls, for review: Databricks provisioned throughput is "dedicated inference capacity" in model units with no
+hardware named, so it sits with the hyperscalers at Reserved throughput. Modal's "dedicated capacity" and Nebius's
+"single-tenant endpoints" are read as Dedicated GPUs, the lowest level that fits. Civo is On-premises on the strength of
+FlexCore (an appliance in the customer's environment), and NIM because it deploys "on any cloud or data center".
+CoreWeave is Isolated network (per-cluster VPCs) above its single-tenant nodes.
+
+Shipped together with the re-verification commits (PR #37 closed into it) because both edit the same three profiles.
+
 ## 2026-12-01 (later): re-verified Azure OpenAI PTU, AWS Bedrock PT, Databricks (interactive)
 
 The three skipped on 28 Nov, done by hand with `render-text.mjs` (docx DPA and collapsed FAQs read in full).
