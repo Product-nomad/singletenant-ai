@@ -29,6 +29,9 @@ export function unsourcedChanges(base, head) {
   const findings = [];
   for (const field of fields) {
     if (EXEMPT.has(field) || sameValue(base[field], head[field])) continue;
+    // A claim withdrawn entirely (the key is gone) asserts nothing new, so it
+    // needs no fresh source; the schema already drops its old sources.
+    if (field in base && !(field in head)) continue;
     const refreshed = (head.sources ?? []).some((s) => {
       if (!belongsTo(s.field, field)) return false;
       const old = before.get(sourceKey(s));

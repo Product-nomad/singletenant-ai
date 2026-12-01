@@ -84,3 +84,21 @@ test('bookkeeping fields are exempt', () => {
 test('a new vendor needs no diff check (the schema covers it)', () => {
   assert.deepEqual(unsourcedChanges(null, clone(base)), []);
 });
+
+test('a field withdrawn entirely needs no new source', () => {
+  const b = clone(base);
+  b.renamed = { from: 'Old name', to: 'New name' };
+  b.sources.push({
+    field: 'renamed',
+    url: 'https://example.com/n',
+    verified: '2026-10-17',
+  });
+  const head = clone(base);
+  assert.deepEqual(unsourcedChanges(b, head), []);
+});
+
+test('a field emptied but still present is a change and needs a source', () => {
+  const head = clone(base);
+  head.regions = [];
+  assert.deepEqual(unsourcedChanges(base, head), ['regions']);
+});
