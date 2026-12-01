@@ -9,6 +9,8 @@
 // not jurisdictions (no law attaches to them).
 
 export const COUNTRIES = {
+  BR: 'Brazil',
+  CA: 'Canada',
   FR: 'France',
   GB: 'United Kingdom',
   NL: 'Netherlands',
