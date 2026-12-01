@@ -46,7 +46,6 @@ below.
 
 | Vendor | Found | How | Parent / capacity (as claimed by the lead, unverified) | Status |
 |---|---|---|---|---|
-| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | European; parent to be checked | lead (first in queue: named in the monthly prompt since 23 Nov) |
 | Doubleword | 2026-12-01 | Search: NVIDIA UK sovereign AI blog | UK; "dedicated inference lab" | lead |
 | Argyll Data Development (with SambaNova) | 2026-12-01 | Search: UK trade press, May 2026 | UK; sovereign inference cloud, SambaNova hardware | lead |
 | Nublue | 2026-12-01 | Search: vendor page | UK; managed GPU hosting incl. inference | lead |
@@ -70,4 +69,5 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
+| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | listed (dedicated GPUs; CH and EU; contractual residency via DPA) | 2026-12-01 |
 | RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only) | 2026-12-01 |

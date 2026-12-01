@@ -4,6 +4,17 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01 (evening): candidate assessment, Exoscale Dedicated Inference (interactive)
+
+First in the candidate queue. **Qualifies; added on the 48-hour route.** Product page (moved to
+`/ai-cloud-infrastructure/inference/dedicated/`): "Yours exclusively. Fully dedicated down to logs and GPU memory";
+public per-GPU-hour prices, billed per second; "contact us for access". GPU page puts every inference GPU type in
+CH-GVA-2, CH-DK-2, DE-FRA-1, HR-ZAG-1 and AT-VIE-1/2, so regions are CH and EU (CH added to the vocabulary). Terms and
+DPA name Akenes SA, Lausanne, as supplier and processor; DPA 11.1 bars transfers between countries unless the customer
+authorises them, recorded as contractual residency. Compliance page: ISO 27001 and BSI C5 (stated); "SOC-2" has no
+type and HIPAA has no BAA, so neither is recorded. Not recorded: group ownership above Akenes SA, which these pages
+don't state; worth a primary source (company register) before any sovereign-for claim. No sovereign-for recorded.
+
 ## 2026-12-01 (later still): isolation level on every profile (interactive)
 
 The editorial policy promised a per-vendor isolation level "added to every profile at once". Done: schema field
