@@ -56,6 +56,10 @@ sources:
 # tokens run "on shared capacity". The /dedicated FAQ (2026-12-01) says a
 # deployment "runs on replicas held for your workspace only, on whole
 # machines... It never spills onto shared capacity."
+  - field: isolation
+    url: https://www.rightnowai.co/dedicated
+    verified: "2026-12-01"
+
 deployment_models:
   - dedicated-endpoints
 
@@ -97,6 +101,14 @@ sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://www.rightnowai.co/open-models/privacy-policy
+  verified: "2026-12-01"
+
+
+# Isolation checked 2026-12-01: FAQ: "replicas held for your workspace only,
+# on whole machines".
+isolation:
+  level: dedicated-nodes
+  evidence_url: https://www.rightnowai.co/dedicated
   verified: "2026-12-01"
 
 notes: >-

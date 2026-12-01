@@ -18,7 +18,8 @@
     "linkcheck": "node scripts/linkcheck.mjs",
     "gen:og": "node scripts/gen-og.mjs",
     "source-check": "node scripts/source-check.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "freshness": "node scripts/freshness.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",

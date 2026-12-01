@@ -8,9 +8,9 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 
 | When | Job | What it does |
 |---|---|---|
-| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories. Merges any `autopilot-48h` PR that has qualified (below). Runs Claude only if a check failed, to fix low-risk problems. |
+| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Runs Claude only if a check failed, to fix low-risk problems. |
 | Thursday 23:20 | search snapshot | `gsc-weekly-snapshot@singletenant.ai`: Search Console and Bing, read-only, saved locally and uploaded to Drive as "singletenant.ai search snapshot YYYY-MM-DD". |
-| Saturday 07:40 | `apply` | Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified`, search tightening, PRs, then the digest in the watch Doc. |
+| Saturday 07:40 | `apply` | Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | First Saturday 09:40 | `monthly` | Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. |
 
