@@ -12,9 +12,14 @@ The weekly apply already ran this morning (see the newest `docs/owner-log.md` en
    single-tenant AI system?" (check `/blog/what-is-single-tenant-llm-hosting/` and `/methodology/` first),
    "Dedicated isn't the same as isolated", "Cloud and AI Development Act: where it stands". At most one new page a
    month, risk `48h`.
-5. **Vendor coverage.** Assess at most one candidate (first: Exoscale Dedicated Inference) against
-   `/editorial-policy/#what-qualifies`. List a vendor only if every field can be sourced; otherwise record the
-   assessment in `docs/owner-log.md`. Risk `48h`.
+5. **Vendor coverage.** Follow `docs/CANDIDATES.md`.
+   - **Discover:** run its discovery sweep (search results, new launches, directories). Add each vendor not already
+     listed or queued as a `lead`, and log the sweep's date and count in its table. Leads are never sources.
+   - **Assess:** take up to two leads from the front of the queue (UK/EU first, then oldest), reading only the
+     vendor's own pages, against `/editorial-policy/#what-qualifies`. List a vendor only if it qualifies and every
+     field can be sourced (risk `48h`); otherwise mark it `declined` or `parked` with the reason and a re-check date.
+     Record each assessment in `docs/owner-log.md`, and move it to "Decided" in `docs/CANDIDATES.md`.
+   - Do re-verification (step 1) first: profiles near the 60-day line come before new vendors.
 6. **Metrics.** Update the metrics table in `STATE.md` ("Monthly metrics"): clicks, impressions, average position,
    pages indexed, top queries, AI-referral sessions and dataset downloads (write "not measured" where there's no
    source; the site has no analytics).
