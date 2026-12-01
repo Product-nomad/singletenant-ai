@@ -2,8 +2,8 @@
 
 **Goal**: An evidence-linked reference database for dedicated/single-tenant LLM hosting, aimed at compliance and procurement buyers in regulated industries (legal, healthcare, regulated finance, public sector). An **independent reference site, not a sales site** (reposition 2026-10-17). Credibility comes first; monetisation is secondary and kept apart from the data under `/disclosure/`: affiliate links, plus labelled ads, sponsorship and a newsletter, all prepared behind flags that are off. Consulting has been removed (ADR 2026-10-17, which supersedes decision 7).
 **Phase**: **Shipped, iterating**. v2 plus the v2.1 audit-fix/analysis layer and a 2026-07-13 polish pass are live on `main` (15-vendor bench, legal pages, 105 compare pages, sitemap, three articles, RSS). Auto-deploys to `singletenant.ai` from `main`.
-**Status**: v2 serves on `singletenant.ai` via Cloudflare Workers static assets. A read-only post-ship integrity audit (`docs/example_runs/v2-launch/audit-report.md`) found two medium issues, both fixed in v2.1; pieces A1–G merged from `feat/v2.1-analysis` into `main` via PR #3 on 2026-07-13. Pieces 0–13 (v2) plus A1–G (v2.1) complete; a 2026-07-13 polish pass (P1–P6) followed. **Still owed** (browser-gated, deferred to Simon): Lighthouse ≥ 90 perf/SEO/a11y and screenshots against live — the two Lighthouse findings that were code-fixable (a11y heading order, perf font CLS + render-blocking) were addressed in the polish pass and now need a live re-measure to confirm the scores. Piece 14 (drift watch) still open.
-**Last touched**: 2026-11-24.
+**Status**: v2 serves on `singletenant.ai` via Cloudflare Workers static assets. A read-only post-ship integrity audit (`docs/example_runs/v2-launch/audit-report.md`) found two medium issues, both fixed in v2.1; pieces A1–G merged from `feat/v2.1-analysis` into `main` via PR #3 on 2026-07-13. Pieces 0–13 (v2) plus A1–G (v2.1) complete; a 2026-07-13 polish pass (P1–P6) followed. **Lighthouse re-measured 2026-12-01** (headless Lighthouse 13.6.0 against live): home, a vendor profile and a compare page score 100 on performance, accessibility, best practices and SEO, mobile and desktop. `/vendors/` scored 82 on mobile performance from one layout shift (matrix filters revealed after first paint); fixed in PR #39, 100 and CLS 0 locally. Re-measure `/vendors/` live once #39 merges. Piece 14 (drift watch) still open.
+**Last touched**: 2026-12-01.
 
 **Operating model (autopilot, since 2026-11-24)**: Simon's autopilot brief merged into the 23 Nov ownership model (ADR
 2026-11-24; machinery in `ops/README.md`, charter `OWNERSHIP.md`). Root systemd timers on the Minisforum: daily health
@@ -20,14 +20,21 @@ RunPod and Baseten, done interactively with `scripts/render-text.mjs`). 13 are s
 rotation takes the 4 whose newest source date is oldest (28 Nov, 12 Dec), and the 5 Dec monthly sweep re-checks
 everything older than 45 days as far as its budget allows. If any profile is still dated 2026-10-17 after 12 Dec, run
 an interactive re-verification on 13 to 15 Dec.
+**Fixed 2026-12-01:** the 28 Nov apply verified nothing because the wrapper's `Bash(node scripts/:*)` rule matched no
+command, so every `render-text.mjs` call was refused (vpc-config `096c02b`; scripts now allowed by file name, verified
+headless). While any profile is 45+ days old the Saturday rotation takes 7, not 4 (budget $7), so 5 and 12 Dec cover
+14 profiles. The daily health run now alerts on Telegram from day 50 and alarms at day 60 (`npm run freshness`).
+
+**Vendor discovery (2026-12-01):** nothing searched for new vendors after the cloud watch stopped on 23 Nov; RightNow
+AI reached us by email (listed, PR #35). `docs/CANDIDATES.md` now holds the queue (19 leads seeded), the monthly
+discovery sweep and the inbound-request rule; the monthly run assesses up to two candidates.
 
 **Authorship (Simon, 2026-11-24):** the site credits Claude (an AI model made by Anthropic) as the writer and Simon
 Newton as owner. The single source is `src/lib/authorship.mjs`: bylines, `/about/#who`, `/editorial-policy/#how-made`,
 and the JSON-LD `creditText` (author = the Organization, founder Simon, because schema.org has no AI author type).
 
-**Open follow-ups:** Astro 5 to 7 upgrade (clears the last 6 npm advisories; 48h route); a `single-tenant`
-deployment-model value plus label for Baseten's documented Single-tenant option; check whether AWS Service Terms 1.24.2 (cross-region inference for generative AI services) weakens
-Bedrock PT's "contractual" residency (monthly review); the vendor now styles itself "Runpod" (site says "RunPod");
+**Open follow-ups:** isolation level in the compare-page indexability score (deliberately left out of #39); Exoscale group ownership above Akenes SA (company register) before any sovereign-for claim; Astro 5 to 7 upgrade (clears the last 6 npm advisories; 48h route); a `single-tenant`
+deployment-model value plus label for Baseten's documented Single-tenant option; the vendor now styles itself "Runpod" (site says "RunPod");
 Phase 2 items 4 to 8 are all live (About, compare-page sources, /data/, structured data, llms.txt). Astro 7 upgrade in #31 (48h).
 
 **Monetisation stage gates** (`OWNERSHIP.md`): stage 0 now (no ads, affiliates or tracking). Stage 1, contextual

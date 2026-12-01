@@ -5,6 +5,48 @@
 - date: "2026-12-01"
   type: added
   vendors:
+    - exoscale
+  summary: >-
+    Exoscale Dedicated Inference added: Hugging Face models on GPUs dedicated
+    to one customer, billed per second, in Swiss, Austrian, German and
+    Croatian zones. Its DPA bars moving data between countries without the
+    customer's authorisation, so residency is Contractual. Switzerland is
+    recorded as its own region and jurisdiction.
+  sources:
+    - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    - https://www.exoscale.com/dpa/
+
+- date: "2026-12-01"
+  type: updated
+  vendors:
+    - aws-bedrock-provisioned
+    - azure-openai-ptu
+    - databricks-model-serving
+  summary: >-
+    Three profiles re-verified field by field. Bedrock Provisioned Throughput
+    and Databricks Model Serving now list Canada (ca-central-1) and Brazil
+    (sa-east-1) as regions. The Databricks "formerly Mosaic AI" rename and the
+    Azure "formerly Azure AI Foundry" wording were removed because the vendors'
+    pages no longer state them. Everything else was confirmed.
+  sources:
+    - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
+    - https://docs.databricks.com/aws/en/resources/feature-region-support
+
+- date: "2026-12-01"
+  type: added
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, modal, nebius, nvidia-nim, ovhcloud, rightnow-ai, runpod, scaleway, together-ai, vertex-ai-provisioned]
+  summary: >-
+    Every profile now records an isolation level: the most isolated option
+    the vendor documents, from reserved throughput through dedicated GPUs,
+    dedicated nodes, isolated network and customer VPC to on-premises, each
+    with its source. Shown on profiles, compare pages, the matrix and in the
+    open dataset.
+  sources:
+    - https://singletenant.ai/editorial-policy/#what-qualifies
+
+- date: "2026-12-01"
+  type: added
+  vendors:
     - rightnow-ai
   summary: >-
     RightNow AI added. Its Dedicated product serves Hugging Face models on

@@ -4,6 +4,82 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01 (night): Lighthouse, compare pages, outreach drafts (interactive)
+
+- **Lighthouse 13.6.0, live, headless:** home, `/vendors/baseten/` and `/compare/baseten-vs-together-ai/` score 100 in
+  all four categories, mobile and desktop. `/vendors/`: mobile performance 82, desktop 92, from one layout shift
+  (0.40) when the deferred script un-hid the matrix filters. Fixed with an inline reveal straight after the form;
+  local re-run 100, CLS 0. Regression test added.
+- **Compare pages:** each pair's key differences now include the isolation level of both vendors.
+- **Outreach:** 13 vendor emails drafted for Simon in the Google Doc "singletenant.ai: vendor outreach drafts
+  (1 Dec 2026)" (Drive `1bh5o4nXDsw5gpborX4uzl9LPupqOBTNfC503ClkN89U`), one per gap; hyperscalers left out. Nothing sent.
+## 2026-12-01 (evening): candidate assessment, Exoscale Dedicated Inference (interactive)
+
+First in the candidate queue. **Qualifies; added on the 48-hour route.** Product page (moved to
+`/ai-cloud-infrastructure/inference/dedicated/`): "Yours exclusively. Fully dedicated down to logs and GPU memory";
+public per-GPU-hour prices, billed per second; "contact us for access". GPU page puts every inference GPU type in
+CH-GVA-2, CH-DK-2, DE-FRA-1, HR-ZAG-1 and AT-VIE-1/2, so regions are CH and EU (CH added to the vocabulary). Terms and
+DPA name Akenes SA, Lausanne, as supplier and processor; DPA 11.1 bars transfers between countries unless the customer
+authorises them, recorded as contractual residency. Compliance page: ISO 27001 and BSI C5 (stated); "SOC-2" has no
+type and HIPAA has no BAA, so neither is recorded. Not recorded: group ownership above Akenes SA, which these pages
+don't state; worth a primary source (company register) before any sovereign-for claim. No sovereign-for recorded.
+
+## 2026-12-01 (later still): isolation level on every profile (interactive)
+
+The editorial policy promised a per-vendor isolation level "added to every profile at once". Done: schema field
+`isolation` (six levels plus `unknown`, required on every profile, evidence and an `isolation` source on the same date),
+shown on profiles, the matrix and compare pages, and exported in the dataset. Each level was read on 2026-12-01 from the
+vendor's own page and quoted in a YAML comment. The level is the most isolated option the vendor documents; the policy
+now says cheaper options may sit lower.
+
+Judgement calls, for review: Databricks provisioned throughput is "dedicated inference capacity" in model units with no
+hardware named, so it sits with the hyperscalers at Reserved throughput. Modal's "dedicated capacity" and Nebius's
+"single-tenant endpoints" are read as Dedicated GPUs, the lowest level that fits. Civo is On-premises on the strength of
+FlexCore (an appliance in the customer's environment), and NIM because it deploys "on any cloud or data center".
+CoreWeave is Isolated network (per-cluster VPCs) above its single-tenant nodes.
+
+Shipped together with the re-verification commits (PR #37 closed into it) because both edit the same three profiles.
+
+## 2026-12-01 (later): re-verified Azure OpenAI PTU, AWS Bedrock PT, Databricks (interactive)
+
+The three skipped on 28 Nov, done by hand with `render-text.mjs` (docx DPA and collapsed FAQs read in full).
+- **Azure:** all facts confirmed (deployment types, PTU hourly billing and 1-month/1-year reservations, SOC 2 /
+  ISO 27001 / C5 platform pages, FedRAMP High listing Azure OpenAI, DPA November 2026: Geo storage, HIPAA BA, GDPR).
+  "formerly Azure AI Foundry" dropped from the note (no longer on the Foundry page). Parent jurisdiction now sourced
+  to the DPA (Microsoft Corporation, Redmond, USA); the privacy statement no longer shows the address unexpanded.
+- **AWS Bedrock:** all confirmed. Regions gain CA and BR (ca-central-1, sa-east-1 in the PT table). Service Terms
+  1.24.2 (cross-region inference) covers services with Bedrock-powered features, not Bedrock PT: no change, and
+  the STATE follow-up is closed.
+- **Databricks:** all confirmed; regions gain CA and BR (GPU serving and provisioned throughput). The `renamed`
+  field (from Mosaic AI Model Serving) removed: the docs no longer state it.
+- `src/schemas/jurisdictions.mjs`: BR and CA added.
+
+**Freshness after this:** 10 profiles dated 2026-10-17.
+## 2026-12-01: autopilot repairs and vendor discovery (interactive)
+
+**Why:** Simon asked why RightNow AI wasn't found before its co-founder emailed. Nothing searched for new vendors: the
+apply run researches only listed vendors, the monthly run had a one-name queue (Exoscale) and hasn't run yet, and the
+cloud watch that found Exoscale stopped on 23 Nov.
+
+**Found on the way:** the 28 Nov blocker. Every `node scripts/render-text.mjs` call in the headless run was refused
+because the wrapper's allow rule `Bash(node scripts/:*)` matches nothing; a rule naming the file does. Reproduced and
+verified headless with Haiku (rule `Bash(node scripts/render-text.mjs:*)`: no denials, the CoreWeave security page
+rendered). WebFetch is not a direct tool in headless runs, only a summarising subagent, so `render-text.mjs` is the
+verbatim reader. Fixed in vpc-config `096c02b`.
+
+**Changed:**
+- Wrapper (vpc-config): scripts allowed by name; catch-up rotation of 7 profiles (budget $7, 200 turns) while any
+  profile is 45+ days old; daily freshness alert (warning from day 50, alarm at 60).
+- `npm run freshness` (`src/lib/freshness.mjs`, tested with real positives) lists profiles near or past the line.
+- `docs/CANDIDATES.md`: queue, discovery sweep, inbound-request rule. Seeded from 4 WebSearch queries (19 leads,
+  unverified; UK: Doubleword, Argyll, Nublue, stack8s, NexGen Cloud, Scan; EU: Infercom, Verda, UpCloud, Aleph
+  Alpha, Mistral, Lyceum; other: Novita, GMI Cloud, Hyperbolic, DigitalOcean, Modular, Atlantic.Net).
+- Monthly prompt: discovery sweep plus up to two assessments, after re-verification. Apply prompt: note leads only.
+
+**Freshness now:** 13 of 17 profiles dated 2026-10-17 (45 days); the line is 16 Dec.
+
+**Spend:** Claude about $0.02 (four Haiku permission tests); WebSearch only; DataForSEO $0.
+
 ## 2026-12-01: candidate assessment, RightNow AI (interactive)
 
 **Prompt:** an inbound request from the vendor's co-founder asking to be listed. The request played no part in the

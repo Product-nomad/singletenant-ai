@@ -13,6 +13,7 @@ import {
   deploymentLabel,
   EVIDENCE_LEVEL_LABELS,
   evidenceLevelLabel,
+  isolationLabel,
   jurisdictionName,
   NOT_VERIFIED,
   regionLabel,
@@ -21,7 +22,7 @@ import CategoryTag from './CategoryTag.astro';
 
 interface Props {
   vendors: CollectionEntry<'vendors'>[];
-  // Homepage passes this to default to the first-visit scan set (5 columns)
+  // Homepage passes this to default to the first-visit scan set (6 columns)
   // with a "Show all columns" toggle. The full directory omits it and shows
   // every column. Progressive enhancement: with JS off, the full table renders
   // either way (the collapse is applied by the enhancement script).
@@ -153,6 +154,10 @@ const pricingLabel = (model: string) =>
 
     <p class="matrix-count" data-matrix-count aria-live="polite"></p>
   </form>
+  {/* Reveal the filters while the page is still parsing, before first paint,
+      so the table doesn't jump down when the module script loads (it caused a
+      0.40 layout shift on mobile). Without JS the bar stays hidden. */}
+  <script is:inline>document.currentScript.previousElementSibling.hidden = false;</script>
 
   {collapsible && (
     <button type="button" class="cols-toggle" data-cols-toggle aria-pressed="false" hidden>
@@ -166,6 +171,7 @@ const pricingLabel = (model: string) =>
         <tr>
           <th scope="col">Vendor</th>
           <th scope="col">Category</th>
+          <th scope="col"><a href="/editorial-policy/#what-qualifies">Isolation</a></th>
           <th scope="col" class="matrix-col-extra">Deployment</th>
           <th scope="col">Regions</th>
           <th scope="col">Compliance</th>
@@ -184,6 +190,7 @@ const pricingLabel = (model: string) =>
               .map((e) => e.cert)
               .join(' ')}
             data-residency={data.sovereignty.data_residency_guarantee}
+            data-isolation={data.isolation.level}
             data-jurisdiction={data.sovereignty.parent_jurisdiction}
             data-sovereign-for={data.sovereign_for.join(' ')}
             data-search={searchText(data)}
@@ -201,6 +208,7 @@ const pricingLabel = (model: string) =>
               </a>
             </th>
             <td><CategoryTag category={data.category} /></td>
+            <td>{isolationLabel(data.isolation.level)}</td>
             <td class="matrix-col-extra">
               {data.deployment_models.length > 0
                 ? data.deployment_models.map(deploymentLabel).join(', ')

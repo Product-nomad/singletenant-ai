@@ -72,6 +72,9 @@ sources:
   - field: notes
     url: https://cloud.google.com/terms/service-terms
     verified: "2026-10-17"
+  - field: isolation
+    url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+    verified: "2026-12-01"
 
 deployment_models:
   - provisioned-throughput
@@ -120,6 +123,14 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://cloud.google.com/terms/service-terms
   verified: "2026-10-17"
+
+
+# Isolation checked 2026-12-01: "reserves throughput for supported generative
+# AI models"; no hardware named.
+isolation:
+  level: reserved-throughput
+  evidence_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+  verified: "2026-12-01"
 
 notes: >-
   Provisioned Throughput reserves Gemini and partner-model capacity in

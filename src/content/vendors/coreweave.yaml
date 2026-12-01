@@ -57,6 +57,9 @@ sources:
   - field: notes
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
     verified: "2026-10-17"
+  - field: isolation
+    url: https://docs.coreweave.com/products/cks
+    verified: "2026-12-01"
 
 deployment_models:
   - bare-metal
@@ -96,6 +99,15 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
   verified: "2026-10-17"
+
+
+# Isolation checked 2026-12-01: CKS runs "on bare-metal GPU Nodes, with DPU
+# isolation, per-cluster VPCs"; the security page adds that every CKS node is
+# single-tenant.
+isolation:
+  level: isolated-network
+  evidence_url: https://docs.coreweave.com/products/cks
+  verified: "2026-12-01"
 
 notes: >-
   Security page states every CKS node is single-tenant; CKS runs Kubernetes

@@ -1,87 +1,85 @@
 slug: databricks-model-serving
 name: Databricks Model Serving
-renamed:
-  from: Databricks Mosaic AI Model Serving
-  to: Databricks Model Serving
 url: https://www.databricks.com
 category: managed-selfhost
 tagline: Serverless serving of custom and foundation models with provisioned throughput
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-01"
 sources:
   - field: category
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: category
     url: https://www.databricks.com/legal/privacynotice
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: tagline
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
-  - field: renamed
-    url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: deployment_models
     url: https://docs.databricks.com/aws/en/resources/feature-region-support
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: deployment_models
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: regions
     url: https://docs.databricks.com/aws/en/resources/feature-region-support
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: compliance.SOC2_TYPE2
     url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: compliance.ISO27001
     url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: compliance.HIPAA_BAA
     url: https://www.databricks.com/legal/baa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: compliance.FEDRAMP
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: compliance.GDPR_DPA
     url: https://www.databricks.com/legal/dpa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: pricing
     url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: pricing
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: sovereignty.data_residency_guarantee
     url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: sovereignty.parent_jurisdiction
     url: https://www.databricks.com/legal/privacynotice
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://www.databricks.com/legal/baa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - field: notes
     url: https://www.databricks.com/legal/dpa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
+  - field: isolation
+    url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+    verified: "2026-12-01"
 
 deployment_models:
   - custom-model-serving
   - provisioned-throughput
   - pay-per-token-endpoints
 
-# Regions re-checked 2026-10-17. The limits page now links out to the Model
+# Regions re-checked 2026-10-17 and 2026-12-01 (Canada Central and Sao Paulo
+# now show GPU serving and provisioned throughput, so CA and BR are added). The limits page now links out to the Model
 # serving features availability table at
 # https://docs.databricks.com/aws/en/resources/feature-region-support which, for
 # AWS, shows Custom Model Serving with GPU and provisioned throughput in US,
@@ -92,40 +90,50 @@ regions:
   - GB
   - EU
   - APAC
+  - CA
+  - BR
 
 compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://www.databricks.com/legal/baa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - cert: FEDRAMP
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-10-17"
+    verified: "2026-12-01"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.databricks.com/legal/dpa
-    verified: "2026-10-17"
+    verified: "2026-12-01"
 
 pricing:
   model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs
   public: true
   evidence_url: https://www.databricks.com/product/pricing/model-serving
-  verified: "2026-10-17"
+  verified: "2026-12-01"
 
 sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://docs.databricks.com/aws/en/resources/databricks-geos
-  verified: "2026-10-17"
+  verified: "2026-12-01"
+
+
+# Isolation checked 2026-12-01: "allocate dedicated inference capacity",
+# provisioned in model units; no hardware named.
+isolation:
+  level: reserved-throughput
+  evidence_url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+  verified: "2026-12-01"
 
 notes: >-
   Model Serving deploys custom MLflow models and fine-tuned

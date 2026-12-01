@@ -16,6 +16,7 @@ import {
   deploymentLabel,
   displayName,
   evidenceLevelLabel,
+  isolationLabel,
   jurisdictionName,
   NOT_VERIFIED,
   regionLabel,
@@ -110,6 +111,25 @@ const fmtUnknown = (val: string | boolean) => {
             <tr>
               <td class="fact-label">Public pricing</td>
               <td>{fmtUnknown(data.pricing.public)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="fact-section-head">
+          <h2 class="m-0">Isolation</h2>
+          {data.isolation.evidence_url && <EvidenceLink url={data.isolation.evidence_url} />}
+          <LastVerified date={data.isolation.verified} />
+        </div>
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td class="fact-label">
+                Most isolated option documented
+                (<a href="/editorial-policy/#what-qualifies">levels</a>)
+              </td>
+              <td>{isolationLabel(data.isolation.level)}</td>
             </tr>
           </tbody>
         </table>

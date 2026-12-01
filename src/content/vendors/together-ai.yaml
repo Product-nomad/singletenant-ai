@@ -54,6 +54,9 @@ sources:
   - field: notes
     url: https://docs.together.ai/docs/dedicated-endpoints/manage
     verified: "2026-11-23"
+  - field: isolation
+    url: https://www.together.ai/dedicated-model-inference
+    verified: "2026-12-01"
 
 deployment_models:
   - serverless
@@ -96,6 +99,14 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://www.together.ai/dedicated-endpoints
   verified: "2026-10-22"
+
+
+# Isolation checked 2026-12-01: "Every dedicated deployment runs on
+# single-tenant, isolated GPUs".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.together.ai/dedicated-model-inference
+  verified: "2026-12-01"
 
 notes: >-
   Dedicated endpoints are explicitly single-tenant GPU instances with public
