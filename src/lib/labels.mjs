@@ -81,6 +81,21 @@ export const EVIDENCE_LEVEL_LABELS = {
 export const evidenceLevelLabel = (level) =>
   EVIDENCE_LEVEL_LABELS[level] ?? NOT_VERIFIED;
 
+// Isolation levels (src/schemas/vendor.mjs ISOLATION_LEVELS), defined on
+// /editorial-policy/#what-qualifies. Covered by tests/isolation.test.mjs.
+export const ISOLATION_LABELS = {
+  'reserved-throughput': 'Reserved throughput',
+  'dedicated-gpus': 'Dedicated GPUs',
+  'dedicated-nodes': 'Dedicated nodes',
+  'isolated-network': 'Isolated network',
+  'customer-vpc': 'Customer VPC',
+  'on-premises': 'On-premises',
+};
+
+/** @param {string} level */
+export const isolationLabel = (level) =>
+  ISOLATION_LABELS[level] ?? NOT_VERIFIED;
+
 // A renamed product reads "Old name (now New name)" in titles, H1s and
 // matrix rows; the URL slug never changes.
 /** @param {{ name: string, renamed?: { from: string, to: string } }} data */
@@ -108,6 +123,7 @@ export const SOURCE_FIELD_LABELS = {
   pricing: 'Pricing',
   notes: 'Analyst note',
   renamed: 'Product name',
+  isolation: 'Isolation level',
   'sovereignty.data_residency_guarantee': 'Data residency',
   'sovereignty.parent_jurisdiction': 'Parent jurisdiction',
 };
