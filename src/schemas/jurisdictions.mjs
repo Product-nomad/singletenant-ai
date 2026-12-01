@@ -11,6 +11,7 @@
 export const COUNTRIES = {
   BR: 'Brazil',
   CA: 'Canada',
+  CH: 'Switzerland',
   FR: 'France',
   GB: 'United Kingdom',
   NL: 'Netherlands',

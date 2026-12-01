@@ -3,6 +3,20 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-01"
+  type: added
+  vendors:
+    - exoscale
+  summary: >-
+    Exoscale Dedicated Inference added: Hugging Face models on GPUs dedicated
+    to one customer, billed per second, in Swiss, Austrian, German and
+    Croatian zones. Its DPA bars moving data between countries without the
+    customer's authorisation, so residency is Contractual. Switzerland is
+    recorded as its own region and jurisdiction.
+  sources:
+    - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    - https://www.exoscale.com/dpa/
+
+- date: "2026-12-01"
   type: updated
   vendors:
     - aws-bedrock-provisioned

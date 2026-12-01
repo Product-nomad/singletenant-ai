@@ -7,6 +7,7 @@
 /compare/civo-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-civo/  301
 /compare/coreweave-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-coreweave/  301
 /compare/databricks-model-serving-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-databricks-model-serving/  301
+/compare/exoscale-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-exoscale/  301
 /compare/fireworks-ai-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-aws-bedrock-provisioned/  /compare/aws-bedrock-provisioned-vs-modal/  301
@@ -22,6 +23,7 @@
 /compare/civo-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-civo/  301
 /compare/coreweave-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-coreweave/  301
 /compare/databricks-model-serving-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-databricks-model-serving/  301
+/compare/exoscale-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-exoscale/  301
 /compare/fireworks-ai-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-azure-openai-ptu/  /compare/azure-openai-ptu-vs-modal/  301
@@ -36,6 +38,7 @@
 /compare/civo-vs-baseten/  /compare/baseten-vs-civo/  301
 /compare/coreweave-vs-baseten/  /compare/baseten-vs-coreweave/  301
 /compare/databricks-model-serving-vs-baseten/  /compare/baseten-vs-databricks-model-serving/  301
+/compare/exoscale-vs-baseten/  /compare/baseten-vs-exoscale/  301
 /compare/fireworks-ai-vs-baseten/  /compare/baseten-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-baseten/  /compare/baseten-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-baseten/  /compare/baseten-vs-modal/  301
@@ -49,6 +52,7 @@
 /compare/vertex-ai-provisioned-vs-baseten/  /compare/baseten-vs-vertex-ai-provisioned/  301
 /compare/coreweave-vs-civo/  /compare/civo-vs-coreweave/  301
 /compare/databricks-model-serving-vs-civo/  /compare/civo-vs-databricks-model-serving/  301
+/compare/exoscale-vs-civo/  /compare/civo-vs-exoscale/  301
 /compare/fireworks-ai-vs-civo/  /compare/civo-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-civo/  /compare/civo-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-civo/  /compare/civo-vs-modal/  301
@@ -61,6 +65,7 @@
 /compare/together-ai-vs-civo/  /compare/civo-vs-together-ai/  301
 /compare/vertex-ai-provisioned-vs-civo/  /compare/civo-vs-vertex-ai-provisioned/  301
 /compare/databricks-model-serving-vs-coreweave/  /compare/coreweave-vs-databricks-model-serving/  301
+/compare/exoscale-vs-coreweave/  /compare/coreweave-vs-exoscale/  301
 /compare/fireworks-ai-vs-coreweave/  /compare/coreweave-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-coreweave/  /compare/coreweave-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-coreweave/  /compare/coreweave-vs-modal/  301
@@ -72,6 +77,7 @@
 /compare/scaleway-vs-coreweave/  /compare/coreweave-vs-scaleway/  301
 /compare/together-ai-vs-coreweave/  /compare/coreweave-vs-together-ai/  301
 /compare/vertex-ai-provisioned-vs-coreweave/  /compare/coreweave-vs-vertex-ai-provisioned/  301
+/compare/exoscale-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-exoscale/  301
 /compare/fireworks-ai-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-fireworks-ai/  301
 /compare/huggingface-inference-endpoints-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-modal/  301
@@ -83,6 +89,17 @@
 /compare/scaleway-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-scaleway/  301
 /compare/together-ai-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-together-ai/  301
 /compare/vertex-ai-provisioned-vs-databricks-model-serving/  /compare/databricks-model-serving-vs-vertex-ai-provisioned/  301
+/compare/fireworks-ai-vs-exoscale/  /compare/exoscale-vs-fireworks-ai/  301
+/compare/huggingface-inference-endpoints-vs-exoscale/  /compare/exoscale-vs-huggingface-inference-endpoints/  301
+/compare/modal-vs-exoscale/  /compare/exoscale-vs-modal/  301
+/compare/nebius-vs-exoscale/  /compare/exoscale-vs-nebius/  301
+/compare/nvidia-nim-vs-exoscale/  /compare/exoscale-vs-nvidia-nim/  301
+/compare/ovhcloud-vs-exoscale/  /compare/exoscale-vs-ovhcloud/  301
+/compare/rightnow-ai-vs-exoscale/  /compare/exoscale-vs-rightnow-ai/  301
+/compare/runpod-vs-exoscale/  /compare/exoscale-vs-runpod/  301
+/compare/scaleway-vs-exoscale/  /compare/exoscale-vs-scaleway/  301
+/compare/together-ai-vs-exoscale/  /compare/exoscale-vs-together-ai/  301
+/compare/vertex-ai-provisioned-vs-exoscale/  /compare/exoscale-vs-vertex-ai-provisioned/  301
 /compare/huggingface-inference-endpoints-vs-fireworks-ai/  /compare/fireworks-ai-vs-huggingface-inference-endpoints/  301
 /compare/modal-vs-fireworks-ai/  /compare/fireworks-ai-vs-modal/  301
 /compare/nebius-vs-fireworks-ai/  /compare/fireworks-ai-vs-nebius/  301

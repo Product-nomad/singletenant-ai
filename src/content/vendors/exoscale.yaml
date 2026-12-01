@@ -1,0 +1,117 @@
+slug: exoscale
+name: Exoscale Dedicated Inference
+short_name: Exoscale
+url: https://www.exoscale.com
+category: dedicated-gpu
+tagline: Managed dedicated GPU endpoints for Hugging Face models in European zones
+
+last_verified: "2026-12-01"
+sources:
+  - field: category
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: tagline
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: deployment_models
+    url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+    verified: "2026-12-01"
+  - field: regions
+    url: https://www.exoscale.com/gpu/
+    verified: "2026-12-01"
+  - field: regions
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: compliance.ISO27001
+    url: https://www.exoscale.com/compliance/
+    verified: "2026-12-01"
+  - field: compliance.C5
+    url: https://www.exoscale.com/compliance/
+    verified: "2026-12-01"
+  - field: compliance.GDPR_DPA
+    url: https://www.exoscale.com/dpa/
+    verified: "2026-12-01"
+  - field: pricing
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: sovereignty.data_residency_guarantee
+    url: https://www.exoscale.com/dpa/
+    verified: "2026-12-01"
+  - field: sovereignty.parent_jurisdiction
+    url: https://www.exoscale.com/dpa/
+    verified: "2026-12-01"
+  - field: sovereignty.parent_jurisdiction
+    url: https://www.exoscale.com/terms/
+    verified: "2026-12-01"
+  - field: isolation
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.exoscale.com/dpa/
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.exoscale.com/compliance/
+    verified: "2026-12-01"
+
+deployment_models:
+  - dedicated-endpoints
+
+# Regions checked 2026-12-01: the product FAQ says Dedicated Inference runs on
+# A30, A40, A5000, 3080 Ti and RTX Pro 6000 GPUs "in zones where they are
+# offered", and the GPU page lists those in CH-GVA-2, CH-DK-2, DE-FRA-1,
+# HR-ZAG-1, AT-VIE-1 and AT-VIE-2. Switzerland is recorded separately from the
+# EU (Austria, Germany, Croatia).
+regions:
+  - CH
+  - EU
+
+# The compliance page also lists "SOC-2" without a type, so no SOC 2 Type II
+# entry, and HIPAA compliance without a BAA, so no HIPAA entry.
+compliance:
+  - cert: ISO27001
+    level: stated
+    evidence_url: https://www.exoscale.com/compliance/
+    verified: "2026-12-01"
+  - cert: C5
+    level: stated
+    evidence_url: https://www.exoscale.com/compliance/
+    verified: "2026-12-01"
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://www.exoscale.com/dpa/
+    verified: "2026-12-01"
+
+pricing:
+  model: Per GPU, billed per second; e.g. A5000 EUR 1.34/hour, RTX Pro 6000 EUR 2.15/hour
+  public: true
+  evidence_url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+  verified: "2026-12-01"
+
+# Residency: DPA 11.1 "Processor shall not transfer any Company Data ...
+# between countries unless authorized by Company". Parent: the contracting
+# entity and processor is Akenes SA, Lausanne, Switzerland (terms, DPA). Its
+# group ownership is not stated on these pages and is not recorded.
+sovereignty:
+  data_residency_guarantee: contractual
+  parent_jurisdiction: CH
+  evidence_url: https://www.exoscale.com/dpa/
+  verified: "2026-12-01"
+
+# Isolation checked 2026-12-01: "Yours exclusively. Fully dedicated down to
+# logs and GPU memory."
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+  verified: "2026-12-01"
+
+notes: >-
+  Dedicated Inference serves Hugging Face models on GPUs dedicated to one
+  customer ("down to logs and GPU memory"), billed per second, in Swiss,
+  Austrian, German and Croatian zones; access is by request. The DPA bars
+  moving data between countries without the customer's authorisation. The
+  contracting entity is Akenes SA, Lausanne. ISO 27001 and BSI C5 are listed.
+
+featured: false
