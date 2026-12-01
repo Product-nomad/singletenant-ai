@@ -4,6 +4,28 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-01: candidate assessment, RightNow AI (interactive)
+
+**Prompt:** an inbound request from the vendor's co-founder asking to be listed. The request played no part in the
+decision; the assessment is against `/editorial-policy/#what-qualifies` from primary sources only, all read on
+2026-12-01 with `scripts/render-text.mjs` and Playwright (to expand the `/dedicated` FAQ).
+
+**Verdict: qualifies; added on the 48-hour route.** The `/dedicated` FAQ says a deployment "runs on replicas held for
+your workspace only, on whole machines… It never spills onto shared capacity" (the dedicated-nodes level). The docs page
+(`/docs/open-models/dedicated-deployments`) says only "replicas held for your workspace". The pay-as-you-go token API
+runs "on shared capacity" and doesn't qualify.
+
+**Recorded:** US only. The privacy policy offers USA, MENA or EU "where we can place it", but the only subprocessor
+named for dedicated endpoints is Lambda, Inc. (US). Residency is stated, because the DPA says "primarily in the United
+States". SOC 2 Type II is stated, and the security page says it covers 1 Jan to 31 Mar 2026, before the GPU servers;
+the scope goes in the note. GDPR DPA is contractual (published DPA with SCCs and the UK IDTA). Zero retention: the
+retention guide says the gateway keeps nothing of a Dedicated call's body and engine logging is off, but "retention
+terms in writing… are a contract conversation". No HIPAA or BAA.
+
+**Context, not on the profile:** YC Fall 2026, founded 2025, team of 2 (YC company page); the security page says
+production access "is held by one engineer". `/security` and `/dpa` at the site root are 404s; the live paths are under
+`/open-models/`.
+
 ## 2026-11-28: Saturday apply (limited by tooling)
 
 **Blocker:** in this run `node scripts/render-text.mjs` was refused with "requires approval" on every call, although

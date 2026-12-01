@@ -1,0 +1,109 @@
+slug: rightnow-ai
+name: RightNow AI
+url: https://www.rightnowai.co
+category: dedicated-gpu
+tagline: Kernel-tuned dedicated endpoints for Hugging Face models, priced per GPU hour
+
+last_verified: "2026-12-01"
+sources:
+  - field: category
+    url: https://www.rightnowai.co/dedicated
+    verified: "2026-12-01"
+  - field: category
+    url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    verified: "2026-12-01"
+  - field: tagline
+    url: https://www.rightnowai.co/dedicated
+    verified: "2026-12-01"
+  - field: deployment_models
+    url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    verified: "2026-12-01"
+  - field: regions
+    url: https://www.rightnowai.co/open-models/privacy-policy
+    verified: "2026-12-01"
+  - field: compliance.SOC2_TYPE2
+    url: https://www.rightnowai.co/open-models/security
+    verified: "2026-12-01"
+  - field: compliance.GDPR_DPA
+    url: https://www.rightnowai.co/open-models/dpa
+    verified: "2026-12-01"
+  - field: pricing
+    url: https://www.rightnowai.co/pricing
+    verified: "2026-12-01"
+  - field: sovereignty.data_residency_guarantee
+    url: https://www.rightnowai.co/open-models/privacy-policy
+    verified: "2026-12-01"
+  - field: sovereignty.parent_jurisdiction
+    url: https://www.rightnowai.co/open-models/security
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.rightnowai.co/dedicated
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.rightnowai.co/open-models/privacy-policy
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.rightnowai.co/docs/open-models/data-retention
+    verified: "2026-12-01"
+  - field: notes
+    url: https://www.rightnowai.co/open-models/security
+    verified: "2026-12-01"
+
+# Only the Dedicated product qualifies: the pricing page says pay-as-you-go
+# tokens run "on shared capacity". The /dedicated FAQ (2026-12-01) says a
+# deployment "runs on replicas held for your workspace only, on whole
+# machines... It never spills onto shared capacity."
+deployment_models:
+  - dedicated-endpoints
+
+# Regions checked 2026-12-01 against the privacy policy. Its subprocessor
+# table names Lambda, Inc. (United States) as the only host of dedicated
+# endpoints. Section XI says an endpoint "runs in the region agreed in your
+# order (the USA, MENA or the EU, where we can place it)", but no listed
+# subprocessor hosts dedicated endpoints in the EU or MENA, so only US is
+# recorded; the EU/MENA offer is in the note. Featherless AI (Czechia) serves
+# shared Model APIs only.
+regions:
+  - US
+
+# SOC 2 Type II covers 1 January to 31 March 2026 and the earlier platform;
+# the security page says the GPU servers were added later and no report on
+# that scope has been issued. Recorded as stated, with the scope in the note.
+# HIPAA and a BAA are not offered (security page, data retention guide).
+compliance:
+  - cert: SOC2_TYPE2
+    level: stated
+    evidence_url: https://www.rightnowai.co/open-models/security
+    verified: "2026-12-01"
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://www.rightnowai.co/open-models/dpa
+    verified: "2026-12-01"
+
+pricing:
+  model: Per GPU hour for each replica, paid a week or 30 days ahead; H100 $8.00, B300 $11.20
+  public: true
+  evidence_url: https://www.rightnowai.co/pricing
+  verified: "2026-12-01"
+
+# Residency: the privacy policy says a dedicated endpoint's inputs and outputs
+# are processed in the region agreed in the order. The DPA itself says data is
+# processed "primarily in the United States", so the commitment is stated, not
+# contractual. Parent: RightNow AI, Inc., Newark, Delaware (security page).
+sovereignty:
+  data_residency_guarantee: stated
+  parent_jurisdiction: US
+  evidence_url: https://www.rightnowai.co/open-models/privacy-policy
+  verified: "2026-12-01"
+
+notes: >-
+  Dedicated deployments serve Hugging Face models on replicas held for one
+  workspace; the product FAQ adds "on whole machines". They run on Lambda GPU
+  servers in the US; EU or MENA placement is offered where possible. Zero
+  retention is stated in docs, not the DPA. The SOC 2 Type II report (Q1 2026)
+  predates the GPU servers. No HIPAA.
+
+featured: false
