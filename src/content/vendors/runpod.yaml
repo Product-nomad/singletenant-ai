@@ -60,6 +60,9 @@ sources:
   - field: notes
     url: https://trust.runpod.io
     verified: "2026-11-24"
+  - field: isolation
+    url: https://www.runpod.io/pricing
+    verified: "2026-12-01"
 
 deployment_models:
   - secure-cloud
@@ -104,6 +107,13 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://trust.runpod.io
   verified: "2026-11-24"
+
+
+# Isolation checked 2026-12-01: "Pods for dedicated GPU instances".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.runpod.io/pricing
+  verified: "2026-12-01"
 
 notes: >-
   Secure Cloud runs in T3/T4 data centres for enterprise and production

@@ -73,6 +73,9 @@ sources:
   - field: notes
     url: https://aws.amazon.com/bedrock/pricing/
     verified: "2026-12-01"
+  - field: isolation
+    url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: "2026-12-01"
 
 deployment_models:
   - provisioned-throughput
@@ -132,6 +135,14 @@ sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: US
   evidence_url: https://aws.amazon.com/agreement/
+  verified: "2026-12-01"
+
+
+# Isolation checked 2026-12-01: "provision a higher level of throughput for a
+# model at a fixed cost"; no hardware named.
+isolation:
+  level: reserved-throughput
+  evidence_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
   verified: "2026-12-01"
 
 notes: >-
