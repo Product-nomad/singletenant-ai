@@ -4,6 +4,21 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-02: daily health
+
+**Checked:** the one finding from the health checks, 6 requests for `/aws-credentials` returning 404 in the last 24
+hours. A search of the repository (excluding `node_modules`) found no reference to that path.
+
+**Changed:** nothing on the site. **No redirect added:** the path name suggests an automated probe for leaked cloud
+credentials (an inference: only the path and count were available, not who requested it). The site has no page at or
+near it by that name, so the 404 is the right answer.
+
+**Metrics (Cloudflare, 25 Nov to 1 Dec 2026):** 4,456 page views (edge, includes crawlers), 2,241 daily uniques summed,
+14,086 requests, 13 CSV and 13 JSON dataset downloads, 7 `llms.txt` requests. AI-referral sessions aren't measurable on
+this plan.
+
+**Not done:** no sources re-read, no source dates moved, no search data queried. **Asks added:** none.
+
 ## 2026-12-01: candidate assessment, RightNow AI (interactive)
 
 **Prompt:** an inbound request from the vendor's co-founder asking to be listed. The request played no part in the
