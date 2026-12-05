@@ -35,7 +35,7 @@ sources:
     verified: "2026-10-17"
   - field: compliance.ISO27001
     url: https://security.scaleway.com/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
     url: https://www.scaleway.com/en/contracts/
     verified: "2026-10-17"
@@ -47,7 +47,7 @@ sources:
     verified: "2026-10-17"
   - field: sovereignty.data_residency_guarantee
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://www.scaleway.com/en/inference/
     verified: "2026-10-17"
@@ -84,7 +84,7 @@ compliance:
   - cert: ISO27001
     level: contractual
     evidence_url: https://security.scaleway.com/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.scaleway.com/en/contracts/
@@ -100,7 +100,7 @@ sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: FR
   evidence_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 # Sovereign for: parent in the jurisdiction, capacity there, a residency
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-10-22).

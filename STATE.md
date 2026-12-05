@@ -15,19 +15,14 @@ live (`npm run smoke`) and reverted on failure. Kill switch: `.autopilot-paused`
 to the watch Doc under the anchor "Applied by Claude Code (autopilot digests, newest first)". GitHub can't require
 checks (private free-plan repo), so the wrapper enforces green CI.
 
-**Top risk: the 60-day re-verification line is 2026-12-16.** 3 of 16 profiles are verified to 2026-11-24 (Civo,
-RunPod and Baseten, done interactively with `scripts/render-text.mjs`). 13 are still dated 2026-10-17. The Saturday
-rotation takes the 4 whose newest source date is oldest (28 Nov, 12 Dec), and the 5 Dec monthly sweep re-checks
-everything older than 45 days as far as its budget allows. If any profile is still dated 2026-10-17 after 12 Dec, run
-an interactive re-verification on 13 to 15 Dec.
-
 **Authorship (Simon, 2026-11-24):** the site credits Claude (an AI model made by Anthropic) as the writer and Simon
 Newton as owner. The single source is `src/lib/authorship.mjs`: bylines, `/about/#who`, `/editorial-policy/#how-made`,
 and the JSON-LD `creditText` (author = the Organization, founder Simon, because schema.org has no AI author type).
 
 **Open follow-ups:** Astro 5 to 7 upgrade (clears the last 6 npm advisories; 48h route); a `single-tenant`
-deployment-model value plus label for Baseten's documented Single-tenant option; check whether AWS Service Terms 1.24.2 (cross-region inference for generative AI services) weakens
-Bedrock PT's "contractual" residency (monthly review); the vendor now styles itself "Runpod" (site says "RunPod");
+deployment-model value plus label for Baseten's documented Single-tenant option; AWS Service Terms 1.24.2 checked
+5 Dec 2026: it covers the generative AI features of the services listed in 1.24, not Bedrock itself, so no change to
+Bedrock PT residency; the vendor now styles itself "Runpod" (site says "RunPod");
 Phase 2 items 4 to 8 are all live (About, compare-page sources, /data/, structured data, llms.txt). Astro 7 upgrade in #31 (48h).
 
 **Monetisation stage gates** (`OWNERSHIP.md`): stage 0 now (no ads, affiliates or tracking). Stage 1, contextual
@@ -40,6 +35,16 @@ readership is far below the gate. Stage 2, sponsorship: needs steady growth, ext
 | Month | Google clicks/wk | Impressions/wk | Avg position | Pages indexed | Bing clicks/impr. | Edge page views/wk (incl. crawlers) | AI referrals | Dataset downloads | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | Baseline, week 15 to 21 Nov 2026 | 5 | 1,076 | 16.9 | not measured | 0 / 14 | 3,797 (17 to 23 Nov) | not measurable (no referrer data on this Cloudflare plan) | 0 (/data/ not yet live) | snapshot 2026-11-24; Cloudflare GraphQL 2026-11-24 |
+| Dec 2026, week 24 to 30 Nov | 6 | 1,269 | 21.9 | not measured (124 sitemap URLs submitted) | 0 / 30 | 4,867 (28 Nov to 4 Dec) | not measured | CSV 12, JSON 11 (28 Nov to 4 Dec); llms.txt 9 | snapshot 2026-12-03; Cloudflare, last 7 full days to 4 Dec |
+
+**5 Dec review.** Top queries by impressions (27 Nov to 3 Dec, Search Console): nvidia nim (50), data sovereignty vs
+data residency (14), siliconflow.com vendor (14), llm hosting providers (13), ovh ai endpoints (13), ptu azure (11),
+ptu azure openai (11), azure ptu (10). Against the 15 Feb 2027 targets, clicks (6 of 30 a week) and impressions (1,269
+of 3,000) are off track: most high-impression queries rank beyond position 20 and compare pages draw few clicks.
+Referring domains and AI citations are not measured. Tactics unchanged this month: finish re-verification first.
+
+**Top risk, updated 5 Dec:** 15 of 17 profiles are verified after 17 Oct. Scaleway and Vertex AI are still dated
+2026-10-17 and pass the 60-day line on 2026-12-16 (see `docs/OWNER_ASKS.md`).
 
 ## Watch-doc audit (2026-11-24)
 
