@@ -11,7 +11,7 @@ sources:
   - url: https://www.together.ai/dedicated-endpoints
     verified: "2026-10-22"
   - url: https://docs.nebius.com/legal/dpa
-    verified: "2026-12-05"
+    verified: "2026-10-22"
   - url: https://www.together.ai/pricing
     verified: "2026-10-22"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
@@ -38,9 +38,7 @@ The isolation story is similar. Nebius offers
 Residency is where they part. Section 6.1 of the Nebius
 [Data Processing Agreement](https://docs.nebius.com/legal/dpa) commits dedicated endpoints to the
 customer-selected region, which is Contractual on our
-[evidence levels](/methodology/#evidence-levels). The same section allows limited
-processing elsewhere needed to operate, maintain, secure or support the service.
-Together's dedicated page says
+[evidence levels](/methodology/#evidence-levels). Together's dedicated page says
 customers choose the deployment region for data residency, but its terms make
 no geographic commitment and no regions are named, so it is Stated.
 

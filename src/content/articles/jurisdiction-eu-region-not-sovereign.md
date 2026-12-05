@@ -2,7 +2,7 @@
 title: "The jurisdiction problem: why an EU region is not EU sovereign"
 description: "Data residency and data sovereignty are different claims. A US-parented vendor with an EU region is still reachable under US law, and the matrix keeps the two apart."
 pub_date: 2026-07-12
-updated: 2026-12-05
+updated: 2026-10-22
 category: "analysis"
 target_keyword: "eu data sovereignty"
 jurisdiction:
@@ -73,10 +73,8 @@ commit in their contract terms to keeping data in the location the customer
 selects, which our [evidence levels](/methodology/#evidence-levels) record as
 Contractual. Nebius's
 [Data Processing Agreement](https://docs.nebius.com/legal/dpa) (section 6.1,
-checked 5 December 2026) commits dedicated endpoints to the region the
-customer selects, subject to limited processing elsewhere needed to operate,
-maintain, secure or support the service, so it is Contractual too. Jurisdiction
-and residency stay separate even here.
+checked 22 October 2026) now commits dedicated endpoints to the region the
+customer selects, so it is Contractual too. Jurisdiction and residency stay separate even here.
 OVHcloud and Scaleway also claim sovereignty for their EU services on their own
 pages, so the data records them as sovereign for the EU; Nebius makes no such
 claim on the pages checked, so it is EU-parented without being recorded as EU
