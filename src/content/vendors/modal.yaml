@@ -4,66 +4,65 @@ url: https://modal.com
 category: dedicated-gpu
 tagline: Serverless GPU compute billed per second, with region pinning
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://modal.com/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://modal.com/legal/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://modal.com/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://modal.com/docs/guide/region-selection
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://modal.com/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
-    url: https://modal.com/docs/guide/dedicated-endpoints
-    verified: "2026-10-17"
+    url: https://modal.com/docs/guide/endpoints
+    verified: "2026-12-05"
   - field: regions
     url: https://modal.com/docs/guide/region-selection
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://trust.modal.com/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://modal.com/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://modal.com/legal/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://modal.com/legal/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://modal.com/legal/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://modal.com/docs/guide/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
-    url: https://modal.com/docs/guide/dedicated-endpoints
-    verified: "2026-10-17"
+    url: https://modal.com/docs/guide/endpoints
+    verified: "2026-12-05"
   - field: notes
     url: https://modal.com/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://trust.modal.com/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - serverless
   - dedicated-endpoints
 
-# Regions re-checked 2026-07-18 and 2026-10-17 against
+# Regions re-checked 2026-12-05 against
 # https://modal.com/docs/guide/region-selection which documents region pinning
-# across US (us), the EEA (eu -> europe), the UK (uk) and Asia-Pacific (ap) plus
-# narrower zones. Modal lists uk as a broad region distinct from eu; it was
-# omitted before the uk bucket existed.
+# across US (us), the EEA (eu) and Asia-Pacific (ap) broad regions, with narrower
+# zones including the UK (uk), listed separately from the EEA.
 regions:
   - US
   - GB
@@ -74,25 +73,25 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.modal.com/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: Per-second GPU, CPU core, and memory billing
   public: true
   evidence_url: https://modal.com/pricing
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: US
   evidence_url: https://modal.com/legal/terms
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 notes: >-
   Terms commit to processing customer data only in customer-specified regions.
   HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features
-  out); no BAA wording was found. Dedicated Endpoints run models on isolated,
-  autoscaling containers at standard compute rates; the pricing page lists no
-  separate dedicated tier.
+  out); no BAA wording was found. Modal
+  Endpoints serve models on dedicated capacity, with autoscaling, at standard
+  compute rates; the pricing page lists no separate dedicated tier.
 
 featured: true
