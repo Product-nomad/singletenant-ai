@@ -4,50 +4,50 @@ url: https://www.nvidia.com
 category: managed-selfhost
 tagline: Self-hosted NIM inference microservices licensed per GPU via NVIDIA AI Enterprise
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - self-hosted-containers
@@ -68,23 +68,23 @@ compliance:
   - cert: ISO27001
     level: stated
     evidence_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs)
   public: true
   evidence_url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 notes: >-
   NIM containers self-host inference microservices, licensed for production
