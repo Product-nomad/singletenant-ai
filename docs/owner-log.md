@@ -4,6 +4,59 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-05: monthly review
+
+**Re-verification sweep.** All sources read on 2026-12-05 with `scripts/render-text.mjs`; where it couldn't extract a
+passage (Nebius, AWS FAQs, Microsoft privacy statement, Google purchase page), through the web-fetch agent's quotes.
+Pages were checked by searching for the claimed terms, not read end to end.
+
+- **Fully re-verified (`last_verified` 2026-12-05):** AWS Bedrock PT, Azure OpenAI PTU, CoreWeave, Databricks, Fireworks,
+  Hugging Face, Modal, Nebius, NVIDIA NIM, OVHcloud, Together AI. Baseten, Civo, RunPod (24 Nov) and RightNow (1 Dec)
+  were inside 45 days and not re-read.
+- **Outstanding:** Scaleway (only the ISO 27001 trust centre and DPA PDF moved) and Vertex AI (residency and notes
+  sources on cloud.google.com/terms/service-terms not moved: storage by region was quoted, ML processing by multi-region
+  was only in a model summary). Both stay at 2026-10-17; the 60-day line is 16 Dec.
+- **Unreadable source:** https://www.scaleway.com/en/inference/ (HTTP 403 bot check; not circumvented),
+  https://www.scaleway.com/en/generative-apis/, /en/legal-notice/, /en/contracts/, /en/security-and-compliance/ (no
+  matching text); https://cloud.google.com/terms/service-terms. Nebius's price list redirects to a blocked page.
+
+**Changed** (see `data/changelog.yaml`):
+- Fireworks: HIPAA BAA added at "stated" (https://trust.fireworks.ai/faq).
+- Nebius: contracting-entity wording corrected (agreement section 17); "per 1M" unit and "prices require sign-in"
+  removed as unconfirmed.
+- CoreWeave: ISO badge claim removed (not visible on the trust centre). Databricks: "AWS single-tenant" and "HIPAA
+  options" removed. Azure: "formerly Azure AI Foundry" removed (no longer on the cited page). OVHcloud: SecNumCloud
+  wording updated; DPA now cited to the contracts page, level unchanged.
+- Source URLs changed or added: Databricks rename (product-name-changes page), Vertex pricing (purchase page).
+- No compare page changed indexability (built sitemap matched the live one on inspection).
+
+**To review next:** AWS's FedRAMP page footnotes Bedrock with a description of "serverless models"; check whether
+Provisioned Throughput is inside that certification. The OVHcloud DPA PDF wasn't opened; read it before considering
+"contractual". Nebius and CoreWeave badge details may be rendered in ways the tool misses.
+
+**Search intent.** Snapshot 2026-12-03: 6 clicks, 1,269 impressions, position 21.9. The Azure PTU guide is the top
+page (179 impressions, position 11.6); NVIDIA NIM's profile draws definition and pricing queries at about position 29;
+"data sovereignty vs data residency" ranks beyond 80. No wording changed: not reviewed page by page, so no claim that
+each page is the best of its kind. Bing query API returned `InvalidUrl`; Bing figures are from the snapshot.
+
+**Pruning.** Search Console pages, 1 Aug to 3 Dec: apart from the RightNow pairs (added 1 Dec), I found no indexed
+compare pair without impressions (checked by eye). No noindex or redirect proposed.
+
+**New page.** None. `/blog/what-is-single-tenant-llm-hosting/` already covers the first idea (146 impressions,
+position 11.2).
+
+**Candidate, Exoscale Dedicated Inference.** Appears to qualify at the dedicated-GPU level: its docs define a "Dedicated
+GPU" as "allocated exclusively to a deployment rather than shared with other customers"
+(https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/). Per-second GPU billing and European
+data centres are on https://www.exoscale.com/ai-cloud-infrastructure/dedicated-inference/. **Not listed:** compliance,
+DPA, residency terms, regions for this product and parent company weren't sourced; the run went to re-verification.
+
+**Monetisation gates:** none met (4,867 edge page views a week including crawlers; gate 1 is about 50,000 a month from
+developers, and 6 Google clicks a week). No "apply to X" ask.
+
+**Metrics:** row added to `STATE.md`. **Asks added:** browser reading of Scaleway and Google terms; three outreach
+drafts. **Spend:** Claude about $3; DataForSEO $0.
+
 ## 2026-12-02: daily health
 
 **Checked:** the one finding from the health checks, 6 requests for `/aws-credentials` returning 404 in the last 24

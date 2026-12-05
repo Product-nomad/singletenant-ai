@@ -6,6 +6,12 @@ moving it to **Done** with the date.
 
 ## Open
 
+- **2026-12-05 · Two profiles need a browser before 16 Dec.** Scaleway's product pages return a bot check to the
+  renderer, and the residency wording in Google's Service Specific Terms can't be extracted. Please either run an
+  interactive session before 16 Dec, or open these and save them as PDFs for it: scaleway.com/en/inference/,
+  /en/generative-apis/, /en/legal-notice/, /en/contracts/, /en/security-and-compliance/;
+  cloud.google.com/terms/service-terms. Otherwise both profiles pass the 60-day line.
+
 - **2026-11-28 · Apply run couldn't use `render-text.mjs`.** Every `node scripts/render-text.mjs ...` call in the
   28 Nov apply run was refused as "requires approval", though `.claude/settings.json` allows `node scripts/:*`, and
   WebFetch wasn't available directly. The rotation re-verify (Azure PTU, Bedrock PT, Databricks, most of CoreWeave) and
