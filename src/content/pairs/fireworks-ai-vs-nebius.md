@@ -9,7 +9,7 @@ sources:
   - url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-10-22"
   - url: https://docs.nebius.com/legal/dpa
-    verified: "2026-10-22"
+    verified: "2026-12-05"
   - url: https://docs.fireworks.ai/accounts/data-residency
     verified: "2026-10-22"
   - url: https://fireworks.ai/pricing
@@ -35,7 +35,8 @@ records it as EU-parented but not as sovereign for the EU.
 Both let you pin where inference runs, at different strengths. Section 6.1 of
 the Nebius [Data Processing Agreement](https://docs.nebius.com/legal/dpa) commits dedicated endpoints
 to process customer content in the region the customer selects: a contract
-term. Fireworks lets Enterprise accounts [restrict inference](https://docs.fireworks.ai/accounts/data-residency) to one
+term, subject to limited processing elsewhere needed to operate, maintain,
+secure or support the service. Fireworks lets Enterprise accounts [restrict inference](https://docs.fireworks.ai/accounts/data-residency) to one
 region, such as US-only, across every API key on the account: a product
 setting, not a contract term.
 

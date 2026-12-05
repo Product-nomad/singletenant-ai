@@ -4,66 +4,72 @@ url: https://fireworks.ai
 category: dedicated-gpu
 tagline: Serverless and dedicated GPU inference billed per token or GPU-second
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://fireworks.ai/terms-of-service
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://fireworks.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://fireworks.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://docs.fireworks.ai/deployments/regions
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://trust.fireworks.ai/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://trust.fireworks.ai/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
+  - field: compliance.HIPAA_BAA
+    url: https://trust.fireworks.ai/faq
+    verified: "2026-12-05"
+  - field: notes
+    url: https://trust.fireworks.ai/faq
+    verified: "2026-12-05"
   - field: pricing
     url: https://fireworks.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://docs.fireworks.ai/accounts/data-residency
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://fireworks.ai/terms-of-service
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.fireworks.ai/deployments/regions
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.fireworks.ai/accounts/data-residency
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://fireworks.ai/privacy-policy
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://trust.fireworks.ai/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - serverless
   - on-demand-dedicated
   - reserved-capacity
 
-# Regions checked 2026-10-17 against https://docs.fireworks.ai/deployments/regions,
+# Regions checked 2026-12-05 against https://docs.fireworks.ai/deployments/regions,
 # which lists GLOBAL, US, CANADA, EUROPE and APAC multi-regions, with single
-# regions in the US, Europe (Frankfurt, Iceland) and APAC (Tokyo, Malaysia, New
-# South Wales). Regions carry no evidence field in schema v2.
+# regions in the US, Canada, Europe (Frankfurt, Iceland) and APAC (Taiwan,
+# Tokyo). Regions carry no evidence field in schema v2.
 regions:
   - GLOBAL
   - US
@@ -74,28 +80,33 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.fireworks.ai/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.fireworks.ai/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://trust.fireworks.ai/faq
+    verified: "2026-12-05"
 
 pricing:
   model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity
   public: true
   evidence_url: https://fireworks.ai/pricing
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://docs.fireworks.ai/accounts/data-residency
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 notes: >-
   On-demand deployments run on dedicated GPUs with region selection (US,
   Europe, APAC). Enterprise accounts can enforce US-only inference
   account-wide, a product setting rather than a contract term. The trust
-  centre lists HIPAA, but no BAA was found. ISO 27701/42001 also claimed.
+  centre says a BAA is available to eligible customers. ISO 27701/42001 also
+  claimed.
 
 featured: false

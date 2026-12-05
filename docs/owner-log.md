@@ -4,6 +4,54 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-05: Saturday apply
+
+**Rotation re-verify (all seven complete, `last_verified` now 2026-12-05):** Bedrock Provisioned Throughput, Azure
+OpenAI PTU, Databricks, Fireworks AI, Hugging Face Endpoints, Modal, NVIDIA NIM. Read with
+`scripts/render-text.mjs`. The Bedrock FAQ answers, the Microsoft privacy statement's address and the Foundry rename
+table were read as verbatim quotes through the web-fetch agent. The Microsoft DPA was read from its November 2026 .docx.
+
+**Changed:**
+- Fireworks: **corrected.** The trust FAQ (https://trust.fireworks.ai/faq) says it can provide a BAA to eligible
+  customers. HIPAA BAA added at Stated; note updated.
+- Modal: **corrected.** The docs page moved to https://modal.com/docs/guide/endpoints, calls the product Modal
+  Endpoints and says "dedicated capacity". "Isolated" containers is not on it.
+- Databricks: rename now sourced to https://docs.databricks.com/aws/en/resources/product-name-changes (updated
+  3 Dec); the old source no longer names Mosaic AI.
+- Nebius: DPA (version of 18 Nov) section 6.1 lets some processing happen outside the selected region to operate,
+  maintain, secure or support the service. The 15 Sep version said the same, and the site had left it out. Added to
+  three comparisons and the jurisdiction article. Residency stays Contractual. Only the DPA source dates moved.
+
+**Watch sweep (partial, change pages rather than every pricing, trust and region page):**
+- No site change: Together (changelog, trust centre, dedicated page), Vertex (release notes to 3 Dec), CoreWeave
+  (changelog), RunPod (release notes), OVHcloud (AI Endpoints page), Scaleway (model catalogue).
+- RightNow: H100 and B300 rates unchanged. The page also lists AMD at $8.40, which `pricing.model` doesn't quote;
+  left for its next re-verify.
+- **Unreadable source** (nothing usable returned): https://www.baseten.co/resources/changelog/,
+  https://www.scaleway.com/en/docs/managed-inference/changelog/, https://www.civo.com/changelog,
+  https://www.runpod.io/blog.
+
+**Policy:** two searches (EU CADA and Data Act; UK adequacy, CLOUD Act, FISA 702) showed nothing dated November or
+December 2026. That is not proof nothing happened; current FISA 702 status is unverified.
+
+**For the monthly review:**
+- AWS FedRAMP page footnotes Bedrock with wording about "serverless models"; check what that means for Provisioned
+  Throughput.
+- AWS Service Terms 1.24.2 (open follow-up): section 1.24 lists services powered by Bedrock and does not list Bedrock
+  itself, so no change to Bedrock PT residency.
+- Regions with no code on the site: Canada and Brazil (Bedrock PT table), Canada and Taiwan (Fireworks).
+- Fireworks pricing page now describes inference on GPUs in the customer's cloud or data centre; consider adding it
+  to `deployment_models`.
+
+**Search tightening:** none. The 8 to 20 pages are mostly guides and comparisons not edited this run; vendor titles
+are templated.
+
+**Still dated 2026-10-17:** CoreWeave, Nebius, OVHcloud, Scaleway, Together, Vertex. The 60-day line is 16 Dec.
+
+**Tooling:** a temporary edit script was refused ("requires approval"); it was deleted and the edits made by hand.
+
+**Asks added:** none. The 28 Nov `render-text.mjs` ask is closed. **Spend:** Claude about $2; DataForSEO $0.
+
 ## 2026-12-02: daily health
 
 **Checked:** the one finding from the health checks, 6 requests for `/aws-credentials` returning 404 in the last 24

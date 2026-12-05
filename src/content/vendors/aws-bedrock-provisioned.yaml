@@ -5,74 +5,74 @@ url: https://aws.amazon.com/bedrock/
 category: hyperscaler-dedicated
 tagline: Dedicated model capacity on Amazon Bedrock billed per Model Unit hourly
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://aws.amazon.com/agreement/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://aws.amazon.com/compliance/services-in-scope/SOC/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC3
     url: https://aws.amazon.com/compliance/services-in-scope/SOC/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://aws.amazon.com/compliance/iso-certified/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.HIPAA_BAA
     url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.C5
     url: https://aws.amazon.com/compliance/services-in-scope/C5/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.FEDRAMP
     url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
     url: https://aws.amazon.com/service-terms/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/agreement/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/bedrock/faqs/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://aws.amazon.com/agreement/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://aws.amazon.com/bedrock/faqs/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - provisioned-throughput
@@ -92,43 +92,43 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/SOC/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: SOC3
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/SOC/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: ISO27001
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/iso-certified/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: C5
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/C5/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: FEDRAMP
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://aws.amazon.com/service-terms/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms
   public: false
   evidence_url: https://aws.amazon.com/bedrock/pricing/
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: US
   evidence_url: https://aws.amazon.com/agreement/
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 notes: >-
   Provisioned Throughput reserves per-model capacity in Model Units (MUs),
