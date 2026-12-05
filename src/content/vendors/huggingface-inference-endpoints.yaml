@@ -5,50 +5,50 @@ url: https://huggingface.co
 category: managed-selfhost
 tagline: Managed dedicated endpoints for deploying Hub models per instance-hour
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://huggingface.co/docs/inference-endpoints/en/about
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://huggingface.co/privacy
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://huggingface.co/docs/inference-endpoints/en/about
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://huggingface.co/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://huggingface.co/docs/inference-endpoints/en/about
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://huggingface.co/docs/inference-endpoints/en/faq
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://huggingface.co/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://huggingface.co/privacy
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://huggingface.co/docs/inference-endpoints/en/about
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://huggingface.co/privacy
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - dedicated-endpoints
@@ -56,7 +56,7 @@ deployment_models:
   - protected-endpoint
   - private-endpoint-privatelink
 
-# Regions verified 2026-07-12 and re-checked 2026-10-17 against
+# Regions verified 2026-07-12 and re-checked 2026-12-05 against
 # https://huggingface.co/docs/inference-endpoints/en/faq which names AWS
 # us-east-1 / eu-west-1, Azure eastus and GCP us-east4. No Asia-Pacific region.
 regions:
@@ -67,23 +67,23 @@ compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: stated
     evidence_url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: Per instance-hour (CPU, GPU, and accelerator instances); dedicated inference from $0.033/hour
   public: true
   evidence_url: https://huggingface.co/pricing
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://huggingface.co/privacy
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 notes: >-
   Deploys Hub models on managed instances across AWS, Azure, and GCP with

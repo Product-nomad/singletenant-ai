@@ -11,64 +11,67 @@ last_verified: "2026-10-17"
 sources:
   - field: category
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://policies.google.com/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: renamed
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: renamed
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC3
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
     url: https://cloud.google.com/terms/data-processing-addendum
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
+  - field: pricing
+    url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://cloud.google.com/terms/service-terms
     verified: "2026-10-17"
   - field: sovereignty.data_residency_guarantee
     url: https://cloud.google.com/terms/data-residency
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://policies.google.com/terms
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://cloud.google.com/terms/service-terms
     verified: "2026-10-17"
@@ -95,25 +98,25 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: SOC3
     level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: ISO27001
     level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://cloud.google.com/terms/data-processing-addendum
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models; orders allow scope changes, term increases and multiple pending changes
   public: unknown
   evidence_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: contractual

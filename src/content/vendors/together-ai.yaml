@@ -4,56 +4,56 @@ url: https://www.together.ai
 category: dedicated-gpu
 tagline: Serverless tokens plus single-tenant dedicated endpoints and GPU clusters
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://www.together.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://www.together.ai/terms-of-service
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://www.together.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://www.together.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.together.ai/docs/dedicated-endpoints/overview
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.HIPAA_BAA
     url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: pricing
     url: https://www.together.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-10-22"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://www.together.ai/terms-of-service
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-10-22"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.together.ai/pricing
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.together.ai/terms-of-service
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-11-23"
+    verified: "2026-12-05"
 
 deployment_models:
   - serverless
@@ -68,34 +68,34 @@ deployment_models:
 # bare-metal GPU-clusters product, not a pinnable region for the serverless or
 # dedicated-endpoint inference this row is judged on, so residency geography
 # stays not verified. Source:
-# https://www.together.ai/gpu-clusters checked 2026-07-13, re-checked 2026-10-17.
+# https://www.together.ai/gpu-clusters checked 2026-07-13, re-checked 2026-12-05.
 regions: []
 
 compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: HIPAA_BAA
     level: stated
     evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 pricing:
   model: Per 1M tokens serverless; per GPU-hour for dedicated endpoints and clusters
   public: true
   evidence_url: https://www.together.ai/pricing
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://www.together.ai/dedicated-endpoints
-  verified: "2026-10-22"
+  verified: "2026-12-05"
 
 notes: >-
   Dedicated endpoints are explicitly single-tenant GPU instances with public
