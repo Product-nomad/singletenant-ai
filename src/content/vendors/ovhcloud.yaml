@@ -4,71 +4,71 @@ url: https://www.ovhcloud.com
 category: managed-selfhost
 tagline: French cloud with per-token AI Endpoints and managed model deployment
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: tagline
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: deployment_models
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: regions
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.C5
     url: https://www.ovhcloud.com/en/compliance/c5/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: compliance.GDPR_DPA
-    url: https://www.ovhcloud.com/en/compliance/
-    verified: "2026-10-17"
+    url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
+    verified: "2026-12-05"
   - field: pricing
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://www.ovhcloud.com/en/terms-and-conditions/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: sovereign_for.EU
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-22"
+    verified: "2026-12-05"
   - field: sovereign_for.EU
     url: https://www.ovhcloud.com/en/terms-and-conditions/
-    verified: "2026-10-22"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.ovhcloud.com/en/compliance/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.ovhcloud.com/en/terms-and-conditions/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.ovhcloud.com/en/compliance/secnumcloud/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
 
 deployment_models:
   - serverless-api
@@ -81,27 +81,27 @@ compliance:
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: C5
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/c5/
-    verified: "2026-10-17"
+    verified: "2026-12-05"
   - cert: GDPR_DPA
     level: stated
-    evidence_url: https://www.ovhcloud.com/en/compliance/
-    verified: "2026-10-17"
+    evidence_url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
+    verified: "2026-12-05"
 
 pricing:
   model: Per 1M tokens (AI Endpoints, input/output priced separately)
   public: true
   evidence_url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: FR
   evidence_url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
-  verified: "2026-10-17"
+  verified: "2026-12-05"
 
 # Sovereign for: parent in the jurisdiction, capacity there, a residency
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-10-22).
@@ -109,10 +109,10 @@ sovereign_for:
   - EU
 
 notes: >-
-  AI Endpoints is a serverless per-token API (more than 20 open-weight
-  models), hosted in the EU; AI Deploy runs customer Docker images and models.
-  Public Cloud terms let the customer choose the datacentre region.
-  SecNumCloud covers named private-cloud and bare-metal products, not the AI
-  services, so it is not listed. Parent OVH Groupe SA is registered in Lille.
+  AI Endpoints is a serverless per-token API (over 20 open-weight models),
+  hosted in the EU; AI Deploy runs customer Docker images and models. Public
+  Cloud terms let customers choose the datacentre region. SecNumCloud covers
+  named products such as Bare Metal Pod, not these AI services, so is not
+  listed. Parent OVH Groupe SA is registered in Lille.
 
 featured: false

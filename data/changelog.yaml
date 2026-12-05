@@ -2,6 +2,65 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-05"
+  type: updated
+  vendors:
+    - fireworks-ai
+  summary: >-
+    Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a
+    Business Associate Agreement can be provided to eligible customers on
+    request.
+  sources:
+    - https://trust.fireworks.ai/faq
+
+- date: "2026-12-05"
+  type: corrected
+  vendors:
+    - nebius
+  summary: >-
+    Nebius: the note now says customers outside the US and Israel (not all
+    non-US customers) contract with Nebius B.V. under Dutch law. Removed two
+    details that could not be confirmed on re-reading: that per-token prices
+    require sign-in, and the "per 1M" pricing unit.
+  sources:
+    - https://docs.nebius.com/legal/agreement
+    - https://nebius.com/services/token-factory/inference-service
+
+- date: "2026-12-05"
+  type: corrected
+  vendors:
+    - coreweave
+  summary: >-
+    CoreWeave note: removed the statement that its trust centre shows ISO
+    27001, 27017 and 27018 badges, which could not be confirmed on re-reading.
+    ISO 27001 remains unlisted.
+  sources:
+    - https://www.coreweave.com/security
+    - https://trust.coreweave.com/
+
+- date: "2026-12-05"
+  type: updated
+  vendors:
+    - ovhcloud
+  summary: >-
+    OVHcloud note: SecNumCloud wording now says it covers named products such
+    as Bare Metal Pod, not the AI services on this profile. OVHcloud's page
+    also lists SNC Cloud Platform, qualified in September 2026.
+  sources:
+    - https://www.ovhcloud.com/en/compliance/secnumcloud/
+
+- date: "2026-12-05"
+  type: corrected
+  vendors:
+    - databricks-model-serving
+  summary: >-
+    Databricks note: removed "including AWS single-tenant" (of ISO 27001) and
+    "HIPAA options", which the trust pages re-read today do not show. The
+    published BAA is still listed.
+  sources:
+    - https://www.databricks.com/trust/compliance/iso-27001
+    - https://www.databricks.com/trust/compliance/soc
+
 - date: "2026-12-01"
   type: added
   vendors:
