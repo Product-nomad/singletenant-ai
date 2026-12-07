@@ -4,6 +4,30 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-07: daily health
+
+**Checked.** The wrapper reported three outbound links timing out on
+/compare/aws-bedrock-provisioned-vs-huggingface-inference-endpoints/ (all cited by
+`src/content/vendors/huggingface-inference-endpoints.yaml`). I re-ran each one on 2026-12-07 with
+`scripts/render-text.mjs`, and all three loaded:
+- https://huggingface.co/docs/inference-endpoints/en/about: page renders ("Inference Endpoints (dedicated)").
+- https://huggingface.co/docs/inference-endpoints/security: "The Hugging Face Hub, and Inference Endpoints, is SOC2
+  Type 2 certified."
+- https://huggingface.co/docs/inference-endpoints/en/faq: regions answer renders (AWS us-east-1 and eu-west-1, Azure
+  eastus, GCP us-east4).
+
+**Changed.** Nothing. The timeouts were temporary and the URLs are still valid, so no source was repointed. No
+`last_verified` or field dates were moved, because this run only checked that the links load and didn't re-verify
+each field.
+
+**Skipped.** No content edits; no redirects needed (no 404 findings). No asks added.
+
+**Traffic (Cloudflare, 2026-11-30 to 2026-12-06).** 4,794 page views (edge, includes crawlers), 3,276 daily uniques
+summed, 13,376 requests; dataset downloads CSV 12, JSON 10; llms.txt 7. AI-referral sessions aren't measurable on
+this plan.
+
+**Spend.** DataForSEO $0. Claude: one short health run.
+
 ## 2026-12-05: monthly review
 
 **Re-verification sweep.** All sources read on 2026-12-05 with `scripts/render-text.mjs`; where it couldn't extract a
