@@ -4,6 +4,25 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-10: daily health
+
+**Checked.** The wrapper reported one finding: 8 requests for `/wp-config` returning 404 in the last 24 hours. A
+search of the repository found no reference to that path. `wp-config` is a WordPress configuration file name and this
+site is a static Astro build, so I infer these are automated vulnerability probes, not readers or AI tools looking
+for a page. The requesters themselves weren't inspected.
+
+**Changed.** Nothing on the site. A 404 is the right response, so no redirect was added. No source or
+`last_verified` dates moved.
+
+**Skipped.** No content edits. No new asks. The 5 December ask (Scaleway and Google terms, needed before 16
+December) is still listed as open.
+
+**Traffic (Cloudflare, 2026-12-03 to 2026-12-09).** 4,516 page views (edge, includes crawlers), 2,990 daily uniques
+summed, 11,859 requests; dataset downloads CSV 10, JSON 9; llms.txt 6. AI-referral sessions aren't measurable on
+this plan.
+
+**Spend.** DataForSEO $0. Claude: one short health run.
+
 ## 2026-12-07: daily health
 
 **Checked.** The wrapper reported three outbound links timing out on
