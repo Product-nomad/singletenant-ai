@@ -4,6 +4,27 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-11: daily health
+
+**Checked.** The wrapper reported two 404 paths in the last 24 hours: `/wp-admin/` (49 requests) and `/submit-tool`
+(3). A repository search (excluding dependencies and build output) found no reference to either. `/wp-admin/` is the
+WordPress admin path and this site is a static Astro build, so I infer these are automated probes. I infer that
+`/submit-tool` is a guess at a directory submission form. The requesters themselves weren't inspected.
+
+**Changed.** Nothing on the site. No redirect was added: the site has no tool submission page, and sending
+`/submit-tool` to `/contact/` would suggest that it takes submissions. No source or `last_verified` dates moved.
+Gates: tests 142/142, lint clean, typecheck 0 errors, validate 17/17 vendor files, build 183 pages, linkcheck 0
+broken internal links.
+
+**Skipped.** No content edits. No new asks. The 5 December ask (Scaleway and Google terms, needed before 16
+December) is still listed as open.
+
+**Traffic (Cloudflare, 2026-12-04 to 2026-12-10).** 4,332 page views (edge, includes crawlers), 2,914 daily uniques
+summed, 11,875 requests; dataset downloads CSV 7, JSON 6; llms.txt 5. AI-referral sessions aren't measurable on this
+plan.
+
+**Spend.** DataForSEO $0. Claude: one short health run.
+
 ## 2026-12-10: daily health
 
 **Checked.** The wrapper reported one finding: 8 requests for `/wp-config` returning 404 in the last 24 hours. A
