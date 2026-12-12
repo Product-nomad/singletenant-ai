@@ -4,74 +4,74 @@ url: https://www.baseten.co
 category: dedicated-gpu
 tagline: Inference platform with dedicated deployments, self-hosted and hybrid options
 
-last_verified: "2026-11-24"
+last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.baseten.co/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: category
     url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: tagline
     url: https://www.baseten.co/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: deployment_models
     url: https://www.baseten.co/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: regions
     url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
     url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: compliance.SOC3
     url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: compliance.ISO27001
     url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: compliance.HIPAA_BAA
     url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: compliance.GDPR_DPA
     url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: pricing
     url: https://www.baseten.co/pricing
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: sovereignty.data_residency_guarantee
     url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: sovereignty.parent_jurisdiction
     url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://www.baseten.co/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.baseten.co/development/model/egress-restrictions
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://www.baseten.co/resources/changelog/egress-restrictions/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: tagline
     url: https://docs.baseten.co/hosting-options/self-hosted
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: deployment_models
     url: https://docs.baseten.co/hosting-options/self-hosted
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.baseten.co/hosting-options/single-tenant
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.baseten.co/hosting-options/self-hosted
-    verified: "2026-11-24"
+    verified: "2026-12-12"
 
 deployment_models:
   - dedicated-deployment
@@ -93,35 +93,35 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - cert: SOC3
     level: contractual
     evidence_url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-11-24"
+    verified: "2026-12-12"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://trust.baseten.co
-    verified: "2026-11-24"
+    verified: "2026-12-12"
 
 pricing:
   model: Per 1M tokens (Model APIs); per-minute GPU/CPU instances for dedicated deployments
   public: true
   evidence_url: https://www.baseten.co/pricing
-  verified: "2026-11-24"
+  verified: "2026-12-12"
 
 sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://docs.baseten.co/deployment/regional-deployments
-  verified: "2026-11-24"
+  verified: "2026-12-12"
 
 notes: >-
   Baseten documents a Single-tenant hosting option (dedicated, fully managed

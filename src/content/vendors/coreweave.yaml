@@ -4,56 +4,56 @@ url: https://www.coreweave.com
 category: dedicated-gpu
 tagline: Bare-metal GPU cloud with single-tenant Kubernetes nodes, per-GPU-hour pricing
 
-last_verified: "2026-12-05"
+last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://docs.coreweave.com/products/cks
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: category
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: tagline
     url: https://www.coreweave.com/security
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: tagline
     url: https://www.coreweave.com/pricing
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: deployment_models
     url: https://www.coreweave.com/pricing
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: deployment_models
     url: https://docs.coreweave.com/products/cks
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: regions
     url: https://www.coreweave.com/ai-data-centers
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: regions
     url: https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
     url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: compliance.GDPR_DPA
     url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: pricing
     url: https://www.coreweave.com/pricing
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: sovereignty.parent_jurisdiction
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: notes
     url: https://www.coreweave.com/security
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.coreweave.com/products/cks
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: notes
     url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - field: notes
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-    verified: "2026-12-05"
+    verified: "2026-12-12"
 
 deployment_models:
   - bare-metal
@@ -76,23 +76,23 @@ compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-05"
+    verified: "2026-12-12"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
-    verified: "2026-12-05"
+    verified: "2026-12-12"
 
 pricing:
   model: Per-GPU-hour on-demand and spot; reserved capacity at up to 60% discount
   public: true
   evidence_url: https://www.coreweave.com/pricing
-  verified: "2026-12-05"
+  verified: "2026-12-12"
 
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-  verified: "2026-12-05"
+  verified: "2026-12-12"
 
 notes: >-
   Security page states every CKS node is single-tenant; CKS runs Kubernetes
