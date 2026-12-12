@@ -27,6 +27,7 @@ const vendor = (over = {}) => ({
     url: 'https://acme.example',
     category: 'dedicated-gpu',
     tagline: 'Single-tenant GPU nodes',
+    last_verified: '2026-07-05',
     compliance: [
       { cert: 'SOC2_TYPE2', verified: '2026-07-05' },
       { cert: 'GDPR_DPA', verified: '2026-07-09' },
@@ -87,8 +88,28 @@ test('softwareApplication carries provider and dateModified, no price', () => {
   assert.equal(app['@type'], 'SoftwareApplication');
   assert.equal(app.provider['@type'], 'Organization');
   assert.equal(app.provider.url, 'https://acme.example');
-  assert.equal(app.dateModified, '2026-07-09');
   assertNoForbiddenKeys(app);
+});
+
+// The header's "Last verified" is the oldest check behind any fact on the page;
+// structured data must say the same date, not the newest one (12 Dec 2026 review).
+test("a profile's dateModified is its last_verified (oldest field date), as in the header", () => {
+  const app = softwareApplication(vendor().data);
+  assert.equal(app.dateModified, '2026-07-05');
+  assert.notEqual(app.dateModified, latestVerified(vendor().data));
+});
+
+test("a compare page's dateModified is the older of the two last_verified dates", () => {
+  const a = vendor({
+    slug: 'zebra',
+    name: 'Zebra',
+    last_verified: '2026-07-08',
+  });
+  const b = vendor({ slug: 'acme', name: 'Acme', last_verified: '2026-07-03' });
+  const g = vendorComparisonSchema({ a, b, description: 'compare' });
+  const dataset = g['@graph'].find((n) => n['@type'] === 'Dataset');
+  assert.equal(dataset.dateModified, '2026-07-03');
+  for (const app of dataset.about) assert.ok(app.dateModified);
 });
 
 test('a renamed product lists its other names as alternateName', () => {
@@ -106,6 +127,7 @@ test('a renamed product lists its other names as alternateName', () => {
 test('softwareApplication omits dateModified when unverified', () => {
   const app = softwareApplication(
     vendor({
+      last_verified: undefined,
       compliance: [],
       pricing: { model: 'unknown', public: 'unknown' },
       sovereignty: {
