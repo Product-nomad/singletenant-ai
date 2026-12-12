@@ -8,7 +8,7 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 
 | When | Job | What it does |
 |---|---|---|
-| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Runs Claude only if a check failed, to fix low-risk problems. |
+| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings only alert on Telegram: no Claude run, no fix PR (since 2026-12-12). Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
 | Thursday 23:20 | search snapshot | `gsc-weekly-snapshot@singletenant.ai`: Search Console and Bing, read-only, saved locally and uploaded to Drive as "singletenant.ai search snapshot YYYY-MM-DD". |
 | Saturday 07:40 | `apply` | Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | First Saturday 09:40 | `monthly` | Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
@@ -32,9 +32,15 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
   it isn't labelled `autopilot-hold`, and it has no comment or review other than the autopilot's own (comments start
   with `[autopilot]`). **Any other comment counts as an objection**, so writing anything on the PR stops it.
-- **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then runs
-  `npm run smoke` against the live site. On failure it reverts the merge commit on `main` (`git revert`, pushed as
-  `vpc`), runs the smoke test again and alerts on Telegram.
+- **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads
+  `/version.txt` (cache-busted, served `no-store`) until the live site serves that commit. Only then does it run
+  `npm run smoke`, up to 3 times with 30 s and 90 s pauses. It reverts the merge commit on `main` (`git revert`,
+  pushed as `vpc`) only when the new build is live and all 3 attempts fail, then smoke-tests again and alerts.
+  - A failed Cloudflare build is not reverted: the previous version is still live. It alerts instead.
+  - A build that never goes live is not smoke-tested or reverted. It alerts instead.
+  - A PR that can't be merged (a merge conflict) is left open and alerts once per head commit: "merge conflict, needs
+    rebase". Nothing is deployed or reverted.
+  - The logic and its regression tests are `vpc-config/scripts/singletenant/deploy-lib.sh` and `test_deploy_lib.py`.
 
 GitHub enforces the gate too (since 2026-11-24, when Simon made the repo public): `main` is protected and requires
 the `gates` check, force-pushes and branch deletion are blocked, and auto-merge is enabled. Reviews aren't required,
@@ -56,7 +62,7 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
   trash, share and update. It also denies edits to `.github/`, `.claude/settings.json`, `OWNERSHIP.md` and `ops/`,
   so a run can't loosen its own rules. The wrapper adds `--allowedTools`, `--max-budget-usd` and `--max-turns`.
   It never uses skip-permissions.
-- Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; health fix $0.75 / 40; Doc digest and
+- Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; Doc digest and
   Drive upload use Haiku, $0.25 each. The month caps from `OWNERSHIP.md` (Claude $40, DataForSEO $20) are enforced by
   `spend.py` before each run.
 - CI (`.github/workflows/ci.yml`) runs the six gates plus `scripts/source-check.mjs`: a vendor field changed in a PR
