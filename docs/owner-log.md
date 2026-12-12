@@ -193,6 +193,31 @@ this plan.
 
 **Not done:** no sources re-read, no source dates moved, no search data queried. **Asks added:** none.
 
+## 2026-12-01: autopilot repairs and vendor discovery (interactive)
+
+**Why:** Simon asked why RightNow AI wasn't found before its co-founder emailed. Nothing searched for new vendors: the
+apply run researches only listed vendors, the monthly run had a one-name queue (Exoscale) and hasn't run yet, and the
+cloud watch that found Exoscale stopped on 23 Nov.
+
+**Found on the way:** the 28 Nov blocker. Every `node scripts/render-text.mjs` call in the headless run was refused
+because the wrapper's allow rule `Bash(node scripts/:*)` matches nothing; a rule naming the file does. Reproduced and
+verified headless with Haiku (rule `Bash(node scripts/render-text.mjs:*)`: no denials, the CoreWeave security page
+rendered). WebFetch is not a direct tool in headless runs, only a summarising subagent, so `render-text.mjs` is the
+verbatim reader. Fixed in vpc-config `096c02b`.
+
+**Changed:**
+- Wrapper (vpc-config): scripts allowed by name; catch-up rotation of 7 profiles (budget $7, 200 turns) while any
+  profile is 45+ days old; daily freshness alert (warning from day 50, alarm at 60).
+- `npm run freshness` (`src/lib/freshness.mjs`, tested with real positives) lists profiles near or past the line.
+- `docs/CANDIDATES.md`: queue, discovery sweep, inbound-request rule. Seeded from 4 WebSearch queries (19 leads,
+  unverified; UK: Doubleword, Argyll, Nublue, stack8s, NexGen Cloud, Scan; EU: Infercom, Verda, UpCloud, Aleph
+  Alpha, Mistral, Lyceum; other: Novita, GMI Cloud, Hyperbolic, DigitalOcean, Modular, Atlantic.Net).
+- Monthly prompt: discovery sweep plus up to two assessments, after re-verification. Apply prompt: note leads only.
+
+**Freshness now:** 13 of 17 profiles dated 2026-10-17 (45 days); the line is 16 Dec.
+
+**Spend:** Claude about $0.02 (four Haiku permission tests); WebSearch only; DataForSEO $0.
+
 ## 2026-12-01: candidate assessment, RightNow AI (interactive)
 
 **Prompt:** an inbound request from the vendor's co-founder asking to be listed. The request played no part in the

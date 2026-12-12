@@ -77,7 +77,9 @@ independence.
 
   Use primary sources: vendor docs, changelogs, pricing and trust pages.
 - **Candidates:** new vendors offering dedicated or isolated LLM inference, UK- or EU-sovereign first. Add one only
-  when it qualifies under `/methodology/` and every field can be sourced.
+  when it qualifies under `/methodology/` and every field can be sourced. The queue, the monthly discovery sweep and
+  the rule for inbound listing requests (queued like any lead, no faster or friendlier treatment) are in
+  `docs/CANDIDATES.md`.
 - **Policy:**
   - UK: data adequacy and the Data (Use and Access) Act; G-Cloud and public-sector sovereign cloud
   - EU: Data Act, cloud sovereignty framework, Cloud and AI Development Act, GPAI obligations relevant to hosts
