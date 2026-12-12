@@ -66,6 +66,9 @@ sources:
   - field: notes
     url: https://nebius.com/services/token-factory/inference-service
     verified: "2026-12-05"
+  - field: isolation
+    url: https://nebius.com/services/token-factory/enterprise-grade-inference
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless-api
@@ -110,6 +113,13 @@ sovereignty:
   parent_jurisdiction: NL
   evidence_url: https://docs.nebius.com/legal/dpa
   verified: "2026-12-05"
+
+# Isolation checked 2026-12-12: "Choose between shared or single-tenant
+# endpoints".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://nebius.com/services/token-factory/enterprise-grade-inference
+  verified: "2026-12-12"
 
 notes: >-
   Token Factory offers shared or single-tenant endpoints with optional

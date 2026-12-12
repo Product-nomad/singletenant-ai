@@ -60,6 +60,9 @@ sources:
   - field: notes
     url: https://trust.runpod.io
     verified: "2026-12-12"
+  - field: isolation
+    url: https://www.runpod.io/pricing
+    verified: "2026-12-12"
 
 deployment_models:
   - secure-cloud
@@ -103,6 +106,12 @@ sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://trust.runpod.io
+  verified: "2026-12-12"
+
+# Isolation checked 2026-12-12: "Pods for dedicated GPU instances".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.runpod.io/pricing
   verified: "2026-12-12"
 
 notes: >-
