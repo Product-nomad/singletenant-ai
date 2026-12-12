@@ -2,6 +2,21 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-12"
+  type: corrected
+  vendors:
+    - rightnow-ai
+  summary: >-
+    RightNow AI: removed the H100 and B300 hourly rates, which its pricing page
+    no longer lists, and marked pricing as not published. Its /dedicated page
+    now redirects to Optimizations and the docs limit Dedicated to requests
+    already made, so the tagline and note cite the docs and drop the "whole
+    machines" wording from the old page.
+  sources:
+    - https://www.rightnowai.co/pricing
+    - https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    - https://www.rightnowai.co/docs/open-models/optimizations
+
 - date: "2026-12-05"
   type: updated
   vendors:
