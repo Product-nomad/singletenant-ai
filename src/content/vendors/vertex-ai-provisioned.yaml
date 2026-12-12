@@ -7,7 +7,7 @@ url: https://cloud.google.com/vertex-ai
 category: hyperscaler-dedicated
 tagline: Reserved Vertex AI model throughput purchased in generative AI scale units
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
@@ -56,7 +56,7 @@ sources:
     verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
     url: https://cloud.google.com/terms/service-terms
-    verified: "2026-10-17"
+    verified: "2026-12-12"
   - field: sovereignty.data_residency_guarantee
     url: https://cloud.google.com/terms/data-residency
     verified: "2026-12-05"
@@ -74,7 +74,7 @@ sources:
     verified: "2026-12-05"
   - field: notes
     url: https://cloud.google.com/terms/service-terms
-    verified: "2026-10-17"
+    verified: "2026-12-12"
 
 deployment_models:
   - provisioned-throughput
@@ -118,11 +118,16 @@ pricing:
   evidence_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
   verified: "2026-12-05"
 
+# Service Specific Terms read 2026-12-12 (section text is in the page HTML; the
+# collapsed sections don't render): 16, AI/ML Data Location: Customer may
+# configure the listed Services to "store Customer Data at rest and perform
+# machine learning processing ... in a specific Multi-Region, and Google will
+# perform (a) and (b) only in that Multi-Region".
 sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: US
   evidence_url: https://cloud.google.com/terms/service-terms
-  verified: "2026-10-17"
+  verified: "2026-12-12"
 
 notes: >-
   Provisioned Throughput reserves Gemini and partner-model capacity in
