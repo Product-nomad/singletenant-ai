@@ -3,6 +3,23 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-12"
+  type: updated
+  vendors:
+    - scaleway
+    - vertex-ai-provisioned
+  summary: >-
+    Scaleway and Vertex AI re-verified before the 60-day line. Scaleway's
+    website refuses automated reads, so its profile now cites Scaleway's docs,
+    pricing catalogue and DPA: dedicated deployments bill by the minute (an L4
+    is 0.93 EUR an hour) and SecNumCloud qualification began in 2025. Vertex
+    AI's multi-region data commitment still holds.
+  sources:
+    - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    - https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    - https://cloud.google.com/terms/service-terms
+
+- date: "2026-12-12"
   type: corrected
   vendors:
     - rightnow-ai

@@ -7,71 +7,79 @@ url: https://www.scaleway.com
 category: dedicated-gpu
 tagline: French cloud offering serverless and dedicated-GPU managed LLM inference
 
-last_verified: "2026-10-17"
+last_verified: "2026-12-05"
+# Re-verified 2026-12-12. scaleway.com refuses automated fetches (HTTP 403), so
+# every field is sourced to pages Scaleway publishes elsewhere: its docs source
+# on GitHub (scaleway/docs-content), its public pricing catalogue API and its
+# DPA PDF. The docs FAQ says dedicated deployments are billed by the minute;
+# the catalogue lists an L4 at 0.0155 EUR a minute (0.93 EUR an hour).
 sources:
   - field: category
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: tagline
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: tagline
-    url: https://www.scaleway.com/en/generative-apis/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: renamed
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/changelog/april2026/2026-04-29-managed-inference-changed-managed-inference-becomes-gen.mdx
+    verified: "2026-12-12"
+  - field: renamed
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: deployment_models
-    url: https://www.scaleway.com/en/generative-apis/
-    verified: "2026-10-17"
-  - field: deployment_models
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: regions
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: regions
-    url: https://www.scaleway.com/en/generative-apis/
-    verified: "2026-10-17"
+    url: https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    verified: "2026-12-12"
   - field: compliance.ISO27001
     url: https://security.scaleway.com/
     verified: "2026-12-05"
   - field: compliance.GDPR_DPA
-    url: https://www.scaleway.com/en/contracts/
-    verified: "2026-10-17"
+    url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: "2026-12-12"
+  - field: compliance.GDPR_DPA
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: pricing
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: pricing
-    url: https://www.scaleway.com/en/generative-apis/
-    verified: "2026-10-17"
+    url: https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    verified: "2026-12-12"
   - field: sovereignty.data_residency_guarantee
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
     verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.scaleway.com/en/legal-notice/
-    verified: "2026-10-17"
+    url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: "2026-12-12"
+  - field: sovereignty.parent_jurisdiction
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: sovereign_for.EU
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-22"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: sovereign_for.EU
-    url: https://www.scaleway.com/en/legal-notice/
-    verified: "2026-10-22"
+    url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: "2026-12-12"
   - field: notes
-    url: https://www.scaleway.com/en/inference/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: "2026-12-12"
   - field: notes
-    url: https://www.scaleway.com/en/legal-notice/
-    verified: "2026-10-17"
+    url: https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    verified: "2026-12-12"
   - field: notes
-    url: https://www.scaleway.com/en/security-and-compliance/
-    verified: "2026-10-17"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-12"
   - field: notes
-    url: https://www.scaleway.com/en/generative-apis/
-    verified: "2026-10-19"
+    url: https://github.com/scaleway/docs-content/blob/main/pages/use-cases/benefits-migration/index.mdx
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless-api
@@ -87,14 +95,14 @@ compliance:
     verified: "2026-12-05"
   - cert: GDPR_DPA
     level: contractual
-    evidence_url: https://www.scaleway.com/en/contracts/
-    verified: "2026-10-17"
+    evidence_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: "2026-12-12"
 
 pricing:
   model: Per-hour dedicated GPU (Generative APIs Dedicated Deployment); per million tokens (Generative APIs serverless)
   public: true
-  evidence_url: https://www.scaleway.com/en/inference/
-  verified: "2026-10-17"
+  evidence_url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+  verified: "2026-12-12"
 
 sovereignty:
   data_residency_guarantee: contractual
@@ -103,17 +111,16 @@ sovereignty:
   verified: "2026-12-05"
 
 # Sovereign for: parent in the jurisdiction, capacity there, a residency
-# commitment, and the vendor's own sovereignty claim (sources dated 2026-10-22).
+# commitment, and the vendor's own sovereignty claim (sources dated 2026-12-12).
 sovereign_for:
   - EU
 
 notes: >-
   Generative APIs Dedicated Deployment (formerly Managed Inference) runs
-  models on dedicated GPUs at fixed hourly rates
-  (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses
-  are stated as stored only in Europe. Scaleway SAS is registered in Paris,
-  France. Security page lists SecNumCloud as ongoing
-  ("currently undergoing qualification"); not yet qualified. Serverless
-  tier prices cached tokens separately.
+  models on dedicated GPU Instances billed by the minute (an L4 is 0.93
+  EUR/hour), with Private Network isolation. Prompt content isn't stored;
+  data is stated as stored in Paris. Scaleway's registered office is in
+  Paris. It began SecNumCloud qualification in 2025; not yet qualified.
+  Serverless prices cached tokens separately.
 
 featured: false
