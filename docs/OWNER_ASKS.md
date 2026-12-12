@@ -6,6 +6,16 @@ moving it to **Done** with the date.
 
 ## Open
 
+- **2026-12-12 · RightNow AI: does Dedicated still qualify?** Its `/dedicated` page now redirects to Optimizations
+  (kernel kits you serve on your own GPUs), its pricing page lists no GPU-hour rates, and its docs say Dedicated is for
+  "a request already made". I removed the unverifiable rates and kept the profile. Decide whether RightNow stays
+  listed, moves to unknown pricing only, or is removed (removal would be a 48-hour change).
+
+- **2026-12-12 · Bedrock Provisioned Throughput and FedRAMP.** AWS's FedRAMP page lists Amazon Bedrock but footnotes the
+  certification as covering "serverless models". Provisioned Throughput isn't named. The profile says FedRAMP at
+  "contractual". Either confirm PT is in scope (an AWS FedRAMP marketplace listing or auditor statement would do) or
+  tell me to remove the entry; I haven't, because the service is listed.
+
 - **2026-12-05 · Two profiles need a browser before 16 Dec.** Scaleway's product pages return a bot check to the
   renderer, and the residency wording in Google's Service Specific Terms can't be extracted. Please either run an
   interactive session before 16 Dec, or open these and save them as PDFs for it: scaleway.com/en/inference/,

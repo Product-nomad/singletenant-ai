@@ -4,6 +4,63 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-12: weekly apply
+
+**Checked (all read on 2026-12-12 with `scripts/render-text.mjs`; pages searched for the claimed terms, not read end
+to end).**
+- **Baseten, Civo, RunPod, CoreWeave: fully re-verified, `last_verified` 2026-12-12, no field changed.** Baseten:
+  regional-deployments doc (US and EU only), trust centre (SOC 2, ISO 27001:2022, HIPAA, GDPR; SOC 3 report listed),
+  terms (California law, BAA by agreement, DPA automatic), pricing, single-tenant, self-hosted and egress docs and
+  changelog. Civo: GPU page (ISO 27001 and SOC 2 Type II stated), UK sovereign page, pricing (6 to 36 month
+  commitments), Companies House (Civo Limited active; one PSC, British, resident in the UK). RunPod: pricing,
+  trust centre (SOC 2 Type 2, SOC 3, ISO 27001:2022, GDPR, DPA; HIPAA "program"), networking doc (17 data centres, same
+  countries as the site), pods overview, terms (Delaware law). CoreWeave: security page (CKS single-tenant nodes;
+  "aligns" with ISO 27001, so still not listed), pricing (on-demand, spot, reserved up to 60%), terms (New York),
+  CKS docs, UK data-centre release (13 Jan 2025), security blog (SOC 2 Type II for Bare Metal and CKS), DPA.
+- **RightNow AI: re-verified and corrected** (see below).
+- **Azure OpenAI PTU: re-read, nothing changed, dates left at 2026-12-05.** Billing, deployment-types, SOC 2, ISO 27001,
+  C5 and FedRAMP pages all still support their fields. The Microsoft DPA and privacy statement returned no matching text
+  (unreadable source), so the profile can't move.
+- **Bedrock Provisioned Throughput: re-read, nothing changed, dates left at 2026-12-05.** PT docs (no commitment, 1
+  month, 6 months), supported-regions table, pricing examples, SOC, ISO, C5, HIPAA and agreement pages agree. The
+  Bedrock FAQ answers are collapsed (unreadable source), and the service terms weren't re-read.
+- **Open question, Bedrock FedRAMP:** the AWS FedRAMP page lists Amazon Bedrock but footnotes it: "The FedRAMP
+  certification for Amazon Bedrock serverless models includes secure transmission, execution environment, access
+  controls, encryption, and monitoring capabilities." The profile lists FedRAMP for Provisioned Throughput at
+  "contractual". The page doesn't say whether PT is inside scope. I left the entry (the service is listed) and asked
+  Simon.
+- **Other vendors (10):** not swept this run beyond the rotation, to stay inside budget. RunPod's December release
+  notes (Ray clusters 9 Dec, Overdrive for Serverless 7 Dec, SDK 3 Dec, external volumes 2 Dec): No field on site.
+  Baseten's changelog page showed no December entries. CoreWeave's release-notes page isn't a product changelog.
+- **Policy scope (UK, EU, US):** not researched this run.
+
+**Changed** (`data/changelog.yaml`, type `corrected`, rightnow-ai):
+- The pricing page now says "Prices are being updated. Your quote in the console shows the price before you pay." and
+  lists no GPU-hour rates, so "H100 $8.00, B300 $11.20" is removed and `pricing.public` is `false`.
+- https://www.rightnowai.co/dedicated now redirects to the Optimizations page (kernel kits you serve on your own
+  GPUs). The dedicated-deployments doc (updated 5 Dec) still describes Dedicated, but says "To optimize a model now,
+  use Optimizations... The rest of this section is for a request already made under Dedicated." The tagline and note
+  now cite the docs; the "on whole machines" wording came from the old page and is dropped. Category and deployment
+  model are unchanged, pending Simon's view (ask added). Sources:
+  https://www.rightnowai.co/pricing, https://www.rightnowai.co/docs/open-models/dedicated-deployments,
+  https://www.rightnowai.co/docs/open-models/optimizations.
+- Gates: tests 142/142, lint clean, typecheck 0 errors, validate 17/17 and changelog 58 entries, build 183 pages,
+  linkcheck 0 broken internal links.
+
+**Skipped.** Search tightening: of the pages in the 10 Dec snapshot at positions 8 to 20 that this run touched
+(`/vendors/rightnow-ai/` at 8.0 with 2 impressions, `/compare/baseten-vs-coreweave/` at 16.5 with 4), titles come from
+shared templates and the impressions are too few to justify a template change. The Scaleway and Vertex AI profiles
+were not touched (the 5 Dec ask stands; 16 Dec is the 60-day line).
+
+**Asks added.** RightNow AI: does the Dedicated product still qualify? Bedrock FedRAMP scope for Provisioned
+Throughput.
+
+**Traffic (Cloudflare, 2026-12-05 to 2026-12-11).** 4,222 page views (edge, includes crawlers), 2,916 daily uniques
+summed, 11,427 requests; dataset downloads CSV 6, JSON 6; llms.txt 4. AI-referral sessions aren't measurable on this
+plan.
+
+**Spend.** DataForSEO $0. Claude: about $1.5.
+
 ## 2026-12-11: daily health
 
 **Checked.** The wrapper reported two 404 paths in the last 24 hours: `/wp-admin/` (49 requests) and `/submit-tool`
