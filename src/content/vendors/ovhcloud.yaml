@@ -69,6 +69,9 @@ sources:
   - field: notes
     url: https://www.ovhcloud.com/en/compliance/secnumcloud/
     verified: "2026-12-05"
+  - field: isolation
+    url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless-api
@@ -107,6 +110,13 @@ sovereignty:
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-10-22).
 sovereign_for:
   - EU
+
+# Isolation checked 2026-12-12: AI Deploy: "Serve your AI model as an API on
+# dedicated GPUs".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+  verified: "2026-12-12"
 
 notes: >-
   AI Endpoints is a serverless per-token API (over 20 open-weight models),

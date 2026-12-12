@@ -80,6 +80,9 @@ sources:
   - field: notes
     url: https://github.com/scaleway/docs-content/blob/main/pages/use-cases/benefits-migration/index.mdx
     verified: "2026-12-12"
+  - field: isolation
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/deployments/dedicated-deployment-with-private-network.mdx
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless-api
@@ -114,6 +117,14 @@ sovereignty:
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-12-12).
 sovereign_for:
   - EU
+
+# Isolation checked 2026-12-12: "attaching a Private Network to your dedicated Generative
+# APIs deployment" (Scaleway's docs source on GitHub, page validated
+# 2026-04-15; the docs site serves this host a bot check).
+isolation:
+  level: isolated-network
+  evidence_url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/deployments/dedicated-deployment-with-private-network.mdx
+  verified: "2026-12-12"
 
 notes: >-
   Generative APIs Dedicated Deployment (formerly Managed Inference) runs

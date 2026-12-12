@@ -51,6 +51,9 @@ sources:
   - field: notes
     url: https://www.rightnowai.co/open-models/security
     verified: "2026-12-12"
+  - field: isolation
+    url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    verified: "2026-12-12"
 
 # Only the Dedicated product qualifies. The dedicated-deployments doc (updated
 # 2026-12-05, re-read 2026-12-12) says a deployment runs "on replicas held for
@@ -98,6 +101,14 @@ sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
   evidence_url: https://www.rightnowai.co/open-models/privacy-policy
+  verified: "2026-12-12"
+
+# Isolation checked 2026-12-12: "A dedicated deployment runs a model on replicas held
+# for your workspace". Whole machines are no longer stated (/dedicated now
+# redirects to Optimizations), so dedicated GPUs, not dedicated nodes.
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
   verified: "2026-12-12"
 
 notes: >-
