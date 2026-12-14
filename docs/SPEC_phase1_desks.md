@@ -247,8 +247,24 @@ enforced by `spend.py` since 12 Dec.
 - articles
 - the discovery desk's new research (queue bookkeeping continues)
 
-Verification, health, brief and digest continue. Pausing sends one urgent message. December already shows $8.31 of
-spend from the old schedule.
+Verification, health, brief and digest continue. Pausing sends one urgent message; it must never pause silently.
+December already shows $8.31 of spend from the old schedule.
+
+**December check (14 Dec).** The cap runs per UTC calendar month (`spend.py` sums ledger lines by their `at` month).
+Spent so far: $8.32 (2 applies $3.48, monthly $3.13, 5 health runs $1.68, digest and snapshot uploads $0.04). Still to
+come before the 30 Dec article run, at each run's `--max-budget-usd` ceiling: the 19 Dec apply $4, the 26 Dec apply
+$4 unless it is retired as section 9 plans, a discovery run $2, the brief $0.30, two verification runs $0.50, and
+digests and uploads about $0.05.
+
+| Case | Spend by 30 Dec | Article run |
+|---|---|---|
+| Typical (apply at its $1.74 average, desks at estimate) | about $12 to $14 | runs |
+| Worst case, 26 Dec apply retired | about $15.20 | runs |
+| Worst case, 26 Dec apply still running | about $19.20 | 80% pause (alert), and $19.20 + $3 is over the cap (alert) |
+
+So the 26 Dec apply has to be retired, or its budget cut, before the article desk goes live. Until the 80% rule is
+built, `spend.py` refuses a run only when spend plus its budget would pass $20, and `autopilot.sh` sends a Telegram
+message when it does.
 
 ### 5.4 Kill switches
 
@@ -360,7 +376,7 @@ The order puts the changes that cut interruptions first, then the ones that prot
 |---|---|
 | 14 Dec | Escalation and digest queue; no more daily "all pass" messages; verification desk; volume limiter; 80% rule; desk kill switches. First 3 vendor profiles (Exoscale, Infercom, Nscale) through the existing 48h route. |
 | 21 Dec | Discovery desk; `/brief/` collection and RSS (48h); first brief on 25 Dec, or 24 Dec if the holiday makes that cleaner. Saturday `apply` and `monthly` retired. |
-| 28 Dec | Substance gate and article desk; first guide (UK public sector). The second guide (FCA-regulated firms) follows the week after, inside the one-a-week limit. |
+| 28 Dec | Substance gate and article desk. The UK public sector and FCA-regulated firms guides were written in an interactive session on 14 Dec (PR #61, 48h route), so the desk starts with the next item in the queue. |
 
 The Phase 1 gate (going on to Phase 2) needs three things:
 - two clean weeks of every desk
