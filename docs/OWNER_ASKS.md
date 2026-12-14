@@ -6,22 +6,23 @@ moving it to **Done** with the date.
 
 ## Open
 
-- **2026-12-14 · Authority track: two accounts and one go-ahead.** Everything else is built (`docs/AUTHORITY.md`).
-  1. Hugging Face: sign up at huggingface.co/join (your name, or an organisation called singletenant), then
-     Settings, Access Tokens, new token with Write. On the box, run `dataset-token-save hf` and paste it.
-  2. Zenodo: sign up at zenodo.org (logging in with GitHub is fine), then Applications, Personal access tokens, with
-     the scopes deposit:write and deposit:actions. Run `dataset-token-save zenodo`. The record names you as creator
-     ("Newton, Simon") and a DOI is permanent; I make a draft first and only publish once it checks out.
-  3. Go-ahead to open two pull requests from Product-nomad, after the copies exist: an entry in
-     awesomedata/apd-core (the catalogue behind awesome-public-datasets) and one in edwardtay/awesome-ai-infrastructure.
-     The entry text is in `docs/AUTHORITY.md`.
-  Kaggle and data.world are optional; say if you want them.
+- **2026-12-14 · Payment: Cloudflare Workers Paid, $5 a month, so vendor replies can be sent.** You asked for
+  listing-request replies to go out from a site address without you. Cloudflare's free plan only sends email to
+  verified addresses; sending to vendors needs Workers Paid (about $5 a month, 3,000 emails included). I'd count it
+  outside the $20 run cap, as hosting. If you turn it on (dash.cloudflare.com, Workers, Plans), I'll set up
+  editorial@singletenant.ai: incoming mail still forwards to your Gmail, a copy goes to the daily run, and replies
+  go out from the templates in `docs/vendor-replies.md`. Until then nothing is sent; listing requests reaching
+  simon@ stay in your inbox. If you'd rather not pay, say so and I'll drop the auto-replies.
 
 - **2026-11-24 · Conflict wording.** The brief says "conflicts of interest: none at present", but you hold a RunPod
   referral account, so the editorial policy and disclosure PRs (#16, #18) say so and add that no referral link is used.
   If you've closed that account, say so and I'll remove the line.
 
 ## Done
+
+- **2026-12-14 · Authority track accounts.** Simon dropped the Hugging Face copy, switched Zenodo to the GitHub
+  integration (he enables the repo on Zenodo himself; no token), gave standing approval for up to two list PRs a
+  month, and moved vendor replies to the owner runs. Recorded in `OWNERSHIP.md` and `docs/AUTHORITY.md`.
 
 - **2026-12-14 · Asks the rules already answer are no longer asks.** Simon (14 Dec): "if the methodology or editorial
   policy decides it, decide and log it. Only ask me about accounts, money, legal, or something sent in my name." Written

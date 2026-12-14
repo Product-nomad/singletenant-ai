@@ -1,43 +1,52 @@
 # Authority track (no outreach)
 
-Simon's decision, 14 Dec 2026: earn links by putting the open dataset where people who look for data already look,
+Simon's decisions, 14 Dec 2026: earn links by putting the open dataset where people who look for data already look,
 without emailing anyone. Measured by referring domains in the Friday digest (DataForSEO Backlinks, referring main
 domains; baseline 4 on 14 Dec).
 
-## 1. Copies of the dataset
+## 1. Archived snapshot on Zenodo (DOI)
 
-| Where | What | Status |
-|---|---|---|
-| Hugging Face Datasets | `vendors.csv`, `vendors.json`, dataset card (CC BY 4.0, links to /data/) | waiting on Simon's account (OWNER_ASKS) |
-| Zenodo | the same files, `CITATION.cff`, a DOI; each new version of the data is a new Zenodo version | waiting on Simon's account (OWNER_ASKS) |
-| Google Dataset Search | automatic from the `Dataset` markup on /data/ | live since 24 Nov (#21) |
-
-`scripts/publish-dataset.mjs` builds the package from `dist/data/` and uploads it: a dry run by default, `--draft`
-for a reviewable Zenodo draft, and `--publish` to mint the DOI (permanent). Tokens are saved on the box with
-`dataset-token-save hf` and `dataset-token-save zenodo`. Republish when the dataset version changes, at most monthly.
-After the first publish, /data/ gets the DOI and the Hugging Face link.
+- Zenodo's GitHub integration, not a token. Simon logs in to Zenodo with GitHub and switches on
+  `Product-nomad/singletenant-ai`; that adds a Zenodo webhook to the repo. From then on every published GitHub
+  release is archived on Zenodo with a DOI.
+- What is archived: `dataset/` (README, `CITATION.cff`, `vendors.csv`, `vendors.json`) and `.zenodo.json`
+  (CC BY 4.0, creator, links back to /data/ and /methodology/). `.gitattributes` excludes everything else from
+  release archives, so the record holds only the data under its CC BY 4.0 licence, not the site's code.
+- When: the daily health run calls vpc-config `scripts/singletenant/dataset-release.sh`. It asks GitHub whether the
+  Zenodo webhook exists, when the last `data-*` release was, and what `dataset/` held at that tag. It releases
+  `data-<version>` from main when the data changed materially (a fact, vendor or source changed; re-check dates
+  alone don't count) and the last release is 28 or more days old. When the built data has moved on, it first opens a
+  low-route PR refreshing `dataset/`, released on a later run. The decision is `releaseDecision` in
+  `src/lib/dataset-package.mjs` (tested); the repo script never calls GitHub.
+- Hugging Face: dropped for now (Simon, 14 Dec).
+- Google Dataset Search: automatic from the `Dataset` markup on /data/ (live since 24 Nov, #21).
+- After the first release, /data/ gets the concept DOI (a 48h change).
 
 ## 2. Lists and directories
 
-Checked 14 Dec 2026 for fit (datasets or AI-infrastructure data, not tool lists) and whether maintainers still merge.
+Standing approval (Simon, 14 Dec): open PRs to genuinely relevant third-party lists from Product-nomad, at most two
+a month, without asking. "Genuinely relevant": the list is about datasets or AI infrastructure data, its maintainers
+merged an outside PR in the last 90 days, it accepts contributions now, and our entry meets its stated rules. One
+entry per list, accurate, no follow-up nudging. Each PR is logged below.
 
-| Target | Fit | Activity | Decision |
-|---|---|---|---|
-| awesomedata/apd-core (feeds awesome-public-datasets, 81k stars) | YAML entry under MachineLearning; similar CC BY datasets with Hugging Face copies are listed | merging weekly, last 10 Dec; 100+ open PRs | submit after the HF and Zenodo copies exist |
-| edwardtay/awesome-ai-infrastructure | has an "AI Compute Trends and Data" section | small (3 stars), no merges yet | submit, low priority |
-| tensorchord/Awesome-LLMOps, kelvins/awesome-mlops | tool lists; a vendor dataset would be off-topic | active | not submitted |
-| awelist/awesome-ai-infrastructure | platforms and tools | 1 of 20 recent PRs merged | not submitted |
-| Kaggle Datasets, data.world | dataset directories | need an account each | optional, only if Simon wants them |
+Checked 14 Dec 2026:
 
-Submissions are pull requests from the Product-nomad GitHub account, so they wait for Simon's go-ahead
-(OWNER_ASKS). One entry per list, accurate, no follow-up nudging.
+| Target | Finding | Decision |
+|---|---|---|
+| awesomedata/apd-core (feeds awesome-public-datasets, 81k stars) | Right category (MachineLearning) and format, but `CONTRIBUTING.md` says contributions are closed until early 2027, warns that datasets that exist to send traffic to a website are rejected, and asks entries to point at the data repository rather than the site | Not now. Re-check in February 2027; the entry will point at the repo's `dataset/` and the Zenodo DOI, not the site |
+| edwardtay/awesome-ai-infrastructure | Has an "AI Compute Trends and Data" section, but 3 stars and no outside PR merged yet | Not relevant enough under the rule above |
+| tensorchord/Awesome-LLMOps, kelvins/awesome-mlops | Tool lists; a vendor dataset would be off-topic | No |
+| awelist/awesome-ai-infrastructure | Platforms and tools; 1 of 20 recent PRs merged | No |
+| Kaggle Datasets, data.world | Each needs an account in Simon's name | Not pursued |
 
-### apd-core entry (draft)
+PRs opened: none yet.
+
+### apd-core entry (draft, for when contributions reopen)
 
 ```yaml
 ---
 title: Dedicated and single-tenant LLM hosting vendors
-homepage: https://singletenant.ai/data/
+homepage: https://github.com/Product-nomad/singletenant-ai/tree/main/dataset
 category: MachineLearning
 description: >-
   Vendors that publicly document a dedicated or single-tenant deployment
@@ -45,33 +54,27 @@ description: >-
   parent jurisdiction, data residency, compliance certifications (each marked
   contractual or stated) and pricing model. Every fact carries its primary
   source URL and the date it was checked; "unknown" means not confirmed, not
-  a negative. CSV and JSON, direct download, no login. Updated as vendors
-  change, with a public changelog.
+  a negative. CSV and JSON, direct download, no login. Archived on Zenodo.
 version: "{dataset version}"
 keywords: LLM inference, dedicated hosting, single-tenant, data residency, data sovereignty, compliance, cloud vendors, open data
 spatial: Worldwide
 access_level: public
 copyrights: CC BY 4.0
-accrual_periodicity: weekly
+accrual_periodicity: irregular
 data_dictionary: https://singletenant.ai/methodology/
 language: en
 license: CC BY 4.0
 publisher:
   - name: singletenant.ai
     web: https://singletenant.ai
-organization:
-  - name: singletenant.ai
-    web: https://singletenant.ai
 issued_time: 2026.11
 sources:
   - name: CSV
-    access_url: https://singletenant.ai/data/vendors.csv
+    access_url: https://raw.githubusercontent.com/Product-nomad/singletenant-ai/main/dataset/vendors.csv
   - name: JSON
-    access_url: https://singletenant.ai/data/vendors.json
-  - name: Hugging Face copy
-    access_url: "{HF URL}"
+    access_url: https://raw.githubusercontent.com/Product-nomad/singletenant-ai/main/dataset/vendors.json
   - name: Zenodo (DOI)
-    access_url: "{DOI URL}"
+    access_url: "{concept DOI URL}"
 references:
   - title: Methodology and evidence levels
     reference: https://singletenant.ai/methodology/
@@ -79,5 +82,5 @@ references:
 
 ## 3. Vendors who ask to be listed
 
-Replies include an optional "Listed on singletenant.ai" link to the vendor's profile (`docs/vendor-replies.md`).
-Never a condition of listing.
+Replies come from the owner runs, signed "singletenant.ai editorial", templates only (`docs/vendor-replies.md`).
+Template A carries an optional "Listed on singletenant.ai" link to the profile; never a condition of listing.
