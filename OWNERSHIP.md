@@ -24,9 +24,15 @@ independence.
   live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
-- **Spend caps per calendar month:** DataForSEO $20 and Claude runs $40. The ledger is at
-  `/root/.local/state/singletenant-owner/spend.jsonl`. When a cap would be passed, stop and ask.
-- **Ask Simon first** (append to `docs/OWNER_ASKS.md`; he gets them in one Telegram message):
+- **Spend cap per calendar month (UTC):** $20 for all autonomous runs, Claude and DataForSEO together (Simon,
+  2026-12-12; was $40 and $20). Interactive sessions are not counted. The ledger is at
+  `/root/.local/state/singletenant-owner/spend.jsonl`. When the cap would be passed, stop and ask.
+- **Decide what the rules decide (Simon, 2026-12-14).** If the methodology or the editorial policy answers a question
+  (inclusion, evidence levels, sourcing, corrections), decide it, apply it through the normal merge route and log the
+  decision in `docs/owner-log.md` (and `data/changelog.yaml` for data). Don't ask Simon. Ask him only about the
+  items below.
+- **Ask Simon first, and only about these** (append to `docs/OWNER_ASKS.md`; he gets them in one Telegram message).
+  They come down to accounts, money, legal, and anything sent in his name:
   - signing up for any account, or accepting terms
   - payouts, tax, invoices
   - domain or DNS changes, and Cloudflare zone settings
