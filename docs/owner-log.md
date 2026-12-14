@@ -4,6 +4,25 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-14: interactive session (owner asks cleared)
+
+Simon's course correction (14 Dec): decide what the methodology decides and log it; ask only about accounts, money,
+legal or anything sent in his name. Applied to the open asks, each source re-read on 2026-12-14:
+- **RightNow AI removed** (rule: `/methodology/` inclusion criteria, "publicly documents a dedicated or single-tenant
+  deployment option"). Its Dedicated docs and `/dedicated` page now describe only a kernel kit run on the customer's
+  own GPUs; "Deploying the kit on RightNow GPUs is coming soon". PR #54 (48h) adds `data/retired-vendors.yaml` so the
+  slug stays valid in the changelog and its old URLs 301.
+- **Bedrock Provisioned Throughput FedRAMP: contractual to stated** (rule: `/methodology/#evidence-levels`, a
+  certification must cover the product profiled). AWS footnotes Bedrock's FedRAMP certification as covering
+  "serverless models"; PT isn't named. PR #55 (low).
+- **Scaleway and Google browser ask closed:** PR #50 had already re-sourced both before the 16 Dec line.
+- **28 Nov render-text ask closed:** fixed in vpc-config `096c02b`; the 5 Dec and 12 Dec runs used the renderer.
+- **RunPod conflict wording:** left open for Simon.
+- **The rule itself** is in `OWNERSHIP.md` and `ops/prompts/_rules.md` (PR #56, 48h), with the cap wording corrected
+  to the combined $20 a month.
+
+Spend: none from the autonomous cap (interactive session).
+
 ## 2026-12-12: weekly apply
 
 **Checked (all read on 2026-12-12 with `scripts/render-text.mjs`; pages searched for the claimed terms, not read end
