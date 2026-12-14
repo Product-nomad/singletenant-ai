@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Dedicated and single-tenant LLM hosting vendors"
+version: "2026-12-12"
+date-released: "2026-12-12"
+license: CC-BY-4.0
+url: "https://singletenant.ai/data/"
+authors:
+  - family-names: Newton
+    given-names: Simon
+    affiliation: singletenant.ai
+keywords:
+  - "llm"
+  - "inference"
+  - "single-tenant"
+  - "dedicated hosting"
+  - "data residency"
+  - "data sovereignty"
+  - "compliance"
