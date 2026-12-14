@@ -2,4 +2,11 @@
 # criteria on /methodology/. Their slugs stay valid in data/changelog.yaml.
 # Validated by npm run validate and tests/retired.test.mjs (src/lib/retired.mjs).
 
-[]
+- slug: rightnow-ai
+  name: RightNow AI
+  removed: "2026-12-14"
+  reason: >-
+    No longer publicly documents a dedicated deployment option. Its Dedicated
+    docs and /dedicated page now describe a kernel kit customers run on their
+    own GPUs; hosting the kit on RightNow GPUs is "coming soon".
+  source: https://www.rightnowai.co/docs/open-models/dedicated-deployments
