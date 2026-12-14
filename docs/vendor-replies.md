@@ -3,14 +3,17 @@
 Simon's decision, 14 Dec 2026: replies to listing requests are sent by the owner runs, from a site address, signed
 **singletenant.ai editorial**, never in Simon's name. Only these templates are sent, filled in; nothing is added.
 
-**Sending is not live yet.** The account's Cloudflare plan sends only to verified addresses; sending to vendors needs
-Workers Paid ($5 a month), which is a payment and so Simon's call (`docs/OWNER_ASKS.md`). Until then a listing
-request is handled exactly as below except that nothing is sent.
+**Sending (Simon, 14 Dec 2026): Resend's free tier** (3,000 emails a month; about 1 to 2 replies a month are
+expected). Workers Paid was declined as not worth $5 a month, and simon@singletenant.ai can't send: it is a Cloudflare
+Email Routing forward to Gmail with no mailbox or SMTP behind it. The sender, queue and setup live in vpc-config
+(`scripts/singletenant/vendor_reply.py`, `mail-key-save`), not here, because the queue holds vendor addresses.
+Until Resend is set up and the domain verified, drafts wait in that queue and appear in full in the Friday digest;
+the daily health run sends them once it can.
 
 ## Rules
 
-- **From:** `singletenant.ai editorial <editorial@singletenant.ai>` once that address exists, with replies routed to the
-  same inbox as simon@singletenant.ai; until then, simon@singletenant.ai. Signed "singletenant.ai editorial".
+- **From:** `singletenant.ai editorial <editorial@singletenant.ai>`, with Reply-To simon@singletenant.ai, so a
+  vendor's answer reaches Simon's inbox. Signed "singletenant.ai editorial".
 - **Only templates.** No promises about timing, placement, ranking or outcome, and nothing that commits Simon.
 - **Escalate instead of replying** (Telegram, with the message) when a message disputes a fact, mentions legal terms
   (contracts, terms, lawyers, takedown, defamation, trademark), offers or asks about money (payment, sponsorship,
