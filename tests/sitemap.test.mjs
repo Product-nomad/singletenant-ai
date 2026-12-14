@@ -34,3 +34,17 @@ test('noindex compare pairs are excluded from the sitemap', () => {
   for (const url of exclude)
     assert.match(url, /\/(compare\/[^/]+-vs-[^/]+|guides\/[^/]+|glossary)\/$/);
 });
+
+test('the open dataset and the guides hub carry a lastmod', () => {
+  const site = 'https://singletenant.ai';
+  const vendorDates = [...lastmod]
+    .filter(([u]) => /\/vendors\/[^/]+\/$/.test(u))
+    .map(([, d]) => d)
+    .sort();
+  assert.equal(lastmod.get(`${site}/data/`), vendorDates.at(-1));
+  const guideDates = [...lastmod]
+    .filter(([u]) => /\/guides\/[^/]+\/$/.test(u))
+    .map(([, d]) => d)
+    .sort();
+  assert.equal(lastmod.get(`${site}/guides/`), guideDates.at(-1));
+});
