@@ -298,10 +298,15 @@ Friday at 18:00 (`singletenant-autopilot@digest.timer`). The digest is a scripte
 digest Doc append. It includes:
 
 - **What shipped:** PRs merged by each desk, with links. Then rejected and parked items.
-- **Metrics (Content Plan section 8)**, each shown against the 14 Dec baseline in `docs/baseline-2026-12-14.md`:
-  - Search Console clicks, impressions, indexed pages and coverage errors (weekly snapshot; indexed pages by URL
-    Inspection of every sitemap URL, because the sitemap report's `indexed` count is always 0 through the API)
-  - Cloudflare page views (`cf-traffic.sh`)
+- **Metrics (Content Plan section 8)**, each shown as this week, the 14 Dec baseline in
+  `docs/baseline-2026-12-14.md`, and the change between them:
+  - Search Console clicks, impressions, CTR and average position (impression-weighted), indexed pages and coverage
+    errors (weekly snapshot; indexed pages by URL Inspection of every sitemap URL, because the sitemap report's
+    `indexed` count is always 0 through the API). Flag a single-day impression burst with no clicks (12 Dec: 933
+    impressions, all US desktop, anonymised queries) and show CTR with and without it.
+  - CTR, clicks and position for the pages in `data/search-overrides.yaml`, against their baseline row
+  - Cloudflare page views, and likely-human page views and visitors (`cf-traffic.sh`: browser user agent, IP also
+    loaded the stylesheet, Cloudflare-verified bots and our own checks excluded)
   - vendors and jurisdictions covered
   - percentage of fields within 60 days
   - articles, briefs and new vendors shipped against the limits
