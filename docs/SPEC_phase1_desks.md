@@ -282,8 +282,9 @@ Friday at 18:00 (`singletenant-autopilot@digest.timer`). The digest is a scripte
 digest Doc append. It includes:
 
 - **What shipped:** PRs merged by each desk, with links. Then rejected and parked items.
-- **Metrics (Content Plan section 8):**
-  - Search Console clicks, impressions, indexed pages and coverage errors (weekly snapshot)
+- **Metrics (Content Plan section 8)**, each shown against the 14 Dec baseline in `docs/baseline-2026-12-14.md`:
+  - Search Console clicks, impressions, indexed pages and coverage errors (weekly snapshot; indexed pages by URL
+    Inspection of every sitemap URL, because the sitemap report's `indexed` count is always 0 through the API)
   - Cloudflare page views (`cf-traffic.sh`)
   - vendors and jurisdictions covered
   - percentage of fields within 60 days
