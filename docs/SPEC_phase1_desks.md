@@ -294,7 +294,9 @@ Only the wrapper pushes.
 
 ## 6. Friday digest
 
-Friday at 18:00 (`singletenant-autopilot@digest.timer`). The digest is a scripted Telegram message, plus the existing
+Friday at 18:00 (`singletenant-autopilot@digest.timer`). **Built 14 Dec** (vpc-config `scripts/singletenant/digest.py`,
+first run Fri 18 Dec), so the metrics are reported before the Saturday apply stops. The digest is a scripted Telegram
+message (every number computed from its authority, none written by a model), plus the existing
 digest Doc append. It includes:
 
 - **What shipped:** PRs merged by each desk, with links. Then rejected and parked items.
@@ -314,7 +316,8 @@ digest Doc append. It includes:
   - spend against the cap
   - urgent messages sent
 
-  Referring domains come from DataForSEO backlinks in the first digest of each month only.
+  - referring domains (DataForSEO Backlinks, referring main domains; $0.024 a run, about $0.10 a month), every week
+    since Simon added the authority track on 14 Dec (`docs/AUTHORITY.md`)
 - **Waiting on Simon:** open items from `docs/OWNER_ASKS.md`.
 - **The digest queue:** the week's non-urgent items, grouped and deduplicated.
 
@@ -379,7 +382,7 @@ The order puts the changes that cut interruptions first, then the ones that prot
 
 | Week of | Work |
 |---|---|
-| 14 Dec | Escalation and digest queue; no more daily "all pass" messages; verification desk; volume limiter; 80% rule; desk kill switches. First 3 vendor profiles (Exoscale, Infercom, Nscale) through the existing 48h route. |
+| 14 Dec | **Friday digest desk (built and scheduled 14 Dec; moved up by Simon so metrics never go unreported).** Authority track: dataset copies on Hugging Face and Zenodo, two list submissions, vendor-reply note (#63; accounts in OWNER_ASKS). Escalation and digest queue; no more daily "all pass" messages; verification desk; volume limiter; 80% rule; desk kill switches. First 3 vendor profiles (Exoscale, Infercom, Nscale) through the existing 48h route. |
 | 21 Dec | Discovery desk; `/brief/` collection and RSS (48h); first brief on 25 Dec, or 24 Dec if the holiday makes that cleaner. Saturday `apply` and `monthly` retired. |
 | 28 Dec | Substance gate and article desk. The UK public sector and FCA-regulated firms guides were written in an interactive session on 14 Dec (PR #61, 48h route), so the desk starts with the next item in the queue. |
 
