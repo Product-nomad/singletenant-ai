@@ -6,6 +6,17 @@ moving it to **Done** with the date.
 
 ## Open
 
+- **2026-12-14 · Authority track: two accounts and one go-ahead.** Everything else is built (`docs/AUTHORITY.md`).
+  1. Hugging Face: sign up at huggingface.co/join (your name, or an organisation called singletenant), then
+     Settings, Access Tokens, new token with Write. On the box, run `dataset-token-save hf` and paste it.
+  2. Zenodo: sign up at zenodo.org (logging in with GitHub is fine), then Applications, Personal access tokens, with
+     the scopes deposit:write and deposit:actions. Run `dataset-token-save zenodo`. The record names you as creator
+     ("Newton, Simon") and a DOI is permanent; I make a draft first and only publish once it checks out.
+  3. Go-ahead to open two pull requests from Product-nomad, after the copies exist: an entry in
+     awesomedata/apd-core (the catalogue behind awesome-public-datasets) and one in edwardtay/awesome-ai-infrastructure.
+     The entry text is in `docs/AUTHORITY.md`.
+  Kaggle and data.world are optional; say if you want them.
+
 - **2026-11-24 · Conflict wording.** The brief says "conflicts of interest: none at present", but you hold a RunPod
   referral account, so the editorial policy and disclosure PRs (#16, #18) say so and add that no referral link is used.
   If you've closed that account, say so and I'll remove the line.
