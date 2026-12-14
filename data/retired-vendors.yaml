@@ -1,0 +1,5 @@
+# Vendors removed from the database because they no longer meet the inclusion
+# criteria on /methodology/. Their slugs stay valid in data/changelog.yaml.
+# Validated by npm run validate and tests/retired.test.mjs (src/lib/retired.mjs).
+
+[]
