@@ -76,6 +76,9 @@ sources:
   - field: notes
     url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
     verified: "2026-12-05"
+  - field: isolation
+    url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+    verified: "2026-12-12"
 
 deployment_models:
   - global-provisioned
@@ -127,6 +130,13 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
   verified: "2026-12-05"
+
+# Isolation checked 2026-12-12: "Foundry reserves and holds that PTU capacity
+# for the deployment"; no hardware named.
+isolation:
+  level: reserved-throughput
+  evidence_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+  verified: "2026-12-12"
 
 notes: >-
   Provisioned throughput is a Microsoft Foundry deployment type billed hourly

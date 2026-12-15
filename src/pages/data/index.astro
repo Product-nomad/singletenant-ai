@@ -13,9 +13,10 @@ for (const r of records) {
   facts +=
     r.compliance.length +
     (r.pricing.evidence_url ? 1 : 0) +
-    (r.data_residency.evidence_url ? 1 : 0);
+    (r.data_residency.evidence_url ? 1 : 0) +
+    (r.isolation.evidence_url ? 1 : 0);
 }
-const description = `Every vendor in the singletenant.ai database as CSV and JSON: deployment models, regions, jurisdiction, data residency, compliance and pricing, each fact with its primary source and the date it was checked. ${records.length} vendors, CC BY 4.0.`;
+const description = `Every vendor in the singletenant.ai database as CSV and JSON: isolation level, deployment models, regions, jurisdiction, data residency, compliance and pricing, each fact with its primary source and the date it was checked. ${records.length} vendors, CC BY 4.0.`;
 ---
 
 <BaseLayout
@@ -59,6 +60,7 @@ const description = `Every vendor in the singletenant.ai database as CSV and JSO
           <li><strong>category</strong>: how the service is delivered (dedicated GPU cloud, hyperscaler dedicated capacity, managed self-host).</li>
           <li><strong>deployment_models</strong> and <strong>regions</strong>: as documented by the vendor; regions are coarse codes (US, GB, EU, APAC, GLOBAL).</li>
           <li><strong>parent_jurisdiction</strong> and <strong>sovereign_for</strong>: where the vendor's parent is based, and where it is sovereign under the <a href="/methodology/#sovereign-for">site's test</a>.</li>
+          <li><strong>isolation</strong>: the most isolated option the vendor documents (<a href="/editorial-policy/#what-qualifies">levels</a>), with its evidence URL and the date checked.</li>
           <li><strong>data_residency</strong> and <strong>compliance</strong>: each with an evidence level (<a href="/methodology/#evidence-levels">contractual or stated</a>), the evidence URL and the date checked.</li>
           <li><strong>pricing</strong>: the pricing model, whether prices are public, and the source.</li>
           <li><strong>last_verified</strong>: the oldest check behind any field in the record, so it never overstates freshness.</li>
