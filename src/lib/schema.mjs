@@ -78,7 +78,8 @@ export const place = (code) => ({
 export const DATA_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 
 // Latest verified date across a vendor's evidence-bearing fact blocks
-// (compliance entries, pricing, sovereignty). ISO YYYY-MM-DD sorts lexically,
+// (compliance entries, pricing, sovereignty). For the sitemap's lastmod only:
+// page dates (header and JSON-LD) use last_verified, the oldest. ISO YYYY-MM-DD sorts lexically,
 // so the string max is the newest. Returns undefined when nothing is verified,
 // so callers can omit dateModified rather than emit a null.
 export const latestVerified = (...datas) => {
@@ -132,8 +133,9 @@ export const softwareApplication = (data) => {
         }),
     },
   };
-  const modified = latestVerified(data);
-  if (modified) node.dateModified = modified;
+  // Same date as the page header's "Last verified": the oldest check behind any
+  // fact, so structured data never claims fresher data than the page does.
+  if (data.last_verified) node.dateModified = data.last_verified;
   return node;
 };
 
@@ -242,7 +244,10 @@ export const vendorComparisonSchema = ({ a, b, description }) => {
     variableMeasured: MEASURED_VARIABLES,
     about: [softwareApplication(a.data), softwareApplication(b.data)],
   };
-  const modified = latestVerified(a.data, b.data);
+  // The older of the two profiles' last_verified, as the compare header shows.
+  const modified = [a.data.last_verified, b.data.last_verified]
+    .filter(Boolean)
+    .sort()[0];
   if (modified) dataset.dateModified = modified;
 
   return {
