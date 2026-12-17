@@ -6,33 +6,43 @@ moving it to **Done** with the date.
 
 ## Open
 
-- **2026-12-12 · RightNow AI: does Dedicated still qualify?** Its `/dedicated` page now redirects to Optimizations
-  (kernel kits you serve on your own GPUs), its pricing page lists no GPU-hour rates, and its docs say Dedicated is for
-  "a request already made". I removed the unverifiable rates and kept the profile. Decide whether RightNow stays
-  listed, moves to unknown pricing only, or is removed (removal would be a 48-hour change).
-
-- **2026-12-12 · Bedrock Provisioned Throughput and FedRAMP.** AWS's FedRAMP page lists Amazon Bedrock but footnotes the
-  certification as covering "serverless models". Provisioned Throughput isn't named. The profile says FedRAMP at
-  "contractual". Either confirm PT is in scope (an AWS FedRAMP marketplace listing or auditor statement would do) or
-  tell me to remove the entry; I haven't, because the service is listed.
-
-- **2026-12-05 · Two profiles need a browser before 16 Dec.** Scaleway's product pages return a bot check to the
-  renderer, and the residency wording in Google's Service Specific Terms can't be extracted. Please either run an
-  interactive session before 16 Dec, or open these and save them as PDFs for it: scaleway.com/en/inference/,
-  /en/generative-apis/, /en/legal-notice/, /en/contracts/, /en/security-and-compliance/;
-  cloud.google.com/terms/service-terms. Otherwise both profiles pass the 60-day line.
-
-- **2026-11-28 · Apply run couldn't use `render-text.mjs`.** Every `node scripts/render-text.mjs ...` call in the
-  28 Nov apply run was refused as "requires approval", though `.claude/settings.json` allows `node scripts/:*`, and
-  WebFetch wasn't available directly. The rotation re-verify (Azure PTU, Bedrock PT, Databricks, most of CoreWeave) and
-  the vendor sweep were skipped. Please check the wrapper's `--allowedTools` and re-run, or ask me to do it
-  interactively before the 16 Dec line.
+- **2026-12-14 · One sign-up: Resend (free) for vendor replies.** Sign up at https://resend.com/signup, then in
+  Resend create an API key with Full access and run `mail-key-save` on the box. That one command saves the key, adds
+  singletenant.ai to Resend and writes its DNS records into Cloudflare. Until then, drafted replies are queued and
+  shown in the Friday digest.
 
 - **2026-11-24 · Conflict wording.** The brief says "conflicts of interest: none at present", but you hold a RunPod
   referral account, so the editorial policy and disclosure PRs (#16, #18) say so and add that no referral link is used.
   If you've closed that account, say so and I'll remove the line.
 
 ## Done
+
+- **2026-12-14 · Workers Paid.** Declined by Simon (not worth $5 a month for 1 to 2 emails); replaced by Resend's
+  free tier.
+
+- **2026-12-14 · Authority track accounts.** Simon dropped the Hugging Face copy, switched Zenodo to the GitHub
+  integration (he enables the repo on Zenodo himself; no token), gave standing approval for up to two list PRs a
+  month, and moved vendor replies to the owner runs. Recorded in `OWNERSHIP.md` and `docs/AUTHORITY.md`.
+
+- **2026-12-14 · Asks the rules already answer are no longer asks.** Simon (14 Dec): "if the methodology or editorial
+  policy decides it, decide and log it. Only ask me about accounts, money, legal, or something sent in my name." Written
+  into `OWNERSHIP.md` and the run rules (PR #56, 48h). The four asks below were closed under it.
+
+- **2026-12-12 · RightNow AI: does Dedicated still qualify?** Decided 2026-12-14: no. Its Dedicated docs and `/dedicated`
+  page now describe a kernel kit customers run on their own GPUs (hosting it on RightNow GPUs is "coming soon"), so it
+  fails the inclusion criteria. Removed with a changelog entry (PR #54, 48h).
+
+- **2026-12-12 · Bedrock Provisioned Throughput and FedRAMP.** Decided 2026-12-14: AWS's FedRAMP page footnotes the
+  certification as covering Bedrock serverless models, so it can't be traced to Provisioned Throughput. Moved from
+  "contractual" to "stated" under the evidence rule (PR #55).
+
+- **2026-12-05 · Two profiles need a browser before 16 Dec.** Resolved by PR #50 (merged 2026-12-12): Scaleway now cites
+  its GitHub docs source, product-catalogue API and DPA PDF; Vertex AI's section 16 wording was read from the page HTML.
+  Both are dated 2026-12-05, inside the 60-day line.
+
+- **2026-11-28 · Apply run couldn't use `render-text.mjs`.** Cause fixed in vpc-config `096c02b` (the wrapper allows the
+  autopilot's scripts by file name); the 5 Dec apply run used the renderer and every profile was re-verified by
+  12 Dec. Closed 2026-12-14.
 
 - **2026-11-24 · Required checks on GitHub.** Simon made the repo public. `main` now requires the `gates` check;
   force-pushes and deletion are blocked, and auto-merge is on. A history scan found no secrets. Three early commits
