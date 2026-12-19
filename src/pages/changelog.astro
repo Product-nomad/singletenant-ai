@@ -4,10 +4,13 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { CHANGE_TYPE_LABELS } from '../lib/labels.mjs';
+import { loadRetired } from '../lib/retired.mjs';
 
 const entries = loadChangelog();
 const vendors = await getCollection('vendors');
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
+// Removed vendors keep their changelog history but have no profile to link.
+const retiredNames = new Map(loadRetired().map((r) => [r.slug, r.name]));
 
 const typeLabel = (t: string) =>
   CHANGE_TYPE_LABELS[t as keyof typeof CHANGE_TYPE_LABELS];
@@ -71,7 +74,11 @@ const formatDate = (iso: string) =>
                 {entry.vendors.map((slug, i) => (
                   <>
                     {i > 0 && <span style="color: var(--color-mute);">{' · '}</span>}
-                    <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
+                    {retiredNames.has(slug) ? (
+                      <span>{retiredNames.get(slug)} (removed)</span>
+                    ) : (
+                      <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
+                    )}
                   </>
                 ))}
               </p>
