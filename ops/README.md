@@ -34,6 +34,9 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
   it isn't labelled `autopilot-hold`, and it has no comment or review other than the autopilot's own (comments start
   with `[autopilot]`). **Any other comment counts as an objection**, so writing anything on the PR stops it.
+- **Stacked PRs** (Simon, 19 Dec 2026): when a PR's branch is built on another open PR's branch, the daily job merges
+  the base first and the stacked PR waits until its base has merged in the same run. A PR on a held or unlabelled base
+  never merges, and nothing is closed by hand (vpc-config `deploy-lib.sh` `order_stacked`).
 - **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads
   `/version.txt` (cache-busted, served `no-store`) until the live site serves that commit. Only then does it run
   `npm run smoke`, up to 3 times with 30 s and 90 s pauses. It reverts the merge commit on `main` (`git revert`,
