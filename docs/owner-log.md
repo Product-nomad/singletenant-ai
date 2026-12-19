@@ -4,6 +4,21 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-19: verification desk built (interactive session)
+
+Decisions made under the rules (decide and log), for the desk in `docs/SPEC_phase1_desks.md` 3.1:
+- **Date-only refreshes get no `data/changelog.yaml` entry.** The profile's "Last verified" date already shows them,
+  and a daily entry would bury real changes in `/changelog/` and the weekly brief. Value changes get an `updated`
+  entry with their source.
+- **A difference on a field with more than one source is listed for review, not edited.** In a trial on 19 Dec,
+  Haiku proposed downgrading Bedrock's residency from `contractual` because the FAQ only states it, while the AWS
+  Customer Agreement (clause 1.4) holds the commitment. A page with weaker evidence isn't a contradiction.
+- **Whole pages, not 60,000 characters.** The desk renders with `RENDER_TEXT_LIMIT=500000`, so a quote near the end
+  of a long agreement can still be checked. The default for other callers is unchanged.
+- **Trial, 19 Dec, today's 4 oldest pages (all Bedrock, dated 2026-12-05):** 9 claims, 2 confirmed with exact quotes
+  (agreement clause 1.4 for residency; the HIPAA reference for the BAA), 7 not confirmed, Haiku cost $0.015 (13
+  turns). Not committed: the trial ran on the build branch.
+
 ## 2026-12-19: weekly apply (last scheduled run)
 
 **Result: no site data changed.** No profile could be completed, so no source date or `last_verified` moved. Budget
