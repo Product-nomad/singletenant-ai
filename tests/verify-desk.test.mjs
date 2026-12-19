@@ -447,3 +447,17 @@ test('value words find passages for prose claims', () => {
     'Provisioned Throughput is billed hourly per Model Unit.',
   ]);
 });
+
+test('a second-pass result counts for a claim the first pass skipped', () => {
+  const merged = mergeResults(
+    [{ id: 'a', verdict: 'confirmed', quote: 'q' }],
+    [{ id: 'b', verdict: 'not_found', reason: 'page silent' }],
+  );
+  assert.deepEqual(
+    merged.map((r) => [r.id, r.verdict, r.pass]),
+    [
+      ['a', 'confirmed', 1],
+      ['b', 'not_found', 2],
+    ],
+  );
+});

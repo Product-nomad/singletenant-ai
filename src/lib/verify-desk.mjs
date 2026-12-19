@@ -331,11 +331,15 @@ export function mergeResults(first, second) {
   const b = new Map(
     (Array.isArray(second) ? second : []).map((r) => [r?.id, r]),
   );
-  return a.map((r) =>
+  const merged = a.map((r) =>
     r?.verdict !== 'confirmed' && b.has(r?.id)
       ? { ...b.get(r.id), pass: 2 }
       : { ...r, pass: 1 },
   );
+  const firstIds = new Set(a.map((r) => r?.id));
+  for (const [id, r] of b)
+    if (!firstIds.has(id)) merged.push({ ...r, pass: 2 });
+  return merged;
 }
 
 // The claims worth a second look: not confirmed, not sent for review or as an
