@@ -121,8 +121,9 @@ The cost per run below is an estimate from this month's ledger. The first two we
   - regulation news
 
   It is built from `data/changelog.yaml` entries dated in the week and the week's discovery decisions. Regulation news
-  needs a primary source (regulator or official journal) and is optional. A week with nothing to report publishes a
-  one-line brief saying so, linking the changelog.
+  needs a primary source (regulator or official journal) and is optional. A brief needs at least 3 items; with fewer,
+  nothing is published, the items carry into the next brief, and the digest logs "skipped: too few items" (Simon,
+  19 Dec 2026; replaces the one-line brief for an empty week).
 - **Model:** none (changed 2026-12-19 from Haiku at $0.30). `scripts/brief-desk.mjs` composes the brief from the
   changelog and `docs/CANDIDATES.md`, so every line is already sourced and nothing is generated; the same reasoning made
   the digest scripted. Regulation news, which would need research, is left out until a desk can source it. $0 a run.
