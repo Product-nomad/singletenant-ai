@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-11-24';
+const LAST_UPDATED = '2026-12-01';
 ---
 
 <BaseLayout
@@ -75,9 +75,12 @@ const LAST_UPDATED = '2026-11-24';
           throughput, and the vendors do not say which hardware serves it.
           Shared per-token APIs alone do not qualify. Each level is a claim
           the vendor has to document; the site does not infer a level from
-          pricing, branding or a sales conversation. The vendor profiles do
-          not yet record a level per vendor; when they do, it will be added
-          to every profile at once, each with its own source.
+          pricing, branding or a sales conversation. Every profile records
+          the most isolated option the vendor documents, with the page that
+          says so and the date it was read; the hyperscalers' provisioned
+          throughput products are shown as "Reserved throughput". A vendor's
+          cheaper options may sit at a lower level, so check which option a
+          level belongs to before relying on it.
         </p>
 
         <h2 id="sourcing">Sourcing</h2>

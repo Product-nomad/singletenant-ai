@@ -3,6 +3,18 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-12"
+  type: added
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, modal, nebius, nvidia-nim, ovhcloud, rightnow-ai, runpod, scaleway, together-ai, vertex-ai-provisioned]
+  summary: >-
+    Every profile now records an isolation level: the most isolated option
+    the vendor documents, from reserved throughput through dedicated GPUs,
+    dedicated nodes, isolated network and customer VPC to on-premises, each
+    with its source, read on 12 December. Shown on profiles, compare pages,
+    the matrix and in the open dataset.
+  sources:
+    - https://singletenant.ai/editorial-policy/#what-qualifies
+
+- date: "2026-12-12"
   type: updated
   vendors:
     - scaleway

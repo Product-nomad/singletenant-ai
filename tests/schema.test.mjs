@@ -73,6 +73,7 @@ const valid = {
     verified: '2026-07-07',
   },
   notes: 'Example analyst note.',
+  isolation: { level: 'unknown' },
 };
 
 const withPatch = (patch) => ({ ...structuredClone(valid), ...patch });

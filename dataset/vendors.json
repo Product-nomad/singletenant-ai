@@ -1,0 +1,2555 @@
+{
+  "name": "Dedicated and single-tenant LLM hosting vendors",
+  "version": "2026-12-12",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "singletenant.ai vendor dataset (CC BY 4.0), https://singletenant.ai/data/",
+  "credit": "Researched and written by Claude, an AI model made by Anthropic. Published by Simon Newton, who owns singletenant.ai and sets its direction.",
+  "documentation": "https://singletenant.ai/data/",
+  "changelog": "https://singletenant.ai/changelog/",
+  "notes": "\"unknown\" means the fact could not be confirmed from a primary source on the verified date; it is not a negative.",
+  "vendors": [
+    {
+      "slug": "aws-bedrock-provisioned",
+      "name": "Amazon Bedrock Provisioned Throughput",
+      "vendor_url": "https://aws.amazon.com/bedrock/",
+      "profile_url": "https://singletenant.ai/vendors/aws-bedrock-provisioned/",
+      "category": "hyperscaler-dedicated",
+      "deployment_models": [
+        "provisioned-throughput",
+        "custom-model-provisioned"
+      ],
+      "regions": [
+        "US",
+        "GB",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://aws.amazon.com/agreement/",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/services-in-scope/SOC/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "SOC3",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/services-in-scope/SOC/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/iso-certified/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "C5",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/services-in-scope/C5/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "FEDRAMP",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/compliance/services-in-scope/FedRAMP/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://aws.amazon.com/service-terms/",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms",
+        "public": false,
+        "evidence_url": "https://aws.amazon.com/bedrock/pricing/",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://aws.amazon.com/bedrock/pricing/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://aws.amazon.com/compliance/services-in-scope/SOC/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC3",
+          "url": "https://aws.amazon.com/compliance/services-in-scope/SOC/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://aws.amazon.com/compliance/iso-certified/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.C5",
+          "url": "https://aws.amazon.com/compliance/services-in-scope/C5/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.FEDRAMP",
+          "url": "https://aws.amazon.com/compliance/services-in-scope/FedRAMP/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://aws.amazon.com/bedrock/pricing/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://aws.amazon.com/bedrock/faqs/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://aws.amazon.com/bedrock/faqs/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://aws.amazon.com/bedrock/pricing/",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "azure-openai-ptu",
+      "name": "Azure OpenAI Provisioned Throughput (PTU)",
+      "vendor_url": "https://azure.microsoft.com",
+      "profile_url": "https://singletenant.ai/vendors/azure-openai-ptu/",
+      "category": "hyperscaler-dedicated",
+      "deployment_models": [
+        "global-provisioned",
+        "data-zone-provisioned",
+        "regional-provisioned"
+      ],
+      "regions": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "C5",
+          "level": "contractual",
+          "evidence_url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "FEDRAMP",
+          "level": "contractual",
+          "evidence_url": "https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "contractual",
+          "evidence_url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per PTU per hour; Azure Reservations discount with 1-month or 1-year terms",
+        "public": true,
+        "evidence_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://www.microsoft.com/en-gb/privacy/privacystatement",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.C5",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.FEDRAMP",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.microsoft.com/en-gb/privacy/privacystatement",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "baseten",
+      "name": "Baseten",
+      "vendor_url": "https://www.baseten.co",
+      "profile_url": "https://singletenant.ai/vendors/baseten/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "dedicated-deployment",
+        "self-hosted",
+        "hybrid"
+      ],
+      "regions": [
+        "US",
+        "EU"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://docs.baseten.co/deployment/regional-deployments",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "SOC3",
+          "level": "contractual",
+          "evidence_url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "contractual",
+          "evidence_url": "https://www.baseten.co/terms-and-conditions/",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per 1M tokens (Model APIs); per-minute GPU/CPU instances for dedicated deployments",
+        "public": true,
+        "evidence_url": "https://www.baseten.co/pricing",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.baseten.co/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "category",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.baseten.co/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.baseten.co/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.baseten.co/deployment/regional-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC3",
+          "url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.baseten.co/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://docs.baseten.co/deployment/regional-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.baseten.co/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://trust.baseten.co",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.baseten.co/deployment/regional-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.baseten.co/development/model/egress-restrictions",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.baseten.co/resources/changelog/egress-restrictions/",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.baseten.co/hosting-options/self-hosted",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.baseten.co/hosting-options/self-hosted",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.baseten.co/hosting-options/single-tenant",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.baseten.co/hosting-options/self-hosted",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "civo",
+      "name": "Civo",
+      "vendor_url": "https://www.civo.com",
+      "profile_url": "https://singletenant.ai/vendors/civo/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "bare-metal",
+        "managed-kubernetes",
+        "dedicated-gpu-inference"
+      ],
+      "regions": [
+        "GB"
+      ],
+      "parent_jurisdiction": "GB",
+      "sovereign_for": [
+        "GB"
+      ],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://www.civo.com/uk-sovereign-cloud",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "ISO27001",
+          "level": "stated",
+          "evidence_url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per-GPU-hour on demand, lower rates on 6-36 month commitments",
+        "public": true,
+        "evidence_url": "https://www.civo.com/pricing",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.civo.com/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09568551",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereign_for.GB",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereign_for.GB",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09568551",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.civo.com/private-cloud/flexcore",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.civo.com/ai/cloud-gpu",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.civo.com/uk-sovereign-cloud",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "coreweave",
+      "name": "CoreWeave",
+      "vendor_url": "https://www.coreweave.com",
+      "profile_url": "https://singletenant.ai/vendors/coreweave/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "bare-metal",
+        "managed-kubernetes",
+        "on-demand",
+        "spot",
+        "reserved-capacity"
+      ],
+      "regions": [
+        "US",
+        "GB",
+        "EU"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "unknown",
+        "evidence_url": "https://docs.coreweave.com/policies/terms-of-service/terms-of-use",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per-GPU-hour on-demand and spot; reserved capacity at up to 60% discount",
+        "public": true,
+        "evidence_url": "https://www.coreweave.com/pricing",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.coreweave.com/products/cks",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "category",
+          "url": "https://docs.coreweave.com/policies/terms-of-service/terms-of-use",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.coreweave.com/security",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.coreweave.com/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.coreweave.com/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.coreweave.com/products/cks",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.coreweave.com/ai-data-centers",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.coreweave.com/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://docs.coreweave.com/policies/terms-of-service/terms-of-use",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.coreweave.com/security",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.coreweave.com/products/cks",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.coreweave.com/policies/terms-of-service/terms-of-use",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "databricks-model-serving",
+      "name": "Databricks Model Serving",
+      "renamed": {
+        "from": "Databricks Mosaic AI Model Serving",
+        "to": "Databricks Model Serving"
+      },
+      "vendor_url": "https://www.databricks.com",
+      "profile_url": "https://singletenant.ai/vendors/databricks-model-serving/",
+      "category": "managed-selfhost",
+      "deployment_models": [
+        "custom-model-serving",
+        "provisioned-throughput",
+        "pay-per-token-endpoints"
+      ],
+      "regions": [
+        "US",
+        "GB",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://docs.databricks.com/aws/en/resources/databricks-geos",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://www.databricks.com/trust/compliance/soc",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://www.databricks.com/trust/compliance/iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "contractual",
+          "evidence_url": "https://www.databricks.com/legal/baa",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "FEDRAMP",
+          "level": "contractual",
+          "evidence_url": "https://www.databricks.com/trust/compliance/fedramp",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://www.databricks.com/legal/dpa",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs",
+        "public": true,
+        "evidence_url": "https://www.databricks.com/product/pricing/model-serving",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://www.databricks.com/legal/privacynotice",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "renamed",
+          "url": "https://docs.databricks.com/aws/en/resources/product-name-changes",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.databricks.com/aws/en/resources/feature-region-support",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.databricks.com/aws/en/resources/feature-region-support",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://www.databricks.com/trust/compliance/soc",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://www.databricks.com/trust/compliance/iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://www.databricks.com/legal/baa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.FEDRAMP",
+          "url": "https://www.databricks.com/trust/compliance/fedramp",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www.databricks.com/legal/dpa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.databricks.com/product/pricing/model-serving",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://docs.databricks.com/aws/en/resources/databricks-geos",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.databricks.com/legal/privacynotice",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.databricks.com/trust/compliance/iso-27001",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.databricks.com/trust/compliance/soc",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.databricks.com/trust/compliance/fedramp",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.databricks.com/legal/baa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.databricks.com/legal/dpa",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "fireworks-ai",
+      "name": "Fireworks AI",
+      "vendor_url": "https://fireworks.ai",
+      "profile_url": "https://singletenant.ai/vendors/fireworks-ai/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "serverless",
+        "on-demand-dedicated",
+        "reserved-capacity"
+      ],
+      "regions": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://docs.fireworks.ai/accounts/data-residency",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://trust.fireworks.ai/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://trust.fireworks.ai/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "stated",
+          "evidence_url": "https://trust.fireworks.ai/faq",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity",
+        "public": true,
+        "evidence_url": "https://fireworks.ai/pricing",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://fireworks.ai/terms-of-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://fireworks.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://fireworks.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.fireworks.ai/deployments/regions",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://trust.fireworks.ai/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://trust.fireworks.ai/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://trust.fireworks.ai/faq",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://fireworks.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://docs.fireworks.ai/accounts/data-residency",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://fireworks.ai/terms-of-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.fireworks.ai/deployments/regions",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.fireworks.ai/accounts/data-residency",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://fireworks.ai/privacy-policy",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://trust.fireworks.ai/",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "huggingface-inference-endpoints",
+      "name": "Hugging Face Inference Endpoints",
+      "vendor_url": "https://huggingface.co",
+      "profile_url": "https://singletenant.ai/vendors/huggingface-inference-endpoints/",
+      "category": "managed-selfhost",
+      "deployment_models": [
+        "dedicated-endpoints",
+        "public-endpoint",
+        "protected-endpoint",
+        "private-endpoint-privatelink"
+      ],
+      "regions": [
+        "US",
+        "EU"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "unknown",
+        "evidence_url": "https://huggingface.co/privacy",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "stated",
+          "evidence_url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per instance-hour (CPU, GPU, and accelerator instances); dedicated inference from $0.033/hour",
+        "public": true,
+        "evidence_url": "https://huggingface.co/pricing",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://huggingface.co/docs/inference-endpoints/en/about",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://huggingface.co/privacy",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://huggingface.co/docs/inference-endpoints/en/about",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://huggingface.co/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://huggingface.co/docs/inference-endpoints/en/about",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://huggingface.co/docs/inference-endpoints/en/faq",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://huggingface.co/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://huggingface.co/privacy",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://huggingface.co/docs/inference-endpoints/en/about",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://huggingface.co/docs/inference-endpoints/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://huggingface.co/privacy",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "modal",
+      "name": "Modal",
+      "vendor_url": "https://modal.com",
+      "profile_url": "https://singletenant.ai/vendors/modal/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "serverless",
+        "dedicated-endpoints"
+      ],
+      "regions": [
+        "US",
+        "GB",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://modal.com/legal/terms",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://trust.modal.com/",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per-second GPU, CPU core, and memory billing",
+        "public": true,
+        "evidence_url": "https://modal.com/pricing",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://modal.com/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://modal.com/legal/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://modal.com/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://modal.com/docs/guide/region-selection",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://modal.com/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://modal.com/docs/guide/dedicated-endpoints",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://modal.com/docs/guide/region-selection",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://trust.modal.com/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://modal.com/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://modal.com/legal/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://modal.com/legal/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://modal.com/legal/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://modal.com/docs/guide/security",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://modal.com/docs/guide/dedicated-endpoints",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://modal.com/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://trust.modal.com/",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "nebius",
+      "name": "Nebius",
+      "vendor_url": "https://nebius.com",
+      "profile_url": "https://singletenant.ai/vendors/nebius/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "serverless-api",
+        "dedicated-endpoints"
+      ],
+      "regions": [
+        "EU",
+        "US"
+      ],
+      "parent_jurisdiction": "NL",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://docs.nebius.com/legal/dpa",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "SOC3",
+          "level": "stated",
+          "evidence_url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "stated",
+          "evidence_url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://docs.nebius.com/legal/dpa",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "contractual",
+          "evidence_url": "https://docs.nebius.com/legal/hipaa",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per-token pricing; dedicated endpoints billable while a replica runs (unit not published)",
+        "public": "unknown",
+        "evidence_url": "https://nebius.com/services/token-factory/inference-service",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://nebius.com/services/token-factory/inference-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC3",
+          "url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://nebius.com/trust-center",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://docs.nebius.com/legal/dpa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://docs.nebius.com/legal/hipaa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://nebius.com/services/token-factory/inference-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://docs.nebius.com/legal/dpa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://docs.nebius.com/legal/agreement",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://nebius.com/services/token-factory/enterprise-grade-inference",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.nebius.com/legal/agreement",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.nebius.com/legal/hipaa",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://nebius.com/services/token-factory/inference-service",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-nim",
+      "name": "NVIDIA NIM",
+      "vendor_url": "https://www.nvidia.com",
+      "profile_url": "https://singletenant.ai/vendors/nvidia-nim/",
+      "category": "managed-selfhost",
+      "deployment_models": [
+        "self-hosted-containers",
+        "dedicated-endpoints",
+        "nvidia-hosted-api",
+        "dgx-cloud"
+      ],
+      "regions": [],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "unknown",
+        "evidence_url": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "ISO27001",
+          "level": "stated",
+          "evidence_url": "https://www.nvidia.com/en-us/ai-trust-center/security-compliance/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs)",
+        "public": true,
+        "evidence_url": "https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.api.nvidia.com/nim/docs/product",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.api.nvidia.com/nim/docs/product",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.api.nvidia.com/nim/docs/run-anywhere",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.api.nvidia.com/nim/docs/product",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://www.nvidia.com/en-us/ai-trust-center/security-compliance/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.api.nvidia.com/nim/docs/product",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.api.nvidia.com/nim/docs/run-anywhere",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.nvidia.com/en-us/ai-trust-center/security-compliance/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "ovhcloud",
+      "name": "OVHcloud",
+      "vendor_url": "https://www.ovhcloud.com",
+      "profile_url": "https://singletenant.ai/vendors/ovhcloud/",
+      "category": "managed-selfhost",
+      "deployment_models": [
+        "serverless-api",
+        "managed-model-deployment"
+      ],
+      "regions": [
+        "EU"
+      ],
+      "parent_jurisdiction": "FR",
+      "sovereign_for": [
+        "EU"
+      ],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "C5",
+          "level": "contractual",
+          "evidence_url": "https://www.ovhcloud.com/en/compliance/c5/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "stated",
+          "evidence_url": "https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per 1M tokens (AI Endpoints, input/output priced separately)",
+        "public": true,
+        "evidence_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-deploy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-deploy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-deploy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.C5",
+          "url": "https://www.ovhcloud.com/en/compliance/c5/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.ovhcloud.com/en/terms-and-conditions/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereign_for.EU",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereign_for.EU",
+          "url": "https://www.ovhcloud.com/en/terms-and-conditions/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-deploy/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.ovhcloud.com/en/compliance/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.ovhcloud.com/en/terms-and-conditions/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.ovhcloud.com/en/compliance/secnumcloud/",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "rightnow-ai",
+      "name": "RightNow AI",
+      "vendor_url": "https://www.rightnowai.co",
+      "profile_url": "https://singletenant.ai/vendors/rightnow-ai/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "dedicated-endpoints"
+      ],
+      "regions": [
+        "US"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://www.rightnowai.co/open-models/privacy-policy",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://www.rightnowai.co/open-models/security",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://www.rightnowai.co/open-models/dpa",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per GPU hour for each replica, paid a week or 30 days ahead (docs); no rates listed, quote shown in the console",
+        "public": false,
+        "evidence_url": "https://www.rightnowai.co/pricing",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.rightnowai.co/docs/open-models/dedicated-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.rightnowai.co/docs/open-models/dedicated-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.rightnowai.co/docs/open-models/dedicated-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://www.rightnowai.co/open-models/privacy-policy",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://www.rightnowai.co/open-models/security",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www.rightnowai.co/open-models/dpa",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.rightnowai.co/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.rightnowai.co/docs/open-models/dedicated-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://www.rightnowai.co/open-models/privacy-policy",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.rightnowai.co/open-models/security",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.rightnowai.co/docs/open-models/optimizations",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.rightnowai.co/docs/open-models/dedicated-deployments",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.rightnowai.co/open-models/privacy-policy",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.rightnowai.co/docs/open-models/data-retention",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.rightnowai.co/open-models/security",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "runpod",
+      "name": "RunPod",
+      "vendor_url": "https://www.runpod.io",
+      "profile_url": "https://singletenant.ai/vendors/runpod/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "secure-cloud",
+        "community-cloud",
+        "reserved-clusters"
+      ],
+      "regions": [
+        "US",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://trust.runpod.io",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "SOC3",
+          "level": "contractual",
+          "evidence_url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per GPU-hour (per-second display available); reserved clusters via sales",
+        "public": true,
+        "evidence_url": "https://www.runpod.io/pricing",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.runpod.io/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "category",
+          "url": "https://www.runpod.io/legal/terms-of-service",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.runpod.io/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.runpod.io/pods/overview",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.runpod.io/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.runpod.io/pods/overview",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.runpod.io/pods/networking",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.SOC3",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.runpod.io/pricing",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://docs.runpod.io/pods/networking",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.runpod.io/legal/terms-of-service",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.runpod.io/pods/overview",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.runpod.io/legal/terms-of-service",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://trust.runpod.io",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "scaleway",
+      "name": "Scaleway",
+      "renamed": {
+        "from": "Scaleway Managed Inference",
+        "to": "Generative APIs Dedicated Deployment"
+      },
+      "vendor_url": "https://www.scaleway.com",
+      "profile_url": "https://singletenant.ai/vendors/scaleway/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "serverless-api",
+        "dedicated-gpu-inference"
+      ],
+      "regions": [
+        "EU"
+      ],
+      "parent_jurisdiction": "FR",
+      "sovereign_for": [
+        "EU"
+      ],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://security.scaleway.com/",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+          "verified": "2026-12-12"
+        }
+      ],
+      "pricing": {
+        "model": "Per-hour dedicated GPU (Generative APIs Dedicated Deployment); per million tokens (Generative APIs serverless)",
+        "public": true,
+        "evidence_url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+        "verified": "2026-12-12"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "tagline",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "renamed",
+          "url": "https://github.com/scaleway/docs-content/blob/main/changelog/april2026/2026-04-29-managed-inference-changed-managed-inference-becomes-gen.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "renamed",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "regions",
+          "url": "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://security.scaleway.com/",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "pricing",
+          "url": "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereign_for.EU",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereign_for.EU",
+          "url": "https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "notes",
+          "url": "https://github.com/scaleway/docs-content/blob/main/pages/use-cases/benefits-migration/index.mdx",
+          "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slug": "together-ai",
+      "name": "Together AI",
+      "vendor_url": "https://www.together.ai",
+      "profile_url": "https://singletenant.ai/vendors/together-ai/",
+      "category": "dedicated-gpu",
+      "deployment_models": [
+        "serverless",
+        "dedicated-endpoint",
+        "gpu-clusters"
+      ],
+      "regions": [],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "stated",
+        "evidence_url": "https://www.together.ai/dedicated-endpoints",
+        "verified": "2026-12-05"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "stated",
+          "evidence_url": "https://www.together.ai/blog/soc-2-compliance",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "HIPAA_BAA",
+          "level": "stated",
+          "evidence_url": "https://www.together.ai/blog/soc-2-compliance",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://www.together.ai/blog/iso-27001-2022-certification",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per 1M tokens serverless; per GPU-hour for dedicated endpoints and clusters",
+        "public": true,
+        "evidence_url": "https://www.together.ai/pricing",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://www.together.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://www.together.ai/terms-of-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://www.together.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://www.together.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.together.ai/docs/dedicated-endpoints/overview",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://www.together.ai/blog/soc-2-compliance",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.HIPAA_BAA",
+          "url": "https://www.together.ai/blog/soc-2-compliance",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://www.together.ai/blog/iso-27001-2022-certification",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://www.together.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://www.together.ai/dedicated-endpoints",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://www.together.ai/terms-of-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.together.ai/dedicated-endpoints",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.together.ai/pricing",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.together.ai/terms-of-service",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://www.together.ai/blog/iso-27001-2022-certification",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.together.ai/docs/dedicated-endpoints/manage",
+          "verified": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "slug": "vertex-ai-provisioned",
+      "name": "Vertex AI Provisioned Throughput",
+      "renamed": {
+        "from": "Vertex AI Provisioned Throughput",
+        "to": "Gemini Enterprise Agent Platform Provisioned Throughput"
+      },
+      "vendor_url": "https://cloud.google.com/vertex-ai",
+      "profile_url": "https://singletenant.ai/vendors/vertex-ai-provisioned/",
+      "category": "hyperscaler-dedicated",
+      "deployment_models": [
+        "provisioned-throughput",
+        "single-zone-provisioned-throughput"
+      ],
+      "regions": [
+        "US",
+        "EU",
+        "APAC"
+      ],
+      "parent_jurisdiction": "US",
+      "sovereign_for": [],
+      "data_residency": {
+        "level": "contractual",
+        "evidence_url": "https://cloud.google.com/terms/service-terms",
+        "verified": "2026-12-12"
+      },
+      "compliance": [
+        {
+          "cert": "SOC2_TYPE2",
+          "level": "contractual",
+          "evidence_url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "SOC3",
+          "level": "contractual",
+          "evidence_url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "ISO27001",
+          "level": "contractual",
+          "evidence_url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "cert": "GDPR_DPA",
+          "level": "contractual",
+          "evidence_url": "https://cloud.google.com/terms/data-processing-addendum",
+          "verified": "2026-12-05"
+        }
+      ],
+      "pricing": {
+        "model": "Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models; orders allow scope changes, term increases and multiple pending changes",
+        "public": "unknown",
+        "evidence_url": "https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai",
+        "verified": "2026-12-05"
+      },
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "field": "category",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "category",
+          "url": "https://policies.google.com/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "tagline",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "renamed",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "renamed",
+          "url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "deployment_models",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "regions",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC2_TYPE2",
+          "url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.SOC3",
+          "url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.ISO27001",
+          "url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "compliance.GDPR_DPA",
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "pricing",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://cloud.google.com/terms/service-terms",
+          "verified": "2026-12-12"
+        },
+        {
+          "field": "sovereignty.data_residency_guarantee",
+          "url": "https://cloud.google.com/terms/data-residency",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "sovereignty.parent_jurisdiction",
+          "url": "https://policies.google.com/terms",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://cloud.google.com/security/compliance/services-in-scope",
+          "verified": "2026-12-05"
+        },
+        {
+          "field": "notes",
+          "url": "https://cloud.google.com/terms/service-terms",
+          "verified": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}

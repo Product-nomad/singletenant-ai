@@ -1,0 +1,56 @@
+# Hand-written search titles and meta descriptions (CTR work, 14 Dec 2026).
+# Each answers the queries Search Console shows the page ranking for
+# (15 Nov to 12 Dec, positions 5 to 20), using only facts already on the page.
+# BaseLayout applies them by path; the visible page is unchanged.
+# Rules: title <= 60 characters, description <= 160, at most 10 pages a week.
+# Measured against docs/baseline-2026-12-14.md in the Friday digest.
+
+- path: /guides/azure-openai-ptu-explained/
+  title: "Azure PTU explained: what a PTU is and what it costs"
+  description: "A PTU (provisioned throughput unit) is reserved Azure OpenAI capacity, billed hourly or by reservation. GPT-5.5 Global: 15 PTU minimum, $1 per PTU-hour."
+  queries: [azure ptu, ptu azure, ptu ai, microsoft ptu, azure openai ptu]
+
+- path: /guides/bedrock-provisioned-throughput/
+  title: "Amazon Bedrock Provisioned Throughput: model units, terms"
+  description: "Bedrock Provisioned Throughput reserves model units (MUs) for one model, billed hourly with no commitment, a 1-month or a 6-month term. How MUs work."
+  queries: [amazon bedrock provisioned throughput, bedrock provisioned throughput, model unit]
+
+- path: /vendors/fireworks-ai/
+  title: "Fireworks AI dedicated deployments: pricing and compliance"
+  description: "Fireworks AI bills on-demand dedicated deployments per GPU-second, serverless per token, plus reserved capacity. SOC 2 Type II and ISO 27001; HIPAA BAA stated."
+  queries: [fireworks ai dedicated endpoints enterprise, fireworks baa, fireworks ai enterprise slas]
+
+- path: /vendors/baseten/
+  title: "Baseten: dedicated, self-hosted or hybrid model inference"
+  description: "Baseten runs models on dedicated deployments billed per minute, or self-hosted and hybrid in your cloud. US and EU regions; SOC 2 Type II, ISO 27001, HIPAA BAA."
+  queries: [what makes baseten different from traditional cloud ai platforms?, baseten regions, baseten pricing]
+
+- path: /vendors/nebius/
+  title: "Is Nebius HIPAA compliant? BAA, GDPR DPA, regions, pricing"
+  description: "Nebius offers a HIPAA BAA and a GDPR DPA in its legal terms. A Netherlands-based AI cloud with dedicated inference endpoints in EU and US regions."
+  queries: [is nebius hipaa compliant, is nebius gdpr compliant?, nebius user agreement]
+
+- path: /vendors/modal/
+  title: "Modal: per-second GPU pricing, regions and region pinning"
+  description: "Modal bills GPU, CPU and memory per second, and lets you pin workloads to US, UK, EU or APAC regions. SOC 2 Type II; data residency in its contract terms."
+  queries: [modal regions, modal region pinning, modal pricing, modal gpu pricing]
+
+- path: /compare/databricks-model-serving-vs-fireworks-ai/
+  title: "Databricks vs Fireworks AI: model serving pricing compared"
+  description: "Databricks bills model serving per DBU-hour by GPU size; Fireworks AI per GPU-second or per token. Only Databricks documents FedRAMP and a GDPR DPA."
+  queries: [databricks foundation model apis vs together ai vs fireworks]
+
+- path: /compare/databricks-model-serving-vs-modal/
+  title: "Databricks vs Modal: GPU model serving pricing compared"
+  description: "Databricks bills model serving per DBU-hour; Modal bills GPU time per second. Only Databricks documents ISO 27001, HIPAA BAA and FedRAMP. Every fact sourced."
+  queries: [databricks vs modal for ai infrastructure, databricks model serving cost]
+
+- path: /compare/coreweave-vs-fireworks-ai/
+  title: "CoreWeave vs Fireworks AI: GPU cloud or managed inference"
+  description: "CoreWeave rents GPUs by the hour (bare metal, Kubernetes, reserved); Fireworks AI runs managed inference per token or GPU-second. Pricing, compliance compared."
+  queries: [fireworks ai vs coreweave]
+
+- path: /compare/coreweave-vs-nebius/
+  title: "CoreWeave vs Nebius: GPU cloud pricing, compliance, regions"
+  description: "CoreWeave (US) rents GPUs per hour, with reserved capacity up to 60% off; Nebius (Netherlands) runs dedicated inference endpoints with a HIPAA BAA. Compared."
+  queries: [coreweave vs nebius]

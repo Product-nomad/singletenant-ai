@@ -7,6 +7,8 @@
 //   compare pair    the same, across both vendors
 //   article         updated, else pub_date
 //   /, /vendors/, /changelog/   newest public changelog entry
+//   /data/          newest vendor date (the dataset is the vendor data)
+//   /guides/        newest published guide date
 // Pages with no data-backed date get no lastmod rather than a build timestamp.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -89,13 +91,18 @@ export const sitemapLastmod = (root) => {
       );
     }
   }
+  lastmod.set(`${SITE}/data/`, newest(...vendors.map(vendorDate)));
+  const guideDates = [];
   for (const { id, data } of frontmatterDir(join(root, 'src/content/guides'))) {
-    if (data.status === 'published')
-      lastmod.set(
-        `${SITE}/guides/${id}/`,
-        newest(isoDay(data.updated ?? data.pub_date), data.last_verified),
-      );
+    if (data.status !== 'published') continue;
+    const date = newest(
+      isoDay(data.updated ?? data.pub_date),
+      data.last_verified,
+    );
+    guideDates.push(date);
+    lastmod.set(`${SITE}/guides/${id}/`, date);
   }
+  if (guideDates.length) lastmod.set(`${SITE}/guides/`, newest(...guideDates));
   for (const { id, data } of frontmatterDir(
     join(root, 'src/content/articles'),
   )) {

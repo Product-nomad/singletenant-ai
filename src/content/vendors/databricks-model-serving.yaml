@@ -75,6 +75,9 @@ sources:
   - field: notes
     url: https://www.databricks.com/legal/dpa
     verified: "2026-12-05"
+  - field: isolation
+    url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+    verified: "2026-12-12"
 
 deployment_models:
   - custom-model-serving
@@ -126,6 +129,13 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://docs.databricks.com/aws/en/resources/databricks-geos
   verified: "2026-12-05"
+
+# Isolation checked 2026-12-12: "allocate dedicated inference capacity",
+# provisioned in model units; no hardware named.
+isolation:
+  level: reserved-throughput
+  evidence_url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+  verified: "2026-12-12"
 
 notes: >-
   Model Serving deploys custom MLflow models and fine-tuned

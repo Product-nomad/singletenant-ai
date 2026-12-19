@@ -25,17 +25,44 @@ const vendor = (over = {}) => ({
     parent_jurisdiction: 'US',
   },
   pricing: { model: 'Per GPU-hour', public: true },
+  isolation: { level: 'dedicated-gpus' },
   ...over,
 });
 
-test('summary covers pricing first, then category, compliance, residency, jurisdiction', () => {
+test('summary covers pricing first, then category, isolation, compliance, residency, jurisdiction', () => {
   const lines = differencesSummary(
     vendor(),
     vendor({ name: 'B', category: 'managed-selfhost' }),
   );
   assert.deepEqual(
     lines.map((l) => l.topic),
-    ['Pricing', 'Category', 'Compliance', 'Data residency', 'Jurisdiction'],
+    [
+      'Pricing',
+      'Category',
+      'Isolation',
+      'Compliance',
+      'Data residency',
+      'Jurisdiction',
+    ],
+  );
+});
+
+test('isolation line names each level, or says they match', () => {
+  const text = (a, b) =>
+    differencesSummary(vendor(a), vendor({ name: 'B', ...b })).find(
+      (l) => l.topic === 'Isolation',
+    ).text;
+  assert.equal(
+    text({}, {}),
+    'Both document dedicated GPUs as their most isolated option.',
+  );
+  assert.equal(
+    text({}, { isolation: { level: 'customer-vpc' } }),
+    'Most isolated option documented: A dedicated GPUs, B customer VPC.',
+  );
+  assert.equal(
+    text({ isolation: { level: 'unknown' } }, {}),
+    'Most isolated option documented: A not verified, B dedicated GPUs.',
   );
 });
 

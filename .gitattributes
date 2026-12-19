@@ -1,0 +1,5 @@
+# Release archives (and so the Zenodo record made from each data-* release) hold only the dataset snapshot.
+/* export-ignore
+/dataset -export-ignore
+/dataset/** -export-ignore
+/.zenodo.json -export-ignore

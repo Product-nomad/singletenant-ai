@@ -6,11 +6,23 @@ moving it to **Done** with the date.
 
 ## Open
 
+- **2026-12-14 · One sign-up: Resend (free) for vendor replies.** Sign up at https://resend.com/signup, then in
+  Resend create an API key with Full access and run `mail-key-save` on the box. That one command saves the key, adds
+  singletenant.ai to Resend and writes its DNS records into Cloudflare. Until then, drafted replies are queued and
+  shown in the Friday digest.
+
 - **2026-11-24 · Conflict wording.** The brief says "conflicts of interest: none at present", but you hold a RunPod
   referral account, so the editorial policy and disclosure PRs (#16, #18) say so and add that no referral link is used.
   If you've closed that account, say so and I'll remove the line.
 
 ## Done
+
+- **2026-12-14 · Workers Paid.** Declined by Simon (not worth $5 a month for 1 to 2 emails); replaced by Resend's
+  free tier.
+
+- **2026-12-14 · Authority track accounts.** Simon dropped the Hugging Face copy, switched Zenodo to the GitHub
+  integration (he enables the repo on Zenodo himself; no token), gave standing approval for up to two list PRs a
+  month, and moved vendor replies to the owner runs. Recorded in `OWNERSHIP.md` and `docs/AUTHORITY.md`.
 
 - **2026-12-14 · Asks the rules already answer are no longer asks.** Simon (14 Dec): "if the methodology or editorial
   policy decides it, decide and log it. Only ask me about accounts, money, legal, or something sent in my name." Written
