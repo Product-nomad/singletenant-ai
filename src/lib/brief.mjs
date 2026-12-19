@@ -127,8 +127,7 @@ const MONTHS = [
 ];
 
 /** "14 to 20 December 2026", "30 November to 6 December 2026", "28 December 2026 to 3 January 2027". */
-export function weekLabel(week) {
-  const { start, end } = weekRange(week);
+export function rangeLabel(start, end) {
   const [sy, sm, sd] = start.split('-').map(Number);
   const [ey, em, ed] = end.split('-').map(Number);
   const tail = `${ed} ${MONTHS[em - 1]} ${ey}`;
@@ -137,6 +136,11 @@ export function weekLabel(week) {
   return `${sd} to ${tail}`;
 }
 
+export const weekLabel = (week) => {
+  const { start, end } = weekRange(week);
+  return rangeLabel(start, end);
+};
+
 const cells = (row) =>
   row
     .trim()
@@ -144,9 +148,8 @@ const cells = (row) =>
     .split(/(?<!\\)\|/)
     .map((c) => c.trim().replace(/\\\|/g, '|'));
 
-/** Declined and parked rows of the "## Decided" table in docs/CANDIDATES.md dated in the week. */
-export function decidedInWeek(markdown, week) {
-  const { start, end } = weekRange(week);
+/** Declined and parked rows of the "## Decided" table in docs/CANDIDATES.md dated start to end. */
+export function decidedBetween(markdown, start, end) {
   const section = markdown.split(/^## /m).find((s) => s.startsWith('Decided'));
   if (!section) return [];
   return section
@@ -175,18 +178,24 @@ const SECTIONS = [
 /**
  * The week's brief as a Markdown file (frontmatter and body). Every line comes
  * from a changelog entry or a CANDIDATES decision, so it carries their sources.
- * @param {{ week: string, today: string, entries: object[], decided: {vendor: string, decision: string}[],
+ * @param {{ week: string, start: string, end: string, today: string, entries: object[], decided: {vendor: string, decision: string}[],
  *   vendors: Map<string, string>, vendorCount: number }} input  vendors: slug -> display name
  */
 export function composeBrief({
   week,
+  start,
+  end,
   today,
   entries,
   decided,
   vendors,
   vendorCount,
 }) {
-  const label = weekLabel(week);
+  const label = rangeLabel(start, end);
+  const intro =
+    start === weekRange(week).start
+      ? "This week's changes"
+      : `Changes from ${label}`;
   const counts = SECTIONS.map(([type, , phrase]) => {
     const n = entries.filter((e) => e.type === type).length;
     return n ? phrase(n) : null;
@@ -194,9 +203,8 @@ export function composeBrief({
   let description;
   if (counts.length)
     description = `${counts.join(', ')}. Every item links to its source.`;
-  else if (decided.length)
+  else
     description = `No changes to the database this week; ${plural(decided.length, 'vendor', 'vendors')} looked at and not listed.`;
-  else description = 'No changes to the database this week.';
 
   const head = [
     '---',
@@ -207,10 +215,6 @@ export function composeBrief({
     '---',
     '',
   ].join('\n');
-
-  if (!entries.length && !decided.length) {
-    return `${head}\nNo changes to the database this week (${label}); every change is in the [changelog](/changelog/).\n`;
-  }
 
   const who = (slugs) =>
     slugs
@@ -225,7 +229,7 @@ export function composeBrief({
   };
 
   const parts = [
-    `The database lists ${plural(vendorCount, 'vendor', 'vendors')}. This week's changes, from the [changelog](/changelog/):`,
+    `The database lists ${plural(vendorCount, 'vendor', 'vendors')}. ${intro}, from the [changelog](/changelog/):`,
   ];
   for (const [type, heading] of SECTIONS) {
     const list = entries.filter((e) => e.type === type);
@@ -244,4 +248,44 @@ export function composeBrief({
     );
   }
   return `${head}\n${parts.join('\n\n')}\n`;
+}
+
+/** A brief needs at least this many items (changelog entries plus decisions); fewer carry into the next one. */
+export const BRIEF_MIN_ITEMS = 3;
+
+const isoOf = (d) => (d instanceof Date ? toIso(d) : String(d));
+
+/**
+ * What this week's brief would cover: everything since the day after the last
+ * published brief (or since the floor week, for the first), to today.
+ * @param {{ today: string, briefs: {week: string, pub_date: string | Date}[], entries: object[],
+ *   candidatesMd: string, floor: string }} input
+ */
+export function planBrief({ today, briefs, entries, candidatesMd, floor }) {
+  const week = isoWeek(today);
+  if (briefs.some((b) => b.week === week))
+    return { week, publish: false, reason: 'exists' };
+  const last = briefs
+    .map((b) => isoOf(b.pub_date))
+    .filter((d) => d < today)
+    .sort()
+    .at(-1);
+  const start = last
+    ? toIso(new Date(toDate(last).valueOf() + DAY))
+    : weekRange(isoWeek(floor)).start;
+  const end = today;
+  const inWindow = entries.filter((e) => e.date >= start && e.date <= end);
+  const decided = decidedBetween(candidatesMd, start, end);
+  const items = inWindow.length + decided.length;
+  const publish = items >= BRIEF_MIN_ITEMS;
+  return {
+    week,
+    start,
+    end,
+    entries: inWindow,
+    decided,
+    items,
+    publish,
+    ...(publish ? {} : { reason: 'too few items' }),
+  };
 }

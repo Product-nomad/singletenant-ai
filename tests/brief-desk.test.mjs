@@ -3,7 +3,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parse } from 'yaml';
-import { composeBrief, decidedInWeek, weekLabel } from '../src/lib/brief.mjs';
+import {
+  composeBrief,
+  decidedBetween,
+  planBrief,
+  rangeLabel,
+  weekLabel,
+} from '../src/lib/brief.mjs';
 import { briefSchema } from '../src/schemas/brief.mjs';
 
 const frontmatter = (md) => parse(md.match(/^---\n([\s\S]*?)\n---\n/)[1]);
@@ -29,8 +35,8 @@ const candidates = `## Queue
 | UpCloud | 2026-12-01 | Blog | parked: HTTP 403. Re-check 2027-01-02 | 2026-12-12 |
 `;
 
-test("decidedInWeek returns the week's declined and parked rows, not listed ones", () => {
-  assert.deepEqual(decidedInWeek(candidates, '2026-51'), [
+test('decidedBetween returns declined and parked rows in the window, not listed ones', () => {
+  assert.deepEqual(decidedBetween(candidates, '2026-12-14', '2026-12-20'), [
     {
       vendor: 'STACKIT | Serving',
       decision:
@@ -38,10 +44,13 @@ test("decidedInWeek returns the week's declined and parked rows, not listed ones
     },
   ]);
   assert.deepEqual(
-    decidedInWeek(candidates, '2026-50').map((d) => d.vendor),
+    decidedBetween(candidates, '2026-12-07', '2026-12-13').map((d) => d.vendor),
     ['UpCloud'],
   );
-  assert.deepEqual(decidedInWeek('no tables here', '2026-51'), []);
+  assert.deepEqual(
+    decidedBetween('no tables here', '2026-12-14', '2026-12-20'),
+    [],
+  );
 });
 
 const vendors = new Map([
@@ -75,9 +84,11 @@ const entries = [
 test('a week with changes lists each by kind, linked to profile and sources', () => {
   const md = composeBrief({
     week: '2026-51',
+    start: '2026-12-14',
+    end: '2026-12-20',
     today: '2026-12-18',
     entries,
-    decided: decidedInWeek(candidates, '2026-51'),
+    decided: decidedBetween(candidates, '2026-12-14', '2026-12-20'),
     vendors,
     vendorCount: 20,
   });
@@ -109,26 +120,92 @@ test('a week with changes lists each by kind, linked to profile and sources', ()
   assert.doesNotMatch(md, /## Removed/);
 });
 
-test('a quiet week publishes a one-line brief linking the changelog', () => {
-  const md = composeBrief({
-    week: '2026-51',
-    today: '2026-12-18',
-    entries: [],
-    decided: [],
-    vendors,
-    vendorCount: 20,
+test('rangeLabel covers a carried-over window', () => {
+  assert.equal(
+    rangeLabel('2026-12-14', '2026-12-27'),
+    '14 to 27 December 2026',
+  );
+  assert.equal(
+    rangeLabel('2026-12-14', '2027-01-03'),
+    '14 December 2026 to 3 January 2027',
+  );
+});
+
+const log = [
+  { date: '2026-12-22', type: 'added', vendors: [], summary: 'a', sources: [] },
+  { date: '2026-12-19', type: 'added', vendors: [], summary: 'b', sources: [] },
+  {
+    date: '2026-12-15',
+    type: 'updated',
+    vendors: [],
+    summary: 'c',
+    sources: [],
+  },
+  {
+    date: '2026-12-10',
+    type: 'updated',
+    vendors: [],
+    summary: 'old',
+    sources: [],
+  },
+];
+
+test('the first brief covers everything since the floor week', () => {
+  const plan = planBrief({
+    today: '2026-12-25',
+    briefs: [],
+    entries: log,
+    candidatesMd: '',
+    floor: '2026-12-14',
   });
-  const data = frontmatter(md);
-  assert.ok(briefSchema.safeParse(data).success);
-  assert.equal(data.description, 'No changes to the database this week.');
-  const body = md.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
-  assert.equal(body.split('\n').length, 1);
-  assert.match(body, /\[changelog\]\(\/changelog\/\)/);
+  assert.equal(plan.week, '2026-52');
+  assert.deepEqual([plan.start, plan.end], ['2026-12-14', '2026-12-25']);
+  assert.deepEqual(
+    plan.entries.map((e) => e.summary),
+    ['a', 'b', 'c'],
+  );
+  assert.equal(plan.publish, true);
+});
+
+test('fewer than 3 items: no brief, and the items carry into the next one', () => {
+  const few = planBrief({
+    today: '2026-12-25',
+    briefs: [{ week: '2026-51', pub_date: '2026-12-20' }],
+    entries: log,
+    candidatesMd: candidates,
+    floor: '2026-12-14',
+  });
+  assert.deepEqual([few.start, few.end], ['2026-12-21', '2026-12-25']);
+  assert.equal(few.items, 1);
+  assert.equal(few.publish, false);
+  // Nothing was published for week 52, so week 53's brief starts the day after week 51's.
+  const next = planBrief({
+    today: '2027-01-01',
+    briefs: [{ week: '2026-51', pub_date: '2026-12-20' }],
+    entries: log,
+    candidatesMd: '',
+    floor: '2026-12-14',
+  });
+  assert.equal(next.start, '2026-12-21');
+});
+
+test('a brief already written for this week is not planned again', () => {
+  const plan = planBrief({
+    today: '2026-12-25',
+    briefs: [{ week: '2026-52', pub_date: '2026-12-25' }],
+    entries: log,
+    candidatesMd: '',
+    floor: '2026-12-14',
+  });
+  assert.equal(plan.publish, false);
+  assert.equal(plan.reason, 'exists');
 });
 
 test('a removed vendor is named without a dead profile link', () => {
   const md = composeBrief({
     week: '2026-51',
+    start: '2026-12-14',
+    end: '2026-12-20',
     today: '2026-12-18',
     entries: [
       {
