@@ -20,7 +20,14 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
      close.
    - **Can't be assessed** (pages unreadable or missing): `parked` with the reason and a re-check date.
    Move each assessed vendor from the queue to "Decided" with today's date.
-3. If you run short of budget, finish the vendor you're on and leave the rest in the queue. A half-sourced profile is
+3. **Source upgrades** (after the assessments, if budget remains): take up to 3 rows from the top of
+   `docs/SOURCE_UPGRADES.md`. For each, look on that vendor's own pages for one that states the field's current value
+   (`render-text.mjs` with the value's words). If you find it, re-point that field's entry in `sources` (and the
+   evidence URL of its block, if it is the same page) to the new page, dated today, and remove the row. If the
+   vendor's pages show a different value, correct it with a `corrected` entry in `data/changelog.yaml` and remove the
+   row. If no page supports it, set the value `unknown` (or drop a certification) with a `corrected` entry. Value
+   corrections make the run `48h`; re-pointing a source is `low`.
+4. If you run short of budget, finish the vendor you're on and leave the rest in the queue. A half-sourced profile is
    never committed: delete it and park the vendor with the reason.
-4. **Risk:** `48h` if you added a vendor; otherwise `low` (queue bookkeeping).
-5. Log every assessment, with the deciding quotes, in `docs/owner-log.md`.
+5. **Risk:** `48h` if you added a vendor; otherwise `low` (queue bookkeeping).
+6. Log every assessment and source upgrade, with the deciding quotes, in `docs/owner-log.md`.
