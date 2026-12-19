@@ -1,0 +1,89 @@
+---
+// One weekly brief, at /brief/<yyyy-ww>/. Its items come from the week's
+// changelog entries, which carry their own sources; extra primary sources
+// (regulation news) are listed under the brief.
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { weekRange } from '../../lib/brief.mjs';
+import { formatVerified } from '../../lib/dates.mjs';
+import { articleSchema } from '../../lib/schema.mjs';
+
+export const getStaticPaths = (async () => {
+  const briefs = await getCollection('briefs');
+  return briefs.map((brief) => ({
+    params: { slug: brief.id },
+    props: { brief },
+  }));
+}) satisfies GetStaticPaths;
+
+const { brief } = Astro.props;
+const { data } = brief;
+const { Content } = await render(brief);
+const { start, end } = weekRange(data.week);
+const section = { name: 'Brief', path: '/brief/' };
+const schema = articleSchema({
+  title: data.title,
+  description: data.description,
+  pubDate: data.pub_date,
+  updated: undefined,
+  slug: brief.id,
+  section,
+});
+---
+
+<BaseLayout title={data.title} description={data.description} schema={schema}>
+  <link slot="head" rel="alternate" type="application/rss+xml"
+        title="This week in single-tenant" href="/brief/rss.xml" />
+  <article>
+    <header class="border-b border-[var(--color-rule)]">
+      <div class="mx-auto max-w-3xl px-6 py-14">
+        <p class="eyebrow mb-4">
+          <a href="/brief/" style="color: var(--color-accent);">Weekly brief</a>
+        </p>
+        <h1 class="m-0 mb-5" style="font-size: clamp(2rem, 4.5vw, 3rem);">
+          {data.title}
+        </h1>
+        <p class="text-lg mb-4" style="color: var(--color-ink-soft); line-height: 1.5;">
+          {data.description}
+        </p>
+        <p class="text-sm font-mono m-0" style="color: var(--color-mute);">
+          Week {data.week}: {formatVerified(start)} to {formatVerified(end)}.
+          Published <time datetime={data.pub_date.toISOString().slice(0, 10)}>{formatVerified(data.pub_date.toISOString().slice(0, 10))}</time>.
+        </p>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      <div class="prose">
+        <Content />
+      </div>
+      {data.sources.length > 0 && (
+        <details class="brief-sources">
+          <summary>Further sources ({data.sources.length})</summary>
+          <ul>
+            {data.sources.map((url) => (
+              <li><a href={url} rel="noopener noreferrer">{url}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <p class="text-sm" style="color: var(--color-mute);">
+        Every change, with its evidence, is in the <a href="/changelog/">changelog</a>.
+        Follow the brief by <a href="/brief/rss.xml">RSS</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .brief-sources {
+    margin: 2rem 0;
+    font-size: 0.8rem;
+    color: var(--color-mute);
+  }
+
+  .brief-sources a {
+    overflow-wrap: anywhere;
+  }
+</style>

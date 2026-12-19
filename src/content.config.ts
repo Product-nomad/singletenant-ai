@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { briefSchema } from './schemas/brief.mjs';
 import { glossaryTermSchema, guideSchema } from './schemas/guide.mjs';
 import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
@@ -91,4 +92,22 @@ const pairs = defineCollection({
   schema: pairSchema,
 });
 
-export const collections = { vendors, articles, guides, glossary, pairs };
+/* ─────────────────────────────────────────────────────────────
+   Briefs: "This week in single-tenant", one file per ISO week at
+   src/content/briefs/<yyyy-ww>.md, written by the brief desk from
+   the week's changelog entries. See src/schemas/brief.mjs.
+   ───────────────────────────────────────────────────────────── */
+
+const briefs = defineCollection({
+  loader: glob({ pattern: '[0-9]*.md', base: './src/content/briefs' }),
+  schema: briefSchema,
+});
+
+export const collections = {
+  vendors,
+  articles,
+  guides,
+  glossary,
+  pairs,
+  briefs,
+};
