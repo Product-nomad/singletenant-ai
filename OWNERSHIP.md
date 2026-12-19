@@ -7,7 +7,7 @@ conflicts with WAYS_OF_WORKING, that wins.
 
 ## Mission
 
-singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; nothing is paid for.
+singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; there is no paid placement.
 
 This is the brief every run and every desk writes against (Simon, 19 Dec 2026); the same words open `/about/`.
 
