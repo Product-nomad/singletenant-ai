@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Compare verdicts and GPU pricing slice (branch `content/compare-verdicts-pricing`, 48-hour route)
+
+- 2026-12-19: Three searched compare pairs indexed (Modal vs RunPod, Baseten vs Modal, Databricks Model Serving vs Together AI), each with written analysis and a two-sentence "Who each suits" verdict from sources read on 19 Dec. Pair analyses checked from that date must carry a verdict (`tests/pairs.test.mjs`). Other pairs without search demand stay noindex.
+- 2026-12-19: GPU price tables on the RunPod, Modal, CoreWeave and Baseten profiles, from `data/pricing/<vendor>.yaml` (schema `src/schemas/pricing.mjs`): rates stored as published, per-GPU-hour derived (`src/lib/pricing.mjs`). The first slice of the pricing tracker; other vendors are added sheet by sheet.
+
 ## Guides, December 2026 (branch `content/uk-guides-2026-12`, 48-hour route)
 
 - 2026-12-14: "Buying single-tenant LLM hosting in the UK public sector" published from its stub. 14 primary sources (gov.uk classification and Cloud First policies, NCSC Cloud Security Principles 2 and 3, G-Cloud 15 on gca.gov.uk, Procurement Act 2023 ss41, 45 and 47, PPN 09/14, the ATRS hub, the AI Playbook, ICO transfer guidance), all read on 14 Dec with the site renderer. New: a requirement map linking each clause to the matrix field that answers it and the question left for the vendor. Back-links from the five profiles with a UK region.

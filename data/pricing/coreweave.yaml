@@ -1,0 +1,25 @@
+vendor: coreweave
+checked: "2026-12-19"
+currency: USD
+sources:
+  - url: https://www.coreweave.com/pricing
+    covers: On-demand and spot instance prices per hour
+notes:
+  - Prices are per instance per hour; HGX instances have 8 GPUs, GH200 has 1. The per-GPU-hour column divides by the GPU count.
+  - The page also lists a single-GPU price equal to one-eighth of the instance price, which it says applies only to CoreWeave inference platform customers.
+  - GB200 and GB300 NVL72 rack-scale instances and reserved capacity are not listed here.
+offers:
+  - { gpu: HGX B300, vram: 288 GB, deployment: dedicated, gpus: 8, price: 150.40, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX B200, vram: 180 GB, deployment: dedicated, gpus: 8, price: 115.04, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX H200, vram: 141 GB, deployment: dedicated, gpus: 8, price: 65.12, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX H100, vram: 80 GB, deployment: dedicated, gpus: 8, price: 64.56, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: A100, vram: 80 GB, deployment: dedicated, gpus: 8, price: 33.92, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: L40S, vram: 48 GB, deployment: dedicated, gpus: 8, price: 26.40, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: GH200, vram: 96 GB, deployment: dedicated, gpus: 1, price: 6.50, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX B300, vram: 288 GB, deployment: spot, gpus: 8, price: 43.20, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX B200, vram: 180 GB, deployment: spot, gpus: 8, price: 40.08, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX H200, vram: 141 GB, deployment: spot, gpus: 8, price: 23.68, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: HGX H100, vram: 80 GB, deployment: spot, gpus: 8, price: 22.24, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: A100, vram: 80 GB, deployment: spot, gpus: 8, price: 11.04, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: L40S, vram: 48 GB, deployment: spot, gpus: 8, price: 9.04, per: hour, source: "https://www.coreweave.com/pricing" }
+  - { gpu: GH200, vram: 96 GB, deployment: spot, gpus: 1, price: 4.10, per: hour, source: "https://www.coreweave.com/pricing" }
