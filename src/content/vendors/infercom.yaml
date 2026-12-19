@@ -1,0 +1,108 @@
+slug: infercom
+name: Infercom Dedicated Capacity
+short_name: Infercom
+url: https://infercom.ai
+category: dedicated-gpu
+tagline: Single-tenant inference capacity on SambaNova hardware in Munich
+
+last_verified: "2026-12-19"
+sources:
+  - field: category
+    url: https://infercom.ai/dedicated/
+    verified: "2026-12-19"
+  - field: tagline
+    url: https://infercom.ai/dedicated/
+    verified: "2026-12-19"
+  - field: tagline
+    url: https://infercom.ai/about/
+    verified: "2026-12-19"
+  - field: deployment_models
+    url: https://infercom.ai/dedicated/
+    verified: "2026-12-19"
+  - field: regions
+    url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    verified: "2026-12-19"
+  - field: compliance.ISO27001
+    url: https://infercom.ai/iso-27001-certificate.pdf
+    verified: "2026-12-19"
+  - field: compliance.GDPR_DPA
+    url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    verified: "2026-12-19"
+  - field: pricing
+    url: https://infercom.ai/dedicated/
+    verified: "2026-12-19"
+  - field: sovereignty.data_residency_guarantee
+    url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    verified: "2026-12-19"
+  - field: sovereignty.parent_jurisdiction
+    url: https://infercom.ai/legal/
+    verified: "2026-12-19"
+  - field: sovereignty.parent_jurisdiction
+    url: https://infercom.ai/about/
+    verified: "2026-12-19"
+  - field: isolation
+    url: https://infercom.ai/dedicated/
+    verified: "2026-12-19"
+  - field: notes
+    url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    verified: "2026-12-19"
+  - field: notes
+    url: https://infercom.ai/about/
+    verified: "2026-12-19"
+
+# Dedicated page, 2026-12-19: "Inference API: Shared (multi-tenant), Pay-per-token;
+# Dedicated Capacity: Reserved (single-tenant), Flat monthly".
+deployment_models:
+  - serverless-api
+  - reserved-capacity
+
+# DPA 1.4, section 2(1): "inference processing of Prompts and outputs takes place
+# exclusively in a Member State of the European Union or in another contracting
+# state of the Agreement on the European Economic Area"; the sub-processor table
+# places it on "dedicated hardware in the EU (Munich, Germany)".
+regions:
+  - EU
+
+# ISO/IEC 27001:2022 certificate LU-IS-20250253 for Infercom SCS, issued by Proks
+# Certification GmbH, valid 16.12.2025 to 15.12.2028, scope "AI & Cloud
+# Infrastructure Services (Inference as a Service)".
+compliance:
+  - cert: ISO27001
+    level: contractual
+    evidence_url: https://infercom.ai/iso-27001-certificate.pdf
+    verified: "2026-12-19"
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    verified: "2026-12-19"
+
+pricing:
+  model: Flat monthly fee for reserved single-tenant capacity; price and lead time on request
+  public: false
+  evidence_url: https://infercom.ai/dedicated/
+  verified: "2026-12-19"
+
+# Parent: the legal notice names Infercom SCS, RCS Luxembourg B298727; the about
+# page says "Infercom is a Luxembourg company, controlled in Europe, with no US
+# parent company".
+sovereignty:
+  data_residency_guarantee: contractual
+  parent_jurisdiction: LU
+  evidence_url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+  verified: "2026-12-19"
+
+# Isolation checked 2026-12-19: "on single-tenant hardware nobody else touches";
+# "Every listed model runs on one rack".
+isolation:
+  level: dedicated-nodes
+  evidence_url: https://infercom.ai/dedicated/
+  verified: "2026-12-19"
+
+notes: >-
+  Runs on SambaNova chips Infercom owns in Munich. SambaNova, a US company,
+  operates the software stack as a sub-processor; the DPA limits its remote
+  access to account identifiers and request metadata and says prompts and
+  outputs are not transferred to the United States or stored after the
+  response.
+
+featured: false

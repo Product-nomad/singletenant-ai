@@ -4,6 +4,20 @@
 
 - date: "2026-12-19"
   type: added
+  vendors: [infercom]
+  summary: >-
+    Added Infercom Dedicated Capacity: single-tenant inference hardware
+    reserved for one customer in Munich, billed at a flat monthly fee. The
+    DPA keeps inference processing in the EU/EEA; SambaNova, the US chip
+    vendor that operates the software stack, gets account identifiers and
+    request metadata only. Infercom is a Luxembourg company.
+  sources:
+    - https://infercom.ai/dedicated/
+    - https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+    - https://infercom.ai/legal/
+
+- date: "2026-12-19"
+  type: added
   vendors: [exoscale]
   summary: >-
     Added Exoscale Dedicated Inference: managed endpoints on GPUs allocated
