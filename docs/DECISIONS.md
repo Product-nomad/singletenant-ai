@@ -1,0 +1,52 @@
+# Simon's decisions
+
+One dated line for every decision Simon makes, in any session (interactive or a desk run), written in that same
+session with a PR. Newest first. Desks and interactive sessions read this file at start-up, next to `OWNERSHIP.md`.
+A later line overrides an earlier one; say which one it replaces. Architecture decisions and ADRs stay in the root
+`DECISIONS.md`; decisions the runs make themselves under the rules go in `docs/owner-log.md`.
+
+Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
+
+## Log
+
+- **2026-12-19** · Phase 1 desks spec (#53) reconfirmed. Build order: verification desk (live before any profile
+  reaches day 50), then the 80% pause and desk kill switches, discovery desk with Exoscale, Infercom and Nscale, brief
+  desk (first brief may slip to 1 Jan), substance gate, then the article desk (first run once the gate passes its
+  tests). Build in interactive sessions where possible, to save the cap. `docs/SPEC_phase1_desks.md`.
+- **2026-12-19** · This ledger: every Simon decision gets a dated line here in the same session, with a PR. Desks and
+  interactive sessions read it at start-up. `OWNERSHIP.md`, `ops/prompts/_rules.md`.
+- **2026-12-19** · Merge conflicts in the changelogs and spec are resolved by the runs as PRs merge. No Telegram alert
+  for a rebase. vpc-config `deploy-lib.sh`, Friday digest.
+- **2026-12-19** · Every PR a Claude session opens gets `autopilot-48h` at creation unless it is for Simon's review
+  (`autopilot-hold`). The daily health run labels any PR open 72 hours with no merge label. `ops/README.md`.
+- **2026-12-19** · #55, #57, #59 and #60 approved (labelled `autopilot-48h`).
+- **2026-12-19** · Compare pages: index only pairs with search impressions or keyword-map volume, each with a 2–3
+  sentence sourced verdict first. The rest stay noindex. Started with Modal vs RunPod, Baseten vs Modal and Databricks
+  vs Together AI (#67).
+- **2026-12-19** · Vendor pricing sections for RunPod, Modal, CoreWeave and Baseten, as the first slice of the
+  pricing tracker in its data structure (`data/pricing/`, #67).
+- **2026-12-19** · If a desk run would trip the 80% pause, its work moves to an interactive session. The Friday digest
+  shows the projected month-end spend.
+- **2026-12-19** · Keyword research: up to $1 of DataForSEO, counted against the cap (`docs/keyword-map.md`, #66).
+- **2026-12-19** · Mission statement, used at the top of /about/, in `OWNERSHIP.md` and as every desk's brief, ending
+  "there is no paid placement" (replaces "nothing is paid for"). New homepage hero (#65).
+- **2026-12-14** · Saturday `apply` run retired after its last run on 19 Dec (the verification desk replaces its
+  rotation). vpc-config `singletenant-autopilot@apply.timer`.
+- **2026-12-14** · Decide and log: if the methodology or editorial policy answers a question, the runs decide it and
+  log it. Simon is asked only about accounts, money, legal, or anything sent in his name. `OWNERSHIP.md`.
+- **2026-12-14** · Vendor-reply email through Resend's free tier; Workers Paid declined. `docs/OWNER_ASKS.md`.
+- **2026-12-14** · Hugging Face copy of the dataset dropped. `docs/AUTHORITY.md`.
+- **2026-12-14** · Zenodo through its GitHub integration (Simon enables the repo; no token): a `data-*` release at
+  most every 28 days. `docs/AUTHORITY.md`.
+- **2026-12-14** · Standing approval for up to two PRs a month from Product-nomad to genuinely relevant third-party
+  lists. `OWNERSHIP.md`.
+- **2026-12-14** · Template replies to vendor listing requests are sent by the runs, signed "singletenant.ai
+  editorial", never in Simon's name, with no promises on timing, placement or outcome. `OWNERSHIP.md`.
+- **2026-12-12** · Phase 1 desks spec (#53) approved: "go on #53, start the week of 14 Dec". Not recorded at the time;
+  recorded and reconfirmed 19 Dec.
+- **2026-12-12** · No newsletter: the weekly brief is a page and an RSS feed only (Content Plan decision 10.3).
+- **2026-12-12** · Articles auto-merge once every gate, including the substance gate, passes (Content Plan 10.2).
+- **2026-12-12** · No hands-on testing: content never claims testing that didn't happen; reviews are desk research and
+  say so (Content Plan 10.1).
+- **2026-12-12** · Spend cap: $20 a month across all autonomous runs, Claude and DataForSEO together; interactive
+  sessions don't count (Content Plan 10.1; was $40 Claude and $20 DataForSEO).
