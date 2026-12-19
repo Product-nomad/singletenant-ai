@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-19** · Verification desk details: the 4 pricing sheets (`data/pricing/`) are in its rotation from version
+  1; it must be live well before 24 Jan; Telegram only on a second consecutive failure, plus one message when it goes
+  live. Built in #70 and vpc-config `autopilot.sh verify`.
+- **2026-12-19** · The first-Saturday `monthly` run on 2 Jan stays as a stopgap. It is retired the day the discovery
+  desk goes live, with a line here. vpc-config `singletenant-autopilot@monthly.timer`.
 - **2026-12-19** · Phase 1 desks spec (#53) reconfirmed. Build order: verification desk (live before any profile
   reaches day 50), then the 80% pause and desk kill switches, discovery desk with Exoscale, Infercom and Nscale, brief
   desk (first brief may slip to 1 Jan), substance gate, then the article desk (first run once the gate passes its
