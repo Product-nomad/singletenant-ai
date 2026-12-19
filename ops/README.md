@@ -64,7 +64,7 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
   so a run can't loosen its own rules. The wrapper adds `--allowedTools`, `--max-budget-usd` and `--max-turns`.
   It never uses skip-permissions.
 - Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; Doc digest and
-  Drive upload use Haiku, $0.25 each. The month caps from `OWNERSHIP.md` (Claude $40, DataForSEO $20) are enforced by
+  Drive upload use Haiku, $0.25 each. The month cap from `OWNERSHIP.md` ($20 for Claude and DataForSEO together, per UTC calendar month) is enforced by
   `spend.py` before each run.
 - CI (`.github/workflows/ci.yml`) runs the six gates plus `scripts/source-check.mjs`: a vendor field changed in a PR
   must carry a new or re-dated source.
