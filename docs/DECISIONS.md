@@ -9,6 +9,14 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-19** · Broken links in our own content are fixed, not just reported. The health run finds the source's
+  current URL, or an archived copy if the page is gone, opens a fix PR on the 48h route and lists it in the digest.
+  The first was the ICO transfers link on the UK public sector guide (#78).
+- **2026-12-19** · The brief desk stays model-free ($0). A brief is published only when it has at least 3 items;
+  otherwise the items carry into the next week's brief and the digest logs "skipped: too few items".
+- **2026-12-19** · Next after the brief desk: the substance gate (spec 5.1, with fixture tests), then the article desk
+  with the weekly volume limits (Wednesdays 07:40). Topics: the remaining stub guides first, then the keyword-map
+  backlog. One article goes end to end as a dry run, then one real run, before the timer is enabled.
 - **2026-12-19** · Stacked PRs: the health run merges a PR's base first when one PR is built on another (#70 before
   #71), and nothing is closed by hand. vpc-config `deploy-lib.sh` `order_stacked`, `autopilot.sh` `merge_qualified`.
 - **2026-12-19** · Verification second pass: a claim the first reader can't confirm is re-checked by Sonnet (capped at
