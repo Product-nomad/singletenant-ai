@@ -12,8 +12,3 @@ field from memory, press or a comparison site.
 
 | Vendor | Field | Cited source | Why not confirmed | Since |
 |---|---|---|---|---|
-| aws-bedrock-provisioned | category | https://aws.amazon.com/agreement/ | Budget exhausted before this claim was checked. | 2026-12-19 |
-| aws-bedrock-provisioned | sovereignty.data_residency_guarantee | https://aws.amazon.com/bedrock/faqs/ | Budget exhausted before this claim was checked. | 2026-12-19 |
-| aws-bedrock-provisioned | tagline | https://aws.amazon.com/bedrock/pricing/ | Budget exhausted before this claim was checked. | 2026-12-19 |
-| aws-bedrock-provisioned | pricing | https://aws.amazon.com/bedrock/pricing/ | Budget exhausted; page shows 1-month commitment examples only, not confirmed for no-commitment and 6-month terms. | 2026-12-19 |
-| aws-bedrock-provisioned | notes | https://aws.amazon.com/bedrock/pricing/ | Budget exhausted before this claim was checked. | 2026-12-19 |
