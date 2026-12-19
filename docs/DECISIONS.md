@@ -9,6 +9,14 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-19** · Stacked PRs: the health run merges a PR's base first when one PR is built on another (#70 before
+  #71), and nothing is closed by hand. vpc-config `deploy-lib.sh` `order_stacked`, `autopilot.sh` `merge_qualified`.
+- **2026-12-19** · Verification second pass: a claim the first reader can't confirm is re-checked by Sonnet (capped at
+  $0.10 a run) before it counts as unconfirmed. Claims still unconfirmed go to a source-upgrade queue for the
+  discovery desk instead of waiting for the day-50 warning. The Friday digest reports the confirmation rate.
+  `docs/SOURCE_UPGRADES.md`, #70, #71.
+- **2026-12-19** · Escalation routing comes before the brief desk: urgent items only on Telegram, everything else in
+  the Friday digest, and no more daily "all checks pass" messages. vpc-config `desk-lib.sh` `notify`.
 - **2026-12-19** · Verification desk details: the 4 pricing sheets (`data/pricing/`) are in its rotation from version
   1; it must be live well before 24 Jan; Telegram only on a second consecutive failure, plus one message when it goes
   live. Built in #70 and vpc-config `autopilot.sh verify`.
