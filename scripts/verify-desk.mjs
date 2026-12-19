@@ -56,7 +56,9 @@ function plan(today, attemptsPath) {
   const total = pageCount(units);
   const count = dailyPageCount(total);
   const attempts =
-    attemptsPath && existsSync(attemptsPath) ? readJson(attemptsPath) : {};
+    attemptsPath && existsSync(attemptsPath) && read(attemptsPath).trim()
+      ? readJson(attemptsPath)
+      : {};
   let n = 0;
   const picked = pickUnits(units, count, attempts, today).map((u) => ({
     key: u.key,
