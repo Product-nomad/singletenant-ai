@@ -41,8 +41,8 @@ sources:
     verified: "2026-12-14"
   - url: https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html
     verified: "2026-12-14"
-  - url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfer/
-    verified: "2026-12-14"
+  - url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/
+    verified: "2026-12-19"
 ---
 
 A UK public body that wants a large language model it does not share with
@@ -164,7 +164,7 @@ provider answers to. The difference is set out in
 [residency vs sovereignty](/blog/residency-vs-sovereignty/) and, for UK
 buyers, in [the UK buyer's position](/blog/uk-buyer-position/). Where personal
 data leaves the UK, including by remote support access, the
-[ICO's transfer guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfer/)
+[ICO's transfer guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/)
 says every restricted transfer must be covered by UK adequacy regulations,
 appropriate safeguards or an exception.
 
@@ -193,7 +193,7 @@ for it, and what you will still need to ask the vendor.
 | Cyber Essentials for in-scope central government contracts | [PPN 09/14](https://www.gov.uk/government/publications/procurement-policy-note-0914-cyber-essentials-scheme-certification) | Not recorded | Current certificate and its scope |
 | Competitive call-off unless the framework allows direct award | [Procurement Act 2023, s45](https://www.legislation.gov.uk/ukpga/2023/54/section/45) | Not recorded | Which framework and lot the product is listed under |
 | Framework term of four years at most | [Procurement Act 2023, s47](https://www.legislation.gov.uk/ukpga/2023/54/section/47) | Not recorded | Contract end date and exit terms |
-| Lawful basis for transfers outside the UK | [ICO: international transfers](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfer/) | Parent jurisdiction; regions | The transfer mechanism the vendor relies on |
+| Lawful basis for transfers outside the UK | [ICO: international transfers](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/) | Parent jurisdiction; regions | The transfer mechanism the vendor relies on |
 | Publish an algorithmic transparency record | [ATRS hub](https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub) | Not recorded | Model, version and hosting details for the record |
 
 ## Using the matrix
