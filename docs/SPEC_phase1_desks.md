@@ -1,6 +1,7 @@
 # Phase 1 spec: autonomous desks
 
-Status: proposed 2026-12-12, waiting for Simon's go. Source: the Google Doc "singletenant.ai: Autonomous Content
+Status: approved by Simon 2026-12-12 ("go on #53, start the week of 14 Dec"), reconfirmed 2026-12-19 with a build
+order (`docs/DECISIONS.md`). Source: the Google Doc "singletenant.ai: Autonomous Content
 Plan" (12 Dec 2026), sections 5, 7, 8 and 10. Written under vpc-config `WAYS_OF_WORKING.md`. Where this spec and
 `OWNERSHIP.md` disagree, `OWNERSHIP.md` wins until the change to it named in section 9 is merged.
 

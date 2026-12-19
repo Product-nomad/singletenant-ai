@@ -130,7 +130,11 @@ monthly run puts "apply to X" in the asks. Gates and progress are tracked in `ST
 ## Run procedure
 
 The schedule, prompts, caps and merge machinery are in `ops/README.md` (daily health 06:50, Thursday search snapshot
-23:20, Saturday apply 07:40, monthly review on the first Saturday, quarterly report). Each run reads this file first.
+23:20, monthly review on the first Saturday, quarterly report; the Phase 1 desks in `docs/SPEC_phase1_desks.md`).
+Each run, and each interactive session, reads this file first and then `docs/DECISIONS.md`.
+
+**Simon's decisions are recorded the same session.** Any decision Simon makes, in any session, gets one dated line in
+`docs/DECISIONS.md` in a PR opened in that session (Simon, 2026-12-19).
 
 **Rollback:** every change is a squash commit on `main`. `git revert <sha>` and push to undo; the wrapper does this
 itself when the post-deploy smoke test fails.
