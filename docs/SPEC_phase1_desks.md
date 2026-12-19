@@ -207,9 +207,11 @@ A new script, `scripts/substance-gate.mjs`, is run by CI on any PR that adds or 
   mapping table with each row linked to its clause.
 - **No unsourced claims.** Every numeric claim or vendor claim is within a sentence that carries a link. This is checked
   mechanically by sentence. A second pass by Haiku ($0.05) lists any claim sentence it judges unsourced, and one such
-  sentence fails the gate.
+  sentence fails the gate. (Built 19 Dec 2026: the mechanical checks are `scripts/substance-gate.mjs` in CI; the Haiku
+  pass runs in the article desk wrapper, because CI holds no Claude credentials.)
 - **The usual checks.** Build, link check and `npm run validate` pass.
-- **Lighthouse floor** on the PR preview: Performance 90 and Accessibility, Best Practices and SEO 100. The site
+- **Lighthouse floor** (deferred 19 Dec 2026: the 19 Dec handover's list for the gate leaves it out, and it is the
+  only new dependency; revisit once the article desk has run) on the PR preview: Performance 90 and Accessibility, Best Practices and SEO 100. The site
   scores 96/100/100/100 today. This needs `lighthouse` as a pinned devDependency, the only new dependency, because no
   stdlib route exists.
 
