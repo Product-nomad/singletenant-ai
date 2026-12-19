@@ -10,8 +10,12 @@ import {
   collectUnits,
   dailyPageCount,
   judge,
+  mergeResults,
+  passagesFor,
   pickUnits,
   quoteOnPage,
+  secondPassPlan,
+  upgradeQueue,
 } from '../src/lib/verify-desk.mjs';
 
 const VENDOR = `slug: acme
@@ -244,7 +248,7 @@ test('a claim is confirmed only when its quote is on its own readable page', () 
     r.unconfirmed.map((u) => [u.id, u.reason]),
     [
       ['a#1', 'quote not found on the page'],
-      ['a#2', 'quote not found on the page'],
+      ['a#2', 'source page unreadable'],
     ],
   );
   assert.deepEqual(r.unreadable, ['https://acme.example/blocked']);
@@ -281,7 +285,11 @@ test('a difference becomes a proposal only with an on-page quote and an edit', (
 test('a missing or malformed results file confirms nothing', () => {
   const r = judge(PLAN, { not: 'an array' }, text);
   assert.deepEqual(r.confirmed, []);
-  assert.equal(r.unconfirmed.length, 3);
+  assert.deepEqual(
+    r.unconfirmed.map((u) => u.reason),
+    ['no result', 'no result', 'source page unreadable'],
+    'an unreadable source still needs an upgrade; a missing result alone is not evidence',
+  );
 });
 
 test('a difference on a field with other sources goes to review, never to an edit', () => {
@@ -305,5 +313,151 @@ test('a difference on a field with other sources goes to review, never to an edi
   assert.deepEqual(
     r.review.map((x) => x.id),
     ['a#0'],
+  );
+});
+
+test('the second pass only fills in what the first pass did not confirm', () => {
+  const first = [
+    { id: 'a', verdict: 'confirmed', quote: 'q1' },
+    { id: 'b', verdict: 'not_found' },
+    { id: 'c', verdict: 'not_found' },
+  ];
+  const second = [
+    { id: 'a', verdict: 'not_found' },
+    { id: 'b', verdict: 'confirmed', quote: 'q2' },
+  ];
+  assert.deepEqual(
+    mergeResults(first, second).map((r) => [r.id, r.verdict, r.pass]),
+    [
+      ['a', 'confirmed', 1],
+      ['b', 'confirmed', 2],
+      ['c', 'not_found', 1],
+    ],
+  );
+  assert.equal(mergeResults(first, 'garbage').length, 3);
+});
+
+test('the second pass re-checks unconfirmed claims on readable pages only', () => {
+  const report = judge(
+    PLAN,
+    [{ id: 'a#0', verdict: 'confirmed', quote: 'Paris and Amsterdam today' }],
+    text,
+  );
+  const plan2 = secondPassPlan(PLAN, report, text);
+  assert.deepEqual(
+    plan2.units.flatMap((u) => u.claims.map((c) => c.id)),
+    ['a#1'],
+    'a#0 is confirmed; a#2 sits on an unreadable page',
+  );
+});
+
+const QUEUE_HEAD = '# Source upgrades\n\nIntro.\n\n';
+const row = (vendor, field, url, reason) => ({ vendor, field, url, reason });
+
+test('unconfirmed claims join the source-upgrade queue once, and leave when confirmed', () => {
+  const one = upgradeQueue(
+    QUEUE_HEAD,
+    [
+      row(
+        'acme',
+        'category',
+        'https://acme.example/terms',
+        'not_found: no | product named',
+      ),
+    ],
+    [],
+    '2026-12-19',
+  );
+  assert.match(
+    one,
+    /\| acme \| category \| https:\/\/acme.example\/terms \| not_found: no \\\| product named \| 2026-12-19 \|/,
+  );
+  const again = upgradeQueue(
+    one,
+    [
+      row(
+        'acme',
+        'category',
+        'https://acme.example/terms',
+        'a different reason',
+      ),
+    ],
+    [],
+    '2026-12-20',
+  );
+  assert.equal(again, one, 'same claim again: no change, no daily churn');
+  const gone = upgradeQueue(
+    again,
+    [],
+    [row('acme', 'category', 'https://acme.example/terms')],
+    '2026-12-21',
+  );
+  assert.doesNotMatch(gone, /acme \| category/);
+  assert.match(gone, /^# Source upgrades/);
+});
+
+test('an empty or missing queue file gets its heading and table', () => {
+  const out = upgradeQueue(
+    '',
+    [row('acme', 'notes', 'https://a.example/', 'x')],
+    [],
+    '2026-12-19',
+  );
+  assert.match(out, /^# Source upgrades/);
+  assert.match(
+    out,
+    /\| Vendor \| Field \| Cited source \| Why not confirmed \| Since \|/,
+  );
+});
+
+test('passages for a claim are the page lines that share its words, best first', () => {
+  const page = [
+    'Chromium',
+    'Navigation Home Pricing',
+    'You may specify the AWS regions in which Your Content will be stored.',
+    'We will not move Your Content from the AWS regions selected by you.',
+    'Cookie preferences',
+    `${'x'.repeat(900)} regions`,
+  ].join('\n');
+  const out = passagesFor(
+    { field: 'sovereignty.data_residency_guarantee', value: 'contractual' },
+    page,
+  );
+  assert.deepEqual(out.slice(0, 2).sort(), [
+    'We will not move Your Content from the AWS regions selected by you.',
+    'You may specify the AWS regions in which Your Content will be stored.',
+  ]);
+  assert.ok(!out.includes('Cookie preferences'));
+  assert.ok(
+    out.every((l) => l.length <= 600),
+    'long lines are cut',
+  );
+  assert.ok(page.includes(out[0]), 'passages are verbatim page text');
+});
+
+test('value words find passages for prose claims', () => {
+  const out = passagesFor(
+    {
+      field: 'tagline',
+      value: 'Dedicated model capacity billed per Model Unit hourly',
+    },
+    'Intro\nProvisioned Throughput is billed hourly per Model Unit.\nOther',
+  );
+  assert.deepEqual(out, [
+    'Provisioned Throughput is billed hourly per Model Unit.',
+  ]);
+});
+
+test('a second-pass result counts for a claim the first pass skipped', () => {
+  const merged = mergeResults(
+    [{ id: 'a', verdict: 'confirmed', quote: 'q' }],
+    [{ id: 'b', verdict: 'not_found', reason: 'page silent' }],
+  );
+  assert.deepEqual(
+    merged.map((r) => [r.id, r.verdict, r.pass]),
+    [
+      ['a', 'confirmed', 1],
+      ['b', 'not_found', 2],
+    ],
   );
 });

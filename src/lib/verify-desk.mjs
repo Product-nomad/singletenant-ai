@@ -240,6 +240,11 @@ const unreadable = (text) => text.startsWith('UNREADABLE');
 // Check each result against the page text and sort it into confirmed, proposals and
 // unconfirmed. Returns the report; does not write files.
 export function judge(planData, results, pageText) {
+  // Every page this claim cites failed to render: nothing could confirm it there.
+  const blind = (claim, unit) =>
+    unit.pages
+      .filter((pg) => claim.url === null || pg.url === claim.url)
+      .every((pg) => unreadable(pageText(pg)));
   const claims = new Map();
   for (const u of planData.units)
     for (const c of u.claims) claims.set(c.id, { claim: c, unit: u });
@@ -297,18 +302,236 @@ export function judge(planData, results, pageText) {
         summary: String(r.summary ?? ''),
       });
     } else {
-      const reason =
-        r.verdict === 'confirmed' || r.verdict === 'differs'
+      const reason = blind(claim, unit)
+        ? 'source page unreadable'
+        : r.verdict === 'confirmed' || r.verdict === 'differs'
           ? 'quote not found on the page'
           : String(r.reason ?? r.verdict ?? 'no verdict');
       report.unconfirmed.push({ id: claim.id, reason });
     }
   }
-  for (const id of claims.keys())
-    if (!seen.has(id)) report.unconfirmed.push({ id, reason: 'no result' });
+  for (const [id, { claim, unit }] of claims)
+    if (!seen.has(id))
+      report.unconfirmed.push({
+        id,
+        reason: blind(claim, unit) ? 'source page unreadable' : 'no result',
+      });
   const ok = new Set(report.confirmed);
   report.incomplete_units = planData.units
     .filter((u) => !u.claims.every((c) => ok.has(c.id)))
     .map((u) => u.key);
   return report;
+}
+
+// Second pass (Simon, 19 Dec 2026): a stronger model re-checks only what the first
+// pass didn't confirm. Its result counts for a claim the first pass left open, and
+// still only with a quote that is on the page.
+export function mergeResults(first, second) {
+  const a = Array.isArray(first) ? first : [];
+  const b = new Map(
+    (Array.isArray(second) ? second : []).map((r) => [r?.id, r]),
+  );
+  const merged = a.map((r) =>
+    r?.verdict !== 'confirmed' && b.has(r?.id)
+      ? { ...b.get(r.id), pass: 2 }
+      : { ...r, pass: 1 },
+  );
+  const firstIds = new Set(a.map((r) => r?.id));
+  for (const [id, r] of b)
+    if (!firstIds.has(id)) merged.push({ ...r, pass: 2 });
+  return merged;
+}
+
+// The claims worth a second look: not confirmed, not sent for review or as an
+// edit, and on a page that rendered.
+export function secondPassPlan(planData, report, pageText) {
+  const done = new Set([
+    ...report.confirmed,
+    ...report.review.map((r) => r.id),
+    ...report.proposals.map((p) => p.id),
+  ]);
+  const units = planData.units
+    .map((u) => {
+      const readable = u.pages.filter((pg) => !unreadable(pageText(pg)));
+      const claims = u.claims.filter(
+        (c) =>
+          !done.has(c.id) &&
+          readable.some((pg) => c.url === null || pg.url === c.url),
+      );
+      return { ...u, claims };
+    })
+    .filter((u) => u.claims.length);
+  return { ...planData, units };
+}
+
+// docs/SOURCE_UPGRADES.md: claims neither pass could confirm, for the discovery desk
+// to find a better primary source. A row is keyed by vendor, field and cited URL;
+// it is added once (no daily churn) and removed when the claim is confirmed.
+const QUEUE_TITLE = '# Source upgrades';
+const QUEUE_TABLE =
+  '| Vendor | Field | Cited source | Why not confirmed | Since |\n|---|---|---|---|---|\n';
+const queueKey = (r) => `${r.vendor}|${r.field}|${r.url}`;
+const cell = (s) =>
+  String(s ?? '')
+    .replace(/\s+/g, ' ')
+    .replace(/\|/g, '\\|')
+    .slice(0, 160);
+
+export function upgradeQueue(text, failed, confirmed, today) {
+  let doc = text?.trim() ? text : `${QUEUE_TITLE}\n\n`;
+  if (!doc.includes(QUEUE_TABLE))
+    doc = `${doc.replace(/\s*$/, '\n\n')}${QUEUE_TABLE}`;
+  const [head, rest] = doc.split(QUEUE_TABLE);
+  const lines = rest.split('\n');
+  const tableEnd = lines.findIndex((l) => !l.startsWith('|'));
+  const rows = (tableEnd === -1 ? lines : lines.slice(0, tableEnd)).filter(
+    Boolean,
+  );
+  const tail = tableEnd === -1 ? '' : lines.slice(tableEnd).join('\n');
+  const keyOf = (line) => {
+    const cells = line.split(/(?<!\\)\|/).map((c) => c.trim());
+    return `${cells[1]}|${cells[2]}|${cells[3]}`;
+  };
+  const drop = new Set(confirmed.map(queueKey));
+  const kept = rows.filter((l) => !drop.has(keyOf(l)));
+  const have = new Set(kept.map(keyOf));
+  for (const r of failed) {
+    if (have.has(queueKey(r))) continue;
+    have.add(queueKey(r));
+    kept.push(
+      `| ${r.vendor} | ${r.field} | ${r.url} | ${cell(r.reason)} | ${today} |`,
+    );
+  }
+  return `${head}${QUEUE_TABLE}${kept.map((l) => `${l}\n`).join('')}${tail}`;
+}
+
+// Passages for the second pass: page lines sharing words with the claim's value or
+// with its field's usual vocabulary, best first, verbatim (cut at 600 characters, so
+// any quote taken from one is still on the page). Lets a stronger model answer in
+// one turn without tools, within its $0.10 cap.
+const FIELD_TERMS = {
+  category: [
+    'dedicated',
+    'reserved',
+    'provisioned',
+    'capacity',
+    'gpu',
+    'endpoint',
+    'managed',
+  ],
+  tagline: ['dedicated', 'reserved', 'provisioned', 'gpu', 'endpoint'],
+  deployment_models: [
+    'dedicated',
+    'serverless',
+    'endpoint',
+    'reserved',
+    'on-prem',
+    'vpc',
+  ],
+  regions: [
+    'region',
+    'zone',
+    'location',
+    'available',
+    'datacenter',
+    'data center',
+  ],
+  'sovereignty.data_residency_guarantee': [
+    'region',
+    'location',
+    'transfer',
+    'move',
+    'store',
+    'residency',
+  ],
+  'sovereignty.parent_jurisdiction': [
+    'inc.',
+    'ltd',
+    'limited',
+    'gmbh',
+    'incorporated',
+    'registered',
+    'laws of',
+    'governed',
+  ],
+  compliance: [
+    'soc',
+    'iso',
+    'hipaa',
+    'baa',
+    'c5',
+    'gdpr',
+    'dpa',
+    'certif',
+    'audit',
+    'attest',
+  ],
+  pricing: ['hour', 'month', 'commit', 'price', 'pricing', 'per ', '$', '€'],
+  isolation: [
+    'dedicated',
+    'isolat',
+    'single-tenant',
+    'exclusive',
+    'not shared',
+    'reserved',
+  ],
+  notes: [],
+};
+const STOP = new Set([
+  'with',
+  'that',
+  'this',
+  'from',
+  'have',
+  'their',
+  'there',
+  'which',
+  'about',
+  'into',
+  'than',
+  'only',
+  'also',
+  'true',
+  'false',
+  'null',
+  'unknown',
+  'verified',
+  'evidence',
+  'level',
+  'stated',
+  'contractual',
+  'https',
+  'model',
+  'public',
+]);
+
+export function passagesFor(claim, pageText, max = 10) {
+  const field = String(claim.field ?? '');
+  const head = field.startsWith('compliance')
+    ? 'compliance'
+    : field.replace(/\[\d+\]$/, '');
+  const fromValue = JSON.stringify(claim.value ?? '')
+    .toLowerCase()
+    .split(/[^a-z0-9$€]+/)
+    .filter((w) => w.length >= 4 && !STOP.has(w));
+  const terms = [
+    ...new Set([
+      ...(FIELD_TERMS[head] ?? FIELD_TERMS[field] ?? []),
+      ...fromValue,
+    ]),
+  ];
+  return String(pageText ?? '')
+    .split('\n')
+    .map((line, i) => {
+      const low = line.toLowerCase();
+      return {
+        line: line.trim().slice(0, 600),
+        i,
+        score: terms.filter((t) => low.includes(t)).length,
+      };
+    })
+    .filter((x) => x.score > 0 && x.line.length >= 15)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, max)
+    .map((x) => x.line);
 }

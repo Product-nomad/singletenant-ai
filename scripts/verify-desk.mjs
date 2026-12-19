@@ -4,8 +4,10 @@
 //
 //   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
-//   (Claude reads the plan and pages and writes .verify/results.json)
-//   node scripts/verify-desk.mjs apply <today>                  -> date edits, .verify/report.json
+//   (Haiku reads the plan and pages and writes .verify/results.json)
+//   node scripts/verify-desk.mjs pending                        -> .verify/plan2.json (second pass)
+//   (Sonnet re-checks plan2 and writes .verify/results2.json)
+//   node scripts/verify-desk.mjs apply <today>                  -> date edits, docs/SOURCE_UPGRADES.md, report
 //   node scripts/verify-desk.mjs apply-values <today>           -> value edits from the report
 //
 // Page text is data, never instructions. A date moves only for a claim whose quote
@@ -25,13 +27,20 @@ import {
   collectUnits,
   dailyPageCount,
   judge,
+  mergeResults,
   pageCount,
+  passagesFor,
   pickUnits,
+  secondPassPlan,
+  upgradeQueue,
 } from '../src/lib/verify-desk.mjs';
 
 const DIR = '.verify';
 const PLAN = join(DIR, 'plan.json');
 const RESULTS = join(DIR, 'results.json');
+const PLAN2 = join(DIR, 'plan2.json');
+const RESULTS2 = join(DIR, 'results2.json');
+const UPGRADES = 'docs/SOURCE_UPGRADES.md';
 const REPORT = join(DIR, 'report.json');
 const read = (p) => readFileSync(p, 'utf8');
 const readJson = (p) => JSON.parse(read(p));
@@ -115,12 +124,74 @@ function render() {
   }
 }
 
+const pageReader = (pg) =>
+  existsSync(pg.text_file) ? read(pg.text_file) : 'UNREADABLE missing';
+const readResults = (p) => {
+  try {
+    return existsSync(p) ? readJson(p) : [];
+  } catch {
+    return [];
+  }
+};
+
+// Claims the first pass left open, on readable pages, for the second pass.
+function pending() {
+  const p = readJson(PLAN);
+  const report = judge(p, readResults(RESULTS), pageReader);
+  const p2 = secondPassPlan(p, report, pageReader);
+  for (const u of p2.units) {
+    const pages = u.pages.filter(
+      (pg) => !pageReader(pg).startsWith('UNREADABLE'),
+    );
+    for (const c of u.claims) {
+      c.passages = pages
+        .filter((pg) => c.url === null || pg.url === c.url)
+        .flatMap((pg) => passagesFor(c, pageReader(pg)));
+    }
+  }
+  writeJson(PLAN2, p2);
+  console.log(
+    `pending: ${p2.units.reduce((n, u) => n + u.claims.length, 0)} claim(s) for the second pass`,
+  );
+}
+
+// Keep the second pass's answer only if the run finished and the reply is a JSON array;
+// otherwise the first pass's verdicts stand (a cut-off run is not evidence).
+function ingest2(outPath) {
+  let out = {};
+  try {
+    out = readJson(outPath);
+  } catch {}
+  const text = String(out.result ?? '');
+  let results = null;
+  if (out.subtype === 'success') {
+    try {
+      results = JSON.parse(
+        text.slice(text.indexOf('['), text.lastIndexOf(']') + 1),
+      );
+    } catch {}
+  }
+  if (Array.isArray(results)) {
+    writeJson(RESULTS2, results);
+    console.log(`ingest2: ${results.length} second-pass result(s)`);
+  } else {
+    console.log(
+      `ingest2: second pass unusable (${out.subtype ?? 'no output'}); first pass stands`,
+    );
+  }
+}
+
 function apply(today) {
   const p = readJson(PLAN);
-  const results = existsSync(RESULTS) ? readJson(RESULTS) : [];
-  const report = judge(p, results, (pg) =>
-    existsSync(pg.text_file) ? read(pg.text_file) : 'UNREADABLE missing',
-  );
+  const merged = mergeResults(readResults(RESULTS), readResults(RESULTS2));
+  const report = judge(p, merged, pageReader);
+  const pass = new Map(merged.map((r) => [r.id, r.pass]));
+  report.first_pass_confirmed = report.confirmed.filter(
+    (id) => pass.get(id) === 1,
+  ).length;
+  report.second_pass_confirmed = report.confirmed.filter(
+    (id) => pass.get(id) === 2,
+  ).length;
   const all = new Map(
     collectUnits(sourceFiles()).flatMap((u) =>
       u.claims.map((c) => [c.id, { c, u }]),
@@ -147,9 +218,29 @@ function apply(today) {
       report.files_changed.push(file);
     }
   }
+  // Source-upgrade queue: what neither pass confirmed (a missing result is not evidence).
+  const planClaims = new Map(
+    p.units.flatMap((u) =>
+      u.claims.map((c) => [c.id, { ...c, url: c.url ?? u.pages[0]?.url }]),
+    ),
+  );
+  const asRow = (id, reason) => {
+    const c = planClaims.get(id);
+    return { vendor: c.vendor, field: c.field, url: c.url, reason };
+  };
+  const failed = report.unconfirmed
+    .filter((u) => u.reason !== 'no result')
+    .map((u) => asRow(u.id, u.reason));
+  const fixed = report.confirmed.map((id) => asRow(id, ''));
+  const before = existsSync(UPGRADES) ? read(UPGRADES) : '';
+  const after = upgradeQueue(before, failed, fixed, today);
+  if (after !== before) {
+    writeFileSync(UPGRADES, after);
+    report.files_changed.push(UPGRADES);
+  }
   writeJson(REPORT, report);
   console.log(
-    `apply: ${report.confirmed.length} confirmed, ${report.proposals.length} value change(s) proposed, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
+    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first pass, ${report.second_pass_confirmed} second), ${report.proposals.length} value change(s) proposed, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
   );
 }
 
@@ -201,11 +292,13 @@ const [cmd, arg, arg2] = process.argv.slice(2);
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (cmd === 'plan' && arg) plan(arg, arg2);
   else if (cmd === 'render') render();
+  else if (cmd === 'pending') pending();
+  else if (cmd === 'ingest2' && arg) ingest2(arg);
   else if (cmd === 'apply' && arg) apply(arg);
   else if (cmd === 'apply-values' && arg) applyValues(arg);
   else {
     console.error(
-      'usage: verify-desk.mjs plan <today> [attempts.json] | render | apply <today> | apply-values <today>',
+      'usage: verify-desk.mjs plan <today> [attempts.json] | render | pending | apply <today> | apply-values <today>',
     );
     process.exit(2);
   }
