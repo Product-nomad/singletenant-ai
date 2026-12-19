@@ -45,7 +45,7 @@ sources:
     verified: "2026-12-05"
   - field: compliance.FEDRAMP
     url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
-    verified: "2026-12-05"
+    verified: "2026-12-14"
   - field: compliance.GDPR_DPA
     url: https://aws.amazon.com/service-terms/
     verified: "2026-12-05"
@@ -112,10 +112,14 @@ compliance:
     level: contractual
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/C5/
     verified: "2026-12-05"
+  # Stated, not contractual (2026-12-14): AWS's FedRAMP services-in-scope page
+  # lists Amazon Bedrock but footnotes the certification as covering "Amazon
+  # Bedrock serverless models". Provisioned Throughput isn't named, so the
+  # certification can't be traced to the product profiled here.
   - cert: FEDRAMP
-    level: contractual
+    level: stated
     evidence_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
-    verified: "2026-12-05"
+    verified: "2026-12-14"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://aws.amazon.com/service-terms/

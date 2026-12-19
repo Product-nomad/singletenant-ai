@@ -2,6 +2,19 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-14"
+  type: corrected
+  vendors:
+    - aws-bedrock-provisioned
+  summary: >-
+    Amazon Bedrock Provisioned Throughput: FedRAMP moved from "contractual" to
+    "stated". AWS lists Amazon Bedrock as FedRAMP certified but footnotes the
+    certification as covering Bedrock serverless models; Provisioned Throughput
+    is not named, so the certification can't be traced to it.
+  sources:
+    - https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+    - https://singletenant.ai/methodology/#evidence-levels
+
 - date: "2026-12-12"
   type: added
   vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, modal, nebius, nvidia-nim, ovhcloud, rightnow-ai, runpod, scaleway, together-ai, vertex-ai-provisioned]
