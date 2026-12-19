@@ -4,6 +4,7 @@
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
+  isolationLabel,
   jurisdictionName,
   NOT_VERIFIED,
 } from './labels.mjs';
@@ -45,6 +46,20 @@ export const differencesSummary = (a, b) => {
       a.category === b.category
         ? `Both are ${CATEGORY_LABELS[a.category]} offerings.`
         : `${a.name} is a ${CATEGORY_LABELS[a.category]} offering; ${b.name} is ${CATEGORY_LABELS[b.category]}.`,
+  });
+
+  // Isolation: the most isolated option each vendor documents
+  // (/editorial-policy/#what-qualifies).
+  const iso = (v) => {
+    const l = isolationLabel(v.isolation?.level ?? 'unknown');
+    return l.charAt(0).toLowerCase() + l.slice(1);
+  };
+  lines.push({
+    topic: 'Isolation',
+    text:
+      iso(a) === iso(b) && (a.isolation?.level ?? 'unknown') !== 'unknown'
+        ? `Both document ${iso(a)} as their most isolated option.`
+        : `Most isolated option documented: ${a.name} ${iso(a)}, ${b.name} ${iso(b)}.`,
   });
 
   const certsA = a.compliance.map((c) => c.cert);

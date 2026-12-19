@@ -16,6 +16,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compareRedirects } from '../src/lib/redirects.mjs';
 import { loadRetired, retiredRedirectLines } from '../src/lib/retired.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,12 +41,8 @@ const lines = [
   '# Reverse-ordered compare pairs -> canonical (alphabetical-by-slug) page.',
 ];
 
-for (let i = 0; i < slugs.length; i++) {
-  for (let j = i + 1; j < slugs.length; j++) {
-    const canonical = `/compare/${slugs[i]}-vs-${slugs[j]}/`;
-    const reverse = `/compare/${slugs[j]}-vs-${slugs[i]}/`;
-    lines.push(`${reverse}  ${canonical}  301`);
-  }
+for (const r of compareRedirects(slugs)) {
+  lines.push(`${r.from}  ${r.to}  ${r.status}`);
 }
 
 // Vendors removed under the inclusion criteria: their profile and compare URLs
@@ -59,5 +56,5 @@ if (retired.length > 0) {
 writeFileSync(join(root, 'public/_redirects'), `${lines.join('\n')}\n`);
 const pairCount = (slugs.length * (slugs.length - 1)) / 2;
 console.log(
-  `wrote public/_redirects: ${pairCount} reverse-pair redirects (${slugs.length} vendors)`,
+  `wrote public/_redirects: ${pairCount} reverse pairs, ${2 * pairCount} rules with and without the slash (${slugs.length} vendors)`,
 );

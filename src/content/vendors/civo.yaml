@@ -66,6 +66,9 @@ sources:
   - field: notes
     url: https://www.civo.com/uk-sovereign-cloud
     verified: "2026-12-12"
+  - field: isolation
+    url: https://www.civo.com/private-cloud/flexcore
+    verified: "2026-12-12"
 
 deployment_models:
   - bare-metal
@@ -107,6 +110,14 @@ sovereignty:
 # commitment, and the vendor's own sovereignty claim (re-checked 2026-11-24).
 sovereign_for:
   - GB
+
+# Isolation checked 2026-12-12: FlexCore "brings the full power and simplicity
+# of Civo's public cloud to your on-premises environment", as a hardware and
+# software appliance.
+isolation:
+  level: on-premises
+  evidence_url: https://www.civo.com/private-cloud/flexcore
+  verified: "2026-12-12"
 
 notes: >-
   Civo Limited is UK-registered (Companies House 09568551); its sole person

@@ -4,6 +4,68 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-19: weekly apply (last scheduled run)
+
+**Result: no site data changed.** No profile could be completed, so no source date or `last_verified` moved. Budget
+was kept low: nothing found justified more spend. Pages read on 2026-12-19 with `scripts/render-text.mjs`, searched for
+the claimed terms.
+
+**Rotation re-verify.**
+- **Bedrock Provisioned Throughput: re-read, held at 2026-12-05.** Still supported: PT doc (fixed-cost throughput, MUs,
+  no commitment, 1 month, 6 months; custom models need PT), supported-regions table (us-east-1, us-west-2, ap-south-1,
+  ap-southeast-2, eu-central-1, eu-west-1, eu-west-2, eu-west-3), regions page (eu-west-2 is Europe (London), United
+  Kingdom), pricing page (1-month examples), SOC, ISO 27001:2022, HIPAA, C5 lists (Bedrock named; Marketplace excluded
+  for SOC, ISO and C5), service terms (DPA, SCCs and UK GDPR addendum incorporated; 50.12.3 PT commitments
+  noncancellable), agreement (Washington law; content stays in the chosen Regions), FAQ (content stored at rest in the
+  Region of use; not shared with model providers). **Held back by FedRAMP:** the AWS FedRAMP page still lists Bedrock
+  with the footnote "The FedRAMP certification for Amazon Bedrock serverless models...". The profile on this branch
+  still says `contractual`; the 14 Dec decision to move it to `stated` (PR #55) is not in this branch's base. I did
+  not duplicate it, to avoid a conflict, so the profile can't move until #55 lands. Re-run it next time.
+- **Azure OpenAI PTU: re-read, held at 2026-12-05.** Billing page (hourly per PTU; Azure Reservations of one month or
+  one year; "Foundry reserves and holds that PTU capacity") and deployment-types page (Global, Data Zone US/EU/APAC,
+  Regional Provisioned; data at rest stays in the designated geography) still support their fields. **Unreadable
+  source:** https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  is a download landing page (the November 2026 edition is a file link), so HIPAA, GDPR and residency wording can't be
+  read from it; https://www.microsoft.com/en-gb/privacy/privacystatement returned no matching lines; the SOC 2 page
+  returned no lines for "Foundry" or "OpenAI". Old dates kept. Next time: find the DPA file URL and extract it.
+- **Baseten and Civo: not re-read in full.** Both were fully verified on 2026-12-12, a week ago. Baseten's changelog URL
+  tried (`docs.baseten.co/changelog/overview`) returned 404. Civo's pricing page shows a "36 months" commitment tab and
+  "commitment pricing available per term"; prices don't render, so the 6 to 36 month wording is neither confirmed nor
+  contradicted. Dates unchanged.
+
+**Watch input.** Other vendors' changelogs, trust pages and region pages were not swept, to stay inside budget. Policy
+scope (UK, EU, US) not researched. Nothing new for `docs/CANDIDATES.md`.
+
+**Search tightening.** Skipped: no page was edited this run.
+
+**Open items for the next run.** PRs #54 (RightNow AI removal) and #55 (Bedrock FedRAMP to `stated`) are not in this
+branch's base, so check they merged. This was the last scheduled apply run (`ops/README.md`).
+
+**Asks added.** None.
+
+**Traffic (Cloudflare, 2026-12-12 to 2026-12-18).** 6,200 page views (edge, includes crawlers), 3,017 daily uniques
+summed, 17,307 requests; dataset downloads CSV 14, JSON 17; llms.txt 10; likely humans 175 page views from 92 visitors.
+AI-referral sessions aren't measurable on this plan.
+
+## 2026-12-14: interactive session (owner asks cleared)
+
+Simon's course correction (14 Dec): decide what the methodology decides and log it; ask only about accounts, money,
+legal or anything sent in his name. Applied to the open asks, each source re-read on 2026-12-14:
+- **RightNow AI removed** (rule: `/methodology/` inclusion criteria, "publicly documents a dedicated or single-tenant
+  deployment option"). Its Dedicated docs and `/dedicated` page now describe only a kernel kit run on the customer's
+  own GPUs; "Deploying the kit on RightNow GPUs is coming soon". PR #54 (48h) adds `data/retired-vendors.yaml` so the
+  slug stays valid in the changelog and its old URLs 301.
+- **Bedrock Provisioned Throughput FedRAMP: contractual to stated** (rule: `/methodology/#evidence-levels`, a
+  certification must cover the product profiled). AWS footnotes Bedrock's FedRAMP certification as covering
+  "serverless models"; PT isn't named. PR #55 (low).
+- **Scaleway and Google browser ask closed:** PR #50 had already re-sourced both before the 16 Dec line.
+- **28 Nov render-text ask closed:** fixed in vpc-config `096c02b`; the 5 Dec and 12 Dec runs used the renderer.
+- **RunPod conflict wording:** left open for Simon.
+- **The rule itself** is in `OWNERSHIP.md` and `ops/prompts/_rules.md` (PR #56, 48h), with the cap wording corrected
+  to the combined $20 a month.
+
+Spend: none from the autonomous cap (interactive session).
+
 ## 2026-12-12: weekly apply
 
 **Checked (all read on 2026-12-12 with `scripts/render-text.mjs`; pages searched for the claimed terms, not read end
