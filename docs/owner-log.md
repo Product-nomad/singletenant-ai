@@ -4,6 +4,19 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-19: Exoscale Dedicated Inference added (interactive session)
+
+Every field read on 2026-12-19 at its source with `scripts/render-text.mjs`. Redoes closed PR #40 on current main.
+- **Qualifies (dedicated GPUs):** "A physical GPU allocated exclusively to a deployment rather than shared with other
+  customers" (docs overview); product page: "Fully dedicated down to logs and GPU memory".
+- **Changed since the 1 Dec draft:** the parent is now `AT`, not `CH`. The terms say the supplier, Akenes SA
+  (Lausanne), is "a subsidiary of the A1 Telekom Austria Group", and A1's imprint gives Telekom Austria AG,
+  registered at the Commercial Court Vienna. The methodology records the parent company's country. The RTX Pro 6000
+  rate rises from EUR 2.15 to EUR 2.80 an hour on 1 March 2027 (product page), and the A40 (EUR 1.05) is now listed.
+- **Not recorded:** SOC 2 (listed with no type), HIPAA (no BAA), and who owns A1 Telekom Austria (its shareholder page
+  rendered empty).
+- `AT` and `CH` were added to `src/schemas/jurisdictions.mjs` (Austria in the EU bloc).
+
 ## 2026-12-19: weekly apply (last scheduled run)
 
 **Result: no site data changed.** No profile could be completed, so no source date or `last_verified` moved. Budget
