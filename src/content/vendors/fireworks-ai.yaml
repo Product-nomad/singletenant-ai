@@ -57,6 +57,9 @@ sources:
   - field: notes
     url: https://trust.fireworks.ai/
     verified: "2026-12-05"
+  - field: isolation
+    url: https://docs.fireworks.ai/guides/ondemand-deployments
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless
@@ -99,6 +102,13 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://docs.fireworks.ai/accounts/data-residency
   verified: "2026-12-05"
+
+# Isolation checked 2026-12-12: "on-demand Fireworks deployments on dedicated
+# GPUs".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://docs.fireworks.ai/guides/ondemand-deployments
+  verified: "2026-12-12"
 
 notes: >-
   On-demand deployments run on dedicated GPUs with region selection (US,

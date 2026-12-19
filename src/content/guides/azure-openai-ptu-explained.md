@@ -125,3 +125,11 @@ Side by side:
 [Azure vs Together AI](/compare/azure-openai-ptu-vs-together-ai/) (which also
 sells a unit it calls a PTU) and
 [Azure vs Modal](/compare/azure-openai-ptu-vs-modal/).
+
+AWS's nearest equivalent is the model unit: see
+[Amazon Bedrock provisioned throughput](/guides/bedrock-provisioned-throughput/).
+GPU inference platforms bill by time instead of by capacity unit:
+[Fireworks AI](/vendors/fireworks-ai/) per GPU-second,
+[Baseten](/vendors/baseten/) per minute and [Modal](/vendors/modal/) per
+second, compared side by side in
+[Databricks vs Fireworks AI](/compare/databricks-model-serving-vs-fireworks-ai/).

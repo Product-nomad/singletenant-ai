@@ -26,9 +26,11 @@ Search data: the newest local snapshot is {{SNAPSHOT}}; you may also query the s
 sc-domain:singletenant.ai and https://singletenant.ai/.
 
 To read a source that WebFetch can't (a JavaScript trust centre, text in an iframe, a PDF or a .docx), run
-`node scripts/render-text.mjs <url> [term ...]`: it renders the page in headless Chromium, or extracts the document
-text, and with terms prints only the matching lines. Use it before you call a field unverifiable. If a source still
-can't be read, record it in `docs/owner-log.md` as "unreadable source" with the URL, and keep the field's old date.
+`node scripts/render-text.mjs <url> [term ...]`: it renders the page in headless Chromium (desktop user agent), retries
+once in headless Firefox if the page is blocked or empty, or extracts the document text, and with terms prints only the
+matching lines. Its first line says which browser read the page, or starts `UNREADABLE` (exit code 3) when neither
+could. Use it before you call a field unverifiable. If a source still can't be read, record it in `docs/owner-log.md`
+as "unreadable source" with the URL and the reason from that line, and keep the field's old date.
 
 Shell commands must be plain (`npm test`, `npm run build`, `node scripts/x.mjs`). Pipes, redirects, `&&`, git, gh,
 curl and sudo are blocked. The wrapper commits, pushes, opens the PR and decides how it merges.
