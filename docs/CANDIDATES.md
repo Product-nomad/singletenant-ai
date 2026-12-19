@@ -59,7 +59,6 @@ below.
 | Modular | 2026-12-01 | Search: vendor pricing | Dedicated endpoints on reserved GPUs | lead |
 | Atlantic.Net Cloud Platform Inference | 2026-12-01 | Search: vendor page | US; managed inference endpoints | lead |
 | Scan (DGX as a service) | 2026-12-01 | Search: vendor page | UK; NVIDIA managed service provider | lead |
-| Nscale | 2026-12-12 | Content Plan section 4 | UK; managed inference on its own GPUs | lead, gate passed 2026-12-12: "Start serverless on shared Nscale GPUs, and move to dedicated endpoints on reserved capacity" ([vendor page](https://www.nscale.com/services/ai-services)). Profile due week of 14 Dec |
 | Cerebras Dedicated Inference | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "Dedicated Inference reserves capacity for your organization" ([docs](https://inference-docs.cerebras.ai/dedicated/overview)). Profile due week of 21 Dec |
 | Crusoe Managed Inference (self-serve deployments) | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "the number of dedicated GPU replicas you allocate to the endpoint" ([docs](https://docs.crusoe.ai/self-serve-deployments/overview/)). Profile due week of 21 Dec |
 | Oracle OCI Generative AI dedicated AI clusters | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "In dedicated mode, you get dedicated GPU capacity for hosting and fine-tuning models" ([docs](https://docs.oracle.com/en-us/iaas/Content/generative-ai/modes.htm)). Profile due week of 21 Dec |
@@ -74,6 +73,7 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
+| Nscale | 2026-12-12 | Content Plan section 4 | listed, PR "data(vendor): add Nscale Dedicated Inference" (single-tenant GPU nodes, beta; parent GB; regions and residency not published) | 2026-12-19 |
 | Infercom (with SambaNova) | 2026-12-01 | Search: Luxembourg press | listed, PR "data(vendor): add Infercom Dedicated Capacity" (single-tenant racks in Munich, dedicated nodes; contractual EU/EEA processing; parent LU) | 2026-12-19 |
 | Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | listed, PR "data(vendor): add Exoscale Dedicated Inference" (dedicated GPUs, CH and EU zones, contractual residency; parent AT via A1 Telekom Austria) | 2026-12-19 |
 | RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only) | 2026-12-01 |
