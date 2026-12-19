@@ -56,6 +56,12 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 - A file `.autopilot-paused` in the repo root, on `origin/main` or in the canonical checkout
   `/home/vpc/projects/singletenant-ai`, pauses everything. Runs log "paused" and take no write action.
 - The label `autopilot-hold` on a PR stops the autopilot touching that PR.
+- A file `.autopilot-paused-<desk>` (for example `.autopilot-paused-verify`), in the same places, pauses one desk or run
+  only (vpc-config `desk-lib.sh`, `desk_paused`).
+- **80% of the cap:** once the month's spend reaches $16 of the $20 cap, the non-essential runs (articles, discovery
+  research, and the `monthly` run while it stands in for discovery) pause until the 1st, with one Telegram message.
+  Verification, health, brief, digest and quarterly carry on (`spend.py` `pause_nonessential`, `desk-lib.sh`
+  `spend_paused`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
 
 ## Guardrails on the headless run
 
