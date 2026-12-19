@@ -7,6 +7,7 @@ import CategoryTag from '../../components/CategoryTag.astro';
 import CertBadge from '../../components/CertBadge.astro';
 import EvidenceLink from '../../components/EvidenceLink.astro';
 import LastVerified from '../../components/LastVerified.astro';
+import PricingSheet from '../../components/PricingSheet.astro';
 import SourcesList from '../../components/SourcesList.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -21,6 +22,7 @@ import {
   NOT_VERIFIED,
   regionLabel,
 } from '../../lib/labels.mjs';
+import { loadPricingSheets } from '../../lib/pricing.mjs';
 import { vendorProfileSchema } from '../../lib/schema.mjs';
 import { vendorTitle, withBrand } from '../../lib/titles.mjs';
 
@@ -34,6 +36,8 @@ export const getStaticPaths = (async () => {
 
 const { vendor } = Astro.props;
 const { data } = vendor;
+// GPU price sheet, for vendors the pricing tracker covers (data/pricing).
+const pricingSheet = loadPricingSheets().get(data.slug);
 
 // Schema.org: the SoftwareApplication (now with provider + last-verified date)
 // plus a BreadcrumbList, emitted as one @graph. See src/lib/schema.mjs.
@@ -115,6 +119,8 @@ const fmtUnknown = (val: string | boolean) => {
           </tbody>
         </table>
       </div>
+
+      {pricingSheet && <PricingSheet sheet={pricingSheet} />}
 
       <div>
         <div class="fact-section-head">
