@@ -5,6 +5,12 @@ recorded in vpc-config `WAYS_OF_WORKING.md` §8 and the ADR of the same date in 
 on every owner run, scheduled or interactive. If it conflicts with anything else in the repo, this file wins; if it
 conflicts with WAYS_OF_WORKING, that wins.
 
+## Mission
+
+singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; nothing is paid for.
+
+This is the brief every run and every desk writes against (Simon, 19 Dec 2026); the same words open `/about/`.
+
 ## Mandate
 
 Keep singletenant.ai the most accurate, current and useful independent reference on dedicated and single-tenant LLM

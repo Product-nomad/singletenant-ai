@@ -71,6 +71,10 @@ So the site never had a recurring article job.
 
 ## 3. The desks
 
+Every desk writes against the mission (Simon, 19 Dec 2026), which `ops/prompts/_rules.md` gives every run:
+
+> singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; nothing is paid for.
+
 Every desk:
 - runs as `autopilot.sh <desk>` under its own `singletenant-autopilot@<desk>.timer` (`Persistent=true`, Telegram on
   failure)

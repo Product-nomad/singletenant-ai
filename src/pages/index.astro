@@ -3,32 +3,40 @@ import { getCollection } from 'astro:content';
 import VendorMatrix from '../components/VendorMatrix.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadChangelog } from '../lib/changelog.mjs';
+import { homeStats } from '../lib/home-stats.mjs';
 import { websiteSchema } from '../lib/schema.mjs';
 
 const vendors = await getCollection('vendors');
 
 // Stats computed from the data, never hardcoded
-const certsMapped = new Set(
-  vendors.flatMap((v) => v.data.compliance.map((c) => c.cert)),
-).size;
-const [latestChange] = loadChangelog();
+const stats = homeStats(
+  vendors.map((v) => v.data),
+  loadChangelog(),
+);
 
 const articles = await getCollection('articles', ({ data }) => !data.draft);
 const recentArticles = articles
   .sort((a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf())
   .slice(0, 3);
 
+// Search-led <title> (not the H1): "dedicated / single-tenant LLM hosting",
+// plus "enterprise", the one non-brand query the homepage ranked for
+// (position 2, Search Console 19 Sep to 17 Dec 2026).
+const title = 'Dedicated & Single-Tenant LLM Hosting for Enterprise';
 const description =
-  'Evidence-linked reference data on dedicated and single-tenant LLM hosting: deployment models, compliance certifications, pricing, data residency, and parent jurisdiction, for regulated industries in any country.';
+  "Your data can't share a GPU. Here's who can host it. An independent comparison of dedicated and single-tenant LLM hosting, every fact sourced and dated.";
+const schemaDescription =
+  'The independent reference to dedicated and single-tenant LLM hosting: every vendor, region and jurisdiction, compared on evidence.';
 
 // WebSite + publisher Organization JSON-LD for the homepage. Only facts the
 // site actually stands behind: name, URL, description, publisher.
-const schema = websiteSchema({ description });
+const schema = websiteSchema({ description: schemaDescription });
 ---
 
 <BaseLayout
-  title="singletenant.ai"
-  ogTitle="singletenant.ai | evidence-linked single-tenant LLM hosting data"
+  title={title}
+  brand={false}
+  ogTitle={`${title} | singletenant.ai`}
   description={description}
   schema={schema}
 >
@@ -36,31 +44,31 @@ const schema = websiteSchema({ description });
   <section class="border-b border-[var(--color-rule)]">
     <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">
       <h1 class="m-0 mb-3" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -0.02em;">
-        Choosing where to run LLMs in a regulated environment?
+        Your data can't share a GPU. Here's who can host it.
       </h1>
       <p class="m-0 mb-3 max-w-3xl" style="color: var(--color-ink-soft); font-size: 1.05rem;">
-        A comparison of {vendors.length} dedicated and single-tenant hosting
-        vendors on compliance, data residency, and jurisdiction.
+        The independent reference to dedicated and single-tenant LLM hosting:
+        every vendor, region and jurisdiction, compared on evidence.
       </p>
       <p class="m-0 mb-8 max-w-3xl" style="color: var(--color-mute); font-size: 0.9rem;">
-        Every fact below links to a primary source with the date it was last
-        verified. Facts we could not verify are marked, not guessed.
+        Every fact links to its primary source and the date we checked it.
+        What we can't verify, we say.
       </p>
 
       <dl class="stat-strip">
         <div>
           <dt>Vendors tracked</dt>
-          <dd>{vendors.length}</dd>
+          <dd>{stats.vendors}</dd>
         </div>
         <div>
-          <dt>Compliance certs mapped</dt>
-          <dd>{certsMapped}</dd>
+          <dt>Jurisdictions</dt>
+          <dd><a href="/jurisdictions/" class="no-underline">{stats.jurisdictions}</a></dd>
         </div>
         <div>
           <dt>Last data change</dt>
           <dd>
             <a href="/changelog/" class="no-underline">
-              {new Date(latestChange.date).toLocaleDateString('en-GB', {
+              {new Date(stats.lastChange).toLocaleDateString('en-GB', {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',
