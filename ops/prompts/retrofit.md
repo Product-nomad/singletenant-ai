@@ -26,7 +26,9 @@ How to retrofit:
   the schema allows one.
 - Edit only {{TARGET}}. Run `node scripts/substance-gate.mjs --retrofit {{TARGET}}` until it passes.
 
-**If the page can't be sourced.** If you can't find 2 primary sources that support what the page says, don't pad it
+{{PROTECTED}}
+
+**If the page can't be sourced** (pages that aren't protected only). If you can't find 2 primary sources that support what the page says, don't pad it
 with weak links and don't keep claims you can't source. Take one of these routes instead (both go to a 48h PR, so Simon
 can stop it):
 - **Merge:** move the parts you can source into the published page that already covers the same ground, following the
