@@ -11,6 +11,24 @@ import { isoDate } from './vendor.mjs';
 
 export const STATUSES = ['stub', 'published'];
 
+// A deadline or effective date in the text, so the verification desk can re-check it within 7 days of the date
+// (Simon, 20 Dec 2026). Shared with the articles collection.
+export const datedFactsSchema = z
+  .array(
+    z
+      .object({
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}(?:-\d{2})?$/, 'YYYY-MM-DD, or YYYY-MM'),
+        as_of: isoDate,
+        source: z.string().url(),
+        quote: z.string().min(1).describe('Verbatim from the source'),
+      })
+      .strict(),
+  )
+  .default([])
+  .describe('Dated facts the verification desk re-checks near their date');
+
 export const guideSchema = z
   .object({
     title: z.string().min(1),
@@ -33,6 +51,7 @@ export const guideSchema = z
       .array(z.object({ url: z.string().url(), verified: isoDate }).strict())
       .default([])
       .describe('Primary sources, each with the date it was checked'),
+    dated_facts: datedFactsSchema,
   })
   .strict()
   .superRefine((val, ctx) => {

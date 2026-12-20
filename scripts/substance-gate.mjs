@@ -47,11 +47,12 @@ for (const path of files) {
   }
   checked++;
   const r = checkArticle(text, vendors);
+  const counts = `${r.primary.length} primary sources, ${r.readings} "our reading", ${r.datedFacts.length} dated fact(s)${r.datedFacts.length ? ` (${r.datedFacts.join(', ')})` : ''}`;
   if (r.ok) {
-    console.log(`✓ ${path}: ${r.primary.length} primary sources`);
+    console.log(`✓ ${path}: ${counts}`);
   } else {
     failed++;
-    console.error(`✗ ${path}: ${r.primary.length} primary sources`);
+    console.error(`✗ ${path}: ${counts}`);
     for (const f of r.failures) console.error(`    ${f}`);
   }
 }

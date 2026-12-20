@@ -13,13 +13,14 @@ import {
 } from '../src/lib/substance-gate.mjs';
 
 const vendors = [
-  { name: 'CoreWeave', url: 'https://www.coreweave.com' },
+  { slug: 'coreweave', name: 'CoreWeave', url: 'https://www.coreweave.com' },
   {
+    slug: 'aws-bedrock-provisioned',
     name: 'Amazon Bedrock Provisioned Throughput',
     short_name: 'Bedrock Provisioned Throughput',
     url: 'https://aws.amazon.com/bedrock/',
   },
-  { name: 'Together AI', url: 'https://www.together.ai' },
+  { slug: 'together-ai', name: 'Together AI', url: 'https://www.together.ai' },
 ];
 const fixture = (name) =>
   readFileSync(`tests/fixtures/substance/${name}.md`, 'utf8');
@@ -122,7 +123,8 @@ test('"Together" as an ordinary word is not a vendor mention', () => {
   );
 });
 
-test('real content can meet the bar: the published FCA guide passes', () => {
+test('real content: the published FCA guide passes every rule but the 20 Dec link-once and dated-fact rules', () => {
+  // Published pages are gated when they next change; until then they keep the rules they were written under.
   const all = readdirSync('src/content/vendors').map((f) =>
     parse(readFileSync(`src/content/vendors/${f}`, 'utf8')),
   );
@@ -130,5 +132,101 @@ test('real content can meet the bar: the published FCA guide passes', () => {
     readFileSync('src/content/guides/fca-regulated-firms.md', 'utf8'),
     all,
   );
+  assert.deepEqual(
+    r.failures.filter((f) => !/linked \d+ times|^dated fact/.test(f)),
+    [],
+  );
+});
+
+// Decisions of 20 Dec 2026 (docs/DECISIONS.md): identifiers are names; link once; "our reading"; dated facts.
+
+test('standard and legal identifiers are names, not numeric claims', () => {
+  const r = check('identifiers');
   assert.deepEqual(r.failures, []);
+  assert.deepEqual(
+    claimSentences(
+      'Compliance with DCB0129 and DCB0160 is mandatory. DCB0129/0160 both apply. ' +
+        'ISO 27001, ISO/IEC 27001:2022, SOC 2 Type 2 and Article 9 apply. ' +
+        'NIS2, DSPT v8, NIST SP 800-53, 45 CFR 164.504 and Regulation (EU) 2016/679 are instruments.',
+      vendors,
+    ),
+    [],
+  );
+});
+
+test('an identifier does not hide a real number in the same sentence', () => {
+  const r = check('identifiers-with-number');
+  assert.equal(r.ok, false);
+  assert.ok(
+    r.failures.some((f) =>
+      f.includes('DCB0129 applies to 40% of NHS suppliers.'),
+    ),
+    r.failures.join('\n'),
+  );
+});
+
+test('house style passes: one link per source per section, refer-backs, a vendor linked once, two readings, a marked dated fact', () => {
+  const r = check('house-style');
+  assert.deepEqual(r.failures, []);
+  assert.equal(r.readings, 2);
+  assert.deepEqual(r.datedFacts, ['2026-12-31']);
+});
+
+test('the same source linked twice in one section fails', () => {
+  const r = check('repeat-link');
+  assert.equal(r.ok, false);
+  assert.ok(
+    r.failures.some((f) =>
+      /government-cloud-first-policy linked 2 times in section "Hosting"/.test(
+        f,
+      ),
+    ),
+    r.failures.join('\n'),
+  );
+});
+
+test('a vendor profile linked twice in one article fails', () => {
+  const r = check('repeat-vendor');
+  assert.equal(r.ok, false);
+  assert.ok(
+    r.failures.some((f) => /\/vendors\/coreweave\/ linked 2 times/.test(f)),
+    r.failures.join('\n'),
+  );
+});
+
+test('an unlinked number that does not refer back, or a vendor never linked, still fails', () => {
+  const body = fixture('house-style')
+    .replace('The same page names 3 of them', 'There are 3 of them')
+    .replace(
+      '[CoreWeave](/vendors/coreweave/) lists 12 regions on [its regions page](https://docs.coreweave.com/regions).',
+      'CoreWeave lists 12 regions. Its [regions page](https://docs.coreweave.com/regions) has the list.',
+    );
+  const f = checkArticle(body, vendors).failures.join('\n');
+  assert.match(
+    f,
+    /names a vendor not linked earlier.*CoreWeave lists 12 regions\./,
+  );
+  assert.match(f, /There are 3 of them/);
+});
+
+test('more than two "our reading" judgements fail, and the count is reported', () => {
+  const r = check('three-readings');
+  assert.equal(r.ok, false);
+  assert.equal(r.readings, 3);
+  assert.ok(
+    r.failures.some((f) => /3 "our reading" judgements \(at most 2\)/.test(f)),
+  );
+});
+
+test('a deadline without "as of" and a dated_facts entry fails', () => {
+  const r = check('dated-fact-unmarked');
+  assert.equal(r.ok, false);
+  const f = r.failures.join('\n');
+  assert.match(f, /dated fact without "as of <date>"/);
+  assert.match(f, /dated fact 2026-12-31 not listed in dated_facts/);
+});
+
+test('"read on <date>" is not a dated fact', () => {
+  const r = check('pass');
+  assert.deepEqual(r.datedFacts, []);
 });

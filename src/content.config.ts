@@ -1,6 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { glossaryTermSchema, guideSchema } from './schemas/guide.mjs';
+import {
+  datedFactsSchema,
+  glossaryTermSchema,
+  guideSchema,
+} from './schemas/guide.mjs';
 import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
 import { isoDate, vendorSchema } from './schemas/vendor.mjs';
@@ -59,6 +63,7 @@ const articles = defineCollection({
       .describe('Sponsor name; ArticleLayout then labels the piece Sponsored'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    dated_facts: datedFactsSchema,
   }),
 });
 
