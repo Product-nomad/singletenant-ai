@@ -9,6 +9,22 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · Standard and legal identifiers (DCB0129/0160, ISO 27001, SOC 2, Article 9, DSPT and the like) are
+  names, not numeric claims, and need no link of their own. Substance gate, PR #79; spec 5.1.
+- **2026-12-20** · Articles link each source once per section and refer back to it after that; each vendor profile is
+  linked once per article. Gate (fails a repeat) and writer rules, PRs #79 and #80; the second reader accepts refer-backs.
+- **2026-12-20** · Named bodies are named exactly as the source names them, or quoted; never a vague paraphrase. Writer
+  rules (#80) and the Haiku second reader (vpc-config `autopilot.sh`), which rejects a vague name.
+- **2026-12-20** · Dated facts (deadlines, effective dates) carry "as of <date>" and a `dated_facts` entry; the
+  verification desk re-checks each within 7 days of its date (vpc-config `dated_facts.py`, digest). The DSPT
+  31 December 2026 deadline is the first case. Gate and schema #79, writer rules #80.
+- **2026-12-20** · Unsourced judgements only when labelled "our reading", at most 2 an article; the gate counts them and
+  the second reader rejects an unlabelled one. PRs #79, #80; vpc-config `autopilot.sh`.
+- **2026-12-20** · If a key source can't be read, the writer retries it with `scripts/render-text.mjs` (Chromium, then
+  Firefox) before writing around the gap. Writer rules, PR #80.
+- **2026-12-20** · Confirmed: broken outbound links arrive as 48h fix PRs from the daily health run, not as digest lines
+  (restates 2026-12-19; proved by a dry run with empty state that reached "would open a 48h link-fix PR" for the ICO
+  link, which is already fixed in PR #78).
 - **2026-12-19** · Broken links in our own content are fixed, not just reported. The health run finds the source's
   current URL, or an archived copy if the page is gone, opens a fix PR on the 48h route and lists it in the digest.
   The first was the ICO transfers link on the UK public sector guide (#78).
