@@ -71,6 +71,24 @@ export const isoDate = z
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'verified must be YYYY-MM-DD')
   .refine((s) => !Number.isNaN(Date.parse(s)), 'verified must be a real date');
 
+// A deadline or effective date in the text, so the verification desk can re-check it within 7 days of the date
+// (Simon, 20 Dec 2026). Shared by the guide and article schemas.
+export const datedFactsSchema = z
+  .array(
+    z
+      .object({
+        date: z
+          .string()
+          .regex(/^\d{4}-\d{2}(?:-\d{2})?$/, 'YYYY-MM-DD, or YYYY-MM'),
+        as_of: isoDate,
+        source: z.string().url(),
+        quote: z.string().min(1).describe('Verbatim from the source'),
+      })
+      .strict(),
+  )
+  .default([])
+  .describe('Dated facts the verification desk re-checks near their date');
+
 const evidenceUrl = z.string().url();
 
 export const maxWords = (limit, label) =>

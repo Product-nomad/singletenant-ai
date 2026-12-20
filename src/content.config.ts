@@ -1,13 +1,9 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import {
-  datedFactsSchema,
-  glossaryTermSchema,
-  guideSchema,
-} from './schemas/guide.mjs';
+import { glossaryTermSchema, guideSchema } from './schemas/guide.mjs';
 import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
-import { isoDate, vendorSchema } from './schemas/vendor.mjs';
+import { datedFactsSchema, isoDate, vendorSchema } from './schemas/vendor.mjs';
 
 /* ─────────────────────────────────────────────────────────────
    Vendor collection: the core directory database.
