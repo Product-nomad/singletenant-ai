@@ -254,3 +254,27 @@ test('retrofit mode: an existing page is held to every rule but the new-piece ba
     ),
   );
 });
+
+test('retrofit mode still needs 2 primary sources: the homepage promises every fact links to one (Simon, 20 Dec 2026)', () => {
+  const one = `---
+title: "Old explainer"
+pub_date: 2026-07-19
+---
+
+The [Cloud First policy](https://www.gov.uk/guidance/government-cloud-first-policy) sets a default.
+See also [a trade roundup](https://www.techradar.com/pro/best-llm-hosting).
+`;
+  const r = checkArticle(one, vendors, { retrofit: true });
+  assert.equal(r.ok, false);
+  assert.ok(
+    r.failures.some((f) =>
+      /only 1 distinct primary sources \(need 2 for an existing page/.test(f),
+    ),
+    r.failures.join('\n'),
+  );
+  const two = one.replace(
+    'See also',
+    'The [ICO](https://ico.org.uk/for-organisations/international-transfers/) covers transfers. See also',
+  );
+  assert.deepEqual(checkArticle(two, vendors, { retrofit: true }).failures, []);
+});

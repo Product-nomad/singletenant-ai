@@ -4,6 +4,8 @@
 import { parse } from 'yaml';
 
 export const MIN_PRIMARY = 5;
+// An existing page brought up to the rules (retrofit) needs at least 2 (Simon, 20 Dec 2026).
+export const MIN_PRIMARY_RETROFIT = 2;
 
 // Regulators, legislation and standards bodies. Matched on the registrable
 // domain or a subdomain of it. Vendor domains come from src/content/vendors/.
@@ -392,8 +394,8 @@ export function datedFacts(body) {
 /**
  * @param {string} text the article or guide file, frontmatter included
  * @param {{name: string, short_name?: string, url: string}[]} vendors
- * @param {{retrofit?: boolean}} [opts] retrofit: an existing page brought up to the rules; the new-piece bars
- *   (MIN_PRIMARY sources, something new) don't apply (Simon, 20 Dec 2026)
+ * @param {{retrofit?: boolean}} [opts] retrofit: an existing page brought up to the rules needs
+ *   MIN_PRIMARY_RETROFIT sources and no mapping table (Simon, 20 Dec 2026)
  */
 export function checkArticle(text, vendors, opts = {}) {
   const { front, body: rawBody } = split(text);
@@ -407,9 +409,10 @@ export function checkArticle(text, vendors, opts = {}) {
   const primary = [
     ...new Set(urls.filter((u) => isPrimary(u, vendors)).map(normUrl)),
   ];
-  if (!opts.retrofit && primary.length < MIN_PRIMARY)
+  const minPrimary = opts.retrofit ? MIN_PRIMARY_RETROFIT : MIN_PRIMARY;
+  if (primary.length < minPrimary)
     failures.push(
-      `only ${primary.length} distinct primary sources (need ${MIN_PRIMARY}); press, aggregators and comparison sites don't count`,
+      `only ${primary.length} distinct primary sources (need ${minPrimary}${opts.retrofit ? ' for an existing page' : ''}); press, aggregators and comparison sites don't count`,
     );
 
   const component = DATASET_COMPONENTS.some(
