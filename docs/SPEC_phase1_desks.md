@@ -209,6 +209,22 @@ A new script, `scripts/substance-gate.mjs`, is run by CI on any PR that adds or 
   mechanically by sentence. A second pass by Haiku ($0.05) lists any claim sentence it judges unsourced, and one such
   sentence fails the gate. (Built 19 Dec 2026: the mechanical checks are `scripts/substance-gate.mjs` in CI; the Haiku
   pass runs in the article desk wrapper, because CI holds no Claude credentials.)
+- **Identifiers are names** (Simon, 20 Dec 2026). Standard and legal identifiers (DCB0129/0160, ISO 27001, SOC 2,
+  Article 9, NIS2, DSPT v8, 45 CFR 164.504, Regulation (EU) 2016/679) are not numeric claims, so they need no link of
+  their own. A real number in the same sentence still does.
+- **Link once, refer back** (Simon, 20 Dec 2026). A source is linked once per section (`##` heading); later sentences in
+  that section that use it refer back ("the same page says ...") without a link. A vendor profile is linked once per
+  article, and later mentions of that vendor need no link. Table rows keep a link each. The gate fails a source linked
+  twice in a section, or a vendor profile linked twice in an article.
+- **Named bodies exactly** (Simon, 20 Dec 2026). Bodies are named as the source names them, or quoted; never a vague
+  paraphrase ("the national executive"). The Haiku second reader checks this, since it can't be checked mechanically.
+- **Dated facts** (Simon, 20 Dec 2026). A deadline or effective date carries "as of <date>" in its sentence and an entry
+  in the frontmatter `dated_facts` (date, as_of, source, verbatim quote). The verification desk re-checks each one
+  within 7 days of its date. The gate fails an unmarked or unlisted dated fact.
+- **"Our reading"** (Simon, 20 Dec 2026). An unsourced judgement is allowed only when labelled "our reading", at most 2
+  per article; the gate counts them and fails a third. The second reader fails an unlabelled judgement.
+- **Unreadable sources** (Simon, 20 Dec 2026). If a key source can't be read, the writer retries it with
+  `scripts/render-text.mjs` (Chromium, then Firefox) before writing around the gap, and says so if it still can't.
 - **The usual checks.** Build, link check and `npm run validate` pass.
 - **Lighthouse floor** (deferred 19 Dec 2026: the 19 Dec handover's list for the gate leaves it out, and it is the
   only new dependency; revisit once the article desk has run) on the PR preview: Performance 90 and Accessibility, Best Practices and SEO 100. The site

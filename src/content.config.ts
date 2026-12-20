@@ -4,7 +4,7 @@ import { briefSchema } from './schemas/brief.mjs';
 import { glossaryTermSchema, guideSchema } from './schemas/guide.mjs';
 import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
-import { isoDate, vendorSchema } from './schemas/vendor.mjs';
+import { datedFactsSchema, isoDate, vendorSchema } from './schemas/vendor.mjs';
 
 /* ─────────────────────────────────────────────────────────────
    Vendor collection: the core directory database.
@@ -60,6 +60,7 @@ const articles = defineCollection({
       .describe('Sponsor name; ArticleLayout then labels the piece Sponsored'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    dated_facts: datedFactsSchema,
   }),
 });
 
