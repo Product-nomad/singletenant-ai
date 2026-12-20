@@ -1,4 +1,5 @@
-// npm run substance-gate -- [<base-ref> | --all | <file>...]
+// npm run substance-gate -- [--retrofit] [<base-ref> | --all | <file>...]
+// --retrofit: existing pages brought up to the rules skip the new-piece bars (5 sources, something new).
 // Spec 5.1. Checks every article and guide changed since <base-ref> (default
 // origin/main), or all of them, or the files named. Stub guides and draft
 // articles are skipped. Exits 1 if any checked file fails. Used by CI on PRs.
@@ -11,7 +12,8 @@ const DIRS = ['src/content/articles', 'src/content/guides'];
 const isContent = (p) =>
   DIRS.some((d) => p.startsWith(`${d}/`)) && /\.mdx?$/.test(p);
 
-const args = process.argv.slice(2);
+const retrofit = process.argv.includes('--retrofit');
+const args = process.argv.slice(2).filter((a) => a !== '--retrofit');
 let files;
 if (args[0] === '--all') {
   files = DIRS.flatMap((d) => readdirSync(d).map((f) => `${d}/${f}`)).filter(
@@ -46,7 +48,7 @@ for (const path of files) {
     continue;
   }
   checked++;
-  const r = checkArticle(text, vendors);
+  const r = checkArticle(text, vendors, { retrofit });
   const counts = `${r.primary.length} primary sources, ${r.readings} "our reading", ${r.datedFacts.length} dated fact(s)${r.datedFacts.length ? ` (${r.datedFacts.join(', ')})` : ''}`;
   if (r.ok) {
     console.log(`✓ ${path}: ${counts}`);
