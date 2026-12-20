@@ -8,6 +8,7 @@ import { parse } from 'yaml';
 import {
   checkArticle,
   claimSentences,
+  datedFacts,
   isPrimary,
   registrable,
 } from '../src/lib/substance-gate.mjs';
@@ -147,7 +148,8 @@ test('standard and legal identifiers are names, not numeric claims', () => {
     claimSentences(
       'Compliance with DCB0129 and DCB0160 is mandatory. DCB0129/0160 both apply. ' +
         'ISO 27001, ISO/IEC 27001:2022, SOC 2 Type 2 and Article 9 apply. ' +
-        'NIS2, DSPT v8, NIST SP 800-53, 45 CFR 164.504 and Regulation (EU) 2016/679 are instruments.',
+        'NIS2, DSPT v8, NIST SP 800-53, 45 CFR 164.504 and Regulation (EU) 2016/679 are instruments. ' +
+        'SYSC 8.1.8R, SYSC 8.1.6-AR, SUP 15.3.8G, SYSC 15A.2.1R, PS26/2, SS2/21 and FG16/5 are Handbook and PRA references.',
       vendors,
     ),
     [],
@@ -229,4 +231,14 @@ test('a deadline without "as of" and a dated_facts entry fails', () => {
 test('"read on <date>" is not a dated fact', () => {
   const r = check('pass');
   assert.deepEqual(r.datedFacts, []);
+});
+
+test('a version name ("the November 2024 update") is not a dated fact; its effective date is', () => {
+  const d = datedFacts(
+    'The version in force is the November 2024 update. A March 2026 edition takes effect on 18 March 2027.',
+  );
+  assert.deepEqual(
+    d.map((x) => x.dates),
+    [['2027-03-18']],
+  );
 });

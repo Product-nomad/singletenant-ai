@@ -117,6 +117,8 @@ const NOT_CLAIMS = [
   /\bS\.?I\.?\s+\d{4}\/\d+/g,
   /\b\d+\s+(?:CFR|U\.S\.C\.)\s+(?:§+\s*)?[\d.()a-z-]+/g,
   /\b(?:ISO(?:\/IEC)?|IEC|BS|EN|SOC|Type|Tier|Level|Articles?|Art\.|Section|Clause|Annex|Schedule|Regulation|Directive|Chapter|Part|Principle|Module|Phase|Step|DSS|SP|FIPS|NIST|Rule|Recital|Paragraph|Para\.?|Standard|Version|Control|Objective|Outcome|G-Cloud|Cyber Essentials)\s?[\d.\-()/:]+[a-z]?\b/gi,
+  // FCA Handbook and similar references: SYSC 8.1.8R, SYSC 8.1.6-AR, SUP 15.3.8G, SYSC 15A.2.1R.
+  /\b[A-Z]{2,6} \d+[A-Z]?(?:\.\d+[A-Z]?)+(?:-?[A-Z]{1,3})?\b/g,
   // Letter-digit codes: DCB0129, DCB0129/0160, NIS2, IL5, DSPT v8, A.5.23.
   /\b[A-Z]{2,}-?\d+[A-Za-z]?(?:\/\d+[A-Za-z]?)*\b/g,
   /\bv\d+(?:\.\d+)*\b/g,
@@ -351,6 +353,11 @@ const READ_DATE = new RegExp(
   `\\b(?:read|checked|accessed|verified|retrieved|last edited|updated|published|dated|as of|as at)(?: on)? (?:\\d{1,2} ${MONTH} \\d{4}|${MONTH} \\d{4}|\\d{4}-\\d{2}-\\d{2})`,
   'gi',
 );
+// "the November 2024 update" names a version; it isn't a deadline.
+const VERSION_NAME = new RegExp(
+  `\\b(?:\\d{1,2} )?${MONTH} \\d{4} (?:update|version|edition|text|release|revision|amendments?)\\b`,
+  'gi',
+);
 const AS_OF = new RegExp(
   `\\bas (?:of|at) (?:\\d{1,2} ${MONTH} \\d{4}|\\d{4}-\\d{2}-\\d{2})`,
   'i',
@@ -373,7 +380,7 @@ export function datedFacts(body) {
       : proseSentences(para);
     for (const s of units) {
       const plain = stripMarkdown(s);
-      const rest = plain.replace(READ_DATE, ' ');
+      const rest = plain.replace(READ_DATE, ' ').replace(VERSION_NAME, ' ');
       const dates = [...rest.matchAll(FULL_DATE)].map(iso);
       if (dates.length && DEADLINE.test(rest))
         out.push({ sentence: s, dates, asOf: AS_OF.test(plain) });
