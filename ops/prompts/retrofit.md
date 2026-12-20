@@ -13,8 +13,8 @@ What the checks found on this page today:
 How to retrofit:
 - Keep the page's argument, structure, headings (unless a heading breaks a rule) and facts. Change only what the rules
   need. This is not a rewrite and not a re-verification of every source.
-- Existing pages are exempt from the two new-piece bars: 5 primary sources and a mapping table. Every other rule
-  applies: one link per source per section with refer-backs, one link per vendor profile, identifiers as names, bodies
+- Existing pages need at least 2 distinct primary sources (the homepage promises every fact links to one), not the 5
+  a new piece needs, and no mapping table. Every other rule applies: one link per source per section with refer-backs, one link per vendor profile, identifiers as names, bodies
   named exactly as the source names them, at most 2 "our reading", and no unsourced claims or unlabelled judgements.
   Turn an unlabelled judgement into a sourced statement, a labelled reading or a question for the vendor, or cut it.
 - Dated facts: re-read each source with `node scripts/render-text.mjs <url>` and copy the quote verbatim into
@@ -26,6 +26,19 @@ How to retrofit:
   the schema allows one.
 - Edit only {{TARGET}}. Run `node scripts/substance-gate.mjs --retrofit {{TARGET}}` until it passes.
 
+**If the page can't be sourced.** If you can't find 2 primary sources that support what the page says, don't pad it
+with weak links and don't keep claims you can't source. Take one of these routes instead (both go to a 48h PR, so Simon
+can stop it):
+- **Merge:** move the parts you can source into the published page that already covers the same ground, following the
+  rules there, then delete {{TARGET}}.
+- **Retire:** delete {{TARGET}} when nothing in it is worth keeping.
+Either way, add the old URL to `data/redirects.yaml` (create it if missing) as
+`- {from: "/blog/<slug>/", to: "/<the page that replaces it>/", date: "{{TODAY}}", reason: merged|retired}`, point every
+internal link to the old URL at the new page (`Grep` src/ for it; you may edit those files in this case), run
+`npm run build` and `node scripts/linkcheck.mjs`, and run the gate with `--retrofit` on any page you merged into.
+Start `.autopilot-summary.md` with `MERGE:` or `RETIRE:` and say which sources you tried and why none would do. List
+every changed path in the one commit.
+
 Commits (`.autopilot-commits.json`): exactly one, `content(guides|articles): bring <slug> up to the current writing
-rules`, with only {{TARGET}} in its paths. In `.autopilot-summary.md`, list what changed and why, one line each, and
+rules` (or `content(articles): merge <slug> into <page>` / `content(articles): retire <slug>`), with every changed path. In `.autopilot-summary.md`, list what changed and why, one line each, and
 any fact you found changed at its source. Write `48h` in `.autopilot-risk`. Put the page URL in `.autopilot-urls.txt`.
