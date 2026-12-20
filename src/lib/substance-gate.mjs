@@ -351,6 +351,11 @@ const READ_DATE = new RegExp(
   `\\b(?:read|checked|accessed|verified|retrieved|last edited|updated|published|dated|as of|as at)(?: on)? (?:\\d{1,2} ${MONTH} \\d{4}|${MONTH} \\d{4}|\\d{4}-\\d{2}-\\d{2})`,
   'gi',
 );
+// "the November 2024 update" names a version; it isn't a deadline.
+const VERSION_NAME = new RegExp(
+  `\\b(?:\\d{1,2} )?${MONTH} \\d{4} (?:update|version|edition|text|release|revision|amendments?)\\b`,
+  'gi',
+);
 const AS_OF = new RegExp(
   `\\bas (?:of|at) (?:\\d{1,2} ${MONTH} \\d{4}|\\d{4}-\\d{2}-\\d{2})`,
   'i',
@@ -373,7 +378,7 @@ export function datedFacts(body) {
       : proseSentences(para);
     for (const s of units) {
       const plain = stripMarkdown(s);
-      const rest = plain.replace(READ_DATE, ' ');
+      const rest = plain.replace(READ_DATE, ' ').replace(VERSION_NAME, ' ');
       const dates = [...rest.matchAll(FULL_DATE)].map(iso);
       if (dates.length && DEADLINE.test(rest))
         out.push({ sentence: s, dates, asOf: AS_OF.test(plain) });

@@ -8,6 +8,7 @@ import { parse } from 'yaml';
 import {
   checkArticle,
   claimSentences,
+  datedFacts,
   isPrimary,
   registrable,
 } from '../src/lib/substance-gate.mjs';
@@ -229,4 +230,14 @@ test('a deadline without "as of" and a dated_facts entry fails', () => {
 test('"read on <date>" is not a dated fact', () => {
   const r = check('pass');
   assert.deepEqual(r.datedFacts, []);
+});
+
+test('a version name ("the November 2024 update") is not a dated fact; its effective date is', () => {
+  const d = datedFacts(
+    'The version in force is the November 2024 update. A March 2026 edition takes effect on 18 March 2027.',
+  );
+  assert.deepEqual(
+    d.map((x) => x.dates),
+    [['2027-03-18']],
+  );
 });
