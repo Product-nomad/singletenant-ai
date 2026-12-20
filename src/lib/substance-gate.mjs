@@ -117,6 +117,8 @@ const NOT_CLAIMS = [
   /\bS\.?I\.?\s+\d{4}\/\d+/g,
   /\b\d+\s+(?:CFR|U\.S\.C\.)\s+(?:§+\s*)?[\d.()a-z-]+/g,
   /\b(?:ISO(?:\/IEC)?|IEC|BS|EN|SOC|Type|Tier|Level|Articles?|Art\.|Section|Clause|Annex|Schedule|Regulation|Directive|Chapter|Part|Principle|Module|Phase|Step|DSS|SP|FIPS|NIST|Rule|Recital|Paragraph|Para\.?|Standard|Version|Control|Objective|Outcome|G-Cloud|Cyber Essentials)\s?[\d.\-()/:]+[a-z]?\b/gi,
+  // FCA Handbook and similar references: SYSC 8.1.8R, SYSC 8.1.6-AR, SUP 15.3.8G, SYSC 15A.2.1R.
+  /\b[A-Z]{2,6} \d+[A-Z]?(?:\.\d+[A-Z]?)+(?:-?[A-Z]{1,3})?\b/g,
   // Letter-digit codes: DCB0129, DCB0129/0160, NIS2, IL5, DSPT v8, A.5.23.
   /\b[A-Z]{2,}-?\d+[A-Za-z]?(?:\/\d+[A-Za-z]?)*\b/g,
   /\bv\d+(?:\.\d+)*\b/g,

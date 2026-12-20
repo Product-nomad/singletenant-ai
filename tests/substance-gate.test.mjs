@@ -148,7 +148,8 @@ test('standard and legal identifiers are names, not numeric claims', () => {
     claimSentences(
       'Compliance with DCB0129 and DCB0160 is mandatory. DCB0129/0160 both apply. ' +
         'ISO 27001, ISO/IEC 27001:2022, SOC 2 Type 2 and Article 9 apply. ' +
-        'NIS2, DSPT v8, NIST SP 800-53, 45 CFR 164.504 and Regulation (EU) 2016/679 are instruments.',
+        'NIS2, DSPT v8, NIST SP 800-53, 45 CFR 164.504 and Regulation (EU) 2016/679 are instruments. ' +
+        'SYSC 8.1.8R, SYSC 8.1.6-AR, SUP 15.3.8G, SYSC 15A.2.1R, PS26/2, SS2/21 and FG16/5 are Handbook and PRA references.',
       vendors,
     ),
     [],
