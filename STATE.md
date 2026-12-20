@@ -9,8 +9,8 @@
 2026-11-24; machinery in `ops/README.md`, charter `OWNERSHIP.md`). Root systemd timers on the Minisforum: daily health
 06:50 (also merges qualified `autopilot-48h` PRs), Thursday 23:20 search snapshot, Saturday 07:40 apply, first-Saturday
 09:40 monthly review, quarterly report. Wrapper `vpc-config/scripts/singletenant/autopilot.sh`; prompts `ops/prompts/`;
-logs `/root/logs/singletenant/`; spend ledger `/root/.local/state/singletenant-owner/spend.jsonl` (Claude $40,
-DataForSEO $20 a month). Low-risk PRs merge on green CI; higher-risk ones wait 48 hours. Every merge is smoke-tested
+logs `/root/logs/singletenant/`; spend ledger `/root/.local/state/singletenant-owner/spend.jsonl` ($20 a month for
+Claude and DataForSEO together). Low-risk PRs merge on green CI; higher-risk ones wait 48 hours. Every merge is smoke-tested
 live (`npm run smoke`) and reverted on failure. Kill switch: `.autopilot-paused`, or label `autopilot-hold`. Digests go
 to the watch Doc under the anchor "Applied by Claude Code (autopilot digests, newest first)". GitHub can't require
 checks (private free-plan repo), so the wrapper enforces green CI.
