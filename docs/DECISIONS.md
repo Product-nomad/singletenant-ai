@@ -9,6 +9,16 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · Cornerstone pages are protected from MERGE and RETIRE: `what-is-single-tenant-llm-hosting` and any
+  page linked from the homepage or the nav. The retrofit sources them (vendor documentation, standards bodies'
+  definitions of multi-tenancy and isolation, our methodology) and never deletes them; if one can't reach 2 primary
+  sources, it opens a 48h PR with what it found and the digest lists the gap. List: `data/protected-pages.yaml` plus
+  the live homepage's links (all pages count as protected if it can't be read); a test keeps them out of
+  `data/redirects.yaml` (PR #80; vpc-config `autopilot.sh retrofit`).
+- **2026-12-20** · Per-run budget flags are soft (a $0.01 cap spent $0.10), so before any run the spend guard requires
+  headroom of 1.5x that run's cap below the $16 pause line, and the ledger records actual against capped cost per run;
+  overshoots show in the Friday digest (vpc-config `spend.py`, `digest.py`). To fit Tuesday's first real article run,
+  the article desk's cap is now $1.50 (was $3; the 19 Dec dry runs cost $0.66 and $0.83).
 - **2026-12-20** · No page stays without primary sources, because the homepage promises every fact links to one. In
   the retrofit, pages under 2 primary sources go first (`what-is-single-tenant-llm-hosting` and `why-not-verified`)
   and must reach 2 (`substance-gate.mjs --retrofit`, PR #79). A page that can't be sourced is merged into a sourced
