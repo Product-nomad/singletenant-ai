@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · "Needs work" PRs don't sit: the daily health run lists any PR whose latest reviewer verdict is
+  "needs work" and older than 72 hours in the Friday digest; every interactive session checks for them at start-up and
+  fixes them before new work; one still unfixed 14 days after the verdict is closed with a `[autopilot]` note and logged
+  in the digest. Built with the reviewer, after the first real article run.
 - **2026-12-20** · Article desk gets a planner step before the writer, built after the first real article run (22 Dec):
   Sonnet, $0.25 cap, writes an outline file (target queries from `docs/keyword-map.md`, required primary sources,
   requirement-map rows, dated facts to include). The writer writes only from that outline, and the second reader also
