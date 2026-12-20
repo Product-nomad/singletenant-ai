@@ -9,6 +9,15 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · Standing rule: when the writing rules or the substance gate change, existing content is brought up
+  to the new rules automatically, oldest-traffic-first, as separate 48h PRs, at most 3 a week so new content isn't
+  crowded out, without asking Simon. Applied by the retrofit desk (vpc-config `autopilot.sh retrofit`,
+  `retrofit_queue.py`; Mon/Wed/Fri): it re-checks every published page when the rules fingerprint changes, highest
+  Search Console traffic first (ties: oldest first), one PR a run, label `desk:retrofit`. Existing pages are held to
+  every rule except the new-piece bars (5 primary sources, a mapping table): `substance-gate.mjs --retrofit`, PR #79.
+- **2026-12-20** · Retrofit everything published under the old rules: the UK public sector and FCA guides, the three
+  PTU, Bedrock and throughput guides, and the six older articles. FCA guide first, by hand (PR #81); the rest by the
+  retrofit desk.
 - **2026-12-20** · Standard and legal identifiers (DCB0129/0160, ISO 27001, SOC 2, Article 9, DSPT and the like) are
   names, not numeric claims, and need no link of their own. Substance gate, PR #79; spec 5.1.
 - **2026-12-20** · Articles link each source once per section and refer back to it after that; each vendor profile is
