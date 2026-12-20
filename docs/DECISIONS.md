@@ -9,6 +9,13 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · No page stays without primary sources, because the homepage promises every fact links to one. In
+  the retrofit, pages under 2 primary sources go first (`what-is-single-tenant-llm-hosting` and `why-not-verified`)
+  and must reach 2 (`substance-gate.mjs --retrofit`, PR #79). A page that can't be sourced is merged into a sourced
+  page or retired, with a 301 in `data/redirects.yaml` (PR #80), as a 48h PR either way. Applied by the retrofit desk.
+- **2026-12-20** · Accepted: highest search traffic first (ties: oldest); older pages exempt from the 5-source and
+  mapping-table bars (now: at least 2 sources); the second reader reads twice and only agreed flags count; version
+  names ("the November 2024 update") and FCA Handbook references are not numeric claims or deadlines.
 - **2026-12-20** · Standing rule: when the writing rules or the substance gate change, existing content is brought up
   to the new rules automatically, oldest-traffic-first, as separate 48h PRs, at most 3 a week so new content isn't
   crowded out, without asking Simon. Applied by the retrofit desk (vpc-config `autopilot.sh retrofit`,
