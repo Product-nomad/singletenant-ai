@@ -242,3 +242,15 @@ test('a version name ("the November 2024 update") is not a dated fact; its effec
     [['2027-03-18']],
   );
 });
+
+test('retrofit mode: an existing page is held to every rule but the new-piece bars (5 sources, a mapping table)', () => {
+  const old = fixture('four-sources').replace(/\n\| Requirement[\s\S]*$/, '\n');
+  assert.equal(checkArticle(old, vendors).ok, false);
+  assert.deepEqual(checkArticle(old, vendors, { retrofit: true }).failures, []);
+  const stillChecked = `${old}\nCoreWeave lists 12 regions.\n`;
+  assert.ok(
+    checkArticle(stillChecked, vendors, { retrofit: true }).failures.some((f) =>
+      f.includes('CoreWeave lists 12 regions.'),
+    ),
+  );
+});

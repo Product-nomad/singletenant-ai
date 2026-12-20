@@ -392,8 +392,10 @@ export function datedFacts(body) {
 /**
  * @param {string} text the article or guide file, frontmatter included
  * @param {{name: string, short_name?: string, url: string}[]} vendors
+ * @param {{retrofit?: boolean}} [opts] retrofit: an existing page brought up to the rules; the new-piece bars
+ *   (MIN_PRIMARY sources, something new) don't apply (Simon, 20 Dec 2026)
  */
-export function checkArticle(text, vendors) {
+export function checkArticle(text, vendors, opts = {}) {
   const { front, body: rawBody } = split(text);
   const body = cleanBody(rawBody);
   const failures = [];
@@ -405,7 +407,7 @@ export function checkArticle(text, vendors) {
   const primary = [
     ...new Set(urls.filter((u) => isPrimary(u, vendors)).map(normUrl)),
   ];
-  if (primary.length < MIN_PRIMARY)
+  if (!opts.retrofit && primary.length < MIN_PRIMARY)
     failures.push(
       `only ${primary.length} distinct primary sources (need ${MIN_PRIMARY}); press, aggregators and comparison sites don't count`,
     );
@@ -415,7 +417,7 @@ export function checkArticle(text, vendors) {
       new RegExp(`^import ${c} from`, 'm').test(rawBody) &&
       new RegExp(`<${c}\\b`).test(body),
   );
-  if (!component && !mappingTableOk(body, vendors))
+  if (!opts.retrofit && !component && !mappingTableOk(body, vendors))
     failures.push(
       'nothing new: embed a dataset component or a regulation mapping table with every row linked to its clause',
     );
