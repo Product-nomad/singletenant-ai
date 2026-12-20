@@ -6,6 +6,7 @@ import {
   deploymentLabel,
   displayName,
   evidenceLevelLabel,
+  isolationLabel,
   jurisdictionName,
   regionLabel,
 } from '../lib/labels.mjs';
@@ -32,6 +33,10 @@ const rows: Array<{
     label: 'Category',
     get: (d) =>
       CATEGORY_LABELS[d.category as keyof typeof CATEGORY_LABELS] ?? d.category,
+  },
+  {
+    label: 'Isolation (most isolated option documented)',
+    get: (d) => isolationLabel(d.isolation.level),
   },
   {
     label: 'Deployment models',

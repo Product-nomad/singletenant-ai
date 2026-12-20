@@ -53,6 +53,19 @@ const jurisdictionCode = z
 // (rendered "Not verified"): a cert is then omitted, residency is 'unknown'.
 export const EVIDENCE_LEVELS = ['contractual', 'stated'];
 
+// Isolation levels (/editorial-policy/#what-qualifies), least to most
+// isolated. reserved-throughput sits below the first level: capacity is held
+// for one customer, but the vendor doesn't say which hardware serves it. A
+// profile records the most isolated level the vendor documents.
+export const ISOLATION_LEVELS = [
+  'reserved-throughput',
+  'dedicated-gpus',
+  'dedicated-nodes',
+  'isolated-network',
+  'customer-vpc',
+  'on-premises',
+];
+
 export const isoDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'verified must be YYYY-MM-DD')
@@ -143,12 +156,24 @@ export const sovereigntySchema = z
     ),
   );
 
+export const isolationSchema = z
+  .object({
+    level: z
+      .enum([...ISOLATION_LEVELS, 'unknown'])
+      .describe('Most isolated level the vendor documents'),
+    evidence_url: evidenceUrl.optional(),
+    verified: isoDate.optional(),
+  })
+  .strict()
+  .superRefine(evidenceInvariant((v) => v.level !== 'unknown'));
+
 // Every fact block that carries its own evidence, flattened. Used by the
 // profile-level invariants below and by callers that need per-fact dates.
 export const factBlocks = (data) => [
   ...(data.compliance ?? []),
   data.pricing ?? {},
   data.sovereignty ?? {},
+  data.isolation ?? {},
 ];
 
 // Per-field provenance. Every claim-bearing field names the primary source(s)
@@ -156,7 +181,7 @@ export const factBlocks = (data) => [
 // exactly which fields were confirmed when. Field keys:
 //   category, tagline, deployment_models, regions, pricing, notes,
 //   compliance.<CERT>, sovereignty.data_residency_guarantee,
-//   sovereignty.parent_jurisdiction, sovereign_for.<CODE>
+//   sovereignty.parent_jurisdiction, sovereign_for.<CODE>, isolation
 export const SOURCE_FIELDS = [
   'category',
   'tagline',
@@ -165,6 +190,7 @@ export const SOURCE_FIELDS = [
   'pricing',
   'notes',
   'renamed',
+  'isolation',
   'sovereignty.data_residency_guarantee',
   'sovereignty.parent_jurisdiction',
   ...CERTS.map((c) => `compliance.${c}`),
@@ -195,6 +221,9 @@ export const claimedFields = (data) => {
   if (data.regions?.length) fields.push('regions');
   if (data.notes) fields.push('notes');
   if (data.renamed) fields.push('renamed');
+  if (data.isolation && data.isolation.level !== 'unknown') {
+    fields.push('isolation');
+  }
   for (const c of data.compliance ?? []) fields.push(`compliance.${c.cert}`);
   for (const j of data.sovereign_for ?? []) fields.push(`sovereign_for.${j}`);
   const pricing = data.pricing ?? {};
@@ -218,6 +247,7 @@ const factFields = (data) => [
     data.sovereignty ?? {},
     ['sovereignty.data_residency_guarantee', 'sovereignty.parent_jurisdiction'],
   ],
+  [data.isolation ?? {}, ['isolation']],
 ];
 
 export const vendorSchema = z
@@ -259,6 +289,7 @@ export const vendorSchema = z
     compliance: z.array(complianceEntrySchema).default([]),
     pricing: pricingSchema,
     sovereignty: sovereigntySchema,
+    isolation: isolationSchema,
     sovereign_for: z
       .array(jurisdictionCode)
       .default([])

@@ -24,18 +24,30 @@ independence.
   live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
-- **Spend caps per calendar month:** DataForSEO $20 and Claude runs $40. The ledger is at
-  `/root/.local/state/singletenant-owner/spend.jsonl`. When a cap would be passed, stop and ask.
-- **Ask Simon first** (append to `docs/OWNER_ASKS.md`; he gets them in one Telegram message):
-  - signing up for any account, or accepting terms
-  - payouts, tax, invoices
-  - domain or DNS changes, and Cloudflare zone settings
-  - anything sent in Simon's name to vendors, subscribers, journalists or anyone else
-  - changes to the independence rules below
-  - spending above the caps
-  - deleting published pages that have search traffic (redirect instead)
+- **Spend cap per calendar month (UTC):** $20 across all autonomous runs, Claude and DataForSEO together (Simon,
+  12 Dec 2026), enforced by vpc-config `scripts/singletenant/spend.py`. The ledger is at
+  `/root/.local/state/singletenant-owner/spend.jsonl`.
+- **Decide and log (Simon, 14 Dec 2026).** Everything not in the list below is decided by the owner runs and logged
+  (`DECISIONS.md` for policy, `docs/owner-log.md` for actions), using the methodology, the editorial policy and this
+  charter. That includes DNS and Cloudflare settings, redirects, deleting pages (redirect anything with search
+  traffic), list submissions and vendor replies.
+- **Only these need Simon** (append to `docs/OWNER_ASKS.md`; he gets them in one Telegram message):
+  - signing up for any account, or accepting terms on his behalf
+  - payments: anything that costs money outside the spend cap (paid plans, domains, services), spending above the
+    cap, payouts, tax and invoices
+  - legal: contracts, legal threats or claims, takedown and trademark matters, and any legal interpretation the
+    methodology doesn't already settle
+  - anything that commits Simon personally: statements, promises or signatures in his name
+- **Standing approvals (Simon, 14 Dec 2026):**
+  - *Third-party lists:* open PRs from Product-nomad to genuinely relevant lists and directories, at most two a
+    calendar month, by the rule in `docs/AUTHORITY.md`.
+  - *Vendor replies:* answer listing requests with the templates in `docs/vendor-replies.md`, signed
+    "singletenant.ai editorial", never in Simon's name; no promises about timing, placement or outcome. Escalate
+    replies that dispute facts, mention legal terms or offer money.
+  - *Dataset releases:* cut a `data-*` GitHub release, archived on Zenodo, when the data changed materially, at most
+    every 28 days (`docs/AUTHORITY.md`).
 
-## Independence rules (fixed; only Simon can change them)
+## Independence rules (fixed: the owner runs never change them; only Simon can)
 
 1. No paid placement. Money never changes a vendor's data, ranking, inclusion, compare verdict or "Not verified" status.
 2. Every vendor fact links its primary source with a verified date. A fact that can't be verified is `unknown` and is

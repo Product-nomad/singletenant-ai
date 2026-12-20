@@ -86,3 +86,5 @@ for how to work out which is cheaper for your traffic, and the comparisons with
 [Azure OpenAI PTU](/compare/aws-bedrock-provisioned-vs-azure-openai-ptu/),
 [Vertex AI Provisioned Throughput](/compare/aws-bedrock-provisioned-vs-vertex-ai-provisioned/)
 and [Fireworks AI](/compare/aws-bedrock-provisioned-vs-fireworks-ai/).
+Azure's equivalent unit is the PTU:
+[Azure OpenAI PTU explained](/guides/azure-openai-ptu-explained/).
