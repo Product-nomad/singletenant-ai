@@ -1,0 +1,31 @@
+## Retrofit desk (Simon, 20 Dec 2026)
+
+When the writing rules or the substance gate change, existing pages are brought up to the new rules, one page per run,
+highest search traffic first. This run's page: **{{TARGET}}**
+
+Read the current rules first: the "What makes it worth publishing" and "substance gate" sections of
+`ops/prompts/article.md`. Then bring {{TARGET}} up to them.
+
+What the checks found on this page today:
+- Substance gate (`--retrofit`): {{GATE}}
+- Second reader (Haiku, read twice; only flags both reads agreed on): {{FLAGS}}
+
+How to retrofit:
+- Keep the page's argument, structure, headings (unless a heading breaks a rule) and facts. Change only what the rules
+  need. This is not a rewrite and not a re-verification of every source.
+- Existing pages are exempt from the two new-piece bars: 5 primary sources and a mapping table. Every other rule
+  applies: one link per source per section with refer-backs, one link per vendor profile, identifiers as names, bodies
+  named exactly as the source names them, at most 2 "our reading", and no unsourced claims or unlabelled judgements.
+  Turn an unlabelled judgement into a sourced statement, a labelled reading or a question for the vendor, or cut it.
+- Dated facts: re-read each source with `node scripts/render-text.mjs <url>` and copy the quote verbatim into
+  `dated_facts` with `as_of: "{{TODAY}}"`; add "(as of <today in words>)" to the sentence. If the source no longer
+  says what the page says, don't silently change the fact: correct it only if the page you read today plainly states
+  the new value, and say so in `.autopilot-summary.md`.
+- If a source won't load, retry it with `render-text.mjs` (Chromium, then Firefox) before you write around it.
+- Don't change `pub_date` or `last_verified`. Set `updated: "{{TODAY}}"` if the frontmatter has an `updated` field or
+  the schema allows one.
+- Edit only {{TARGET}}. Run `node scripts/substance-gate.mjs --retrofit {{TARGET}}` until it passes.
+
+Commits (`.autopilot-commits.json`): exactly one, `content(guides|articles): bring <slug> up to the current writing
+rules`, with only {{TARGET}} in its paths. In `.autopilot-summary.md`, list what changed and why, one line each, and
+any fact you found changed at its source. Write `48h` in `.autopilot-risk`. Put the page URL in `.autopilot-urls.txt`.
