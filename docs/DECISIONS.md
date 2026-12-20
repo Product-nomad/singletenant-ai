@@ -9,6 +9,16 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-20** · Article desk gets a planner step before the writer, built after the first real article run (22 Dec):
+  Sonnet, $0.25 cap, writes an outline file (target queries from `docs/keyword-map.md`, required primary sources,
+  requirement-map rows, dated facts to include). The writer writes only from that outline, and the second reader also
+  checks the article delivers it. The 1.5x headroom check covers the whole run (planner plus writer, 1.5 x $1.75) before
+  the planner starts, so a run never stops between the two.
+- **2026-12-20** · PRs from interactive sessions are reviewed before they get `autopilot-48h`, built after the first
+  real article run: a read-only reviewer subagent in vpc-config's Claude Code setup (no edit or write tools) checks the
+  diff against the stated intent and this file, and posts a short verdict on the PR starting `[autopilot] Review:`
+  (so it isn't read as an objection). "Needs work" means no merge label until it's fixed and re-reviewed, and the 72h
+  default labeller skips those PRs. Scheduled desks keep their own gates.
 - **2026-12-20** · Cornerstone pages are protected from MERGE and RETIRE: `what-is-single-tenant-llm-hosting` and any
   page linked from the homepage or the nav. The retrofit sources them (vendor documentation, standards bodies'
   definitions of multi-tenancy and isolation, our methodology) and never deletes them; if one can't reach 2 primary
