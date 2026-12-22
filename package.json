@@ -18,6 +18,7 @@
     "linkcheck": "node scripts/linkcheck.mjs",
     "gen:og": "node scripts/gen-og.mjs",
     "source-check": "node scripts/source-check.mjs",
+    "substance-gate": "node scripts/substance-gate.mjs",
     "smoke": "node scripts/smoke.mjs",
     "freshness": "node scripts/freshness.mjs"
   },
