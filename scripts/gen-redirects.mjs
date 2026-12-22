@@ -17,6 +17,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compareRedirects } from '../src/lib/redirects.mjs';
+import { loadRetired, retiredRedirectLines } from '../src/lib/retired.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorsDir = join(root, 'src/content/vendors');
@@ -42,6 +43,14 @@ const lines = [
 
 for (const r of compareRedirects(slugs)) {
   lines.push(`${r.from}  ${r.to}  ${r.status}`);
+}
+
+// Vendors removed under the inclusion criteria: their profile and compare URLs
+// 301 to the directory pages rather than 404ing.
+const retired = loadRetired();
+if (retired.length > 0) {
+  lines.push('', '# Retired vendors (data/retired-vendors.yaml).');
+  lines.push(...retiredRedirectLines(retired, slugs));
 }
 
 writeFileSync(join(root, 'public/_redirects'), `${lines.join('\n')}\n`);

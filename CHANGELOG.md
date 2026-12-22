@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Homepage hero and mission statement (branch `content/homepage-hero-mission`, 48-hour route)
+
+- 2026-12-19: New homepage hero ("Your data can't share a GPU. Here's who can host it."), with the subline and trust line Simon wrote. The stat strip shows vendors, jurisdictions (the sections /jurisdictions/ lists from vendor data) and the last data change, all computed at build time (`src/lib/home-stats.mjs`); the copy holds no count. The homepage `<title>` is now search-led ("Dedicated & Single-Tenant LLM Hosting for Enterprise") and the meta and og descriptions open with the hero line. Homepage CTR before and after is reported in the Friday digest.
+- 2026-12-19: Mission statement (Simon) at the top of /about/, in `OWNERSHIP.md`, in `ops/prompts/_rules.md` (the brief every run reads) and in the desks spec. `src/lib/mission.mjs` holds it; a test keeps all four copies identical.
+
 ## Compare verdicts and GPU pricing slice (branch `content/compare-verdicts-pricing`, 48-hour route)
 
 - 2026-12-19: Three searched compare pairs indexed (Modal vs RunPod, Baseten vs Modal, Databricks Model Serving vs Together AI), each with written analysis and a two-sentence "Who each suits" verdict from sources read on 19 Dec. Pair analyses checked from that date must carry a verdict (`tests/pairs.test.mjs`). Other pairs without search demand stay noindex.
