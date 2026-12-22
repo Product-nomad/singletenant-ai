@@ -141,9 +141,11 @@ The cost per run below is an estimate from this month's ledger. The first two we
      - FCA-regulated firms
      - NHS and health data
      - TCO of dedicated vs shared
-  2. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
+  2. The "New pages needed" backlog in `docs/keyword-map.md` (19 Dec 2026), top to bottom: ten mission-fit pages
+     ranked by search demand times fit, skipping any marked blocked on data.
+  3. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
      to 30, with no page aimed at them.
-  3. The regulatory calendar.
+  4. The regulatory calendar.
 
   The quarterly report counts as that week's article.
 - **Model:** Sonnet, `--max-budget-usd 3`. Estimate: $2 a run, $8.60 a month.
