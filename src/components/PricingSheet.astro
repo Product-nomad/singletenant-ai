@@ -1,0 +1,98 @@
+---
+// GPU pricing sheet for a vendor profile (data/pricing/<slug>.yaml), the
+// first slice of the pricing tracker. Shows each rate as published plus the
+// derived per-GPU-hour figure, the date the sheet was checked and its sources.
+import { perGpuHour } from '../lib/pricing.mjs';
+import EvidenceLink from './EvidenceLink.astro';
+import LastVerified from './LastVerified.astro';
+
+interface Props {
+  sheet: {
+    checked: string;
+    sources: { url: string; covers: string }[];
+    notes: string[];
+    offers: {
+      gpu: string;
+      vram?: string | undefined;
+      deployment: string;
+      gpus: number;
+      price: number;
+      per: 'second' | 'minute' | 'hour';
+      note?: string | undefined;
+    }[];
+  };
+}
+
+const { sheet } = Astro.props;
+const LABEL: Record<string, string> = {
+  dedicated: 'Dedicated',
+  serverless: 'Serverless',
+  spot: 'Spot',
+  reserved: 'Reserved',
+};
+type Offer = Props['sheet']['offers'][number];
+// Hourly prices read as money (two decimals); per-second and per-minute
+// rates keep every digit the vendor publishes.
+const amount = (o: Offer) =>
+  o.per === 'hour' ? o.price.toFixed(2) : String(o.price);
+const unit = (o: Offer) =>
+  o.gpus > 1 ? `${o.gpus}-GPU instance per ${o.per}` : o.per;
+const published = (o: Offer) => `$${amount(o)} per ${unit(o)}`;
+---
+
+<div>
+  <div class="fact-section-head">
+    <h2 class="m-0">GPU prices</h2>
+    {sheet.sources.map((s) => <EvidenceLink url={s.url} />)}
+    <LastVerified date={sheet.checked} />
+  </div>
+  <table class="data-table pricing-sheet">
+    <thead>
+      <tr>
+        <th scope="col">GPU</th>
+        <th scope="col">VRAM per GPU</th>
+        <th scope="col">Deployment</th>
+        <th scope="col">Published price (USD)</th>
+        <th scope="col">Per GPU-hour</th>
+      </tr>
+    </thead>
+    <tbody>
+      {sheet.offers.map((o) => (
+        <tr>
+          <td>{o.gpu}{o.note && <span class="pricing-note"> ({o.note})</span>}</td>
+          <td>{o.vram ?? 'Not stated'}</td>
+          <td>{LABEL[o.deployment]}</td>
+          <td>{published(o)}</td>
+          <td>${perGpuHour(o).toFixed(2)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <ul class="pricing-notes">
+    {sheet.notes.map((n) => <li>{n}</li>)}
+    <li>
+      List prices as published, before tax, discounts or commitments. Per
+      GPU-hour is our conversion of the published unit.
+    </li>
+  </ul>
+</div>
+
+<style>
+  .pricing-sheet th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .pricing-note,
+  .pricing-notes {
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+  }
+  .pricing-notes {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+  }
+</style>
