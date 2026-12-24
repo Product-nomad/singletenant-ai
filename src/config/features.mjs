@@ -12,6 +12,8 @@ export const FEATURES = {
   // the privacy policy omits the newsletter section. Turn on only after that
   // Worker is deployed with its route and FORM_DESTINATION secret.
   newsletter: false,
+  // The correction form on /corrections/ and its status page (worker/reports.mjs). Off: only the box can reach them.
+  reports: false,
 };
 
 // Where the signup form posts. Served by the newsletter Worker's route on the
