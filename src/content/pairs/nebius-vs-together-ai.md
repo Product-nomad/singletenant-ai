@@ -1,47 +1,71 @@
 ---
 pair: nebius-vs-together-ai
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Nebius suits European teams that want a Dutch contracting company and a contract term on
+  where data is processed. Together AI suits teams that want a single-tenant GPU at a
+  public hourly price.
 sources:
   - url: https://docs.nebius.com/legal/agreement
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://www.together.ai/terms-of-service
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://nebius.com/services/token-factory/enterprise-grade-inference
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://docs.nebius.com/legal/dpa
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    verified: "2026-12-24"
   - url: https://www.together.ai/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+facts:
+  nebius:
+    data_residency: contractual
+    parent_jurisdiction: NL
+    isolation: dedicated-gpus
+    prices_public: unknown
+    certifications:
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 stated
+      - SOC2_TYPE2 stated
+      - SOC3 stated
+  together-ai:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - HIPAA_BAA stated
+      - ISO27001 contractual
+      - SOC2_TYPE2 stated
 ---
 
-Both sell single-tenant inference, but they sit under different law.
-[Nebius](/vendors/nebius/) is EU-parented: its
-[services agreement](https://docs.nebius.com/legal/agreement) contracts non-US, non-Israeli customers through
-Nebius B.V. under Dutch law. [Together AI](/vendors/together-ai/) is operated by
-Together Computer, Inc., a Delaware corporation, and its
-[terms](https://www.together.ai/terms-of-service) are governed by California law.
+[Nebius](/vendors/nebius/) is the one with a European parent. Under its [services
+agreement](https://docs.nebius.com/legal/agreement), customers outside the United States and Israel
+contract with Nebius B.V. under Dutch law. Newer US customers of its inference service contract with
+Nebius Inc. instead. [Together AI](/vendors/together-ai/) is run by Together Computer, Inc., a
+Delaware corporation, and its [terms](https://www.together.ai/terms-of-service) are governed by
+California law.
 
-That Dutch contract does not make Nebius EU sovereign. US customers who
-registered for Token Factory on or after 15 September 2026 contract with Nebius
-Inc. under the same agreement, and Nebius makes no sovereignty claim on its
-[enterprise inference page](https://nebius.com/services/token-factory/enterprise-grade-inference). This site records Nebius as EU-parented,
-not as sovereign for the EU.
+Nebius doesn't claim to be sovereign for the EU, and we don't record it as such.
 
-The isolation story is similar. Nebius offers
-[shared or single-tenant endpoints](https://nebius.com/services/token-factory/enterprise-grade-inference); Together says
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints).
+Both sell single-tenant inference. Nebius offers [shared or single-tenant
+endpoints](https://nebius.com/services/token-factory/enterprise-grade-inference). Together says each
+dedicated deployment runs on [single-tenant, isolated
+GPUs](https://www.together.ai/dedicated-endpoints).
 
-Residency is where they part. Section 6.1 of the Nebius
-[Data Processing Agreement](https://docs.nebius.com/legal/dpa) commits dedicated endpoints to the
-customer-selected region, which is Contractual on our
-[evidence levels](/methodology/#evidence-levels). Together's dedicated page says
-customers choose the deployment region for data residency, but its terms make
-no geographic commitment and no regions are named, so it is Stated.
+The Nebius [data processing agreement](https://docs.nebius.com/legal/dpa) says dedicated endpoints
+process your content in the region you select, apart from limited processing needed to run and
+support the service. That is a contract term. Together lets you [restrict a deployment to named
+regions](https://docs.together.ai/docs/dedicated-endpoints/manage). We found no promise about where
+data is kept, so our data says Not verified.
 
-Pricing differs in shape too. Together [publishes](https://www.together.ai/pricing) per-GPU-hour
-rates and sells reserved capacity in throughput units. Nebius bills dedicated
-endpoints [while a replica runs](https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy); its rates are not verified here.
+Together [publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100. Nebius
+bills a dedicated endpoint [while at least one replica is
+running](https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy),
+and we found no public dedicated rate.

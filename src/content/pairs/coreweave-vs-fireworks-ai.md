@@ -1,37 +1,58 @@
 ---
 pair: coreweave-vs-fireworks-ai
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  CoreWeave suits teams that want isolated servers and will run the serving software
+  themselves. Fireworks AI suits teams that want a managed endpoint that switches off when
+  idle, and can accept US-only processing without a promise on storage.
 sources:
   - url: https://www.coreweave.com/security
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://docs.fireworks.ai/guides/ondemand-deployments
+    verified: "2026-12-24"
   - url: https://www.coreweave.com/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://fireworks.ai/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://docs.fireworks.ai/accounts/data-residency
-    verified: "2026-10-22"
-  - url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-    verified: "2026-10-22"
-  - url: https://fireworks.ai/terms-of-service
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+facts:
+  coreweave:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: isolated-network
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - SOC2_TYPE2 stated
+  fireworks-ai:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - HIPAA_BAA stated
+      - ISO27001 contractual
+      - SOC2_TYPE2 stated
 ---
 
-[CoreWeave](/vendors/coreweave/) sells GPU infrastructure;
-[Fireworks AI](/vendors/fireworks-ai/) sells a managed inference service on
-dedicated GPUs. Which fits depends on whether you want to run the serving stack
+[CoreWeave](/vendors/coreweave/) rents GPU servers. [Fireworks AI](/vendors/fireworks-ai/) runs your
+model for you on dedicated GPUs. The question is whether you want to run the serving software
 yourself.
 
-CoreWeave's [security page](https://www.coreweave.com/security) says every CoreWeave Kubernetes Service
-node is single-tenant. It [prices](https://www.coreweave.com/pricing) GPUs per hour on demand or as
-spot, with up to 60% off on-demand rates for committed usage. Fireworks
-[bills](https://fireworks.ai/pricing) on-demand deployments per GPU second and also publishes
-per-token serverless prices.
+CoreWeave says [every node](https://www.coreweave.com/security) in its Kubernetes service is
+single-tenant. Fireworks gives a deployment [dedicated
+GPUs](https://docs.fireworks.ai/guides/ondemand-deployments), and scales it to zero after an hour
+unused by default.
 
-Fireworks has the clearer residency control: Enterprise accounts can
-[restrict inference](https://docs.fireworks.ai/accounts/data-residency) to one region, such as US-only, for every API
-key on the account. That is a product setting, so it is Stated on our
-[evidence levels](/methodology/#evidence-levels). CoreWeave's residency is not
-verified here.
+[CoreWeave's price list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.07
+an hour and an eight-GPU server at $64.56, with up to 60% off for committed use. Fireworks [bills
+dedicated deployments by the GPU second](https://fireworks.ai/pricing): an H100 is $8.00 an hour,
+and keeping it in a chosen region costs 1.5 times as much. It also sells shared access by the token.
 
-Both are US companies: CoreWeave's [terms of use](https://docs.coreweave.com/policies/terms-of-service/terms-of-use) are governed by New
-York law and Fireworks's [terms](https://fireworks.ai/terms-of-service) by Delaware law.
+Fireworks can [restrict an account to US-only
+inference](https://docs.fireworks.ai/accounts/data-residency), but says the setting doesn't cover
+where data is stored. Our data therefore says Not verified. We found no promise from CoreWeave about
+where data is kept, so our data says Not verified.
+
+Both are US companies.

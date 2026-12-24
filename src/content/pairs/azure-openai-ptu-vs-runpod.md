@@ -1,0 +1,70 @@
+---
+pair: azure-openai-ptu-vs-runpod
+last_verified: "2026-12-24"
+verdict: >-
+  Azure OpenAI suits teams that need OpenAI's models with no servers to run. RunPod suits
+  teams that want to rent whole GPUs at a low hourly price and run an open model
+  themselves.
+sources:
+  - url: https://www.runpod.io/pricing
+    verified: "2026-12-24"
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+    verified: "2026-12-24"
+  - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    verified: "2026-12-24"
+  - url: https://docs.runpod.io/pods/overview
+    verified: "2026-12-24"
+  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    verified: "2026-12-24"
+  - url: https://trust.runpod.io
+    verified: "2026-12-24"
+facts:
+  azure-openai-ptu:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+  runpod:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
+---
+
+[Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) reserves capacity on OpenAI's
+models. [RunPod](/vendors/runpod/) [rents whole GPUs](https://www.runpod.io/pricing), billed by the
+second: on Secure Cloud an H100 is $2.89 (PCIe) or $4.39 (SXM) an hour. You bring the model and the
+software.
+
+The Azure product has a minimum size. It is sold in provisioned throughput units (PTUs), [billed by
+the hour or through one-month or one-year
+reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
+On 24 December 2026, [the price
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
+hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. On the same list,
+that makes $15 an hour the smallest Global deployment.
+
+RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional (T3/T4)
+data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for business
+data.
+
+Azure's [deployment
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
+where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
+Azure geography. That is product documentation, so we record it as Stated. RunPod's [trust
+centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
+require. We found no promise about where data is kept, so our data says Not verified.
+
+Both are US companies.

@@ -177,21 +177,31 @@ export const INDEX_MIN_SCORE = 40;
 // 2026-12-19: three more with search demand in docs/keyword-map.md, each with
 // a verdict (baseten-vs-modal, databricks-model-serving-vs-together-ai,
 // modal-vs-runpod). Pairs without impressions or volume stay noindex.
+// 2026-12-24: seven that search was already showing, which fell below 40 as
+// residency ratings were corrected (Databricks, RunPod and Fireworks AI to
+// unknown); each now has a verdict and sourced analysis.
 export const INDEX_OVERRIDES = {
   index: [
     'aws-bedrock-provisioned-vs-azure-openai-ptu',
+    'aws-bedrock-provisioned-vs-databricks-model-serving',
+    'aws-bedrock-provisioned-vs-modal',
     'aws-bedrock-provisioned-vs-vertex-ai-provisioned',
+    'azure-openai-ptu-vs-baseten',
+    'azure-openai-ptu-vs-databricks-model-serving',
     'azure-openai-ptu-vs-modal',
+    'azure-openai-ptu-vs-runpod',
     'azure-openai-ptu-vs-together-ai',
     'azure-openai-ptu-vs-vertex-ai-provisioned',
     'baseten-vs-coreweave',
     'baseten-vs-databricks-model-serving',
-    'baseten-vs-nebius',
     'baseten-vs-modal',
+    'baseten-vs-nebius',
     'baseten-vs-together-ai',
     'coreweave-vs-fireworks-ai',
     'databricks-model-serving-vs-fireworks-ai',
+    'databricks-model-serving-vs-modal',
     'databricks-model-serving-vs-together-ai',
+    'fireworks-ai-vs-huggingface-inference-endpoints',
     'fireworks-ai-vs-nebius',
     'huggingface-inference-endpoints-vs-nvidia-nim',
     'modal-vs-runpod',

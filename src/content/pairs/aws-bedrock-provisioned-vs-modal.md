@@ -1,0 +1,64 @@
+---
+pair: aws-bedrock-provisioned-vs-modal
+last_verified: "2026-12-24"
+verdict: >-
+  Amazon Bedrock suits teams that want a managed model inside their AWS account, with more
+  certifications behind it. Modal suits teams that want to choose their own model and pay
+  for GPU time by the second.
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: "2026-12-24"
+  - url: https://modal.com/pricing
+    verified: "2026-12-24"
+  - url: https://modal.com/docs/guide/endpoints
+    verified: "2026-12-24"
+  - url: https://aws.amazon.com/bedrock/pricing/
+    verified: "2026-12-24"
+  - url: https://aws.amazon.com/agreement/
+    verified: "2026-12-24"
+  - url: https://modal.com/legal/terms
+    verified: "2026-12-24"
+facts:
+  aws-bedrock-provisioned:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC3 contractual
+  modal:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - SOC2_TYPE2 contractual
+---
+
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
+tokens on a model AWS runs. [Modal](/vendors/modal/) runs your own model and code on GPUs it
+manages.
+
+The Bedrock product is bought ahead. It is sold in model units, [billed
+hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
+commitment, or for one or six months. A committed term can't be deleted early, and a customised
+Bedrock model can only be served this way. Modal [bills by the second](https://modal.com/pricing):
+an H100 is about $4.29 an hour, with processor and memory on top, and its
+[Endpoints](https://modal.com/docs/guide/endpoints) scale to zero when idle.
+
+You can't compare prices without knowing your volume. AWS's [pricing
+page](https://aws.amazon.com/bedrock/pricing/) gives examples per model unit, such as Titan Text
+Express at $18.40 an hour on a one-month term. See [how to work out the
+break-even](/guides/tco-dedicated-vs-shared/).
+
+Both put location in the contract. The [AWS Customer Agreement](https://aws.amazon.com/agreement/)
+lets you choose the regions where your content is stored, and AWS says it won't move content from
+them except as the law requires. Modal's [terms](https://modal.com/legal/terms) say it won't process
+customer data outside the regions you choose without your written consent.
+
+Both are US companies.

@@ -1,33 +1,54 @@
 ---
 pair: huggingface-inference-endpoints-vs-nvidia-nim
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Hugging Face suits teams that want a managed endpoint billed by the hour. NVIDIA NIM
+  suits teams that already have GPUs, or must keep everything on infrastructure they
+  control.
 sources:
   - url: https://huggingface.co/pricing
-    verified: "2026-10-22"
-  - url: https://huggingface.co/privacy
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://huggingface.co/docs/inference-endpoints/security
+    verified: "2026-12-24"
+  - url: https://huggingface.co/privacy
+    verified: "2026-12-24"
   - url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+facts:
+  huggingface-inference-endpoints:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: isolated-network
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA stated
+      - SOC2_TYPE2 stated
+  nvidia-nim:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: on-premises
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - ISO27001 stated
 ---
 
-One is a hosted service and the other is software you run, which changes how
-you pay and where data goes.
+[Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/) is a hosted service.
+[NVIDIA NIM](/vendors/nvidia-nim/) is software you run yourself.
 
-[Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/)
-deploys models on managed instances billed by the hour; dedicated inference
-[starts at $0.033 per hour](https://huggingface.co/pricing). Its [privacy policy](https://huggingface.co/privacy) says
-the company and its servers are in the United States and that personal
-information may be stored and processed there.
+Hugging Face's dedicated endpoints [start at $0.033 an hour](https://huggingface.co/pricing), with
+the machine included. NVIDIA's
+[licence](https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html)
+costs $4,500 per GPU a year, or $1 per GPU an hour through a cloud marketplace plus the machine.
 
-[NVIDIA NIM](/vendors/nvidia-nim/) is a set of inference containers licensed
-through NVIDIA AI Enterprise. NVIDIA's [price list](https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html) shows a
-1-year self-managed subscription at $4,500 per GPU (support included), or $1
-per GPU per hour through cloud marketplaces plus the cloud provider's instance
-cost. Because you deploy the containers, residency is wherever you run them;
-the vendor publishes no region of its own.
+Hugging Face says it [doesn't store the prompts or
+outputs](https://huggingface.co/docs/inference-endpoints/security) sent to an endpoint, keeps logs
+for 30 days, and offers private connections. Its [privacy policy](https://huggingface.co/privacy)
+says the company is in the United States. We found no promise about where data is kept, so our data
+says Not verified.
 
-Both parents are US companies (NVIDIA Corporation, Santa Clara, per its
-[privacy policy](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/)). The choice is between paying for managed
-instances and licensing software for infrastructure you already control.
+With NIM, data stays wherever you run the software, so location is your decision. NVIDIA is a [US
+company](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/) too, but it doesn't need to see
+your prompts when you host the software yourself.

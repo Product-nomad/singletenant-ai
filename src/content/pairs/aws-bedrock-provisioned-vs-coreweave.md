@@ -1,0 +1,63 @@
+---
+pair: aws-bedrock-provisioned-vs-coreweave
+last_verified: "2026-12-24"
+verdict: >-
+  Amazon Bedrock suits teams that want a hosted model without running servers, and a
+  contract term on where data is stored. CoreWeave suits teams that want isolated servers
+  and will run the serving software themselves.
+sources:
+  - url: https://docs.coreweave.com/products/cks
+    verified: "2026-12-24"
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: "2026-12-24"
+  - url: https://www.coreweave.com/pricing
+    verified: "2026-12-24"
+  - url: https://www.coreweave.com/security
+    verified: "2026-12-24"
+  - url: https://aws.amazon.com/agreement/
+    verified: "2026-12-24"
+facts:
+  aws-bedrock-provisioned:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC3 contractual
+  coreweave:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: isolated-network
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - SOC2_TYPE2 stated
+---
+
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) is a hosted model with
+reserved capacity. [CoreWeave](/vendors/coreweave/) is GPU servers: its Kubernetes service runs on
+[bare metal](https://docs.coreweave.com/products/cks), and you bring the model and the serving
+software.
+
+The Bedrock product is sold by the unit and the term. It is sold in model units, [billed
+hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
+commitment, or for one or six months. A committed term can't be deleted early, and a customised
+Bedrock model can only be served this way. [CoreWeave's price
+list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.07 an hour and an
+eight-GPU server at $64.56, with up to 60% off for committed use.
+
+CoreWeave has the stronger isolation: it says [every node](https://www.coreweave.com/security) in
+its Kubernetes service is single-tenant. Bedrock reserves throughput for you, which is not the same
+as dedicated hardware.
+
+The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
+your content is stored, and AWS says it won't move content from them except as the law requires.
+That is a contract term. We found no promise from CoreWeave about where data is kept, so our data
+says Not verified.
+
+Both are US companies.

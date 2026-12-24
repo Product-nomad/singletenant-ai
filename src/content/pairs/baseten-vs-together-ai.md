@@ -1,43 +1,65 @@
 ---
 pair: baseten-vs-together-ai
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Baseten suits teams that want a model pinned to one region, or kept inside their own
+  cloud account. Together AI suits teams that want a single-tenant GPU at a lower list
+  price, with less to set up.
 sources:
   - url: https://www.baseten.co/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://www.together.ai/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://docs.baseten.co/hosting-options/single-tenant
+    verified: "2026-12-24"
+  - url: https://docs.baseten.co/hosting-options/self-hosted
+    verified: "2026-12-24"
   - url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-10-22"
-  - url: https://www.together.ai/terms-of-service
-    verified: "2026-10-22"
-  - url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    verified: "2026-12-24"
+facts:
+  baseten:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: customer-vpc
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
+  together-ai:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - HIPAA_BAA stated
+      - ISO27001 contractual
+      - SOC2_TYPE2 stated
 ---
 
-Both are US dedicated-inference platforms, so the differences are billing
-shape and how firmly each pins a region.
+Both are US companies that run your model on dedicated GPUs. They differ in price, hosting options
+and what they say about location.
 
-[Baseten](/vendors/baseten/) [bills](https://www.baseten.co/pricing) compute down to the minute
-for dedicated deployments. [Together AI](/vendors/together-ai/)
-[lists](https://www.together.ai/pricing) dedicated endpoint prices per GPU per hour, and also sells
-reserved dedicated capacity in throughput units whose tokens per minute depend
-on the model.
+[Baseten](/vendors/baseten/) [bills GPUs by the minute](https://www.baseten.co/pricing): an H100 is
+about $6.50 an hour. [Together AI](/vendors/together-ai/) [publishes GPU
+prices](https://www.together.ai/pricing): $5.49 an hour for an H100. It also sells reserved capacity
+in throughput units.
 
-On isolation, Together says
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints).
-Baseten's case rests on its dedicated deployments and self-hosted option; see
-the profile for the sources.
+Together says each dedicated deployment runs on [single-tenant, isolated
+GPUs](https://www.together.ai/dedicated-endpoints). Baseten goes further on where that can be. It
+also offers [single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on
+infrastructure dedicated to you, and a
+[self-hosted](https://docs.baseten.co/hosting-options/self-hosted) option that keeps prompts and
+outputs inside your own cloud account.
 
-On residency both are Stated on our
-[evidence levels](/methodology/#evidence-levels), for different reasons.
-Baseten's [regional deployments](https://docs.baseten.co/deployment/regional-deployments) let GPU model deployments select a
-region, with US and European Union among the values, but chains, training jobs
-and shared CPU instances cannot. Together says customers choose the deployment
-region for data residency but names no regions, and its [terms](https://www.together.ai/terms-of-service) make
-no geographic commitment. If you need a named EU region today, Baseten
-documents one; Together does not.
-
-Parents: Baseten Labs, Inc. per its [terms](https://www.baseten.co/terms-and-conditions/); Together Computer,
-Inc., a Delaware corporation, with California law governing its terms.
+Baseten's [regional deployments](https://docs.baseten.co/deployment/regional-deployments) restrict
+every copy of a model to one region. That is a product control, not a contract term, so we record it
+as Stated. Together lets you [restrict a deployment to named
+regions](https://docs.together.ai/docs/dedicated-endpoints/manage). We found no promise about where
+data is kept, so our data says Not verified.

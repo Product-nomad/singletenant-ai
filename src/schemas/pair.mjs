@@ -4,7 +4,7 @@
 // list and these files in step. Same evidence rule as vendor data: every
 // source carries the date it was checked, and last_verified is the oldest.
 import { z } from 'astro/zod';
-import { isoDate } from './vendor.mjs';
+import { datedFactsSchema, isoDate } from './vendor.mjs';
 
 export const pairSchema = z
   .object({
@@ -21,6 +21,23 @@ export const pairSchema = z
     sources: z
       .array(z.object({ url: z.string().url(), verified: isoDate }).strict())
       .min(1),
+    // The vendor data the text was written from; the page hides the text when
+    // it changes (src/lib/pair-facts.mjs). Written by scripts/pair-facts.mjs.
+    facts: z
+      .record(
+        z.string(),
+        z
+          .object({
+            data_residency: z.string(),
+            parent_jurisdiction: z.string(),
+            isolation: z.string(),
+            prices_public: z.string(),
+            certifications: z.array(z.string()),
+          })
+          .strict(),
+      )
+      .optional(),
+    dated_facts: datedFactsSchema,
   })
   .strict()
   .refine(

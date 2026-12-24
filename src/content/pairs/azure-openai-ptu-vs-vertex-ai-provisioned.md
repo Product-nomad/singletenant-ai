@@ -1,44 +1,64 @@
 ---
 pair: azure-openai-ptu-vs-vertex-ai-provisioned
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Azure OpenAI suits teams that need OpenAI's models and want a published price for each
+  unit. Vertex AI suits teams that need Gemini models, a one-week term, or a location
+  commitment written into the service terms.
 sources:
-  - url: https://policies.google.com/terms
-    verified: "2026-10-22"
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-10-22"
-  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://cloud.google.com/terms/service-terms
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    verified: "2026-12-24"
+facts:
+  azure-openai-ptu:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+  vertex-ai-provisioned:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: unknown
+    certifications:
+      - GDPR_DPA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
 ---
 
-Both reserve capacity for a hyperscaler's own model family, and both parents
-are US companies: Microsoft, and Google LLC, which its
-[terms](https://policies.google.com/terms) describe as organised under Delaware law. The useful
-differences are the unit, the term and how openly each prices it.
+Both reserve capacity on models the cloud provider runs, and both parents are US companies. The
+first question is which models you need: OpenAI's, or Google's Gemini.
 
-[Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) sells
-provisioned throughput units (PTUs), billed [hourly or through Azure
-Reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing) on 1-month or 1-year terms. Microsoft
-[publishes per-PTU rates](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): on 22 October 2026, GPT-5.5 listed at
-$1 per PTU per hour on a Global deployment and $2 on a Regional one, with
-minimums of 15 and 50 PTUs. Microsoft labels these prices estimates.
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) sells
-generative AI scale units (GSUs) on fixed-cost terms, now including
-[1-week terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai) for select models. A public GSU price list is not
-verified here.
+[Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) publishes its rates. It is sold in
+provisioned throughput units (PTUs), [billed by the hour or through one-month or one-year
+reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
+On 24 December 2026, [the price
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
+hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum.
 
-On location, Azure's [deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) decide where prompts are
-processed: Data Zone keeps processing inside a Microsoft-defined zone (US, EU
-or Asia Pacific), and Regional inside the chosen Azure geography. Google's
-[Service Specific Terms](https://cloud.google.com/terms/service-terms) (AI/ML Data Location) commit to storing
-data and running machine learning processing in a customer-chosen
-multi-region.
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) is sold in generative AI scale
+units on fixed-cost terms, including [one-week
+terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai)
+for some models. We found no public price per unit.
 
-The practical question is which models you need. The Vertex
-[announcement](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai) covers dedicated capacity for Gemini models; Azure
-PTUs serve the Azure OpenAI catalogue.
+On location, Google's [service terms](https://cloud.google.com/terms/service-terms) commit to
+storing data and running machine learning processing only in the multi-region you choose, for the
+services they list. Azure's [deployment
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
+where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
+Azure geography. That is product documentation, so we record it as Stated.
