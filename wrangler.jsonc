@@ -1,14 +1,20 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "singletenant-ai",
-  "compatibility_date": "2025-01-01",
-  // worker/index.mjs runs only on pages with a markdown twin (Accept negotiation); every other path is served as a
-  // static asset without invoking it (free and unmetered on the Workers free plan).
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // worker/index.mjs runs only on pages with a markdown twin (Accept negotiation) and on /mcp (the read-only MCP
+  // server); every other path is served as a static asset without invoking it (free and unmetered).
   "main": "worker/index.mjs",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/"]
-  }
+    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/", "/mcp"]
+  },
+  // MCP: 60 requests a minute per caller IP, per Cloudflare location (the IP is the counter key only; never logged).
+  "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1701", "simple": { "limit": 60, "period": 60 } }],
+  // Workers Logs keeps only what the code logs (one line per MCP call: tool, filters, time); no per-request
+  // invocation logs, so no IPs, headers or URLs are stored.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }

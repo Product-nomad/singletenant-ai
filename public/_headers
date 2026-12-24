@@ -5,3 +5,7 @@
 /*.md
   X-Robots-Tag: noindex
   Content-Type: text/markdown; charset=utf-8
+
+# MCP registry domain proof (public key only; the private key is not in this repo).
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8

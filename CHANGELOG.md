@@ -2,6 +2,14 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Agent readiness, Phase 3: read-only MCP server (branch `agents/mcp`)
+
+- 2026-12-24: `https://singletenant.ai/mcp`: a stateless Streamable HTTP MCP server in the site's Worker, built with Cloudflare's `createMcpHandler` (`agents/mcp/server`) and `@modelcontextprotocol/server` as Cloudflare's current docs describe. Four tools over the published `vendors.json` and `changes.json`: `search_vendors` (category, isolation, region, parent jurisdiction, certification, evidence level), `get_vendor`, `compare_vendors` (2 to 4) and `get_changes` (since a date, optionally one vendor). Every fact returns its evidence level, source URL, check date and profile URL. Vendors with an unknown fact for a filter come back in a separate list, never as non-matches (an unlisted certification is unconfirmed, not "does not hold"). Alphabetical; never ranked.
+- 2026-12-24: No login, no writes, nothing stored about callers. Inputs validated by zod schemas; rate limit 60 requests a minute per IP (Workers Rate Limiting binding; the IP is the counter key only). Each call logs one line (tool, filters, time); Workers invocation logs are off. Privacy policy updated (`/privacy/#mcp`, last updated 24 Dec 2026).
+- 2026-12-24: `/mcp/` setup page (Claude Code, Claude connectors, generic config, MCP Inspector), linked from `llms.txt` and `/data/`. `server.json` and `/.well-known/mcp-registry-auth` (public key only) for the official MCP registry under `ai.singletenant/vendors`.
+- 2026-12-24: Tested with MCP Inspector 2.20.0 CLI (all four tools, invalid input, rate limit) and with Claude Code (headless Haiku through the server, $0.006). 9 unit tests in `tests/mcp-tools.test.mjs`.
+- 2026-12-24: New dependencies, pinned exactly: `agents` 0.38.1 (provides `createMcpHandler`, which the brief names; only `agents/mcp/server` is bundled), `@modelcontextprotocol/server` 2.6.0 (its MCP server class, a peer dependency), `zod` 4.6.7 (tool input schemas; already installed through Astro, now direct), `wrangler` 4.177.0 (dev: local runs and bundle checks). Worker bundle 231 KiB gzipped. Schema enums moved to `src/schemas/enums.mjs` (no imports) so the Worker can share them.
+
 ## Agent readiness, Phase 2: markdown pages (branch `agents/markdown`)
 
 - 2026-12-24: Markdown twins of every vendor profile (`/vendors/<slug>.md`), published guide (`/guides/<slug>.md`), `/jurisdictions.md` and `/methodology.md`, built from the same source as the HTML (`src/lib/markdown.mjs`): vendor YAML and price sheets, guide files, and, for methodology, the built page converted by a converter that fails on any tag it doesn't know. Each fact carries its evidence level, source URL and check date; gaps say "Not verified" and are listed under Unknowns.
