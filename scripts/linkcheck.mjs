@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDiscoveryPath } from '../worker/mcp-discovery.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -74,6 +75,7 @@ for (const page of pages) {
       continue;
     }
     if (redirects.has(url.pathname)) continue;
+    if (isDiscoveryPath(url.pathname)) continue; // the Worker answers these
     const target = resolvePath(url.pathname);
     if (!target) {
       broken.push(`${pagePath} -> ${url.pathname} (no such page)`);

@@ -12,6 +12,19 @@ export const UNGRADED =
   'not graded (only certifications and data residency carry an evidence level; see https://singletenant.ai/methodology/#evidence-levels)';
 export const LEVEL_RANK = { stated: 1, contractual: 2 };
 
+/** What a caller sent, short enough to repeat in an error. */
+export const quote = (v) => {
+  const s = typeof v === 'string' ? v : (JSON.stringify(v) ?? 'nothing');
+  return `"${s.length > 60 ? `${s.slice(0, 60)}...` : s}"`;
+};
+export const LIST_VENDORS_TIP = 'search_vendors with no filters lists every vendor with its slug.';
+
+/** Throws on slugs that aren't in `known`, naming all of them and the valid ones. */
+const requireVendors = (slugs, known) => {
+  const bad = slugs.filter((s) => !known.includes(s));
+  if (bad.length) throw new Error(`Unknown vendor ${bad.map(quote).join(', ')}. Valid vendor slugs: ${[...known].sort().join(', ')}`);
+};
+
 /** Newest check of a sources[] field, or null. */
 const sourceFor = (v, field) => {
   const list = v.sources.filter((s) => s.field === field).sort((a, b) => b.verified.localeCompare(a.verified));
@@ -149,8 +162,8 @@ export const searchVendors = (dataset, filters) => {
 
 /** get_vendor: one record, every fact with its evidence. */
 export const getVendor = (dataset, slug) => {
+  requireVendors([slug], dataset.vendors.map((x) => x.slug));
   const v = dataset.vendors.find((x) => x.slug === slug);
-  if (!v) throw new Error(`no vendor "${slug}"; known slugs: ${dataset.vendors.map((x) => x.slug).join(', ')}`);
   return {
     ...head(v),
     vendor_url: v.vendor_url,
@@ -166,6 +179,7 @@ export const getVendor = (dataset, slug) => {
 export const compareVendors = (dataset, slugs) => {
   const unique = [...new Set(slugs)];
   if (unique.length < 2 || unique.length > 4) throw new Error('compare_vendors takes 2 to 4 different vendor slugs');
+  requireVendors(unique, dataset.vendors.map((v) => v.slug));
   const records = unique.map((s) => getVendor(dataset, s));
   const fields = [...new Set(records.flatMap((r) => r.facts.map((f) => f.field)))];
   return {
@@ -191,8 +205,15 @@ export const compareVendors = (dataset, slugs) => {
   };
 };
 
-/** get_changes: structured change-log rows on or after a date, newest first, optionally for one vendor. */
-export const getChanges = (changes, { since, vendor, limit = 100 }) => {
+/**
+ * get_changes: structured change-log rows on or after a date, newest first, optionally for one vendor: a current one
+ * (`dataset`) or one that is only left in the log.
+ */
+export const getChanges = (changes, { since, vendor, limit = 100 }, dataset = { vendors: [] }) => {
+  if (vendor) {
+    const logged = changes.changes.map((c) => c.vendor).filter(Boolean);
+    requireVendors([vendor], [...new Set([...dataset.vendors.map((v) => v.slug), ...logged])]);
+  }
   const rows = changes.changes.filter((c) => c.date >= since && (!vendor || c.vendor === vendor));
   return {
     since,

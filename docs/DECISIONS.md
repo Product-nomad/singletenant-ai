@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · The MCP server is made easy for agents to find and use: structured results beside the unchanged text,
+  read-only annotations, a Server Card and AI Catalog that follow the published specs, and errors that list the valid
+  options. No vendor data or policy page changes. `worker/mcp-discovery.mjs`, `/mcp/`.
 - **2026-12-24** · Corrections can be reported through a form on `/corrections/` (no name or email), with a reference
   number and a public status. Reports are hostile input: read only in the locked-down reader, never change data by
   themselves, confirmed only from the vendor's own published source, then the normal checks. Raw text is private and

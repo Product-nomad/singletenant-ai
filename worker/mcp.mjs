@@ -5,17 +5,23 @@
 // the site publishes.
 import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
-import { z } from 'zod';
-import { isRegionCode } from '../src/schemas/jurisdictions.mjs';
-import { CATEGORIES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS } from '../src/schemas/enums.mjs';
+import { SERVER_INFO } from './mcp-discovery.mjs';
+import {
+  changesInput,
+  changesOutput,
+  compareInput,
+  compareOutput,
+  searchInput,
+  searchOutput,
+  vendorInput,
+  vendorOutput,
+} from './mcp-schemas.mjs';
 import { compareVendors, getChanges, getVendor, searchVendors } from './mcp-tools.mjs';
 
-export const VERSION = '1.1.0';
-const SLUG = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80);
-const CODE = z
-  .string()
-  .regex(/^[A-Z]{2,6}$/)
-  .refine(isRegionCode, 'not a region code the dataset uses (ISO country such as GB, a bloc such as EU, or APAC/GLOBAL)');
+export const VERSION = SERVER_INFO.version;
+
+// Every tool only reads the published dataset.
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
 const INSTRUCTIONS =
   'singletenant.ai: an independent, evidence-linked dataset of single-tenant and dedicated LLM hosting vendors. ' +
@@ -46,12 +52,16 @@ export const loadJson = (env, path) => {
 export const logCall = (tool, filters) =>
   console.log(JSON.stringify({ mcp_tool: tool, filters, at: new Date().toISOString() }));
 
-const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 1) }] });
+// Only slug-shaped text is logged as a vendor name, so nothing personal sent by mistake is kept.
+const loggable = (slug) => (/^[a-z0-9-]{1,80}$/.test(slug) ? slug : '(not a slug)');
+
+// The structured result, and the same data as text for clients that only read text.
+const ok = (data) => ({ content: [{ type: 'text', text: JSON.stringify(data, null, 1) }], structuredContent: data });
 const fail = (err) => ({ isError: true, content: [{ type: 'text', text: String(err?.message ?? err) }] });
 
 /** @param {{ ASSETS: { fetch: (r: Request) => Promise<Response> } }} env */
 export const createServer = (env) => {
-  const server = new McpServer({ name: 'singletenant-ai', version: VERSION }, { instructions: INSTRUCTIONS });
+  const server = new McpServer(SERVER_INFO, { instructions: INSTRUCTIONS });
   const run = (tool, filters, fn) => async () => {
     logCall(tool, filters);
     try {
@@ -64,6 +74,7 @@ export const createServer = (env) => {
   server.registerTool(
     'search_vendors',
     {
+      title: 'Search vendors',
       description:
         'Find single-tenant LLM hosting vendors by facts. All filters are optional and combine with AND. Returns matches, ' +
         'a separate list of vendors whose fact is unknown (unconfirmed) for a filter, and a count of non-matches. ' +
@@ -71,14 +82,9 @@ export const createServer = (env) => {
         'only the parent service or the whole company are in service_or_company_matches, and an unclear scope is unknown. ' +
         'evidence_level is the minimum level (contractual > stated) for the certification if one is given, otherwise for ' +
         'data residency. Alphabetical; never ranked.',
-      inputSchema: {
-        category: z.enum(CATEGORIES).optional().describe('How the service is delivered'),
-        isolation: z.enum(ISOLATION_LEVELS).optional().describe('Most isolated option documented (exact level)'),
-        region: CODE.optional().describe('Documented capacity in this region, e.g. GB, EU, US'),
-        parent_jurisdiction: CODE.optional().describe('Where the parent company is incorporated, e.g. US, GB, EU'),
-        certification: z.enum(CERTS).optional(),
-        evidence_level: z.enum(EVIDENCE_LEVELS).optional(),
-      },
+      inputSchema: searchInput,
+      outputSchema: searchOutput,
+      annotations: READ_ONLY,
     },
     async (args) => run('search_vendors', args, async () => searchVendors(await loadJson(env, '/data/vendors.json'), args))(),
   );
@@ -86,54 +92,48 @@ export const createServer = (env) => {
   server.registerTool(
     'get_vendor',
     {
+      title: 'Get one vendor',
       description: 'One vendor profile: every fact with its evidence level, source URL and check date, plus its unknowns.',
-      inputSchema: { slug: SLUG.describe('Vendor slug, e.g. civo, azure-openai-ptu') },
+      inputSchema: vendorInput,
+      outputSchema: vendorOutput,
+      annotations: READ_ONLY,
     },
-    async ({ slug }) => run('get_vendor', { slug }, async () => getVendor(await loadJson(env, '/data/vendors.json'), slug))(),
+    async ({ slug }) => run('get_vendor', { slug: loggable(slug) }, async () => getVendor(await loadJson(env, '/data/vendors.json'), slug))(),
   );
 
   server.registerTool(
     'compare_vendors',
     {
+      title: 'Compare vendors',
       description: '2 to 4 vendors side by side, the same facts for each with evidence. No ranking, score or verdict.',
-      inputSchema: { slugs: z.array(SLUG).min(2).max(4) },
+      inputSchema: compareInput,
+      outputSchema: compareOutput,
+      annotations: READ_ONLY,
     },
     async ({ slugs }) =>
-      run('compare_vendors', { slugs }, async () => compareVendors(await loadJson(env, '/data/vendors.json'), slugs))(),
+      run('compare_vendors', { slugs: slugs.map(loggable) }, async () => compareVendors(await loadJson(env, '/data/vendors.json'), slugs))(),
   );
 
   server.registerTool(
     'get_changes',
     {
+      title: 'Get data changes',
       description:
         'Structured change log: one row per changed field (old value, new value, source, reason), on or after a date, newest first.',
-      inputSchema: {
-        since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('YYYY-MM-DD'),
-        vendor: SLUG.optional(),
-        limit: z.number().int().min(1).max(500).optional(),
-      },
+      inputSchema: changesInput,
+      outputSchema: changesOutput,
+      annotations: READ_ONLY,
     },
     async ({ since, vendor, limit }) =>
-      run('get_changes', { since, vendor }, async () =>
-        getChanges(await loadJson(env, '/data/changes.json'), { since, vendor, limit }),
+      run('get_changes', { since, vendor: vendor && loggable(vendor) }, async () =>
+        getChanges(await loadJson(env, '/data/changes.json'), { since, vendor, limit }, await loadJson(env, '/data/vendors.json')),
       )(),
   );
   return server;
 };
 
-const HOSTS = ['singletenant.ai', 'www.singletenant.ai'];
-
-/**
- * Handle a request to /mcp: rate limit per IP (60 a minute per Cloudflare location), then the stateless handler.
- * @param {Request} request
- * @param {any} env
- * @param {ExecutionContext} ctx
- */
-export const handleMcp = async (request, env, ctx) => {
-  // A browser opening /mcp gets the setup page.
-  if (request.method === 'GET' && /text\/html/.test(request.headers.get('Accept') ?? '')) {
-    return Response.redirect(new URL('/mcp/', request.url).toString(), 302);
-  }
+/** The 429 answer when this caller is over the limit (60 a minute per Cloudflare location), else null. */
+export const rateLimited = async (request, env) => {
   if (env.MCP_RATE_LIMITER) {
     const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
     const { success } = await env.MCP_RATE_LIMITER.limit({ key: ip });
@@ -144,6 +144,24 @@ export const handleMcp = async (request, env, ctx) => {
       });
     }
   }
+  return null;
+};
+
+const HOSTS = ['singletenant.ai', 'www.singletenant.ai'];
+
+/**
+ * Handle a request to /mcp: rate limit per IP, then the stateless handler.
+ * @param {Request} request
+ * @param {any} env
+ * @param {ExecutionContext} ctx
+ */
+export const handleMcp = async (request, env, ctx) => {
+  // A browser opening /mcp gets the setup page.
+  if (request.method === 'GET' && /text\/html/.test(request.headers.get('Accept') ?? '')) {
+    return Response.redirect(new URL('/mcp/', request.url).toString(), 302);
+  }
+  const refused = await rateLimited(request, env);
+  if (refused) return refused;
   const host = new URL(request.url).hostname;
   return createMcpHandler(() => createServer(env), {
     route: '/mcp',
