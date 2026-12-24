@@ -2,21 +2,16 @@
 // downloads can never disagree with the site, and every fact keeps its
 // evidence URL and verified date.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { parse } from 'yaml';
 import {
   CSV_COLUMNS,
   csvCell,
   datasetRecords,
   toCsv,
 } from '../src/lib/dataset.mjs';
+import { readVendors } from '../src/lib/vendor-files.mjs';
 
-const vendors = readdirSync('src/content/vendors')
-  .filter((f) => f.endsWith('.yaml'))
-  .map((f) => ({
-    data: parse(readFileSync(`src/content/vendors/${f}`, 'utf8')),
-  }));
+const vendors = readVendors().map((data) => ({ data }));
 
 test('one record per vendor, sorted by name', () => {
   const recs = datasetRecords(vendors);
@@ -47,6 +42,20 @@ test('CSV has a stable header and one row per vendor', () => {
   const lines = csv.trimEnd().split('\r\n');
   assert.equal(lines[0], CSV_COLUMNS.join(','));
   assert.equal(lines.length, vendors.length + 1);
+});
+
+test('CSV ends with the scope of each certification, after the existing columns', () => {
+  assert.equal(CSV_COLUMNS.at(-1), 'compliance_scope');
+  const recs = datasetRecords(vendors);
+  const rows = toCsv(recs).trimEnd().split('\r\n').slice(1);
+  const r = recs.find((x) => x.compliance.length > 1);
+  const row = rows.find((l) => l.startsWith(`${r.slug},`));
+  assert.ok(
+    row.endsWith(r.compliance.map((c) => `${c.cert}:${c.scope}`).join('; ')),
+    row,
+  );
+  for (const x of recs)
+    for (const c of x.compliance) assert.ok(c.scope, `${x.slug} ${c.cert}`);
 });
 
 test('CSV cells are quoted, and formula-like cells are neutralised', () => {

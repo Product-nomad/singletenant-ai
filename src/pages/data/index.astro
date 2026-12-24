@@ -52,8 +52,25 @@ const description = `Every vendor in the singletenant.ai database as CSV and JSO
           <li>
             <a href="/data/vendors.json" download>vendors.json</a>: the full
             record, including every source URL and its date, field by field.
+            Its contract is <a href="/data/vendors.schema.json">vendors.schema.json</a>
+            (JSON Schema 2020-12). The build validates the file against it and
+            changes to it are additive only: fields are added, never removed,
+            renamed or retyped.
+          </li>
+          <li>
+            <a href="/data/changes.json" download>changes.json</a>: the
+            structured change log, one row per changed field (date, type,
+            vendor, field, old value, new value, source URL, reason), with its
+            <a href="/data/changes.schema.json">schema</a> and an
+            <a href="/data/changes.xml">RSS feed</a>.
           </li>
         </ul>
+        <p>
+          AI assistants and agents can query the same data live through the
+          read-only <a href="/mcp/">MCP server</a>, and every vendor profile,
+          guide and the methodology also has a plain-markdown version (linked
+          from <a href="/llms.txt">llms.txt</a>).
+        </p>
 
         <h2 id="fields">What's in it</h2>
         <ul>
@@ -63,7 +80,8 @@ const description = `Every vendor in the singletenant.ai database as CSV and JSO
           <li><strong>isolation</strong>: the most isolated option the vendor documents (<a href="/editorial-policy/#what-qualifies">levels</a>), with its evidence URL and the date checked.</li>
           <li><strong>data_residency</strong> and <strong>compliance</strong>: each with an evidence level (<a href="/methodology/#evidence-levels">contractual or stated</a>), the evidence URL and the date checked.</li>
           <li><strong>pricing</strong>: the pricing model, whether prices are public, and the source.</li>
-          <li><strong>last_verified</strong>: the oldest check behind any field in the record, so it never overstates freshness.</li>
+          <li><strong>last_verified</strong>: the oldest check date among the record's current facts, worked out at build, so it never overstates freshness (<a href="/methodology/#last-verified">definition</a>).</li>
+          <li><strong>archive_url</strong> (on sources and certifications, where saved): an Internet Archive copy of the evidence page as it was around the check date.</li>
         </ul>
         <p>
           "unknown" means the fact could not be confirmed from a primary

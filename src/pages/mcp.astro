@@ -1,0 +1,99 @@
+---
+// /mcp/: how to connect an AI assistant or agent to the read-only MCP server at /mcp (worker/mcp.mjs).
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const ENDPOINT = 'https://singletenant.ai/mcp';
+---
+
+<BaseLayout
+  title="MCP server"
+  description="Connect an AI assistant to the singletenant.ai vendor data over MCP: read-only, no login, every fact with its evidence level, source and check date."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Data', path: '/data/' },
+    { name: 'MCP server', path: '/mcp/' },
+  ]}
+>
+  <section>
+    <div class="mx-auto max-w-3xl px-6 py-12 md:py-16">
+      <p class="eyebrow mb-3">Data</p>
+      <h1 class="m-0 mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        MCP server
+      </h1>
+      <div class="prose">
+        <p>
+          The vendor database is available to AI assistants and agents through a
+          read-only <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>
+          server. It serves the same data as the site and the
+          <a href="/data/">open dataset</a>: every fact comes with its evidence
+          level, the primary source it was checked against, the date of that
+          check and the vendor's profile URL.
+        </p>
+        <p>Endpoint (Streamable HTTP, stateless, no login):</p>
+        <pre><code>{ENDPOINT}</code></pre>
+
+        <h2>Connect</h2>
+        <p><strong>Claude Code</strong>:</p>
+        <pre><code>claude mcp add --transport http singletenant {ENDPOINT}</code></pre>
+        <p>
+          <strong>Claude (web and desktop)</strong>: Settings, Connectors, add a
+          custom connector with the endpoint above.
+        </p>
+        <p><strong>Other clients</strong> that read an <code>mcpServers</code> config:</p>
+        <pre><code>{`{
+  "mcpServers": {
+    "singletenant": { "type": "http", "url": "${ENDPOINT}" }
+  }
+}`}</code></pre>
+        <p>
+          <strong>MCP Inspector</strong>, to try the tools by hand:
+        </p>
+        <pre><code>npx @modelcontextprotocol/inspector --cli {ENDPOINT} --transport http --method tools/list</code></pre>
+
+        <h2>Tools</h2>
+        <ul>
+          <li>
+            <code>search_vendors</code>: filter by category, isolation level,
+            region, parent jurisdiction, certification and evidence level.
+            Vendors whose fact is unknown for a filter are returned in a
+            separate list, never mixed with matches or dropped as non-matches.
+            With a certification filter, matches are vendors whose source
+            names the product; those whose source names only the parent
+            service or the whole company are listed separately, and an
+            unclear <a href="/methodology/#cert-scope">scope</a> counts as
+            unknown.
+          </li>
+          <li><code>get_vendor</code>: one profile, every fact with its evidence, and its unknowns.</li>
+          <li><code>compare_vendors</code>: 2 to 4 vendors side by side, the same facts for each.</li>
+          <li>
+            <code>get_changes</code>: the <a href="/changelog/">structured change log</a>
+            since a date, optionally for one vendor.
+          </li>
+        </ul>
+
+        <h2>Rules it follows</h2>
+        <ul>
+          <li>
+            "unknown" means the fact could not be confirmed from a primary
+            source. It never means "no". See the
+            <a href="/methodology/#evidence-levels">methodology</a>.
+          </li>
+          <li>
+            Results are in alphabetical order. The server never ranks, scores or
+            recommends a vendor.
+          </li>
+          <li>
+            Read-only: no login, no writes, nothing about the caller stored. Each
+            call logs only the tool name, its filters and the time; see the
+            <a href="/privacy/#mcp">privacy policy</a>. Limit: 60 requests a
+            minute.
+          </li>
+          <li>
+            Data is CC BY 4.0. Please cite the vendor's profile URL, which each
+            result includes.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

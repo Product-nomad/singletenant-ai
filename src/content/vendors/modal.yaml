@@ -4,7 +4,6 @@ url: https://modal.com
 category: dedicated-gpu
 tagline: Serverless GPU compute billed per second, with region pinning
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://modal.com/pricing
@@ -29,7 +28,7 @@ sources:
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://trust.modal.com/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://modal.com/pricing
     verified: "2026-12-05"
@@ -77,7 +76,8 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.modal.com/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per-second GPU, CPU core, and memory billing

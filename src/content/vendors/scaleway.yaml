@@ -7,7 +7,6 @@ url: https://www.scaleway.com
 category: dedicated-gpu
 tagline: French cloud offering serverless and dedicated-GPU managed LLM inference
 
-last_verified: "2026-12-05"
 # Re-verified 2026-12-12. scaleway.com refuses automated fetches (HTTP 403), so
 # every field is sourced to pages Scaleway publishes elsewhere: its docs source
 # on GitHub (scaleway/docs-content), its public pricing catalogue API and its
@@ -40,13 +39,13 @@ sources:
     verified: "2026-12-12"
   - field: compliance.ISO27001
     url: https://security.scaleway.com/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: pricing
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
     verified: "2026-12-12"
@@ -95,11 +94,13 @@ compliance:
   - cert: ISO27001
     level: contractual
     evidence_url: https://security.scaleway.com/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per-hour dedicated GPU (Generative APIs Dedicated Deployment); per million tokens (Generative APIs serverless)
