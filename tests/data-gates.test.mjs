@@ -16,6 +16,7 @@ const vendor = (dates = {}) => ({
   compliance: [
     {
       cert: 'ISO27001',
+      scope: 'company',
       evidence_url: 'https://acme.example/t',
       verified: dates.cert ?? '2026-12-01',
     },
@@ -88,4 +89,20 @@ test('changelog and change-log dates may not be in the future', () => {
     today: '2026-12-24',
   });
   assert.deepEqual(kinds(r), ['future']);
+});
+
+test('a certification without a scope, or an unclear one without a quote, stops the build', () => {
+  const v = vendor();
+  delete v.compliance[0].scope;
+  assert.deepEqual(
+    kinds(dataGateIssues({ vendors: [v], today: '2026-12-24' })),
+    ['unscoped'],
+  );
+  v.compliance[0].scope = 'unclear';
+  assert.deepEqual(
+    kinds(dataGateIssues({ vendors: [v], today: '2026-12-24' })),
+    ['unscoped'],
+  );
+  v.compliance[0].scope_note = 'Coverage is in the audit report only.';
+  assert.deepEqual(dataGateIssues({ vendors: [v], today: '2026-12-24' }), []);
 });

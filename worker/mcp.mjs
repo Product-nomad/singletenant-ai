@@ -10,7 +10,7 @@ import { isRegionCode } from '../src/schemas/jurisdictions.mjs';
 import { CATEGORIES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS } from '../src/schemas/enums.mjs';
 import { compareVendors, getChanges, getVendor, searchVendors } from './mcp-tools.mjs';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 const SLUG = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80);
 const CODE = z
   .string()
@@ -67,6 +67,8 @@ export const createServer = (env) => {
       description:
         'Find single-tenant LLM hosting vendors by facts. All filters are optional and combine with AND. Returns matches, ' +
         'a separate list of vendors whose fact is unknown (unconfirmed) for a filter, and a count of non-matches. ' +
+        'With a certification filter, matches are only vendors whose source names the product; vendors whose source names ' +
+        'only the parent service or the whole company are in service_or_company_matches, and an unclear scope is unknown. ' +
         'evidence_level is the minimum level (contractual > stated) for the certification if one is given, otherwise for ' +
         'data residency. Alphabetical; never ranked.',
       inputSchema: {

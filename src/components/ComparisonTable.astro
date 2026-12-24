@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
+  certScopeLabel,
   deploymentLabel,
   displayName,
   evidenceLevelLabel,
@@ -49,7 +50,7 @@ const rows: Array<{
     get: (d) =>
       d.compliance.map(
         (c) =>
-          `${CERT_LABELS[c.cert as keyof typeof CERT_LABELS] ?? c.cert}${c.level === 'stated' ? ' (stated)' : ''}`,
+          `${CERT_LABELS[c.cert as keyof typeof CERT_LABELS] ?? c.cert}${c.level === 'stated' ? ' (stated)' : ''}${c.scope === 'product' ? '' : ` (${c.scope === 'unclear' ? 'scope unclear' : certScopeLabel(c.scope)})`}`,
       ),
     type: 'tags',
   },

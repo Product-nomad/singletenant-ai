@@ -8,12 +8,13 @@
 import { z } from 'astro/zod';
 import {
   CATEGORIES,
+  CERT_SCOPES,
   CERTS,
   EVIDENCE_LEVELS,
   ISOLATION_LEVELS,
 } from './enums.mjs';
 
-export { CATEGORIES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS };
+export { CATEGORIES, CERT_SCOPES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS };
 
 import {
   covers,
@@ -88,6 +89,16 @@ export const complianceEntrySchema = z
   .object({
     cert: z.enum(CERTS),
     level: z.enum(EVIDENCE_LEVELS),
+    scope: z
+      .enum(CERT_SCOPES)
+      .describe(
+        'What the certification covers, as the source says: product, service (parent service), company, or unclear',
+      ),
+    scope_note: maxWords(45, 'scope_note')
+      .optional()
+      .describe(
+        'Why the scope is what it is, quoting the source; required when scope is unclear',
+      ),
     evidence_url: evidenceUrl,
     verified: isoDate,
     condition: maxWords(12, 'condition')
@@ -96,7 +107,11 @@ export const complianceEntrySchema = z
         "A condition the source attaches, worded to follow the claim, e.g. 'with an Enterprise Hub subscription'",
       ),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.scope !== 'unclear' || c.scope_note, {
+    message: 'an unclear scope needs a scope_note quoting the source',
+    path: ['scope_note'],
+  });
 
 // A fact block is either fully unknown (no evidence allowed) or populated
 // (evidence_url + verified both required).

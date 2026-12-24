@@ -20,6 +20,11 @@ export const CERTS = [
 
 export const EVIDENCE_LEVELS = ['contractual', 'stated'];
 
+// What a certification or agreement covers, as its source says (/methodology/#cert-scope), kept apart from the
+// evidence level: product = the product profiled is named; service = its parent service is named; company = the
+// whole company or platform; unclear = the source leaves coverage to a document we can't read, or may exclude it.
+export const CERT_SCOPES = ['product', 'service', 'company', 'unclear'];
+
 export const ISOLATION_LEVELS = [
   'reserved-throughput',
   'dedicated-gpus',

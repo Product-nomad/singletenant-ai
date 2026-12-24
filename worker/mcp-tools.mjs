@@ -44,6 +44,8 @@ export const vendorFacts = (v) => [
   ...v.compliance.map((c) =>
     ({
       ...fact(v, `compliance.${c.cert}`, true, c.level, { source_url: c.evidence_url, checked: c.verified }),
+      scope: c.scope,
+      ...(c.scope_note && { scope_note: c.scope_note }),
       ...(c.condition && { condition: c.condition }),
     }),
   ),
@@ -82,6 +84,8 @@ export const testFilter = (v, name, want, filters) => {
       const c = f(`compliance.${want}`);
       // A certification that isn't listed was not verified; the site never records "does not hold".
       if (!c) return { verdict: 'unknown', fact: { field: `compliance.${want}`, value: 'unknown', known: false, evidence_level: 'unknown', source_url: null, checked: null, profile_url: v.profile_url } };
+      // Held, but the source doesn't make clear it covers this product: unconfirmed for this filter.
+      if (c.scope === 'unclear') return { verdict: 'unknown', fact: c };
       const min = filters.evidence_level;
       return { verdict: !min || LEVEL_RANK[c.evidence_level] >= LEVEL_RANK[min] ? 'match' : 'no', fact: c };
     }
@@ -98,9 +102,16 @@ export const testFilter = (v, name, want, filters) => {
 
 export const FILTERS = ['category', 'isolation', 'region', 'parent_jurisdiction', 'certification', 'evidence_level'];
 
+export const SCOPE_NOTE =
+  'With a certification filter, matches are vendors whose source names the product profiled; service_or_company_matches ' +
+  'are vendors whose source names only the parent service or the whole company; an unclear scope is listed under unknown. ' +
+  'See https://singletenant.ai/methodology/#cert-scope';
+
 /**
- * search_vendors: vendors meeting every filter (matches), vendors that meet the known filters but have an
- * unconfirmed fact for at least one (unknown, with the filters it is unknown for), and a count of non-matches.
+ * search_vendors: vendors meeting every filter (matches; with a certification filter, only where the source names the
+ * product), vendors meeting them on a service- or company-wide certification (service_or_company_matches), vendors
+ * that meet the known filters but have an unconfirmed fact for at least one (unknown, with the filters it is unknown
+ * for; an unclear certification scope counts as unconfirmed), and a count of non-matches.
  * @param {{ vendors: any[] }} dataset
  * @param {Record<string, string | undefined>} filters
  */
@@ -108,6 +119,7 @@ export const searchVendors = (dataset, filters) => {
   if (filters.region && !isRegionCode(filters.region)) throw new Error(`region ${filters.region} is not a region code the dataset uses`);
   const active = FILTERS.filter((k) => filters[k] !== undefined);
   const matches = [];
+  const broader = [];
   const unknown = [];
   let nonMatches = 0;
   for (const v of [...dataset.vendors].sort(byName)) {
@@ -118,10 +130,21 @@ export const searchVendors = (dataset, filters) => {
     }
     const entry = { ...head(v), facts: results.filter((r) => r.fact).map((r) => ({ filter: r.filter, ...r.fact })) };
     const unsure = results.filter((r) => r.verdict === 'unknown').map((r) => r.filter);
+    const cert = results.find((r) => r.filter === 'certification')?.fact;
     if (unsure.length) unknown.push({ ...entry, unknown_for: unsure });
+    else if (cert && cert.scope !== 'product') broader.push(entry);
     else matches.push(entry);
   }
-  return { filters: Object.fromEntries(active.map((k) => [k, filters[k]])), order: ORDER_NOTE, matches, unknown, non_matches: nonMatches, total_vendors: dataset.vendors.length };
+  return {
+    filters: Object.fromEntries(active.map((k) => [k, filters[k]])),
+    order: ORDER_NOTE,
+    ...(filters.certification && { scope_note: SCOPE_NOTE }),
+    matches,
+    service_or_company_matches: broader,
+    unknown,
+    non_matches: nonMatches,
+    total_vendors: dataset.vendors.length,
+  };
 };
 
 /** get_vendor: one record, every fact with its evidence. */

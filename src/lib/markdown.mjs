@@ -5,6 +5,7 @@
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
+  certValue,
   deploymentLabel,
   displayName,
   evidenceLevelLabel,
@@ -95,9 +96,7 @@ export const vendorFacts = (d) => {
     ...d.compliance.map((c) => ({
       section: 'Compliance',
       label: CERT_LABELS[c.cert] ?? c.cert,
-      value: c.condition
-        ? `${evidenceLevelLabel(c.level)}, ${c.condition}`
-        : evidenceLevelLabel(c.level),
+      value: certValue(c),
       url: c.evidence_url,
       verified: c.verified,
     })),
@@ -210,6 +209,16 @@ export const vendorMarkdown = (d, { sheet, archives = new Map() } = {}) => {
     '',
     d.compliance.length ? factTable(bySection('Compliance')) : NOT_VERIFIED,
   );
+  const scopeNotes = d.compliance.filter((c) => c.scope_note);
+  if (scopeNotes.length)
+    out.push(
+      '',
+      'Scope (product named, parent service named, company-wide or unclear) says what each certification covers: https://singletenant.ai/methodology/#cert-scope',
+      '',
+      ...scopeNotes.map(
+        (c) => `- ${CERT_LABELS[c.cert] ?? c.cert}: ${c.scope_note}`,
+      ),
+    );
   out.push('', '## Sovereignty', '', factTable(bySection('Sovereignty')));
   if (d.notes) out.push('', '## Analyst note', '', d.notes.trim());
   const unknown = unknownFacts(d);

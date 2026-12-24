@@ -38,7 +38,10 @@ test('every fact carries an evidence level, a source URL, a check date and the p
 test('search keeps unknowns apart from matches and non-matches, and accounts for every vendor', () => {
   const r = searchVendors(dataset, { region: 'GB', certification: 'ISO27001' });
   assert.equal(
-    r.matches.length + r.unknown.length + r.non_matches,
+    r.matches.length +
+      r.service_or_company_matches.length +
+      r.unknown.length +
+      r.non_matches,
     dataset.vendors.length,
   );
   for (const v of r.unknown) assert.ok(v.unknown_for.length > 0);
@@ -47,7 +50,13 @@ test('search keeps unknowns apart from matches and non-matches, and accounts for
     (v) => !v.compliance.some((c) => c.cert === 'ISO27001'),
   );
   const all = searchVendors(dataset, { certification: 'ISO27001' });
-  assert.deepEqual(names(all.unknown).sort(), names(noIso).sort());
+  const unclearIso = dataset.vendors.filter((v) =>
+    v.compliance.some((c) => c.cert === 'ISO27001' && c.scope === 'unclear'),
+  );
+  assert.deepEqual(
+    names(all.unknown).sort(),
+    names([...noIso, ...unclearIso]).sort(),
+  );
   assert.equal(all.non_matches, 0);
 });
 
@@ -140,4 +149,41 @@ test('get_changes filters by date and vendor, newest first', () => {
     getChanges(changes, { since: '2026-01-01', limit: 1 }).returned,
     1,
   );
+});
+
+test('a certification search lists product-scope matches apart from service and company ones, and unclear scope as unknown', () => {
+  for (const cert of ['SOC2_TYPE2', 'ISO27001', 'FEDRAMP', 'GDPR_DPA']) {
+    const r = searchVendors(dataset, { certification: cert });
+    const scopeOf = (slug) =>
+      dataset.vendors
+        .find((v) => v.slug === slug)
+        .compliance.find((c) => c.cert === cert)?.scope;
+    for (const m of r.matches)
+      assert.equal(scopeOf(m.slug), 'product', `${cert} ${m.slug}`);
+    for (const m of r.service_or_company_matches)
+      assert.ok(
+        ['service', 'company'].includes(scopeOf(m.slug)),
+        `${cert} ${m.slug}`,
+      );
+    for (const u of r.unknown.filter((x) => scopeOf(x.slug) === 'unclear'))
+      assert.deepEqual(u.unknown_for, ['certification'], `${cert} ${u.slug}`);
+    const listed = dataset.vendors.filter((v) => scopeOf(v.slug));
+    assert.equal(
+      r.matches.length +
+        r.service_or_company_matches.length +
+        r.unknown.filter((x) => scopeOf(x.slug) === 'unclear').length,
+      listed.length,
+      cert,
+    );
+    assert.match(r.scope_note, /product/);
+  }
+  // Each certification fact says what it covers.
+  for (const v of dataset.vendors)
+    for (const f of vendorFacts(v).filter((x) =>
+      x.field.startsWith('compliance.'),
+    ))
+      assert.ok(
+        ['product', 'service', 'company', 'unclear'].includes(f.scope),
+        `${v.slug} ${f.field}`,
+      );
 });
