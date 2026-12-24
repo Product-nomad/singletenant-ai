@@ -92,7 +92,7 @@ The cost per run below is an estimate from this month's ledger. The first two we
 - **Does:** re-reads the 4 source pages with the oldest verified dates. Each page re-verifies every field that cites it,
   so no field passes 60 days.
   - Today there are 320 sourced fields on 132 distinct pages, so 4 pages a day cycles everything in about 33 days.
-  - New vendors add pages. When the cycle passes 45 days, the desk raises its count to 6 pages a day.
+  - New vendors add pages. When the cycle passes 30 days (45 until 24 Dec 2026), the desk raises its count to 6 pages a day.
   - The desk also diffs the pricing, trust and terms pages of the vendors being checked.
   - A field moves its date only when it was actually re-read. Unconfirmed fields keep their old date.
 - **Model:** Haiku, `--max-budget-usd 0.25`. Estimate: $0.10 a run, $3 a month.
