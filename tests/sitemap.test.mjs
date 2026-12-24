@@ -32,7 +32,10 @@ test('noindex compare pairs are excluded from the sitemap', () => {
   const exclude = sitemapExclude(process.cwd());
   assert.ok(exclude.size > 0);
   for (const url of exclude)
-    assert.match(url, /\/(compare\/[^/]+-vs-[^/]+|guides\/[^/]+|glossary)\/$/);
+    assert.match(
+      url,
+      /\/(compare\/[^/]+-vs-[^/]+|guides\/[^/]+|glossary|brief)\/$/,
+    );
 });
 
 test('the open dataset and the guides hub carry a lastmod', () => {

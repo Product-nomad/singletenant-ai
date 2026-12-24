@@ -1,0 +1,22 @@
+vendor: modal
+checked: "2026-12-19"
+currency: USD
+sources:
+  - url: https://modal.com/pricing
+    covers: GPU rates per second and plans
+  - url: https://modal.com/docs/guide/endpoints
+    covers: Endpoints run on dedicated capacity
+notes:
+  - Modal bills GPU time per second, for functions and for Endpoints alike. Endpoints deploy models on dedicated capacity; the pricing page lists no separate dedicated rate, so the rates below apply to both.
+  - CPU and memory are billed on top. Plans are Starter ($0 a month plus compute, $30 of compute included) and Team ($250 a month plus compute, $100 included); Enterprise is custom.
+  - The pricing page does not state GPU memory except for the A100.
+offers:
+  - { gpu: B300, deployment: serverless, price: 0.002497, per: second, source: "https://modal.com/pricing" }
+  - { gpu: B200, deployment: serverless, price: 0.002081, per: second, source: "https://modal.com/pricing" }
+  - { gpu: H200 SXM, deployment: serverless, price: 0.001386, per: second, source: "https://modal.com/pricing" }
+  - { gpu: H100 SXM5, deployment: serverless, price: 0.001192, per: second, source: "https://modal.com/pricing" }
+  - { gpu: RTX PRO 6000, deployment: serverless, price: 0.000942, per: second, source: "https://modal.com/pricing" }
+  - { gpu: A100, vram: 80 GB, deployment: serverless, price: 0.000747, per: second, source: "https://modal.com/pricing" }
+  - { gpu: A100, vram: 40 GB, deployment: serverless, price: 0.000608, per: second, source: "https://modal.com/pricing" }
+  - { gpu: L40S, deployment: serverless, price: 0.000553, per: second, source: "https://modal.com/pricing" }
+  - { gpu: L4, deployment: serverless, price: 0.000206, per: second, source: "https://modal.com/pricing" }

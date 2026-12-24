@@ -76,7 +76,7 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
-| RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only) | 2026-12-01 |
+| RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only). **Removed 2026-12-14**: Dedicated is no longer publicly documented (now a kernel kit run on the customer's own GPUs), so it fails the inclusion criteria | 2026-12-14 |
 | Argyll Data Development (with SambaNova) | 2026-12-01 | Search: UK trade press, May 2026 | parked: Argyll's own site wasn't found (argyll.ai is an unrelated music site); the hardware partner's [case study](https://sambanova.ai/case-study/argyll) describes a sovereign shared inference cloud and no capacity reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
 | Verda (formerly DataCrunch) | 2026-12-01 | Search: vendor blog | parked: the LLM gateway is per-token ("Pay per token", [verda.com/inference](https://verda.com/inference)), which alone doesn't qualify; the [serverless containers docs](https://docs.verda.com/serverless-containers/) don't say whether GPUs are reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
 | UpCloud (with ConfidentialMind) | 2026-12-01 | Search: vendor blog | parked: upcloud.com refused automated reads (HTTP 403) and no AI inference docs page exists. Re-check 2027-01-02 | 2026-12-12 |
