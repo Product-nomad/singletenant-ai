@@ -9,6 +9,17 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · singletenant.ai runs autonomously: Simon doesn't review or approve PRs. Claude's own PRs merge to
+  `main` (a production deploy) once all CI checks pass. A comment no longer stops a merge: resolve it, then merge on
+  green. Simon is contacted only for new spend, DNS, secrets, permissions or loosening a check, as one yes/no question
+  on Telegram; reports never end with PRs for him to review. Replaces the "stop on any comment" rule of 2026-11-24.
+- **2026-12-24** · Approved: the source check counts a source dated today as re-read (PR #91).
+- **2026-12-24** · Every certification records a scope (product, service, company or unclear), separate from its
+  evidence level: level is the strength of the evidence, scope is what it covers. A level is never lowered for scope
+  alone; an unclear scope quotes the source; the build fails without one. MCP `search_vendors` lists product-scope
+  matches apart and unclear scope under unknown. /methodology/#cert-scope, repo PR #91.
+- **2026-12-24** · No paid audit runs for this work; any needed wait until 1 January 2027. The re-checks of facts
+  dated 5 December (60-day line 3 February) are spread across January by the verify desk, within the $20 cap.
 - **2026-12-24** · Citation tracker paused before its first run (timer disabled; code and `questions-v1.json` kept);
   replaced by a free monthly AI-traffic report from Cloudflare analytics (4th, 08:40), private, which says plainly that
   bot visits are not citations and reminds Simon to check Bing AI Performance and Search Console Generative AI by hand.

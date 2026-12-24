@@ -47,8 +47,11 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
 - **Higher risk: label `autopilot-48h`.** A new or removed vendor, a new or deleted page or article, policy or legal
   wording (`/editorial-policy/`, `/methodology/`, `/disclosure/`, `/corrections/`, `/privacy/`, `/terms/`), schema,
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
-  it isn't labelled `autopilot-hold`, and it has no comment or review other than the autopilot's own (comments start
-  with `[autopilot]`). **Any other comment counts as an objection**, so writing anything on the PR stops it.
+  it isn't labelled `autopilot-hold`, and no comment is waiting for a resolution. **A comment no longer stops a
+  merge** (Simon, 24 Dec 2026): the next interactive session reads it, fixes any real issue it raises, and replies
+  `[autopilot] Resolved: <what was done>` from the owner account; the PR then merges when checks pass. Only comments
+  after that reply hold it again. Autopilot notes (owner account, `[autopilot]` prefix) and bots never hold a PR
+  (vpc-config `objection.jq`, tests `test_objection.py`). A comment from anyone but the owner still alerts on Telegram.
 - **Stacked PRs** (Simon, 19 Dec 2026): when a PR's branch is built on another open PR's branch, the daily job merges
   the base first and the stacked PR waits until its base has merged in the same run. A PR on a held or unlabelled base
   never merges, and nothing is closed by hand (vpc-config `deploy-lib.sh` `order_stacked`).

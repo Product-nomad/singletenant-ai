@@ -26,8 +26,10 @@ independence.
 - **Merge policy (since 2026-11-24, `ops/README.md`):** low-risk changes (sourced data refreshes, typos, link fixes,
   metadata, corrections) merge when CI is green. Higher-risk changes (new or removed vendor, new or deleted page,
   policy, legal interpretation, methodology, schema, monetisation, redesign) are labelled `autopilot-48h` and merge
-  after 48 hours only if CI is green and nobody has added `autopilot-hold` or commented. Every merge is smoke-tested
-  live and reverted automatically if the test fails.
+  after 48 hours if CI is green and nobody has added `autopilot-hold`. A comment no longer stops a merge (Simon,
+  24 Dec 2026): it holds the PR until a session resolves it and replies `[autopilot] Resolved: ...`, then the PR merges
+  when checks pass. Claude's own PRs from interactive sessions merge once all CI checks pass. Every merge is
+  smoke-tested live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
 - **Spend cap per calendar month (UTC):** $20 across all autonomous runs, Claude and DataForSEO together (Simon,
