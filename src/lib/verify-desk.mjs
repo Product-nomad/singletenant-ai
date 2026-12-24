@@ -117,9 +117,10 @@ export function pageCount(units) {
   return units.reduce((n, u) => n + u.urls.length, 0);
 }
 
-// 4 pages a day; 6 once 4 a day would take more than 45 days to cycle.
+// 4 pages a day; 6 once 4 a day would take more than 30 days to cycle, so that
+// retries and missed days still fit inside the 60-day line.
 export function dailyPageCount(totalPages) {
-  return Math.ceil(totalPages / 4) > 45 ? 6 : 4;
+  return Math.ceil(totalPages / 4) > 30 ? 6 : 4;
 }
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.

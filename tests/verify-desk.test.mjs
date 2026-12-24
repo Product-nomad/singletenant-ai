@@ -92,9 +92,9 @@ test('a pricing sheet is one unit dated by checked, with one claim per offer', (
 });
 
 test('4 pages a day while the cycle fits in 45 days, 6 beyond that', () => {
-  assert.equal(dailyPageCount(132), 4);
-  assert.equal(dailyPageCount(180), 4);
-  assert.equal(dailyPageCount(181), 6);
+  assert.equal(dailyPageCount(100), 4);
+  assert.equal(dailyPageCount(120), 4);
+  assert.equal(dailyPageCount(121), 6);
 });
 
 test('the oldest pages are picked first, up to the day count', () => {
