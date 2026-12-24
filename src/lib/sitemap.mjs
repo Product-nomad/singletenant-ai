@@ -9,10 +9,12 @@
 //   /, /vendors/, /changelog/   newest public changelog entry
 //   /data/          newest vendor date (the dataset is the vendor data)
 //   /guides/        newest published guide date
+//   brief, /brief/  pub_date; the hub takes the newest brief's
 // Pages with no data-backed date get no lastmod rather than a build timestamp.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { briefSitemap } from './brief.mjs';
 import { comparePath, pairIsIndexable } from './compare.mjs';
 import { latestVerified } from './schema.mjs';
 
@@ -34,6 +36,14 @@ const frontmatterDir = (dir) =>
       return { id: f.replace(/\.mdx?$/, ''), data: m ? parse(m[1]) : {} };
     });
 
+// Briefs, keyed by file id; none until the brief desk writes the first.
+const briefsIn = (root) => {
+  const dir = join(root, 'src/content/briefs');
+  return existsSync(dir)
+    ? frontmatterDir(dir).filter(({ id }) => /^\d{4}-\d{2}$/.test(id))
+    : [];
+};
+
 const isoDay = (d) =>
   d instanceof Date ? d.toISOString().slice(0, 10) : String(d);
 
@@ -42,7 +52,8 @@ const newest = (...dates) => dates.filter(Boolean).sort().at(-1);
 /**
  * Absolute URLs that render noindex and so must not be in the sitemap:
  * low-distinctiveness compare pairs (same rule as compare/[slug].astro), stub
- * guides, and the glossary while none of its terms is published.
+ * guides, the glossary while none of its terms is published, and /brief/ while
+ * it lists no brief.
  * @param {string} root project root
  * @returns {Set<string>}
  */
@@ -65,6 +76,8 @@ export const sitemapExclude = (root) => {
   if (!terms.some((t) => t.status === 'published')) {
     exclude.add(`${SITE}/glossary/`);
   }
+  for (const url of briefSitemap(briefsIn(root), SITE).exclude)
+    exclude.add(url);
   return exclude;
 };
 
@@ -108,6 +121,9 @@ export const sitemapLastmod = (root) => {
   )) {
     if (data.draft) continue;
     lastmod.set(`${SITE}/blog/${id}/`, isoDay(data.updated ?? data.pub_date));
+  }
+  for (const [url, date] of briefSitemap(briefsIn(root), SITE).lastmod) {
+    lastmod.set(url, date);
   }
   const [latestChange] = parse(
     readFileSync(join(root, 'data/changelog.yaml'), 'utf8'),
