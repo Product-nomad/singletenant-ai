@@ -1,0 +1,42 @@
+// singletenant.ai edge Worker. Runs only on the paths wrangler.jsonc lists in assets.run_worker_first (pages with a
+// markdown twin); everything else is served as static assets without it. It does two things:
+// 1. A request whose Accept header ranks text/markdown above text/html gets the page's markdown twin. Every response
+//    on these paths carries Vary: Accept, so no cache can hand one representation to a client that asked for the other.
+// 2. .md files get Content-Type text/markdown and X-Robots-Tag: noindex (public/_headers may not apply to responses
+//    a Worker returns).
+// 3. /mcp is the read-only MCP server (worker/mcp.mjs).
+// No state and no user data; the MCP server logs only tool name, filters and time.
+import { markdownPath, prefersMarkdown } from '../src/lib/markdown-path.mjs';
+import { handleMcp } from './mcp.mjs';
+
+const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
+
+/** @param {Response} res @param {Record<string, string>} set @param {boolean} vary */
+export const withHeaders = (res, set, vary) => {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(set)) out.headers.set(k, v);
+  if (vary) {
+    const existing = out.headers.get('Vary');
+    if (!existing || !/(^|,)\s*accept\s*(,|$)/i.test(existing)) out.headers.set('Vary', existing ? `${existing}, Accept` : 'Accept');
+  }
+  return out;
+};
+
+export default {
+  /** @param {Request} request @param {any} env @param {any} ctx */
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === '/mcp') return handleMcp(request, env, ctx);
+    if (url.pathname.endsWith('.md')) {
+      const res = await env.ASSETS.fetch(request);
+      return res.ok ? withHeaders(res, MD_HEADERS, false) : res;
+    }
+    const twin = markdownPath(url.pathname);
+    if (!twin || (request.method !== 'GET' && request.method !== 'HEAD')) return env.ASSETS.fetch(request);
+    if (prefersMarkdown(request.headers.get('Accept'))) {
+      const md = await env.ASSETS.fetch(new Request(new URL(twin, url), request));
+      if (md.ok) return withHeaders(md, { ...MD_HEADERS, 'Content-Location': twin }, true);
+    }
+    return withHeaders(await env.ASSETS.fetch(request), {}, true);
+  },
+};

@@ -1,12 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
+import ChangeRows from '../components/ChangeRows.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadChanges } from '../lib/change-log.mjs';
 import { loadChangelog } from '../lib/changelog.mjs';
+import { changelogTimeline } from '../lib/changes.mjs';
 import { CHANGE_TYPE_LABELS } from '../lib/labels.mjs';
 import { loadRetired } from '../lib/retired.mjs';
 
 const entries = loadChangelog();
+const rows = loadChanges();
+const timeline = changelogTimeline(entries, rows) as {
+  date: string;
+  entries: { entry: (typeof entries)[number]; rows: typeof rows }[];
+  unmatched: typeof rows;
+}[];
+
 const vendors = await getCollection('vendors');
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
 // Removed vendors keep their changelog history but have no profile to link.
@@ -45,45 +55,72 @@ const formatDate = (iso: string) =>
         <a href="mailto:simon@singletenant.ai">simon@singletenant.ai</a>.
       </p>
 
+      <p class="m-0 mb-10 max-w-3xl text-sm" style="color: var(--color-ink-soft);">
+        Field-level rows (old value, new value, source) come from the
+        structured change log, generated from the database's history: {rows.length} rows since
+        schema v2 on 7 July 2026, when every fact began to carry a source. A
+        re-check that only moves a date is not listed. The same rows are
+        machine-readable at <a href="/data/changes.json">/data/changes.json</a>
+        (<a href="/data/changes.schema.json">schema</a>) and as an
+        <a href="/data/changes.xml">RSS feed</a>. "none" means the field was
+        empty; a missing source means it couldn't be recovered.
+      </p>
+
       <ol class="list-none m-0 p-0">
-        {entries.map((entry) => (
-          <li class="entry">
-            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-              <time datetime={entry.date} class="font-mono text-sm" style="color: var(--color-ink);">
-                {formatDate(entry.date)}
-              </time>
-              <span class="type-tag">{typeLabel(entry.type)}</span>
-            </div>
-            <p class="m-0 mb-2 text-sm" style="color: var(--color-ink-soft); line-height: 1.6;">
-              {entry.summary}
-            </p>
-            {entry.sources.length > 0 && (
-              <ul class="entry-sources">
-                {entry.sources.map((url) => (
-                  <li>
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      {new URL(url).hostname.replace(/^www\./, '')}
-                      {new URL(url).pathname.length > 1 ? new URL(url).pathname : ''}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        {timeline.map((day) => (
+          <>
+            {day.entries.map(({ entry, rows: entryRows }) => (
+              <li class="entry">
+                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
+                  <time datetime={entry.date} class="font-mono text-sm" style="color: var(--color-ink);">
+                    {formatDate(entry.date)}
+                  </time>
+                  <span class="type-tag">{typeLabel(entry.type)}</span>
+                </div>
+                <p class="m-0 mb-2 text-sm" style="color: var(--color-ink-soft); line-height: 1.6;">
+                  {entry.summary}
+                </p>
+                {entry.sources.length > 0 && (
+                  <ul class="entry-sources">
+                    {entry.sources.map((url) => (
+                      <li>
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          {new URL(url).hostname.replace(/^www\./, '')}
+                          {new URL(url).pathname.length > 1 ? new URL(url).pathname : ''}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {entry.vendors.length > 0 && (
+                  <p class="m-0 text-xs font-mono">
+                    {entry.vendors.map((slug, i) => (
+                      <>
+                        {i > 0 && <span style="color: var(--color-mute);">{' · '}</span>}
+                        {retiredNames.has(slug) ? (
+                          <span>{retiredNames.get(slug)} (removed)</span>
+                        ) : (
+                          <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
+                        )}
+                      </>
+                    ))}
+                  </p>
+                )}
+                {entryRows.length > 0 && <ChangeRows rows={entryRows} />}
+              </li>
+            ))}
+            {day.unmatched.length > 0 && (
+              <li class="entry">
+                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
+                  <time datetime={day.date} class="font-mono text-sm" style="color: var(--color-ink);">
+                    {formatDate(day.date)}
+                  </time>
+                  <span class="type-tag">Field changes</span>
+                </div>
+                <ChangeRows rows={day.unmatched} />
+              </li>
             )}
-            {entry.vendors.length > 0 && (
-              <p class="m-0 text-xs font-mono">
-                {entry.vendors.map((slug, i) => (
-                  <>
-                    {i > 0 && <span style="color: var(--color-mute);">{' · '}</span>}
-                    {retiredNames.has(slug) ? (
-                      <span>{retiredNames.get(slug)} (removed)</span>
-                    ) : (
-                      <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
-                    )}
-                  </>
-                ))}
-              </p>
-            )}
-          </li>
+          </>
         ))}
       </ol>
 

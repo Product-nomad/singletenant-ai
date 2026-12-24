@@ -8,7 +8,8 @@ export const DATA_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const ATTRIBUTION =
   'singletenant.ai vendor dataset (CC BY 4.0), https://singletenant.ai/data/';
 
-export const datasetRecords = (vendors) =>
+/** @param {Map<string,string>} [archives] url -> Internet Archive snapshot */
+export const datasetRecords = (vendors, archives = new Map()) =>
   vendors
     .map(({ data: v }) => ({
       slug: v.slug,
@@ -36,6 +37,12 @@ export const datasetRecords = (vendors) =>
         level: c.level,
         evidence_url: c.evidence_url,
         verified: c.verified,
+        scope: c.scope,
+        ...(c.scope_note && { scope_note: c.scope_note }),
+        ...(c.condition && { condition: c.condition }),
+        ...(archives.has(c.evidence_url) && {
+          archive_url: archives.get(c.evidence_url),
+        }),
       })),
       pricing: {
         model: v.pricing?.model ?? 'unknown',
@@ -44,11 +51,14 @@ export const datasetRecords = (vendors) =>
         verified: v.pricing?.verified ?? null,
       },
       last_verified: v.last_verified,
-      sources: v.sources ?? [],
+      sources: (v.sources ?? []).map((s) =>
+        archives.has(s.url) ? { ...s, archive_url: archives.get(s.url) } : s,
+      ),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
 export const datasetJson = (records, version) => ({
+  $schema: `${SITE}/data/vendors.schema.json`,
   name: 'Dedicated and single-tenant LLM hosting vendors',
   version,
   license: DATA_LICENSE_URL,
@@ -56,6 +66,7 @@ export const datasetJson = (records, version) => ({
   credit: CREDIT_TEXT,
   documentation: `${SITE}/data/`,
   changelog: `${SITE}/changelog/`,
+  changes: `${SITE}/data/changes.json`,
   notes:
     '"unknown" means the fact could not be confirmed from a primary source on the verified date; it is not a negative.',
   vendors: records,
@@ -84,6 +95,8 @@ export const CSV_COLUMNS = [
   'last_verified',
   'profile_url',
   'vendor_url',
+  // Added 24 Dec 2026, last so existing column positions don't move.
+  'compliance_scope',
 ];
 
 // RFC 4180 quoting, plus a leading apostrophe on cells a spreadsheet would
@@ -119,6 +132,7 @@ export const toCsv = (records) => {
     r.last_verified,
     r.profile_url,
     r.vendor_url,
+    r.compliance.map((c) => `${c.cert}:${c.scope}`),
   ]);
   return `${[CSV_COLUMNS, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
 };

@@ -1,0 +1,98 @@
+slug: nscale
+name: Nscale Dedicated Inference
+short_name: Nscale
+url: https://www.nscale.com
+category: dedicated-gpu
+tagline: Managed inference endpoints on reserved, single-tenant GPU nodes
+
+sources:
+  - field: category
+    url: https://www.nscale.com/services/ai-services
+    verified: "2026-12-19"
+  - field: tagline
+    url: https://www.nscale.com/dedicated-inference
+    verified: "2026-12-19"
+  - field: deployment_models
+    url: https://www.nscale.com/services/ai-services
+    verified: "2026-12-19"
+  - field: compliance.ISO27001
+    url: https://www.nscale.com/security
+    verified: "2026-12-24"
+  - field: compliance.SOC2_TYPE2
+    url: https://www.nscale.com/security
+    verified: "2026-12-24"
+  - field: pricing
+    url: https://www.nscale.com/dedicated-inference
+    verified: "2026-12-19"
+  - field: sovereignty.parent_jurisdiction
+    url: https://www.nscale.com/policies/privacy-policy
+    verified: "2026-12-19"
+  - field: isolation
+    url: https://docs.nscale.com/docs/platform-services/environments
+    verified: "2026-12-19"
+  - field: notes
+    url: https://docs.nscale.com/docs/platform-services/environments
+    verified: "2026-12-19"
+  - field: notes
+    url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
+    verified: "2026-12-19"
+
+# AI services page, 2026-12-19: "Start serverless on shared Nscale GPUs, and move to
+# dedicated endpoints on reserved capacity."
+deployment_models:
+  - serverless
+  - dedicated-endpoints
+
+# Regions: the environments docs say a cluster is "GPU capacity you reserve in one
+# region", chosen through a regional VPC, but no page read on 2026-12-19 names the
+# regions, so none are recorded.
+regions: []
+
+# Security page, 2026-12-19: "Nscale holds ISO/IEC 27001:2022 certification" and
+# "SOC 2 Type 2 reporting"; certificates and reports come through the account team.
+compliance:
+  - cert: ISO27001
+    scope: unclear
+    scope_note: 'Nscale: "ISO/IEC 27001:2022 covers the information security management system activities and locations listed in the certificate." The certificate is not public.'
+    level: stated
+    evidence_url: https://www.nscale.com/security
+    verified: "2026-12-24"
+  - cert: SOC2_TYPE2
+    scope: unclear
+    scope_note: 'Nscale: "The SOC 2 Type 2 report covers the Security, Availability and Confidentiality controls of Nscale''s Serverless Inference System". The report is not public and does not name Dedicated Inference.'
+    level: stated
+    evidence_url: https://www.nscale.com/security
+    verified: "2026-12-24"
+
+# Pricing: "managed serving on capacity you have already reserved". No prices on the
+# dedicated or AI services pages, and /pricing returned 404 on 2026-12-19.
+pricing:
+  model: Reserved GPU capacity, with managed serving on top; no published prices
+  public: false
+  evidence_url: https://www.nscale.com/dedicated-inference
+  verified: "2026-12-19"
+
+# Parent: the privacy policy names Nscale Limited, company number 16925886 (England
+# and Wales), and Nscale Global Holdings Limited, London. The website terms name
+# Nscale AS; the group's structure isn't set out on the pages read.
+sovereignty:
+  data_residency_guarantee: unknown
+  parent_jurisdiction: GB
+  evidence_url: https://www.nscale.com/policies/privacy-policy
+  verified: "2026-12-19"
+
+# Isolation checked 2026-12-19: "An environment cluster is a set of GPU nodes in one
+# region, dedicated to your workloads"; deploy docs: "No other customer shares it."
+isolation:
+  level: dedicated-nodes
+  evidence_url: https://docs.nscale.com/docs/platform-services/environments
+  verified: "2026-12-19"
+
+notes: >-
+  Dedicated Inference serves models on GPU nodes reserved for one customer in
+  one region, with Nscale running the serving layer. Deploying models into
+  these environments is in beta for private cloud organisations. No page read
+  names the regions or commits to keeping data in one, so residency is not
+  verified.
+
+featured: false

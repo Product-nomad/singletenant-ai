@@ -5,7 +5,6 @@ url: https://huggingface.co
 category: managed-selfhost
 tagline: Managed dedicated endpoints for deploying Hub models per instance-hour
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://huggingface.co/docs/inference-endpoints/en/about
@@ -30,10 +29,10 @@ sources:
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://huggingface.co/pricing
     verified: "2026-12-05"
@@ -70,11 +69,14 @@ compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: product
   - cert: GDPR_DPA
     level: stated
     evidence_url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: with an Enterprise Hub subscription
+    scope: company
 
 pricing:
   model: Per instance-hour (CPU, GPU, and accelerator instances); dedicated inference from $0.033/hour

@@ -2,10 +2,8 @@
 // Lists vendor profiles nearing or past the 60-day re-verification line on
 // /editorial-policy/#cadence. Exit 0: none due. Exit 1: some due (warning).
 // Exit 2: some past the line. Used by the daily health run to alert.
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { parse } from 'yaml';
 import { freshness } from '../src/lib/freshness.mjs';
+import { readVendors } from '../src/lib/vendor-files.mjs';
 
 const LINE_DAYS = 60;
 const warnDays = Number(process.argv[2] ?? 50);
@@ -15,10 +13,7 @@ const today =
     new Date(),
   );
 
-const dir = 'src/content/vendors';
-const vendors = readdirSync(dir)
-  .filter((f) => f.endsWith('.yaml'))
-  .map((f) => parse(readFileSync(join(dir, f), 'utf8')));
+const vendors = readVendors();
 
 const { due, breached } = freshness(vendors, today, warnDays, LINE_DAYS);
 const line = (x) => `${x.slug} (${x.last_verified}, ${x.age} days)`;
