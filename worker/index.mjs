@@ -4,8 +4,10 @@
 //    on these paths carries Vary: Accept, so no cache can hand one representation to a client that asked for the other.
 // 2. .md files get Content-Type text/markdown and X-Robots-Tag: noindex (public/_headers may not apply to responses
 //    a Worker returns).
-// No logging, no state, no user data.
+// 3. /mcp is the read-only MCP server (worker/mcp.mjs).
+// No state and no user data; the MCP server logs only tool name, filters and time.
 import { markdownPath, prefersMarkdown } from '../src/lib/markdown-path.mjs';
+import { handleMcp } from './mcp.mjs';
 
 const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
 
@@ -21,9 +23,10 @@ export const withHeaders = (res, set, vary) => {
 };
 
 export default {
-  /** @param {Request} request @param {{ ASSETS: { fetch: (r: Request) => Promise<Response> } }} env */
-  async fetch(request, env) {
+  /** @param {Request} request @param {any} env @param {any} ctx */
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/mcp') return handleMcp(request, env, ctx);
     if (url.pathname.endsWith('.md')) {
       const res = await env.ASSETS.fetch(request);
       return res.ok ? withHeaders(res, MD_HEADERS, false) : res;
