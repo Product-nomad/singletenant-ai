@@ -1,6 +1,16 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-fedramp
+  date: 2026-12-24
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: compliance.FEDRAMP
+  old: contractual
+  new: stated
+  source_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+  reason: "Amazon Bedrock Provisioned Throughput: FedRAMP moved from \"contractual\" to \"stated\". AWS lists Amazon Bedrock as FedRAMP certified but footnotes the certification as covering Bedrock serverless models; Provisioned Throughput is not named, so the certification can't be traced to it."
+  commit: null
 - id: 2026-12-24-together-ai-notes
   date: 2026-12-24
   type: corrected
