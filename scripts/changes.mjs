@@ -13,6 +13,7 @@ import {
   changesSchema,
   diffVendor,
   missingRows,
+  splitForSync,
 } from '../src/lib/changes.mjs';
 
 const DIR = 'src/content/vendors';
@@ -164,11 +165,17 @@ function branchDiffs(base) {
   return { ref, diffs: out };
 }
 
+function baseLog(ref) {
+  try {
+    return parse(git('show', `${ref}:${LOG}`)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
 function sync(base) {
   const { diffs } = branchDiffs(base);
-  const rows = readLog();
-  const kept = rows.filter((r) => r.commit !== null);
-  const pending = rows.filter((r) => r.commit === null);
+  const { kept, pending } = splitForSync(readLog(), baseLog(base));
   const date = today();
   const fresh = diffs.map((d) => {
     const prior = pending.find(

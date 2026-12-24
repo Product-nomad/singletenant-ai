@@ -10,6 +10,7 @@ import {
   changesSchema,
   diffVendor,
   missingRows,
+  splitForSync,
 } from '../src/lib/changes.mjs';
 
 const base = {
@@ -134,6 +135,23 @@ test('ids are stable and readable', () => {
   assert.equal(
     changeId({ date: '2026-12-14', vendor: 'acme', field: null }),
     '2026-12-14-acme',
+  );
+});
+
+test('sync keeps pending rows already on the base branch and rebuilds only its own', () => {
+  const base = [
+    { id: 'main-pending', commit: null },
+    { id: 'old', commit: 'abc1234' },
+  ];
+  const branch = [...base, { id: 'mine', commit: null }];
+  const { kept, pending } = splitForSync(branch, base);
+  assert.deepEqual(
+    kept.map((r) => r.id),
+    ['main-pending', 'old'],
+  );
+  assert.deepEqual(
+    pending.map((r) => r.id),
+    ['mine'],
   );
 });
 
