@@ -15,6 +15,9 @@ export const pairSchema = z
         'pair must be the canonical <a>-vs-<b> slug',
       ),
     last_verified: isoDate,
+    // Who each option suits, in two or three sentences drawn from the sourced
+    // analysis below it. Required from 19 Dec 2026 (tests/pairs.test.mjs).
+    verdict: z.string().max(600).optional(),
     sources: z
       .array(z.object({ url: z.string().url(), verified: isoDate }).strict())
       .min(1),

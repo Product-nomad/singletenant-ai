@@ -1,0 +1,72 @@
+---
+// Weekly brief hub: every "This week in single-tenant", newest first, with
+// the feed. noindex (and out of the sitemap) until the first brief exists.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatVerified } from '../../lib/dates.mjs';
+
+const briefs = (await getCollection('briefs')).sort(
+  (a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf(),
+);
+---
+
+<BaseLayout
+  title="This week in single-tenant"
+  description="A weekly brief on dedicated and single-tenant LLM hosting: new vendors, price changes, certifications and regulation, each linked to its source."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Brief', path: '/brief/' },
+  ]}
+  noIndex={briefs.length === 0}
+>
+  <link slot="head" rel="alternate" type="application/rss+xml"
+        title="This week in single-tenant" href="/brief/rss.xml" />
+  <section class="border-b border-[var(--color-rule)]">
+    <div class="mx-auto max-w-4xl px-6 py-14">
+      <p class="eyebrow mb-3">Weekly brief</p>
+      <h1 class="m-0 mb-4" style="font-size: clamp(2rem, 4.5vw, 3rem);">
+        This week in single-tenant
+      </h1>
+      <p class="text-lg m-0 max-w-3xl" style="color: var(--color-ink-soft);">
+        Every Friday: the vendors added to the database, price changes,
+        certifications gained or lost, and regulation news with a primary
+        source. Built from the <a href="/changelog/">changelog</a>, so every
+        item links to its evidence. <a href="/brief/rss.xml">RSS feed</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-4xl px-6 py-12">
+      {briefs.length === 0 ? (
+        <p class="m-0" style="color: var(--color-mute);">
+          The first brief is published on a Friday. Until then, the
+          <a href="/changelog/">changelog</a> lists every change.
+        </p>
+      ) : (
+        <ul class="list-none p-0 m-0">
+          {briefs.map((b) => (
+            <li class="brief-entry">
+              <p class="text-sm font-mono m-0 mb-1" style="color: var(--color-mute);">
+                <time datetime={b.data.pub_date.toISOString().slice(0, 10)}>{formatVerified(b.data.pub_date.toISOString().slice(0, 10))}</time>
+              </p>
+              <h2 class="m-0 mb-2" style="font-size: 1.3rem;">
+                <a href={`/brief/${b.id}/`} class="no-underline">{b.data.title}</a>
+              </h2>
+              <p class="m-0 text-sm" style="color: var(--color-ink-soft); line-height: 1.6;">
+                {b.data.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brief-entry {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+</style>
