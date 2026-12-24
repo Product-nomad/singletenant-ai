@@ -34,7 +34,7 @@ test('noindex compare pairs are excluded from the sitemap', () => {
   for (const url of exclude)
     assert.match(
       url,
-      /\/(compare\/[^/]+-vs-[^/]+|guides\/[^/]+|glossary|brief)\/$/,
+      /\/(compare\/[^/]+-vs-[^/]+|guides\/[^/]+|glossary|brief|corrections\/reports)\/$/,
     );
 });
 
