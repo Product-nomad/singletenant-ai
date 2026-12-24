@@ -235,6 +235,14 @@ hr {
   color: var(--color-ink-soft);
 }
 
+/* Tables in articles and guides scroll inside themselves on a phone, so the page never scrolls sideways. */
+@media (max-width: 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* Data table: for vendor pages and comparisons */
 .data-table {
   width: 100%;
