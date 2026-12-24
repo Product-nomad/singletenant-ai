@@ -4,7 +4,6 @@ url: https://www.ovhcloud.com
 category: managed-selfhost
 tagline: French cloud with per-token AI Endpoints and managed model deployment
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/

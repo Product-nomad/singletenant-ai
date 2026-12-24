@@ -4,7 +4,6 @@ url: https://nebius.com
 category: dedicated-gpu
 tagline: Netherlands-based AI cloud with shared and dedicated inference endpoints
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://nebius.com/services/token-factory/enterprise-grade-inference

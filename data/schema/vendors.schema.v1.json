@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the latest data change"
+    },
+    "license": {
+      "type": "string",
+      "format": "uri"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "credit": {
+      "type": "string"
+    },
+    "documentation": {
+      "type": "string",
+      "format": "uri"
+    },
+    "changelog": {
+      "type": "string",
+      "format": "uri"
+    },
+    "changes": {
+      "description": "Structured field-level change log, /data/changes.json",
+      "type": "string",
+      "format": "uri"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "renamed": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": {}
+          },
+          "vendor_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "profile_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "dedicated-gpu",
+              "hyperscaler-dedicated",
+              "managed-selfhost"
+            ]
+          },
+          "isolation": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "reserved-throughput",
+                  "dedicated-gpus",
+                  "dedicated-nodes",
+                  "isolated-network",
+                  "customer-vpc",
+                  "on-premises",
+                  "unknown"
+                ]
+              },
+              "evidence_url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Primary source; null when the fact is unknown"
+              },
+              "verified": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ISO date, YYYY-MM-DD"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Date the source was read; null when the fact is unknown"
+              }
+            },
+            "required": [
+              "level",
+              "evidence_url",
+              "verified"
+            ],
+            "additionalProperties": {}
+          },
+          "deployment_models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Country, bloc or area codes where compute can run"
+          },
+          "parent_jurisdiction": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code, or 'unknown'"
+          },
+          "sovereign_for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data_residency": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "contractual",
+                  "stated",
+                  "unknown"
+                ]
+              },
+              "evidence_url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Primary source; null when the fact is unknown"
+              },
+              "verified": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ISO date, YYYY-MM-DD"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Date the source was read; null when the fact is unknown"
+              }
+            },
+            "required": [
+              "level",
+              "evidence_url",
+              "verified"
+            ],
+            "additionalProperties": {}
+          },
+          "compliance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cert": {
+                  "type": "string",
+                  "enum": [
+                    "SOC2_TYPE2",
+                    "SOC3",
+                    "ISO27001",
+                    "HIPAA_BAA",
+                    "GDPR_DPA",
+                    "C5",
+                    "SecNumCloud",
+                    "FEDRAMP"
+                  ]
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "contractual",
+                    "stated"
+                  ]
+                },
+                "evidence_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "verified": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "ISO date, YYYY-MM-DD"
+                },
+                "archive_url": {
+                  "description": "Internet Archive copy of the evidence page, when one was saved",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "cert",
+                "level",
+                "evidence_url",
+                "verified"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "pricing": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "public": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "evidence_url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ISO date, YYYY-MM-DD"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "public",
+              "evidence_url",
+              "verified"
+            ],
+            "additionalProperties": {}
+          },
+          "last_verified": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The oldest check date among the record's current facts (/methodology/#last-verified)"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "verified": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "ISO date, YYYY-MM-DD"
+                },
+                "archive_url": {
+                  "description": "Internet Archive copy of the source page, when one was saved",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "url",
+                "verified"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "vendor_url",
+          "profile_url",
+          "category",
+          "isolation",
+          "deployment_models",
+          "regions",
+          "parent_jurisdiction",
+          "sovereign_for",
+          "data_residency",
+          "compliance",
+          "pricing",
+          "last_verified",
+          "sources"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "license",
+    "attribution",
+    "credit",
+    "documentation",
+    "changelog",
+    "notes",
+    "vendors"
+  ],
+  "additionalProperties": {},
+  "$id": "https://singletenant.ai/data/vendors.schema.json",
+  "title": "singletenant.ai vendor dataset",
+  "description": "Dedicated and single-tenant LLM hosting vendors. \"unknown\" means not confirmed from a primary source, not \"no\". CC BY 4.0."
+}

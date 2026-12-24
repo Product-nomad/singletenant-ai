@@ -5,7 +5,6 @@ url: https://aws.amazon.com/bedrock/
 category: hyperscaler-dedicated
 tagline: Dedicated model capacity on Amazon Bedrock billed per Model Unit hourly
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html

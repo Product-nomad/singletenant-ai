@@ -4,7 +4,6 @@ url: https://modal.com
 category: dedicated-gpu
 tagline: Serverless GPU compute billed per second, with region pinning
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://modal.com/pricing

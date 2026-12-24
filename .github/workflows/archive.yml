@@ -1,0 +1,30 @@
+# Weekly Internet Archive copies of evidence pages (Phase 1 item 6). archive.org
+# refuses TLS from the Minisforum, so this runs here and hands the result back as
+# an artifact; the box's daily health run turns it into a low-route PR. Failure
+# is non-blocking: nothing else waits on it.
+name: archive
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/archive-sources.mjs 60
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-yaml
+          path: data/archive.yaml
+          if-no-files-found: ignore
+          retention-days: 14

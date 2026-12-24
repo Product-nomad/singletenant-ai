@@ -4,7 +4,6 @@ url: https://fireworks.ai
 category: dedicated-gpu
 tagline: Serverless and dedicated GPU inference billed per token or GPU-second
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
