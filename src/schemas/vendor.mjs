@@ -364,19 +364,21 @@ export const vendorSchema = z
       }
     }
 
-    // A fact's rendered evidence link must be one of its field's sources,
-    // checked on the same date the fact shows.
+    // A fact's rendered evidence link must be one of its field's sources. When
+    // that page supports several of its fields, the fact shows the oldest date,
+    // as the verification desk writes it (src/lib/verify-desk.mjs).
     for (const [fact, fields] of factFields(val)) {
       if (!fact.evidence_url) continue;
-      const match = val.sources.find(
-        (s) => fields.includes(s.field) && s.url === fact.evidence_url,
-      );
-      if (!match) {
+      const oldest = val.sources
+        .filter((s) => fields.includes(s.field) && s.url === fact.evidence_url)
+        .map((s) => s.verified)
+        .sort()[0];
+      if (!oldest) {
         issue(['sources'], `no ${fields[0]} source for ${fact.evidence_url}`);
-      } else if (match.verified !== fact.verified) {
+      } else if (oldest !== fact.verified) {
         issue(
           ['sources'],
-          `${fact.evidence_url} is dated ${match.verified} in sources but ${fact.verified} on the fact`,
+          `${fact.evidence_url} is dated ${oldest} in sources but ${fact.verified} on the fact`,
         );
       }
     }
