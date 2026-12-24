@@ -5,7 +5,6 @@ url: https://infercom.ai
 category: dedicated-gpu
 tagline: Single-tenant inference capacity on SambaNova hardware in Munich
 
-last_verified: "2026-12-19"
 sources:
   - field: category
     url: https://infercom.ai/dedicated/
