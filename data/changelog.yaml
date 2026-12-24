@@ -55,6 +55,21 @@
 
 - date: "2026-12-19"
   type: added
+  vendors: [exoscale]
+  summary: >-
+    Added Exoscale Dedicated Inference: managed endpoints on GPUs allocated
+    exclusively to one customer, billed per second, in Swiss, Austrian, German
+    and Croatian zones. The DPA bars moving data between countries without
+    the customer's authorisation. The supplier, Akenes SA in Lausanne, is part
+    of the Austrian A1 Telekom Austria Group.
+  sources:
+    - https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+    - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    - https://www.exoscale.com/dpa/
+    - https://www.exoscale.com/terms/
+
+- date: "2026-12-19"
+  type: added
   vendors: [baseten, coreweave, modal, runpod]
   summary: >-
     GPU price tables on four profiles, read at each vendor's pricing page on

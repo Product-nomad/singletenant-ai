@@ -47,7 +47,6 @@ below.
 
 | Vendor | Found | How | Parent / capacity (as claimed by the lead, unverified) | Status |
 |---|---|---|---|---|
-| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | European; parent to be checked | lead, gate passed 2026-12-12: "A physical GPU allocated exclusively to a deployment rather than shared with other customers" ([docs](https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/)). Profile due week of 14 Dec |
 | Doubleword | 2026-12-01 | Search: NVIDIA UK sovereign AI blog | UK; "dedicated inference lab" | lead |
 | Nublue | 2026-12-01 | Search: vendor page | UK; managed GPU hosting incl. inference | lead |
 | stack8s | 2026-12-01 | G-Cloud listing | UK; sovereign LLM endpoints across UK and EU clouds; listing says per-token, so likely shared | lead |
@@ -76,6 +75,7 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
+| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | listed, PR "data(vendor): add Exoscale Dedicated Inference" (dedicated GPUs, CH and EU zones, contractual residency; parent AT via A1 Telekom Austria) | 2026-12-19 |
 | RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only). **Removed 2026-12-14**: Dedicated is no longer publicly documented (now a kernel kit run on the customer's own GPUs), so it fails the inclusion criteria | 2026-12-14 |
 | Argyll Data Development (with SambaNova) | 2026-12-01 | Search: UK trade press, May 2026 | parked: Argyll's own site wasn't found (argyll.ai is an unrelated music site); the hardware partner's [case study](https://sambanova.ai/case-study/argyll) describes a sovereign shared inference cloud and no capacity reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
 | Verda (formerly DataCrunch) | 2026-12-01 | Search: vendor blog | parked: the LLM gateway is per-token ("Pay per token", [verda.com/inference](https://verda.com/inference)), which alone doesn't qualify; the [serverless containers docs](https://docs.verda.com/serverless-containers/) don't say whether GPUs are reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
