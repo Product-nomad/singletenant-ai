@@ -1,6 +1,7 @@
 # Phase 1 spec: autonomous desks
 
-Status: proposed 2026-12-12, waiting for Simon's go. Source: the Google Doc "singletenant.ai: Autonomous Content
+Status: approved by Simon 2026-12-12 ("go on #53, start the week of 14 Dec"), reconfirmed 2026-12-19 with a build
+order (`docs/DECISIONS.md`). Source: the Google Doc "singletenant.ai: Autonomous Content
 Plan" (12 Dec 2026), sections 5, 7, 8 and 10. Written under vpc-config `WAYS_OF_WORKING.md`. Where this spec and
 `OWNERSHIP.md` disagree, `OWNERSHIP.md` wins until the change to it named in section 9 is merged.
 
@@ -125,10 +126,14 @@ The cost per run below is an estimate from this month's ledger. The first two we
   - regulation news
 
   It is built from `data/changelog.yaml` entries dated in the week and the week's discovery decisions. Regulation news
-  needs a primary source (regulator or official journal) and is optional. A week with nothing to report publishes a
-  one-line brief saying so, linking the changelog.
-- **Model:** Haiku, `--max-budget-usd 0.30`. Estimate: $0.15 a run, $0.65 a month.
-- **Merge route:** auto-merge on green (content built from already-merged, sourced data).
+  needs a primary source (regulator or official journal) and is optional. A brief needs at least 3 items; with fewer,
+  nothing is published, the items carry into the next brief, and the digest logs "skipped: too few items" (Simon,
+  19 Dec 2026; replaces the one-line brief for an empty week).
+- **Model:** none (changed 2026-12-19 from Haiku at $0.30). `scripts/brief-desk.mjs` composes the brief from the
+  changelog and `docs/CANDIDATES.md`, so every line is already sourced and nothing is generated; the same reasoning made
+  the digest scripted. Regulation news, which would need research, is left out until a desk can source it. $0 a run.
+- **Merge route:** auto-merge on green (content built from already-merged, sourced data). Live in
+  `OWNERSHIP.md`'s merge policy since this desk's PR.
 - **Build first:** the `/brief/` collection, page template and RSS, as a one-off code PR with tests (48h, as a new
   page type).
 

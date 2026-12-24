@@ -47,12 +47,10 @@ below.
 
 | Vendor | Found | How | Parent / capacity (as claimed by the lead, unverified) | Status |
 |---|---|---|---|---|
-| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | European; parent to be checked | lead, gate passed 2026-12-12: "A physical GPU allocated exclusively to a deployment rather than shared with other customers" ([docs](https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/)). Profile due week of 14 Dec |
 | Doubleword | 2026-12-01 | Search: NVIDIA UK sovereign AI blog | UK; "dedicated inference lab" | lead |
 | Nublue | 2026-12-01 | Search: vendor page | UK; managed GPU hosting incl. inference | lead |
 | stack8s | 2026-12-01 | G-Cloud listing | UK; sovereign LLM endpoints across UK and EU clouds; listing says per-token, so likely shared | lead |
 | NexGen Cloud | 2026-12-01 | Search: Forrester blog | UK parent; European infrastructure | lead |
-| Infercom (with SambaNova) | 2026-12-01 | Search: Luxembourg press | LU; token API to dedicated racks | lead, gate passed 2026-12-12: "Larger models on capacity reserved for you in Munich, run by us" ([infercom.ai](https://infercom.ai/)). Profile due week of 14 Dec |
 | Lyceum | 2026-12-01 | Search: vendor magazine | EU; dedicated endpoints said to be in beta | lead |
 | Novita AI | 2026-12-01 | Search: vendor page and blog | US and EU regions; dedicated endpoint on reserved GPUs | lead |
 | GMI Cloud | 2026-12-01 | Search: vendor blog | APAC, North America, Europe; "single-tenant GPU isolation" | lead |
@@ -61,7 +59,6 @@ below.
 | Modular | 2026-12-01 | Search: vendor pricing | Dedicated endpoints on reserved GPUs | lead |
 | Atlantic.Net Cloud Platform Inference | 2026-12-01 | Search: vendor page | US; managed inference endpoints | lead |
 | Scan (DGX as a service) | 2026-12-01 | Search: vendor page | UK; NVIDIA managed service provider | lead |
-| Nscale | 2026-12-12 | Content Plan section 4 | UK; managed inference on its own GPUs | lead, gate passed 2026-12-12: "Start serverless on shared Nscale GPUs, and move to dedicated endpoints on reserved capacity" ([vendor page](https://www.nscale.com/services/ai-services)). Profile due week of 14 Dec |
 | Cerebras Dedicated Inference | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "Dedicated Inference reserves capacity for your organization" ([docs](https://inference-docs.cerebras.ai/dedicated/overview)). Profile due week of 21 Dec |
 | Crusoe Managed Inference (self-serve deployments) | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "the number of dedicated GPU replicas you allocate to the endpoint" ([docs](https://docs.crusoe.ai/self-serve-deployments/overview/)). Profile due week of 21 Dec |
 | Oracle OCI Generative AI dedicated AI clusters | 2026-12-12 | Content Plan section 4 | US | lead, gate passed 2026-12-12: "In dedicated mode, you get dedicated GPU capacity for hosting and fine-tuning models" ([docs](https://docs.oracle.com/en-us/iaas/Content/generative-ai/modes.htm)). Profile due week of 21 Dec |
@@ -76,6 +73,9 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
+| Nscale | 2026-12-12 | Content Plan section 4 | listed, PR "data(vendor): add Nscale Dedicated Inference" (single-tenant GPU nodes, beta; parent GB; regions and residency not published) | 2026-12-19 |
+| Infercom (with SambaNova) | 2026-12-01 | Search: Luxembourg press | listed, PR "data(vendor): add Infercom Dedicated Capacity" (single-tenant racks in Munich, dedicated nodes; contractual EU/EEA processing; parent LU) | 2026-12-19 |
+| Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | listed, PR "data(vendor): add Exoscale Dedicated Inference" (dedicated GPUs, CH and EU zones, contractual residency; parent AT via A1 Telekom Austria) | 2026-12-19 |
 | RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only). **Removed 2026-12-14**: Dedicated is no longer publicly documented (now a kernel kit run on the customer's own GPUs), so it fails the inclusion criteria | 2026-12-14 |
 | Argyll Data Development (with SambaNova) | 2026-12-01 | Search: UK trade press, May 2026 | parked: Argyll's own site wasn't found (argyll.ai is an unrelated music site); the hardware partner's [case study](https://sambanova.ai/case-study/argyll) describes a sovereign shared inference cloud and no capacity reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
 | Verda (formerly DataCrunch) | 2026-12-01 | Search: vendor blog | parked: the LLM gateway is per-token ("Pay per token", [verda.com/inference](https://verda.com/inference)), which alone doesn't qualify; the [serverless containers docs](https://docs.verda.com/serverless-containers/) don't say whether GPUs are reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |

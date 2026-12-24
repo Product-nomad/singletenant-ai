@@ -32,3 +32,4 @@ pnpm-debug.log*
 
 # verification desk scratch (scripts/verify-desk.mjs)
 .verify/
+.audit/

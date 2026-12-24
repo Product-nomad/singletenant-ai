@@ -14,6 +14,14 @@ const SECONDS = { second: 3600, minute: 60, hour: 1 };
 export const perGpuHour = (offer) =>
   Math.round(((offer.price * SECONDS[offer.per]) / offer.gpus) * 100) / 100;
 
+// A rate as published: hourly prices read as money (two decimals); per-second and per-minute rates keep every digit
+// the vendor publishes. Shared by the HTML sheet and the markdown twin.
+/** @param {{ price: number, per: 'second' | 'minute' | 'hour', gpus: number }} offer */
+export const publishedPrice = (offer) =>
+  `$${offer.per === 'hour' ? offer.price.toFixed(2) : String(offer.price)} per ${
+    offer.gpus > 1 ? `${offer.gpus}-GPU instance per ${offer.per}` : offer.per
+  }`;
+
 /** @returns {Map<string, import('zod').infer<typeof pricingSheetSchema>>} */
 export function loadPricingSheets() {
   const sheets = new Map();

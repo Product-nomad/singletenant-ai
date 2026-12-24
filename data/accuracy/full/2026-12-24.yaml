@@ -1,0 +1,1690 @@
+# Full accuracy audit (scripts/accuracy-audit.mjs; /accuracy/). Generated, except correction entries.
+month: 2026-12
+kind: full
+excludes: 2026-12
+run_date: 2026-12-24
+seed: none (every fact outside the sample)
+method: Every auditable fact not in the 2026-12 sample, in batches of about 20. A fresh AI session, with no access to the rest of the database, was given each claim and the text of its source URL(s) as read that day, and marked it supported (with a quote from the page), unsupported or unreachable. Claims not supported by a quote found on the page were read again by a second model. Done by AI, not by a person.
+model: claude-haiku-5-5
+second_reader: claude-sonnet-5-5
+population: 152
+items:
+  - key: aws-bedrock-provisioned:compliance.FEDRAMP
+    vendor: aws-bedrock-provisioned
+    field: compliance.FEDRAMP
+    claim: Amazon Bedrock Provisioned Throughput holds FedRAMP, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The FedRAMP page lists Amazon Bedrock as certified (Class C and Class D), but it never mentions Provisioned Throughput. Its footnote scopes the certification to 'Amazon Bedrock serverless models'. Nothing in the text states that Provisioned Throughput holds FedRAMP.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: AWS's footnote limits the certification to \"Amazon Bedrock serverless models\" and never names Provisioned Throughput. Lowered from Contractual to Stated, with that condition shown (supersedes PR #55)."
+      date: 2026-12-24
+  - key: aws-bedrock-provisioned:compliance.GDPR_DPA
+    vendor: aws-bedrock-provisioned
+    field: compliance.GDPR_DPA
+    claim: Amazon Bedrock Provisioned Throughput offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://aws.amazon.com/service-terms/
+    verified: 2026-12-05
+    verdict: supported
+    quote: These Service Terms incorporate the AWS Data Processing Addendum (“DPA”), when you use AWS Services to process Customer Data (as defined in the DPA).
+    note: null
+    correction: null
+  - key: aws-bedrock-provisioned:compliance.HIPAA_BAA
+    vendor: aws-bedrock-provisioned
+    field: compliance.HIPAA_BAA
+    claim: Amazon Bedrock Provisioned Throughput offers a HIPAA Business Associate Agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The HIPAA page lists Amazon Bedrock as HIPAA eligible and says a BAA is required before using eligible services with PHI. It does not name Provisioned Throughput, so the claim that this product offers a BAA is not stated.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the page lists Amazon Bedrock as HIPAA eligible but does not name Provisioned Throughput, so the level cannot be traced to this product. Lowered to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: aws-bedrock-provisioned:compliance.SOC2_TYPE2
+    vendor: aws-bedrock-provisioned
+    field: compliance.SOC2_TYPE2
+    claim: Amazon Bedrock Provisioned Throughput holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://aws.amazon.com/compliance/services-in-scope/SOC/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The SOC page lists Amazon Bedrock (excluding Bedrock Marketplace) under 'SOC 1,2,3'. It does not mention Provisioned Throughput and does not say 'Type II'.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: AWS lists Amazon Bedrock under "SOC 1,2,3", but no AWS page read states Type II for it. Marked unknown, so SOC 2 Type II is no longer shown for this product.'
+      date: 2026-12-24
+  - key: aws-bedrock-provisioned:compliance.SOC3
+    vendor: aws-bedrock-provisioned
+    field: compliance.SOC3
+    claim: Amazon Bedrock Provisioned Throughput holds SOC 3, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://aws.amazon.com/compliance/services-in-scope/SOC/
+    verified: 2026-12-05
+    verdict: supported
+    quote: ✓ = This service is currently in scope and is reflected in current reports.
+    note: null
+    correction: null
+  - key: aws-bedrock-provisioned:deployment_models
+    vendor: aws-bedrock-provisioned
+    field: deployment_models
+    claim: "Amazon Bedrock Provisioned Throughput offers these ways to deploy: Provisioned throughput, Custom model (provisioned)."
+    urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: 2026-12-05
+    verdict: supported
+    quote: Purchase Provisioned Throughput for a base or custom model.
+    note: null
+    correction: null
+  - key: aws-bedrock-provisioned:isolation
+    vendor: aws-bedrock-provisioned
+    field: isolation
+    claim: "Amazon Bedrock Provisioned Throughput documents this isolation option: Reserved throughput."
+    urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The Provisioned Throughput page does not describe 'Reserved throughput' as an isolation option. 'Reserved, Standard, Priority, and Flex tiers' appears only as a navigation entry, and the page text says nothing about isolation.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: \"Reserved throughput\" is this site's label for the hyperscalers' provisioned throughput products (/editorial-policy/#what-qualifies). The saved copy held only navigation; the live page says you \"purchase Provisioned Throughput to provision a higher level of throughput for a model at a fixed cost\"."
+      date: 2026-12-24
+  - key: aws-bedrock-provisioned:pricing
+    vendor: aws-bedrock-provisioned
+    field: pricing
+    claim: "Amazon Bedrock Provisioned Throughput's pricing for this service: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms. Prices are not published."
+    urls:
+      - https://aws.amazon.com/bedrock/pricing/
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: "You can choose between the following levels of commitment:"
+    note: The documentation page supports billing per MU per hour with no-commitment, 1-month and 6-month terms. It does not support 'Prices are not published'. The pricing page shows per-MU hourly prices for Provisioned Throughput, such as '2 model units * $18.40/hour' and '1 model unit * $39.60'. The docs only say to contact the account manager for per-MU pricing details.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the pricing page does publish Provisioned Throughput rates per model unit (for example "2 model units * $18.40/hour"). Changed from "prices not published" to published.'
+      date: 2026-12-24
+  - key: aws-bedrock-provisioned:regions
+    vendor: aws-bedrock-provisioned
+    field: regions
+    claim: "Amazon Bedrock Provisioned Throughput can run this service in: United States, United Kingdom, EU/EEA, Asia-Pacific."
+    urls:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
+      - https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+    verified: 2026-12-05
+    verdict: supported
+    quote: The following table shows the models for which you can purchase Provisioned Throughput, the model ID to use when purchasing Provisioned Throughput, and the AWS Regions in which you can purchase Provisioned Throughput for the model.
+    note: null
+    correction: null
+  - key: aws-bedrock-provisioned:sovereignty.parent_jurisdiction
+    vendor: aws-bedrock-provisioned
+    field: sovereignty.parent_jurisdiction
+    claim: Amazon Bedrock Provisioned Throughput's company (or its parent) is based in United States.
+    urls:
+      - https://aws.amazon.com/agreement/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "The AWS Customer Agreement text never mentions Amazon Bedrock or Provisioned Throughput. It also never says where Amazon or its parent is headquartered. The only US hints are indirect: a registered agent address in Tumwater, WA for arbitration notices, and a reference to laws 'that apply to a U.S. company'. Neither states where the company is based. The page text is also cut off mid-sentence."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: the agreement names "Amazon Web Services, Inc. ... 410 Terry Avenue North, Seattle, WA 98109-5210 U.S.A." and "The laws of the State of Washington". US unchanged.'
+      date: 2026-12-24
+  - key: azure-openai-ptu:compliance.C5
+    vendor: azure-openai-ptu
+    field: compliance.C5
+    claim: Azure OpenAI Provisioned Throughput (PTU) holds C5, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page says Azure has a combined SOC 2 Type 2 / C5:2020 attestation report. Services in scope are listed only in that report, which is not reproduced here. Azure OpenAI and Provisioned Throughput (PTU) are not mentioned, so the claim for that product is not stated.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: Microsoft's C5 page covers Azure as a whole and leaves the in-scope list to the audit report, so Azure OpenAI cannot be traced. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: azure-openai-ptu:compliance.FEDRAMP
+    vendor: azure-openai-ptu
+    field: compliance.FEDRAMP
+    claim: Azure OpenAI Provisioned Throughput (PTU) holds FedRAMP, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
+    verified: 2026-12-05
+    verdict: supported
+    quote: FedRAMP High Provisional Authorization to Operate (P-ATO) issued by the FedRAMP Joint Authorization Board (JAB)
+    note: Azure OpenAI is listed as FedRAMP High in the Azure audit-scope table. PTU is not named separately.
+    correction: null
+  - key: azure-openai-ptu:compliance.GDPR_DPA
+    vendor: azure-openai-ptu
+    field: compliance.GDPR_DPA
+    claim: Azure OpenAI Provisioned Throughput (PTU) offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page is a download index of Microsoft Products and Services Data Protection Addendum versions. It does not mention GDPR, Azure OpenAI or Provisioned Throughput (PTU), and the DPA terms themselves are not included. The text does not state that the product offers a GDPR data processing agreement.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the source is Microsoft's Products and Services Data Protection Addendum, the data processing agreement this entry records. The reader looked for the word GDPR on the download page."
+      date: 2026-12-24
+  - key: azure-openai-ptu:compliance.HIPAA_BAA
+    vendor: azure-openai-ptu
+    field: compliance.HIPAA_BAA
+    claim: Azure OpenAI Provisioned Throughput (PTU) offers a HIPAA Business Associate Agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page is a readable index of Microsoft DPA downloads (editions and languages). It never mentions HIPAA, a Business Associate Agreement, Azure OpenAI, or Provisioned Throughput (PTU). The text is also cut off mid-list.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the source was a DPA download list. Microsoft's HIPAA page says it \"offers a HIPAA BAA as part of the Microsoft Product Terms\" for in-scope Azure services, without naming Azure OpenAI. Source replaced; lowered to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: azure-openai-ptu:compliance.ISO27001
+    vendor: azure-openai-ptu
+    field: compliance.ISO27001
+    claim: Azure OpenAI Provisioned Throughput (PTU) holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page says Azure, Dynamics 365 and other Microsoft online services are audited for ISO/IEC 27001 and points to a certificate and audit report. It does not name Azure OpenAI or Provisioned Throughput (PTU) as in scope. The service-scope list only gives broad groups (Azure, Dynamics 365, Microsoft 365, Power Platform), so the PTU-specific part is missing.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the ISO 27001 page covers Azure as a whole and does not name Azure OpenAI. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: azure-openai-ptu:compliance.SOC2_TYPE2
+    vendor: azure-openai-ptu
+    field: compliance.SOC2_TYPE2
+    claim: Azure OpenAI Provisioned Throughput (PTU) holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page covers SOC 2 Type 2 attestation for Azure, Dynamics 365 and other Microsoft cloud services, with reports available from the Service Trust Portal. It does not name Azure OpenAI or Provisioned Throughput (PTU) as in scope, so the PTU-specific part is missing.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the SOC 2 page covers Azure as a whole and does not name Azure OpenAI. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: azure-openai-ptu:deployment_models
+    vendor: azure-openai-ptu
+    field: deployment_models
+    claim: "Azure OpenAI Provisioned Throughput (PTU) offers these ways to deploy: Global provisioned, Data-zone provisioned, Regional provisioned."
+    urls:
+      - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+      - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    verified: 2026-12-05
+    verdict: supported
+    quote: Provisioned deployments (Regional, Data Zone, and Global) are charged at an hourly rate ($/PTU/hr) based on the number of PTUs deployed.
+    note: null
+    correction: null
+  - key: azure-openai-ptu:isolation
+    vendor: azure-openai-ptu
+    field: isolation
+    claim: "Azure OpenAI Provisioned Throughput (PTU) documents this isolation option: Reserved throughput."
+    urls:
+      - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The page is about PTU billing. It says Foundry reserves PTU capacity for a deployment and describes Azure Reservations as a billing discount. It does not present reserved throughput as an isolation option. It also says 'Reservations don't guarantee capacity' and that they are 'a financial discount applied to PTU billing meters'.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: \"Reserved throughput\" is this site's label for provisioned throughput (/editorial-policy/#what-qualifies); the page says Foundry reserves PTU capacity for a deployment."
+      date: 2026-12-24
+  - key: azure-openai-ptu:pricing
+    vendor: azure-openai-ptu
+    field: pricing
+    claim: "Azure OpenAI Provisioned Throughput (PTU)'s pricing for this service: Per PTU per hour; Azure Reservations discount with 1-month or 1-year terms. Prices are published."
+    urls:
+      - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+    verified: 2026-12-05
+    verdict: supported
+    quote: For current PTU pricing by model family, see Azure OpenAI pricing, Llama model pricing, and DeepSeek model pricing.
+    note: null
+    correction: null
+  - key: azure-openai-ptu:regions
+    vendor: azure-openai-ptu
+    field: regions
+    claim: "Azure OpenAI Provisioned Throughput (PTU) can run this service in: Global, United States, EU/EEA, Asia-Pacific."
+    urls:
+      - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    verified: 2026-12-05
+    verdict: supported
+    quote: "United States: The service processes data anywhere within the US."
+    note: null
+    correction: null
+  - key: azure-openai-ptu:sovereignty.data_residency_guarantee
+    vendor: azure-openai-ptu
+    field: sovereignty.data_residency_guarantee
+    claim: Azure OpenAI Provisioned Throughput (PTU) commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+      - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The DPA page is only a download index and has no data-location terms. The Foundry docs page says Regional Provisioned prompts and responses are processed 'within the customer-specified Azure geography and might be processed between regions within that geography'. That is a geography, not a region, and it is product documentation rather than a contract, DPA or terms. Global Provisioned can be processed in any Azure region.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the DPA download page has no location terms. The Foundry docs say Regional Provisioned data is processed "within the customer-specified Azure geography"; Global deployments are not. Lowered from Contractual to Stated, sourced to the docs.'
+      date: 2026-12-24
+  - key: azure-openai-ptu:sovereignty.parent_jurisdiction
+    vendor: azure-openai-ptu
+    field: sovereignty.parent_jurisdiction
+    claim: Azure OpenAI Provisioned Throughput (PTU)'s company (or its parent) is based in United States.
+    urls:
+      - https://www.microsoft.com/en-gb/privacy/privacystatement
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The Microsoft privacy statement does not say where Microsoft is headquartered or incorporated. It mentions US data frameworks, storage in the United States and Microsoft Ireland Operations Limited, but never says the company is based in the United States.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the privacy statement never says where Microsoft is based. Source replaced with the Services Agreement: "Microsoft Corporation, One Microsoft Way, Redmond, WA 98052, U.S.A.". US unchanged.'
+      date: 2026-12-24
+  - key: baseten:compliance.GDPR_DPA
+    vendor: baseten
+    field: compliance.GDPR_DPA
+    claim: Baseten offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.baseten.co
+    verified: 2026-12-12
+    verdict: supported
+    first_verdict: unsupported
+    quote: Baseten Data Processing Agreement.pdf
+    note: The Trust Center lists GDPR under Compliance and offers the Data Processing Agreement for download. It also lists an ISO 27001 certificate and a SOC 2 report as supporting documents.
+    correction: null
+  - key: baseten:compliance.HIPAA_BAA
+    vendor: baseten
+    field: compliance.HIPAA_BAA
+    claim: Baseten offers a HIPAA Business Associate Agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.baseten.co/terms-and-conditions/
+    verified: 2026-12-12
+    verdict: supported
+    quote: Baseten's standard BAA is available at https://www.baseten.co/baa
+    note: null
+    correction: null
+  - key: baseten:compliance.ISO27001
+    vendor: baseten
+    field: compliance.ISO27001
+    claim: Baseten holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.baseten.co
+    verified: 2026-12-12
+    verdict: supported
+    quote: Baseten Labs, Inc. ISO 27001 Certificate.pdf
+    note: null
+    correction: null
+  - key: baseten:compliance.SOC3
+    vendor: baseten
+    field: compliance.SOC3
+    claim: Baseten holds SOC 3, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.baseten.co
+    verified: 2026-12-12
+    verdict: supported
+    quote: Baseten Labs, Inc. SOC 3 Report 5.31.26.pdf
+    note: null
+    correction: null
+  - key: baseten:deployment_models
+    vendor: baseten
+    field: deployment_models
+    claim: "Baseten offers these ways to deploy: Dedicated deployment, Self-hosted, Hybrid."
+    urls:
+      - https://www.baseten.co/
+      - https://docs.baseten.co/hosting-options/self-hosted
+    verified: 2026-12-12
+    verdict: supported
+    first_verdict: unsupported
+    quote: Hybrid runs self-hosted and Baseten Cloud side by side.
+    note: The self-hosted docs page describes Self-hosted and Hybrid. The homepage and pricing page offer 'Dedicated Inference' with dedicated GPUs, which the claim calls 'Dedicated deployment'.
+    correction: null
+  - key: baseten:isolation
+    vendor: baseten
+    field: isolation
+    claim: "Baseten documents this isolation option: Customer VPC."
+    urls:
+      - https://docs.baseten.co/hosting-options/self-hosted
+    verified: 2026-12-12
+    verdict: supported
+    quote: "Network isolation: Your workload plane runs in your own VPC, behind your own load balancer and security groups."
+    note: null
+    correction: null
+  - key: baseten:pricing
+    vendor: baseten
+    field: pricing
+    claim: "Baseten's pricing for this service: Per 1M tokens (Model APIs); per-minute GPU/CPU instances for dedicated deployments. Prices are published."
+    urls:
+      - https://www.baseten.co/pricing
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The pricing page publishes Model APIs token pricing ('$ per 1M tokens') and per-minute GPU prices for Dedicated Inference. The dedicated table lists GPUs only, with no per-minute CPU instances. CPU pricing appears only for Sandboxes, per vCPU per hour.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the dedicated table lists GPU instances only; CPU prices are for Sandboxes. "GPU/CPU" changed to "GPU".'
+      date: 2026-12-24
+  - key: baseten:regions
+    vendor: baseten
+    field: regions
+    claim: "Baseten can run this service in: United States, EU/EEA."
+    urls:
+      - https://docs.baseten.co/deployment/regional-deployments
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: |-
+      us	United States
+      eu	European Union
+    note: "The page lists two regions: United States and European Union. It never mentions the EEA, so the 'EU/EEA' part of the claim is not stated."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the page lists \"European Union\"; this site's EU region code is shown as \"EU/EEA\". The reader wanted the EEA named."
+      date: 2026-12-24
+  - key: baseten:sovereignty.data_residency_guarantee
+    vendor: baseten
+    field: sovereignty.data_residency_guarantee
+    claim: Baseten commits to keeping customer data in a region the customer chooses, on its own product, docs or trust pages.
+    urls:
+      - https://docs.baseten.co/deployment/regional-deployments
+    verified: 2026-12-12
+    verdict: supported
+    quote: Regional deployments restrict every replica in a deployment to a specific Baseten region.
+    note: null
+    correction: null
+  - key: baseten:sovereignty.parent_jurisdiction
+    vendor: baseten
+    field: sovereignty.parent_jurisdiction
+    claim: Baseten's company (or its parent) is based in United States.
+    urls:
+      - https://www.baseten.co/terms-and-conditions/
+    verified: 2026-12-12
+    verdict: supported
+    quote: Notices to Baseten shall be sent to Baseten Labs, Inc., 560 Davis St., Suite 250, San Francisco, CA 94111
+    note: null
+    correction: null
+  - key: civo:compliance.ISO27001
+    vendor: civo
+    field: compliance.ISO27001
+    claim: Civo holds ISO 27001, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.civo.com/ai/cloud-gpu
+    verified: 2026-12-12
+    verdict: supported
+    quote: "ISO 27001: Certified. We operate a formal information security management system to protect your data."
+    note: null
+    correction: null
+  - key: civo:compliance.SOC2_TYPE2
+    vendor: civo
+    field: compliance.SOC2_TYPE2
+    claim: Civo holds SOC 2 Type II, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.civo.com/ai/cloud-gpu
+    verified: 2026-12-12
+    verdict: supported
+    quote: "SOC 2 Type II: Compliant. Our controls for security, availability, and confidentiality have been independently audited and verified."
+    note: null
+    correction: null
+  - key: civo:deployment_models
+    vendor: civo
+    field: deployment_models
+    claim: "Civo offers these ways to deploy: Bare metal, Managed Kubernetes, Dedicated GPU inference."
+    urls:
+      - https://www.civo.com/ai/cloud-gpu
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: get on-demand access to the latest NVIDIA® H100, H200, and B200 Blackwell GPUs for both bare metal compute and managed Kubernetes.
+    note: Bare metal and managed Kubernetes are stated. 'Dedicated GPU inference' is not offered as a deployment option anywhere in the text. The page names Traditional GPU compute (VMs) and Kubernetes GPU cloud as the compute models.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the page names bare metal, GPU VMs and Kubernetes GPU cloud, not a dedicated inference service. "Dedicated GPU inference" removed.'
+      date: 2026-12-24
+  - key: civo:pricing
+    vendor: civo
+    field: pricing
+    claim: "Civo's pricing for this service: Per-GPU-hour on demand, lower rates on 6-36 month commitments. Prices are published."
+    urls:
+      - https://www.civo.com/pricing
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: Launch NVIDIA GPUs on Compute and Kubernetes. Commitment pricing available per term.
+    note: "On-demand per-GPU-hour prices are published. The pricing tables show only an on-demand column and a 36-month commitment column, so the 6-month to 36-month range is not stated on this page. The 36-month rate is not always lower: B200 is $29.52 on demand and $30.32 at 36 months."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the tables show on-demand and 36-month rates only, so "6-36 month commitments" was not stated. Reworded to what the page shows.'
+      date: 2026-12-24
+  - key: civo:regions
+    vendor: civo
+    field: regions
+    claim: "Civo can run this service in: United Kingdom."
+    urls:
+      - https://www.civo.com/uk-sovereign-cloud
+      - https://www.civo.com/ai/cloud-gpu
+    verified: 2026-12-12
+    verdict: supported
+    quote: Civo’s UK sovereign cloud delivers a full suite of public cloud, private cloud, and AI services, all hosted and operated exclusively within the United Kingdom.
+    note: null
+    correction: null
+  - key: civo:sovereign_for.GB
+    vendor: civo
+    field: sovereign_for.GB
+    claim: Civo describes its service as sovereign for United Kingdom, or keeps the service under United Kingdom control and law.
+    urls:
+      - https://www.civo.com/uk-sovereign-cloud
+      - https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control
+    verified: 2026-12-12
+    verdict: supported
+    quote: Built in the UK, governed by UK law – no foreign exposure
+    note: null
+    correction: null
+  - key: civo:sovereignty.data_residency_guarantee
+    vendor: civo
+    field: sovereignty.data_residency_guarantee
+    claim: Civo commits to keeping customer data in a region the customer chooses, on its own product, docs or trust pages.
+    urls:
+      - https://www.civo.com/uk-sovereign-cloud
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The page says data stays in the UK, which is a single fixed location. It does not say customers choose a region. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): the page says data stays in the UK, the region of the service profiled. Stated unchanged."
+      date: 2026-12-24
+  - key: civo:sovereignty.parent_jurisdiction
+    vendor: civo
+    field: sovereignty.parent_jurisdiction
+    claim: Civo's company (or its parent) is based in United Kingdom.
+    urls:
+      - https://www.civo.com/uk-sovereign-cloud
+      - https://find-and-update.company-information.service.gov.uk/company/09568551
+      - https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control
+    verified: 2026-12-12
+    verdict: supported
+    quote: 100% UK-based. Data stays in the UK and under UK law.
+    note: null
+    correction: null
+  - key: coreweave:compliance.GDPR_DPA
+    vendor: coreweave
+    field: compliance.GDPR_DPA
+    claim: CoreWeave offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
+    verified: 2026-12-12
+    verdict: supported
+    quote: CoreWeave’s Data Processing Addendum covering GDPR compliance, personal data handling, and EU contractual clauses
+    note: null
+    correction: null
+  - key: coreweave:compliance.SOC2_TYPE2
+    vendor: coreweave
+    field: compliance.SOC2_TYPE2
+    claim: CoreWeave holds SOC 2 Type II, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Stated only in a CoreWeave blog post, not on a product, docs or trust page. The post also limits SOC 2 Type II to Bare Metal and CoreWeave Kubernetes Service (CKS). No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec (first reading only): the source is CoreWeave's own blog post, which limits SOC 2 Type II to Bare Metal and CoreWeave Kubernetes Service. Stated kept; that condition is now shown."
+      date: 2026-12-24
+  - key: coreweave:deployment_models
+    vendor: coreweave
+    field: deployment_models
+    claim: "CoreWeave offers these ways to deploy: Bare metal, Managed Kubernetes, On-demand, Spot, Reserved capacity."
+    urls:
+      - https://www.coreweave.com/pricing
+      - https://docs.coreweave.com/products/cks
+    verified: 2026-12-12
+    verdict: supported
+    quote: CoreWeave Kubernetes Service (CKS) offers a managed Kubernetes service that lets you run clusters on bare metal servers in CoreWeave Cloud.
+    note: null
+    correction: null
+  - key: coreweave:isolation
+    vendor: coreweave
+    field: isolation
+    claim: "CoreWeave documents this isolation option: Isolated network."
+    urls:
+      - https://docs.coreweave.com/products/cks
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The page describes each CKS cluster in its own private VPC and DPU isolation, but never names an 'Isolated network' option. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): the page puts each CKS cluster in its own private VPC with DPU isolation, which is this site's \"Isolated network\" level."
+      date: 2026-12-24
+  - key: coreweave:pricing
+    vendor: coreweave
+    field: pricing
+    claim: "CoreWeave's pricing for this service: Per-GPU-hour on-demand and spot; reserved capacity at up to 60% discount. Prices are published."
+    urls:
+      - https://www.coreweave.com/pricing
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: On-demand and spot prices are per instance-hour (the 8-GPU rows), not per GPU-hour. Per-GPU prices appear only for inference platform customers. The 'up to 60%' committed-usage discount and published prices are supported. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec (first reading only): on-demand and spot prices are per instance-hour (8-GPU nodes), not per GPU-hour. Reworded."
+      date: 2026-12-24
+  - key: coreweave:regions
+    vendor: coreweave
+    field: regions
+    claim: "CoreWeave can run this service in: United States, United Kingdom, EU/EEA."
+    urls:
+      - https://www.coreweave.com/ai-data-centers
+      - https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Pages say 'North America and Europe' and name the UK. They do not state the United States or EU/EEA for this service, and 'Europe' is broader than EU/EEA. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): "52 data centers across North America and Europe", Swedish capacity on the same page, and the UK news release. The US rests on "North America"; flagged for a better source at the next retrofit.'
+      date: 2026-12-24
+  - key: coreweave:sovereignty.parent_jurisdiction
+    vendor: coreweave
+    field: sovereignty.parent_jurisdiction
+    claim: CoreWeave's company (or its parent) is based in United States.
+    urls:
+      - https://docs.coreweave.com/policies/terms-of-service/terms-of-use
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Terms of Use name CoreWeave, Inc., New York governing law and a New Jersey DMCA agent address. They do not state where the company is based. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): the terms name CoreWeave, Inc., New York law and a Roseland, NJ agent address. US unchanged."
+      date: 2026-12-24
+  - key: databricks-model-serving:compliance.FEDRAMP
+    vendor: databricks-model-serving
+    field: compliance.FEDRAMP
+    claim: Databricks Model Serving holds FedRAMP, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.databricks.com/trust/compliance/fedramp
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The FedRAMP page covers Databricks generally, does not name Model Serving, and says feature availability and scope are in the FedRAMP ATO package. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec (first reading only): the FedRAMP page covers Databricks generally and leaves scope to the ATO package. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: databricks-model-serving:compliance.GDPR_DPA
+    vendor: databricks-model-serving
+    field: compliance.GDPR_DPA
+    claim: Databricks Model Serving offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.databricks.com/legal/dpa
+    verified: 2026-12-05
+    verdict: supported
+    quote: Regulation 2016/679 (General Data Protection Regulation)
+    note: The DPA covers all Databricks Services under the Agreement. Model Serving is not named.
+    correction: null
+  - key: databricks-model-serving:compliance.HIPAA_BAA
+    vendor: databricks-model-serving
+    field: compliance.HIPAA_BAA
+    claim: Databricks Model Serving offers a HIPAA Business Associate Agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.databricks.com/legal/baa
+    verified: 2026-12-05
+    verdict: supported
+    quote: This Business Associate Agreement ("BAA") is entered into between Databricks, Inc. ("Databricks")
+    note: The BAA covers Covered Services (Platform Services). Model Serving is not named.
+    correction: null
+  - key: databricks-model-serving:compliance.ISO27001
+    vendor: databricks-model-serving
+    field: compliance.ISO27001
+    claim: Databricks Model Serving holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.databricks.com/trust/compliance/iso-27001
+    verified: 2026-12-05
+    verdict: supported
+    quote: Databricks is ISO 27001:2022 certified.
+    note: Company-wide certification across AWS, Azure and GCP. Model Serving is not named.
+    correction: null
+  - key: databricks-model-serving:compliance.SOC2_TYPE2
+    vendor: databricks-model-serving
+    field: compliance.SOC2_TYPE2
+    claim: Databricks Model Serving holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.databricks.com/trust/compliance/soc
+    verified: 2026-12-05
+    verdict: supported
+    quote: Databricks is happy to share our annual SOC 2 Type II report.
+    note: Company-wide report across AWS, Azure and GCP. Model Serving is not named.
+    correction: null
+  - key: databricks-model-serving:deployment_models
+    vendor: databricks-model-serving
+    field: deployment_models
+    claim: "Databricks Model Serving offers these ways to deploy: Custom model serving, Provisioned throughput, Pay-per-token endpoints."
+    urls:
+      - https://docs.databricks.com/aws/en/resources/feature-region-support
+      - https://docs.databricks.com/aws/en/machine-learning/model-serving/
+    verified: 2026-12-05
+    verdict: supported
+    quote: Custom Model Serving Foundation Model API pay-per-token Foundation Model API provisioned throughput
+    note: null
+    correction: null
+  - key: databricks-model-serving:isolation
+    vendor: databricks-model-serving
+    field: isolation
+    claim: "Databricks Model Serving documents this isolation option: Reserved throughput."
+    urls:
+      - https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The page documents on-demand provisioned throughput. Reserved throughput is only linked to a separate page, not documented here, and no 'isolation option' is described. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): \"Reserved throughput\" is this site's label for provisioned throughput (/editorial-policy/#what-qualifies), which the page documents."
+      date: 2026-12-24
+  - key: databricks-model-serving:pricing
+    vendor: databricks-model-serving
+    field: pricing
+    claim: "Databricks Model Serving's pricing for this service: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs. Prices are published."
+    urls:
+      - https://www.databricks.com/product/pricing/model-serving
+      - https://docs.databricks.com/aws/en/machine-learning/model-serving/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: GPU DBU/hour rates and the $0.070/DBU price are published, but neither source gives a per-token price for Foundation Model APIs. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): neither source gives per-token prices. "Per-token Foundation Model APIs" removed.'
+      date: 2026-12-24
+  - key: databricks-model-serving:renamed
+    vendor: databricks-model-serving
+    field: renamed
+    claim: Databricks Mosaic AI Model Serving is now called Databricks Model Serving.
+    urls:
+      - https://docs.databricks.com/aws/en/resources/product-name-changes
+    verified: 2026-12-05
+    verdict: supported
+    quote: Mosaic AI Model Serving, Serverless Real-Time Inference
+    note: null
+    correction: null
+  - key: databricks-model-serving:sovereignty.data_residency_guarantee
+    vendor: databricks-model-serving
+    field: sovereignty.data_residency_guarantee
+    claim: Databricks Model Serving commits to keeping customer data in a region the customer chooses, on its own product, docs or trust pages.
+    urls:
+      - https://docs.databricks.com/aws/en/resources/databricks-geos
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The docs describe Geo-based processing: customer content is processed in the workspace's Geo, with cross-Geo processing enabled by default outside the US and EU for Designated Services. No customer-chosen region commitment for Model Serving is stated. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec (first reading only): data stays in the workspace's Geo, but cross-Geo processing is on by default outside the US and EU, including the UK. Not a commitment to the chosen region: marked unknown."
+      date: 2026-12-24
+  - key: databricks-model-serving:sovereignty.parent_jurisdiction
+    vendor: databricks-model-serving
+    field: sovereignty.parent_jurisdiction
+    claim: Databricks Model Serving's company (or its parent) is based in United States.
+    urls:
+      - https://www.databricks.com/legal/privacynotice
+    verified: 2026-12-05
+    verdict: supported
+    quote: such controller is Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, United States.
+    note: null
+    correction: null
+  - key: fireworks-ai:compliance.HIPAA_BAA
+    vendor: fireworks-ai
+    field: compliance.HIPAA_BAA
+    claim: Fireworks AI offers a HIPAA Business Associate Agreement, as stated on its own product, docs or trust pages.
+    urls:
+      - https://trust.fireworks.ai/faq
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The saved file is the trust center homepage, not the FAQ. It does not mention HIPAA, a BAA or a business associate agreement. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): the FAQ did not render. Source replaced with the security page: "Business Associate Agreements (BAAs) available to all customers". Stated unchanged.'
+      date: 2026-12-24
+  - key: fireworks-ai:compliance.ISO27001
+    vendor: fireworks-ai
+    field: compliance.ISO27001
+    claim: Fireworks AI holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.fireworks.ai/
+    verified: 2026-12-05
+    verdict: supported
+    quote: ISO 27001 Certificate Request access
+    note: null
+    correction: null
+  - key: fireworks-ai:compliance.SOC2_TYPE2
+    vendor: fireworks-ai
+    field: compliance.SOC2_TYPE2
+    claim: Fireworks AI holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.fireworks.ai/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The trust page lists ISO 27001 and ISO 42001 certificates and a 2026 penetration test summary. SOC 2 Type II appears only as a suggested question ('Do you have SOC 2 Type II?'). No SOC 2 certificate, report, or certifying body is named. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): the trust page shows no SOC 2 report. The security page says Fireworks "maintain[s] a SOC 2 Type II report (Security criterion)", with no report offered. Lowered from Contractual to Stated, source replaced.'
+      date: 2026-12-24
+  - key: fireworks-ai:deployment_models
+    vendor: fireworks-ai
+    field: deployment_models
+    claim: "Fireworks AI offers these ways to deploy: Serverless, On-demand dedicated, Reserved capacity."
+    urls:
+      - https://fireworks.ai/pricing
+      - https://docs.fireworks.ai/guides/security_compliance/data_security
+    verified: 2026-12-05
+    verdict: supported
+    quote: Idle deployments scale to zero after one hour by default. Region-restricted deployments are priced at 1.5x. Reserve GPUs, typically for one year, for guaranteed capacity, higher quotas, lower hourly rates and early access to new regions and hardware.
+    note: null
+    correction: null
+  - key: fireworks-ai:pricing
+    vendor: fireworks-ai
+    field: pricing
+    claim: "Fireworks AI's pricing for this service: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity. Prices are published."
+    urls:
+      - https://fireworks.ai/pricing
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Per-token serverless prices and per-GPU-second On Demand rates are published. Reserved GPU capacity is 'Talk to us about reserved capacity' with no published rate, so 'Prices are published' does not hold for reserved capacity. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): reserved capacity has no published rate ("Talk to us about reserved capacity"). Reworded to say so.'
+      date: 2026-12-24
+  - key: fireworks-ai:regions
+    vendor: fireworks-ai
+    field: regions
+    claim: "Fireworks AI can run this service in: Global, United States, EU/EEA, Asia-Pacific."
+    urls:
+      - https://docs.fireworks.ai/deployments/regions
+    verified: 2026-12-05
+    verdict: supported
+    quote: "Supported multi-regions: GLOBAL, US, CANADA, EUROPE, APAC."
+    note: null
+    correction: null
+  - key: fireworks-ai:sovereignty.data_residency_guarantee
+    vendor: fireworks-ai
+    field: sovereignty.data_residency_guarantee
+    claim: Fireworks AI commits to keeping customer data in a region the customer chooses, on its own product, docs or trust pages.
+    urls:
+      - https://docs.fireworks.ai/accounts/data-residency
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The page says the location setting governs where inference and dedicated training run, not where data is stored. It says 'Storage location is not covered' and tells customers to contact Fireworks for a storage location guarantee. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): the location setting governs where inference runs, and the page says "Storage location is not covered". Marked unknown.'
+      date: 2026-12-24
+  - key: fireworks-ai:sovereignty.parent_jurisdiction
+    vendor: fireworks-ai
+    field: sovereignty.parent_jurisdiction
+    claim: Fireworks AI's company (or its parent) is based in United States.
+    urls:
+      - https://fireworks.ai/terms-of-service
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The terms name 'Fireworks.ai, Inc.' and Delaware governing law, and say the 'Service' is 'deemed solely based in the State of Delaware'. They do not state where the company itself is based or incorporated. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): the terms name "Fireworks.ai, Inc." under Delaware law. US unchanged.'
+      date: 2026-12-24
+  - key: huggingface-inference-endpoints:deployment_models
+    vendor: huggingface-inference-endpoints
+    field: deployment_models
+    claim: "Hugging Face Inference Endpoints offers these ways to deploy: Dedicated endpoints, Public endpoint, Protected endpoint, Private endpoint (PrivateLink)."
+    urls:
+      - https://huggingface.co/docs/inference-endpoints/en/about
+      - https://huggingface.co/docs/inference-endpoints/security
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The sources list three endpoint types: Public, Protected, and Private (PrivateLink). 'Dedicated' appears only in the docs navigation label 'Inference Endpoints (dedicated)', not as a deployment option. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): Inference Endpoints are dedicated deployments (\"Inference Endpoints (dedicated)\"); the label is this site's."
+      date: 2026-12-24
+  - key: huggingface-inference-endpoints:isolation
+    vendor: huggingface-inference-endpoints
+    field: isolation
+    claim: "Hugging Face Inference Endpoints documents this isolation option: Isolated network."
+    urls:
+      - https://huggingface.co/docs/inference-endpoints/security
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The security page lists Public, Protected, and Private (PrivateLink) endpoints. No 'isolated network' option is documented. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): Private endpoints over PrivateLink are this site's \"Isolated network\" level."
+      date: 2026-12-24
+  - key: huggingface-inference-endpoints:pricing
+    vendor: huggingface-inference-endpoints
+    field: pricing
+    claim: "Hugging Face Inference Endpoints' pricing for this service: Per instance-hour (CPU, GPU, and accelerator instances); dedicated inference from $0.033/hour. Prices are published."
+    urls:
+      - https://huggingface.co/pricing
+    verified: 2026-12-05
+    verdict: supported
+    quote: Dedicated inference, starting at $0.033/hour.
+    note: null
+    correction: null
+  - key: huggingface-inference-endpoints:regions
+    vendor: huggingface-inference-endpoints
+    field: regions
+    claim: "Hugging Face Inference Endpoints can run this service in: United States, EU/EEA."
+    urls:
+      - https://huggingface.co/docs/inference-endpoints/en/faq
+    verified: 2026-12-05
+    verdict: supported
+    quote: Inference Endpoints are currently available on AWS in us-east-1 (N. Virginia) & eu-west-1 (Ireland), on Azure in eastus (Virginia), and on GCP in us-east4 (Virginia).
+    note: null
+    correction: null
+  - key: modal:compliance.SOC2_TYPE2
+    vendor: modal
+    field: compliance.SOC2_TYPE2
+    claim: Modal holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.modal.com/
+    verified: 2026-12-05
+    verdict: supported
+    quote: SOC 2 Type 2 - Latest (2025)
+    note: null
+    correction: null
+  - key: modal:deployment_models
+    vendor: modal
+    field: deployment_models
+    claim: "Modal offers these ways to deploy: Serverless, Dedicated endpoints."
+    urls:
+      - https://modal.com/pricing
+      - https://modal.com/docs/guide/dedicated-endpoints
+    verified: 2026-12-05
+    verdict: supported
+    quote: "The CLI uses dedicated capacity by default:"
+    note: null
+    correction: null
+  - key: modal:isolation
+    vendor: modal
+    field: isolation
+    claim: "Modal documents this isolation option: Dedicated GPUs."
+    urls:
+      - https://modal.com/docs/guide/endpoints
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The endpoints docs say Endpoints run on 'dedicated capacity' by default. They do not document 'Dedicated GPUs' as an isolation option. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): Endpoints run "on dedicated capacity" by default, GPU serving capacity held for the customer; this site labels that "Dedicated GPUs".'
+      date: 2026-12-24
+  - key: modal:regions
+    vendor: modal
+    field: regions
+    claim: "Modal can run this service in: United States, United Kingdom, EU/EEA, Asia-Pacific."
+    urls:
+      - https://modal.com/docs/guide/region-selection
+    verified: 2026-12-05
+    verdict: supported
+    quote: European Economic Area
+    note: null
+    correction: null
+  - key: modal:sovereignty.data_residency_guarantee
+    vendor: modal
+    field: sovereignty.data_residency_guarantee
+    claim: Modal commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://modal.com/legal/terms
+    verified: 2026-12-05
+    verdict: supported
+    quote: Customer may configure the Service to process Customer Data only on servers in the geographic regions Customer specifies
+    note: null
+    correction: null
+  - key: modal:sovereignty.parent_jurisdiction
+    vendor: modal
+    field: sovereignty.parent_jurisdiction
+    claim: Modal's company (or its parent) is based in United States.
+    urls:
+      - https://modal.com/legal/terms
+    verified: 2026-12-05
+    verdict: supported
+    quote: Modal Labs, Inc., a Delaware corporation
+    note: null
+    correction: null
+  - key: nebius:compliance.HIPAA_BAA
+    vendor: nebius
+    field: compliance.HIPAA_BAA
+    claim: Nebius offers a HIPAA Business Associate Agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://docs.nebius.com/legal/hipaa
+    verified: 2026-12-05
+    verdict: supported
+    quote: Customers must have an executed BAA with Nebius before using covered Nebius services with PHI/ePHI.
+    note: null
+    correction: null
+  - key: nebius:compliance.ISO27001
+    vendor: nebius
+    field: compliance.ISO27001
+    claim: Nebius holds ISO 27001, as stated on its own product, docs or trust pages.
+    urls:
+      - https://nebius.com/trust-center
+    verified: 2026-12-05
+    verdict: supported
+    quote: Demonstrates that Nebius has implemented comprehensive measures to protect personal data.
+    note: null
+    correction: null
+  - key: nebius:compliance.SOC2_TYPE2
+    vendor: nebius
+    field: compliance.SOC2_TYPE2
+    claim: Nebius holds SOC 2 Type II, as stated on its own product, docs or trust pages.
+    urls:
+      - https://nebius.com/trust-center
+    verified: 2026-12-05
+    verdict: supported
+    quote: With HIPAA. Evaluates the design and operational effectiveness of the controls.
+    note: null
+    correction: null
+  - key: nebius:compliance.SOC3
+    vendor: nebius
+    field: compliance.SOC3
+    claim: Nebius holds SOC 3, as stated on its own product, docs or trust pages.
+    urls:
+      - https://nebius.com/trust-center
+    verified: 2026-12-05
+    verdict: supported
+    quote: SOC 3 is a summarized version of the SOC 2 Type II audit, designed for public consumption.
+    note: null
+    correction: null
+  - key: nebius:deployment_models
+    vendor: nebius
+    field: deployment_models
+    claim: "Nebius offers these ways to deploy: Serverless API, Dedicated endpoints."
+    urls:
+      - https://nebius.com/services/token-factory/enterprise-grade-inference
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Source says 'shared or single-tenant endpoints' and 'Dedicated endpoints', but the term 'Serverless API' never appears. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): the shared per-token endpoints are what this site labels "Serverless API".'
+      date: 2026-12-24
+  - key: nebius:isolation
+    vendor: nebius
+    field: isolation
+    claim: "Nebius documents this isolation option: Dedicated GPUs."
+    urls:
+      - https://nebius.com/services/token-factory/enterprise-grade-inference
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Source describes dedicated endpoints with 'guaranteed performance and isolation' and single-tenant endpoints. It never mentions dedicated GPUs. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec (first reading only): single-tenant endpoints with \"guaranteed performance and isolation\" are this site's \"Dedicated GPUs\" level."
+      date: 2026-12-24
+  - key: nebius:pricing
+    vendor: nebius
+    field: pricing
+    claim: "Nebius' pricing for this service: Per-token pricing; dedicated endpoints billable while a replica runs (unit not published)."
+    urls:
+      - https://nebius.com/services/token-factory/inference-service
+      - https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
+      - https://nebius.com/services/token-factory/enterprise-grade-inference
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Per-token pricing and replica-based billing are stated, but the pricing page says dedicated endpoints come with 'transparent per-token pricing', which contradicts 'unit not published'. Dedicated charges also 'may vary depending on your custom contract'. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec (first reading only): the pricing page gives dedicated endpoints "transparent per-token pricing", so "unit not published" was wrong. Reworded.'
+      date: 2026-12-24
+  - key: nebius:regions
+    vendor: nebius
+    field: regions
+    claim: "Nebius can run this service in: EU/EEA, United States."
+    urls:
+      - https://nebius.com/services/token-factory/enterprise-grade-inference
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: Source names no hosting regions. It mentions only 'regional routing', with no EU/EEA or United States deployment. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec (first reading only): the product page names no regions. Source replaced with Nebius's regions page (Finland, Iceland, Spain, France; Kansas City, US). Regions unchanged."
+      date: 2026-12-24
+  - key: nebius:sovereignty.data_residency_guarantee
+    vendor: nebius
+    field: sovereignty.data_residency_guarantee
+    claim: Nebius commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://nebius.com/services/token-factory/enterprise-grade-inference
+      - https://docs.nebius.com/legal/dpa
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The DPA commits to customer-chosen region only for Nebius AI Cloud and dedicated endpoints. Token Factory public endpoints are 'not region-pinned' (Annex 3), so the commitment is partial. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): the DPA commits to the customer-chosen region for dedicated endpoints, the product profiled; only public endpoints are "not region-pinned".'
+      date: 2026-12-24
+  - key: nebius:sovereignty.parent_jurisdiction
+    vendor: nebius
+    field: sovereignty.parent_jurisdiction
+    claim: Nebius' company (or its parent) is based in Netherlands.
+    urls:
+      - https://docs.nebius.com/legal/agreement
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: "Not confirmed by the first reader: The agreement text does not name the contracting entity or its country. Section 17 body is empty and 'Netherlands' does not appear. No second reading was made (the run's spend limit was reached first)."
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec (first reading only): the saved copy lost section 17. The live agreement says "the contracting entity under this Agreement is Nebius B.V." under "the laws of the Netherlands". NL unchanged.'
+      date: 2026-12-24
+  - key: nvidia-nim:compliance.GDPR_DPA
+    vendor: nvidia-nim
+    field: compliance.GDPR_DPA
+    claim: NVIDIA NIM offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page is the NVIDIA Cloud Services DPA. Its Appendix 3 covers only Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev, and NIM is never named. It refers to the EU SCCs under Regulation 2016/679 and says certification or audit reports are provided 'where available', but nothing links a DPA to NIM.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the DPA covers DGX Cloud and NVIDIA Brev and never names NIM. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: nvidia-nim:compliance.ISO27001
+    vendor: nvidia-nim
+    field: compliance.ISO27001
+    claim: NVIDIA NIM holds ISO 27001, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The trust page lists ISO 27001 as one of NVIDIA's company-level compliance offerings. It does not say that NIM, or any specific product, holds the certification.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: ISO 27001 is listed at company level; NIM is not named. Stated kept; that condition is now shown."
+      date: 2026-12-24
+  - key: nvidia-nim:deployment_models
+    vendor: nvidia-nim
+    field: deployment_models
+    claim: "NVIDIA NIM offers these ways to deploy: Self-hosted containers, Dedicated endpoints, NVIDIA-hosted API, DGX Cloud."
+    urls:
+      - https://docs.api.nvidia.com/nim/docs/run-anywhere
+      - https://docs.api.nvidia.com/nim/docs/product
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Self-hosted containers ('downloaded for self-hosting as NGC or Docker containers') and NVIDIA-hosted endpoints are stated. 'Dedicated endpoints' is not named as an option. The text mentions only 'dedicated cloud deployment', a Brev single-node instance and NVCF private endpoints. DGX Cloud is only said to accelerate the hosted API endpoints, not offered as a separate way to deploy NIM.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: DGX Cloud is described as accelerating the hosted API, not as a separate way to deploy NIM. "DGX Cloud" removed.'
+      date: 2026-12-24
+  - key: nvidia-nim:pricing
+    vendor: nvidia-nim
+    field: pricing
+    claim: "NVIDIA NIM's pricing for this service: NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs). Prices are published."
+    urls:
+      - https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
+    verified: 2026-12-05
+    verdict: supported
+    quote: Consumption / Pay as you go	$1 / hour / GPU + CSP Instance Cost(s)
+    note: null
+    correction: null
+  - key: nvidia-nim:sovereignty.parent_jurisdiction
+    vendor: nvidia-nim
+    field: sovereignty.parent_jurisdiction
+    claim: NVIDIA NIM's company (or its parent) is based in United States.
+    urls:
+      - https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
+    verified: 2026-12-05
+    verdict: supported
+    quote: NVIDIA is located in California, and in most cases we need to securely transfer and store your information in the United States.
+    note: null
+    correction: null
+  - key: ovhcloud:compliance.C5
+    vendor: ovhcloud
+    field: compliance.C5
+    claim: OVHcloud holds C5, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.ovhcloud.com/en/compliance/c5/
+    verified: 2026-12-05
+    verdict: supported
+    quote: According to the most recent certificate, OVHcloud fulfils all the requirements of this catalogue.
+    note: null
+    correction: null
+  - key: ovhcloud:compliance.GDPR_DPA
+    vendor: ovhcloud
+    field: compliance.GDPR_DPA
+    claim: OVHcloud offers a GDPR data processing agreement, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The contracts page lists a 'Data Processing Agreement [PDF]' but never mentions GDPR, so the GDPR part of the claim is not stated in the text.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: the contracts page offers the "Data Processing Agreement", the data processing agreement this entry records.'
+      date: 2026-12-24
+  - key: ovhcloud:compliance.ISO27001
+    vendor: ovhcloud
+    field: compliance.ISO27001
+    claim: OVHcloud holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
+    verified: 2026-12-05
+    verdict: supported
+    quote: The ISO/IEC 27001 certification that OVHcloud holds is available on the website of the certification body
+    note: null
+    correction: null
+  - key: ovhcloud:deployment_models
+    vendor: ovhcloud
+    field: deployment_models
+    claim: "OVHcloud offers these ways to deploy: Serverless API, Managed model deployment."
+    urls:
+      - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+      - https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: AI Endpoints is described as a single API with token-based billing, and AI Deploy as a managed container service that serves models without managing infrastructure. Neither page uses the terms 'Serverless API' or 'Managed model deployment', and neither calls AI Endpoints serverless.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: AI Endpoints (one token-billed API) and AI Deploy (managed model serving) are what this site labels "Serverless API" and "Managed model deployment".'
+      date: 2026-12-24
+  - key: ovhcloud:isolation
+    vendor: ovhcloud
+    field: isolation
+    claim: "OVHcloud documents this isolation option: Dedicated GPUs."
+    urls:
+      - https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    verified: 2026-12-12
+    verdict: supported
+    quote: Serve your AI model as an API on dedicated GPUs, from your container.
+    note: null
+    correction: null
+  - key: ovhcloud:pricing
+    vendor: ovhcloud
+    field: pricing
+    claim: "OVHcloud's pricing for this service: Per 1M tokens (AI Endpoints, input/output priced separately). Prices are published."
+    urls:
+      - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+    verified: 2026-12-05
+    verdict: supported
+    quote: $0.06 /Mtoken (input) $0.23 /Mtoken (output)
+    note: null
+    correction: null
+  - key: ovhcloud:regions
+    vendor: ovhcloud
+    field: regions
+    claim: "OVHcloud can run this service in: EU/EEA."
+    urls:
+      - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+    verified: 2026-12-05
+    verdict: supported
+    quote: Our AI Endpoints services are hosted and run in the European Union.
+    note: null
+    correction: null
+  - key: ovhcloud:sovereign_for.EU
+    vendor: ovhcloud
+    field: sovereign_for.EU
+    claim: OVHcloud describes its service as sovereign for EU/EEA, or keeps the service under EU/EEA control and law.
+    urls:
+      - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+      - https://www.ovhcloud.com/en/terms-and-conditions/
+    verified: 2026-12-05
+    verdict: supported
+    quote: Service hosted at OVHcloud in the European Union
+    note: null
+    correction: null
+  - key: ovhcloud:sovereignty.data_residency_guarantee
+    vendor: ovhcloud
+    field: sovereignty.data_residency_guarantee
+    claim: OVHcloud commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Section 5.5 says the Client chooses the Datacentre region where their Instances will be located and that the Service is deployed within that Region. It also says snapshots are stored in the same geographical location as the Instance. It does not commit to keeping all customer data in the chosen region. It also says the Client is subject to the laws of the country where Content is stored, and that AI Endpoints may store data temporarily. The text is cut off before any data-location or DPA commitment.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: section 5.5 says the Client chooses the Datacentre region and "the Service is deployed within that Region". Contractual unchanged.'
+      date: 2026-12-24
+  - key: ovhcloud:sovereignty.parent_jurisdiction
+    vendor: ovhcloud
+    field: sovereignty.parent_jurisdiction
+    claim: OVHcloud's company (or its parent) is based in France.
+    urls:
+      - https://www.ovhcloud.com/en/terms-and-conditions/
+    verified: 2026-12-05
+    verdict: supported
+    first_verdict: unsupported
+    quote: OVH HEBERGEMENT INC is a subsidiary of OVH Groupe SA, a company registered with the Lille company registry under the number 537 407 926 sise 2, rue Kellermann, 59100 Roubaix.
+    note: The parent company is registered in Lille and has its seat in Roubaix. France is not named outright, but the Lille registry and Roubaix address are in France.
+    correction: null
+  - key: runpod:compliance.GDPR_DPA
+    vendor: runpod
+    field: compliance.GDPR_DPA
+    claim: RunPod offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.runpod.io
+    verified: 2026-12-12
+    verdict: supported
+    quote: Current reports, the NIS2 Management Attestation, and the Data Processing Agreement are listed below.
+    note: null
+    correction: null
+  - key: runpod:compliance.ISO27001
+    vendor: runpod
+    field: compliance.ISO27001
+    claim: RunPod holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.runpod.io
+    verified: 2026-12-12
+    verdict: supported
+    quote: Runpod holds SOC 2 Type 2, SOC 3, and ISO/IEC 27001:2022
+    note: null
+    correction: null
+  - key: runpod:compliance.SOC3
+    vendor: runpod
+    field: compliance.SOC3
+    claim: RunPod holds SOC 3, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://trust.runpod.io
+    verified: 2026-12-12
+    verdict: supported
+    quote: Runpod holds SOC 2 Type 2, SOC 3, and ISO/IEC 27001:2022
+    note: null
+    correction: null
+  - key: runpod:deployment_models
+    vendor: runpod
+    field: deployment_models
+    claim: "RunPod offers these ways to deploy: Secure Cloud, Community Cloud, Reserved clusters."
+    urls:
+      - https://www.runpod.io/pricing
+      - https://docs.runpod.io/pods/overview
+    verified: 2026-12-12
+    verdict: supported
+    quote: "Community Cloud: Connects individual compute providers to users through a vetted, secure peer-to-peer system, with competitive pricing options."
+    note: null
+    correction: null
+  - key: runpod:isolation
+    vendor: runpod
+    field: isolation
+    claim: "RunPod documents this isolation option: Dedicated GPUs."
+    urls:
+      - https://www.runpod.io/pricing
+    verified: 2026-12-12
+    verdict: supported
+    quote: On-demand resources are dedicated to your pod and cannot be displaced by another customer while it runs.
+    note: null
+    correction: null
+  - key: runpod:pricing
+    vendor: runpod
+    field: pricing
+    claim: "RunPod's pricing for this service: Per GPU-hour (per-second display available); reserved clusters via sales. Prices are published."
+    urls:
+      - https://www.runpod.io/pricing
+    verified: 2026-12-12
+    verdict: supported
+    quote: Runpod rents the B300 at $9.29/hr on Secure Cloud, billed per second with no commitment.
+    note: null
+    correction: null
+  - key: runpod:regions
+    vendor: runpod
+    field: regions
+    claim: "RunPod can run this service in: United States, EU/EEA, Asia-Pacific."
+    urls:
+      - https://docs.runpod.io/pods/networking
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The page lists only the 17 data centers that support global networking, not all RunPod regions. It shows US sites, several EU countries (Czech Republic, France, Netherlands, Romania, Sweden) and Australia (OC-AU-1). It never mentions Asia-Pacific, and it does not say RunPod as a whole can run the service in that region. EU/EEA is also not named as such.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the page lists US sites, EU countries and Australia (OC-AU-1); this site's APAC code covers Australia."
+      date: 2026-12-24
+  - key: runpod:sovereignty.data_residency_guarantee
+    vendor: runpod
+    field: sovereignty.data_residency_guarantee
+    claim: RunPod commits to keeping customer data in a region the customer chooses, on its own product, docs or trust pages.
+    urls:
+      - https://trust.runpod.io
+      - https://docs.runpod.io/pods/networking
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The Trust Center says Runpod runs across 31 global regions "so you can place workloads in the jurisdictions your policies require". The docs page lists data centers and suggests choosing by data residency compliance. Neither states a commitment to keep customer data in the chosen region. The Data Processing Agreement is only listed, and its text is not given.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: "place workloads in the jurisdictions your policies require" is not a commitment to keep data there. Marked unknown.'
+      date: 2026-12-24
+  - key: runpod:sovereignty.parent_jurisdiction
+    vendor: runpod
+    field: sovereignty.parent_jurisdiction
+    claim: RunPod's company (or its parent) is based in United States.
+    urls:
+      - https://www.runpod.io/legal/terms-of-service
+    verified: 2026-12-12
+    verdict: unsupported
+    quote: null
+    note: The terms name the contracting entity as "Runpod, Inc." and refer to US law and to laws applicable in Delaware. They do not state where the company is based or incorporated. The text is truncated before any governing-law or contact-address section.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: the terms name "Runpod, Inc." under Delaware law, with New Jersey courts. US unchanged.'
+      date: 2026-12-24
+  - key: scaleway:compliance.ISO27001
+    vendor: scaleway
+    field: compliance.ISO27001
+    claim: Scaleway holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://security.scaleway.com/
+    verified: 2026-12-05
+    verdict: supported
+    quote: ISO/IEC 27001 SoA
+    note: null
+    correction: null
+  - key: scaleway:isolation
+    vendor: scaleway
+    field: isolation
+    claim: "Scaleway documents this isolation option: Isolated network."
+    urls:
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/deployments/dedicated-deployment-with-private-network.mdx
+    verified: 2026-12-12
+    verdict: supported
+    quote: attaching a Private Network to your dedicated Generative APIs deployment
+    note: null
+    correction: null
+  - key: scaleway:pricing
+    vendor: scaleway
+    field: pricing
+    claim: "Scaleway's pricing for this service: Per-hour dedicated GPU (Generative APIs Dedicated Deployment); per million tokens (Generative APIs serverless). Prices are published."
+    urls:
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+      - https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    verified: 2026-12-12
+    verdict: supported
+    quote: The service is billed based on hourly usage, regardless of whether the provisioned capacity is receiving traffic or not.
+    note: null
+    correction: null
+  - key: scaleway:regions
+    vendor: scaleway
+    field: regions
+    claim: "Scaleway can run this service in: EU/EEA."
+    urls:
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+      - https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
+    verified: 2026-12-12
+    verdict: supported
+    quote: hosting the models on its infrastructure in Europe without interaction with third-party services.
+    note: null
+    correction: null
+  - key: scaleway:renamed
+    vendor: scaleway
+    field: renamed
+    claim: Scaleway Managed Inference is now called Generative APIs Dedicated Deployment.
+    urls:
+      - https://github.com/scaleway/docs-content/blob/main/changelog/april2026/2026-04-29-managed-inference-changed-managed-inference-becomes-gen.mdx
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+    verified: 2026-12-12
+    verdict: supported
+    quote: Starting 1 May 2026, Managed Inference becomes Generative APIs - Dedicated Deployment.
+    note: null
+    correction: null
+  - key: scaleway:sovereign_for.EU
+    vendor: scaleway
+    field: sovereign_for.EU
+    claim: Scaleway describes its service as sovereign for EU/EEA, or keeps the service under EU/EEA control and law.
+    urls:
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+      - https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: 2026-12-12
+    verdict: supported
+    quote: This means that your data hosted in Europe is protected by European laws, which provide a high level of data sovereignty and security.
+    note: null
+    correction: null
+  - key: scaleway:sovereignty.data_residency_guarantee
+    vendor: scaleway
+    field: sovereignty.data_residency_guarantee
+    claim: Scaleway commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Art. 11.1 says services are in the EU by default and that the Client selects the location where several regions are offered. Art. 11.2.2 only commits Scaleway not to store data outside the EU without informing the Client in advance. No clause commits Scaleway to keeping data in the region the customer chose.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: Art. 11.1 has the Client select the location where several regions are offered, within the EU. Contractual unchanged."
+      date: 2026-12-24
+  - key: scaleway:sovereignty.parent_jurisdiction
+    vendor: scaleway
+    field: sovereignty.parent_jurisdiction
+    claim: Scaleway's company (or its parent) is based in France.
+    urls:
+      - https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+      - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: 2026-12-12
+    verdict: supported
+    quote: Scaleway, S.A.S. having a share capital of EUR 214,410.50 - R.C.S. Paris 433 115 904
+    note: null
+    correction: null
+  - key: together-ai:compliance.HIPAA_BAA
+    vendor: together-ai
+    field: compliance.HIPAA_BAA
+    claim: Together AI offers a HIPAA Business Associate Agreement, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.together.ai/blog/soc-2-compliance
+    verified: 2026-12-05
+    verdict: supported
+    first_verdict: unsupported
+    quote: Together AI adheres to the stringent requirements of HIPAA, including data encryption in transit and at rest, audit logging, and strict business associate agreements (BAAs) with our partners.
+    note: The statement is on Together AI's own blog post, not a product, docs or trust page. It refers to BAAs with partners rather than saying outright that a BAA is offered.
+    correction: null
+  - key: together-ai:compliance.ISO27001
+    vendor: together-ai
+    field: compliance.ISO27001
+    claim: Together AI holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://www.together.ai/blog/iso-27001-2022-certification
+    verified: 2026-12-05
+    verdict: supported
+    quote: Together AI has received an ISO 27001:2022 certification from A-LIGN Compliance and Security, Inc., an ANAB-accredited certification body
+    note: null
+    correction: null
+  - key: together-ai:compliance.SOC2_TYPE2
+    vendor: together-ai
+    field: compliance.SOC2_TYPE2
+    claim: Together AI holds SOC 2 Type II, as stated on its own product, docs or trust pages.
+    urls:
+      - https://www.together.ai/blog/soc-2-compliance
+    verified: 2026-12-05
+    verdict: supported
+    first_verdict: unsupported
+    quote: Together AI has successfully completed a SOC 2 Type 2 examination.
+    note: This is Together AI's own blog post of 7/8/2025.
+    correction: null
+  - key: together-ai:deployment_models
+    vendor: together-ai
+    field: deployment_models
+    claim: "Together AI offers these ways to deploy: Serverless, Dedicated endpoint, GPU clusters."
+    urls:
+      - https://www.together.ai/pricing
+      - https://docs.together.ai/docs/dedicated-endpoints/overview
+    verified: 2026-12-05
+    verdict: supported
+    quote: "You can deploy an endpoint from the console, through the API, or with the Together CLI:"
+    note: null
+    correction: null
+  - key: together-ai:isolation
+    vendor: together-ai
+    field: isolation
+    claim: "Together AI documents this isolation option: Dedicated GPUs."
+    urls:
+      - https://www.together.ai/dedicated-model-inference
+    verified: 2026-12-12
+    verdict: supported
+    quote: Each deployment runs on single-tenant, isolated GPUs reserved for you.
+    note: null
+    correction: null
+  - key: together-ai:pricing
+    vendor: together-ai
+    field: pricing
+    claim: "Together AI's pricing for this service: Per 1M tokens serverless; per GPU-hour for dedicated endpoints and clusters. Prices are published."
+    urls:
+      - https://www.together.ai/pricing
+    verified: 2026-12-05
+    verdict: supported
+    quote: ALL PRICES PER GPU PER HOUR
+    note: null
+    correction: null
+  - key: together-ai:sovereignty.parent_jurisdiction
+    vendor: together-ai
+    field: sovereignty.parent_jurisdiction
+    claim: Together AI's company (or its parent) is based in United States.
+    urls:
+      - https://www.together.ai/terms-of-service
+    verified: 2026-12-24
+    verdict: supported
+    quote: "Address: 251 Rhode Island Street, Suite 200, San Francisco, CA 94103"
+    note: null
+    correction: null
+  - key: vertex-ai-provisioned:compliance.GDPR_DPA
+    vendor: vertex-ai-provisioned
+    field: compliance.GDPR_DPA
+    claim: Vertex AI Provisioned Throughput offers a GDPR data processing agreement, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://cloud.google.com/terms/data-processing-addendum
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The page text is only the Cloud Data Processing Addendum header, the list of previous versions and site navigation. It contains no GDPR terms and does not mention Vertex AI or Provisioned Throughput.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: the saved copy held only the header. The live Cloud Data Processing Addendum defines "EU GDPR" as "Regulation (EU) 2016/679".'
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:compliance.ISO27001
+    vendor: vertex-ai-provisioned
+    field: compliance.ISO27001
+    claim: Vertex AI Provisioned Throughput holds ISO 27001, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://cloud.google.com/security/compliance/services-in-scope
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The services-in-scope table does not list Vertex AI Provisioned Throughput. The nearest rows are 'Gemini Enterprise Agent Platform' and 'Generative AI on Gemini Enterprise Agent Platform (formerly Generative AI on Vertex AI)', both marked done for ISO 27001. Applying those rows to Provisioned Throughput would be an inference.
+    correction:
+      status: corrected
+      detail: 'Reviewed 24 Dec: the scope table lists "Generative AI on Gemini Enterprise Agent Platform", not Provisioned Throughput. Lowered from Contractual to Stated, with the condition shown.'
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:compliance.SOC2_TYPE2
+    vendor: vertex-ai-provisioned
+    field: compliance.SOC2_TYPE2
+    claim: Vertex AI Provisioned Throughput holds SOC 2 Type II, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://cloud.google.com/security/compliance/services-in-scope
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Vertex AI Provisioned Throughput is not listed in the table. It lists only 'SOC 1, 2, 3 Reports' as one combined column, and only for the broader generative AI rows. It does not state SOC 2 Type II or name this product.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the scope table combines SOC 1, 2 and 3; Google's SOC 2 page names \"SOC 2 Type II reports\". Provisioned Throughput is not named. Lowered to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:compliance.SOC3
+    vendor: vertex-ai-provisioned
+    field: compliance.SOC3
+    claim: Vertex AI Provisioned Throughput holds SOC 3, backed by a certificate, an audit report, the certifying body or its contract.
+    urls:
+      - https://cloud.google.com/security/compliance/services-in-scope
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Vertex AI Provisioned Throughput is not listed in the table. The nearest rows are for the broader generative AI platform. The SOC 3 column is combined with SOC 1 and 2, and the product is not named.
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the scope table lists the generative AI platform, not Provisioned Throughput. Lowered from Contractual to Stated, with the condition shown."
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:deployment_models
+    vendor: vertex-ai-provisioned
+    field: deployment_models
+    claim: "Vertex AI Provisioned Throughput offers these ways to deploy: Provisioned throughput, Single-zone provisioned throughput."
+    urls:
+      - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+    verified: 2026-12-05
+    verdict: supported
+    quote: Single Zone Provisioned Throughput
+    note: null
+    correction: null
+  - key: vertex-ai-provisioned:regions
+    vendor: vertex-ai-provisioned
+    field: regions
+    claim: "Vertex AI Provisioned Throughput can run this service in: United States, EU/EEA, Asia-Pacific."
+    urls:
+      - https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The locations page only lists endpoint location headings (Global, Multi-region, United States, Americas, Europe, Asia Pacific, Middle East). The per-model availability marks are not in the text. It says nothing about where Provisioned Throughput can run, and it never mentions EU/EEA. The only related line is that global-endpoint use with Provisioned Throughput is limited to certain models. The page also says endpoints don't guarantee data residency.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the locations page lists generative AI endpoints in the United States, Europe and Asia Pacific; Provisioned Throughput is bought for those endpoints."
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:renamed
+    vendor: vertex-ai-provisioned
+    field: renamed
+    claim: Vertex AI Provisioned Throughput is now called Gemini Enterprise Agent Platform Provisioned Throughput.
+    urls:
+      - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+      - https://cloud.google.com/security/compliance/services-in-scope
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: Neither source states a rename of Vertex AI Provisioned Throughput. The Provisioned Throughput page calls it 'Provisioned Throughput ... on the Gemini platform' and never uses the name 'Gemini Enterprise Agent Platform Provisioned Throughput'. The compliance page only says 'Generative AI on Gemini Enterprise Agent Platform (formerly Generative AI on Vertex AI)', which is a different product name.
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: Google's scope table reads \"Generative AI on Gemini Enterprise Agent Platform (formerly Generative AI on Vertex AI)\"."
+      date: 2026-12-24
+  - key: vertex-ai-provisioned:sovereignty.data_residency_guarantee
+    vendor: vertex-ai-provisioned
+    field: sovereignty.data_residency_guarantee
+    claim: Vertex AI Provisioned Throughput commits to keeping customer data in a region the customer chooses, in its contract, DPA or terms.
+    urls:
+      - https://cloud.google.com/terms/service-terms
+      - https://cloud.google.com/terms/data-residency
+    verified: 2026-12-05
+    verdict: unsupported
+    quote: null
+    note: The service-terms page text has only the preamble and version list, with no data-location terms. The data-residency page says the Gemini platform and Generative AI in Gemini platform 'may be configured for data location', with listed exceptions. It never names Provisioned Throughput and does not state a commitment specific to it.
+    correction:
+      status: no change
+      detail: 'Reviewed 24 Dec: the saved copy held only the preamble. The live Service Specific Terms have "1. Data Location" and an "AI/ML Data Location" section. Contractual unchanged.'
+      date: 2026-12-24

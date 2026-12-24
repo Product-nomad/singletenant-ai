@@ -7,7 +7,6 @@ url: https://www.databricks.com
 category: managed-selfhost
 tagline: Serverless serving of custom and foundation models with provisioned throughput
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
@@ -32,31 +31,28 @@ sources:
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
     url: https://www.databricks.com/legal/baa
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.FEDRAMP
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.databricks.com/legal/dpa
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
-    url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://www.databricks.com/legal/privacynotice
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-05"
@@ -100,35 +96,41 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://www.databricks.com/legal/baa
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: FEDRAMP
     level: contractual
     evidence_url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: unclear
+    scope_note: "Databricks: \"Refer to the FedRAMP ATO Package for feature availability and scope.\" The package is not public, so Model Serving can't be confirmed."
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.databricks.com/legal/dpa
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
-  model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs
+  model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour)
   public: true
   evidence_url: https://www.databricks.com/product/pricing/model-serving
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://docs.databricks.com/aws/en/resources/databricks-geos
-  verified: "2026-12-05"
+  evidence_url: https://www.databricks.com/legal/privacynotice
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "allocate dedicated inference capacity",
 # provisioned in model units; no hardware named.

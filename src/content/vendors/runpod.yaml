@@ -4,7 +4,6 @@ url: https://www.runpod.io
 category: dedicated-gpu
 tagline: GPU cloud with community and secure tiers, priced per hour
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.runpod.io/pricing
@@ -29,28 +28,22 @@ sources:
     verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.SOC3
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
-  - field: sovereignty.data_residency_guarantee
-    url: https://trust.runpod.io
-    verified: "2026-12-12"
-  - field: sovereignty.data_residency_guarantee
-    url: https://docs.runpod.io/pods/networking
-    verified: "2026-12-12"
   - field: sovereignty.parent_jurisdiction
     url: https://www.runpod.io/legal/terms-of-service
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: notes
     url: https://docs.runpod.io/pods/overview
     verified: "2026-12-12"
@@ -82,19 +75,23 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: SOC3
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per GPU-hour (per-second display available); reserved clusters via sales
@@ -103,10 +100,10 @@ pricing:
   verified: "2026-12-12"
 
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://trust.runpod.io
-  verified: "2026-12-12"
+  evidence_url: https://www.runpod.io/legal/terms-of-service
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "Pods for dedicated GPU instances".
 isolation:

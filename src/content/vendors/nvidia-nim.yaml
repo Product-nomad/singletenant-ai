@@ -4,7 +4,6 @@ url: https://www.nvidia.com
 category: managed-selfhost
 tagline: Self-hosted NIM inference microservices licensed per GPU via NVIDIA AI Enterprise
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.api.nvidia.com/nim/docs/product
@@ -20,16 +19,16 @@ sources:
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
@@ -56,7 +55,6 @@ deployment_models:
   - self-hosted-containers
   - dedicated-endpoints
   - nvidia-hosted-api
-  - dgx-cloud
 
 # Regions not applicable as a vendor list. NIM is "run anywhere" software:
 # customer-run containers on any NVIDIA GPU (cloud, data centre, workstation),
@@ -71,11 +69,15 @@ compliance:
   - cert: ISO27001
     level: stated
     evidence_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: on DGX Cloud or NVIDIA Brev
+    scope: unclear
+    scope_note: The Cloud Services DPA lists Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev; NIM is not named.
 
 pricing:
   model: NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs)
