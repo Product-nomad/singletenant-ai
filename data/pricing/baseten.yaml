@@ -1,0 +1,17 @@
+vendor: baseten
+checked: "2026-12-19"
+currency: USD
+sources:
+  - url: https://www.baseten.co/pricing
+    covers: Dedicated inference GPU rates per minute
+notes:
+  - Dedicated deployments are billed per minute of GPU time; the page also shows an approximate hourly figure. CPU instances are billed separately.
+  - Model APIs (shared endpoints) are billed per million tokens and are not listed here.
+offers:
+  - { gpu: B300, vram: 288 GiB, deployment: dedicated, price: 0.25, per: minute, source: "https://www.baseten.co/pricing" }
+  - { gpu: B200, vram: 192 GiB, deployment: dedicated, price: 0.16633, per: minute, source: "https://www.baseten.co/pricing" }
+  - { gpu: H100, vram: 80 GiB, deployment: dedicated, price: 0.10833, per: minute, source: "https://www.baseten.co/pricing" }
+  - { gpu: H100 MIG, vram: 40 GiB, deployment: dedicated, price: 0.0625, per: minute, source: "https://www.baseten.co/pricing", note: "A MIG slice of an H100, not a whole GPU" }
+  - { gpu: RTX PRO 6000, vram: 96 GiB, deployment: dedicated, price: 0.08333, per: minute, source: "https://www.baseten.co/pricing" }
+  - { gpu: L4, vram: 24 GiB, deployment: dedicated, price: 0.02833, per: minute, source: "https://www.baseten.co/pricing" }
+  - { gpu: A10G, vram: 24 GiB, deployment: dedicated, price: 0.02012, per: minute, source: "https://www.baseten.co/pricing" }

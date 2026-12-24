@@ -44,6 +44,32 @@
     - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
     - https://www.exoscale.com/dpa/
     - https://www.exoscale.com/terms/
+  vendors: [baseten, coreweave, modal, runpod]
+  summary: >-
+    GPU price tables on four profiles, read at each vendor's pricing page on
+    19 December: GPU, VRAM, dedicated, serverless or spot, the price as
+    published and a per-GPU-hour conversion. The first slice of a pricing
+    tracker across vendors.
+  sources:
+    - https://www.baseten.co/pricing
+    - https://www.coreweave.com/pricing
+    - https://modal.com/pricing
+    - https://www.runpod.io/pricing
+    - https://www.runpod.io/product/serverless
+
+- date: "2026-12-14"
+  type: removed
+  vendors:
+    - rightnow-ai
+  summary: >-
+    RightNow AI removed. It no longer publicly documents a dedicated or
+    single-tenant deployment option, which the inclusion criteria require: its
+    Dedicated docs and /dedicated page now describe a kernel kit that customers
+    run on their own GPUs, and say hosting it on RightNow GPUs is "coming soon".
+  sources:
+    - https://www.rightnowai.co/docs/open-models/dedicated-deployments
+    - https://www.rightnowai.co/dedicated
+    - https://singletenant.ai/methodology/
 
 - date: "2026-12-12"
   type: added

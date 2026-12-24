@@ -11,6 +11,27 @@ jurisdiction:
 vendors:
   - baseten
   - nvidia-nim
+dated_facts:
+  - date: "2024-12-31"
+    as_of: "2026-12-20"
+    source: https://www.bankofengland.co.uk/prudential-regulation/publication/2021/march/outsourcing-and-third-party-risk-management-ss
+    quote: "Published on 15 November 2024. Effective from 31 December 2024."
+  - date: "2027-03-18"
+    as_of: "2026-12-20"
+    source: https://www.bankofengland.co.uk/prudential-regulation/publication/2021/march/outsourcing-and-third-party-risk-management-ss
+    quote: "Published on 18 March 2026. Effective from 18 March 2027."
+  - date: "2027-03-18"
+    as_of: "2026-12-20"
+    source: https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting
+    quote: "The new rules will come into force on 18 March 2027."
+  - date: "2025-03-31"
+    as_of: "2026-12-20"
+    source: https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience
+    quote: "by no later than 31 March 2025, firms must have performed mapping and testing so that they are able to remain within impact tolerances for each important business service"
+  - date: "2026-07-13"
+    as_of: "2026-12-20"
+    source: https://www.fca.org.uk/firms/critical-third-parties-strengthening-uk-financial-services
+    quote: "From 13 July 2026, regulators oversee systemic services provided by CTPs to address risks that could affect the wider financial system."
 sources:
   - url: https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html
     verified: "2026-12-14"
@@ -41,9 +62,10 @@ sources:
 ---
 
 A firm that runs a large language model on a third party's infrastructure,
-as part of a regulated service, is relying on that third party in ways the
-outsourcing and resilience rules were written for. Choosing a dedicated host
-rather than a shared API changes some of the risk, but none of the rules. This
+as part of a regulated service, should check the arrangement against the
+outsourcing and resilience rules below. Our reading is that choosing
+a dedicated host rather than a shared API changes some of the risk, but none of
+the rules. This
 guide sets out what the FCA Handbook, the PRA and the ICO say, read on
 14 December 2026, and maps each requirement to what the
 [vendor matrix](/vendors/) records and what it cannot.
@@ -64,21 +86,21 @@ Rules differ by firm type; the Handbook says which apply to whom.
 says a common platform firm must not outsource important operational
 functions in a way that materially impairs "the quality of its internal
 control" or the FCA's ability to monitor its compliance. Other firms take the
-rule into account as guidance. [SYSC 8.1.6-AR](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html)
+rule into account as guidance. SYSC 8.1.6-AR, on the same page,
 adds that outsourcing "must not result in the delegation by senior management
 of their responsibility".
 
 **What the contract has to give you.** For critical or important functions,
-[SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) requires
+SYSC 8.1.8R, on the same page, requires
 a common platform firm to ensure it can terminate "with immediate effect" where clients' interests
 need it, without detriment to continuity, and that the firm, its auditors and
 the FCA have "effective access to data related to the outsourced activities"
 and to the provider's premises where needed.
-[SYSC 8.1.9R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) requires
+SYSC 8.1.9R, on that page too, requires
 a written agreement that keeps the firm's instruction, termination,
 information and inspection rights, and allows sub-outsourcing "only ... with
-the firm's consent in writing". For an inference provider, sub-outsourcing
-usually means the cloud or data centre the GPUs sit in.
+the firm's consent in writing". Ask an inference provider whether the cloud or
+data centre its GPUs sit in counts as sub-outsourcing.
 
 The FCA's [cloud outsourcing guidance, FG16/5](https://www.fca.org.uk/publications/finalised-guidance/fg16-5-guidance-firms-outsourcing-cloud-and-other-third-party-it),
 first published in July 2016 and last updated on 18 March 2026, is its
@@ -86,30 +108,29 @@ guidance for firms outsourcing to the cloud and other third-party IT services.
 
 **PRA firms.** [SS2/21](https://www.bankofengland.co.uk/prudential-regulation/publication/2021/march/outsourcing-and-third-party-risk-management-ss)
 sets the PRA's expectations on outsourcing and third-party risk. The version in
-force is the November 2024 update, effective from 31 December 2024; a March
-2026 update takes effect on 18 March 2027. The
+force is the November 2024 update, effective from 31 December 2024, and a March
+2026 update takes effect on 18 March 2027 (as of 20 December 2026). The
 [November 2024 text](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2024/ss221-november-2024-update.pdf)
 expects "a documented exit plan for material outsourcing arrangements where
 such an exit is considered possible", covering "a stressed or unplanned
 exit", and says firms remain responsible for "adopting a risk based approach
 to the location of data" in the cloud.
 
-## Telling the regulator
+## Telling the FCA
 
 Today, [SUP 15.3.8G](https://www.handbook.fca.org.uk/handbook/SUP/15/3.html)
 lists "entering into, or significantly changing, a material outsourcing
 arrangement" among the matters a firm should notify the FCA of.
 
-That changes on 18 March 2027. Under
+That changes on 18 March 2027 (as of 20 December 2026). Under
 [PS26/2](https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting),
 the FCA, PRA and Bank of England created a single regime for operational
 incident and third-party reporting. The FCA's
 [guidance page](https://www.fca.org.uk/firms/outsourcing-and-operational-resilience/reporting-material-third-party-arrangements)
 says in-scope firms must then tell the FCA when they enter into or
 significantly change a material third-party arrangement, and submit an
-annual register of those arrangements. The new definition covers material
-non-outsourcing arrangements as well, so a hosted model can be reportable even
-where the firm does not treat it as outsourcing.
+annual register of those arrangements. The same page says the new rules cover
+"material non-outsourcing arrangements" as well as material outsourcing.
 
 ## Operational resilience
 
@@ -117,31 +138,30 @@ where the firm does not treat it as outsourcing.
 says "a firm must identify its important business services". Under
 [PS21/3](https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience),
 firms had to be able to stay within impact tolerances for each of them by
-31 March 2025. If an LLM sits in the path of an important business service, its
-host is part of that service's mapping and testing. The FCA's
+31 March 2025 (as of 20 December 2026). Our reading is that if an LLM sits in the path of an
+important business service, its host is part of that service's mapping and
+testing. The FCA's
 [operational resilience page](https://www.fca.org.uk/firms/operational-resilience)
 links the rules, the critical third parties regime and the new reporting
 requirements in one place.
 
-Single tenancy helps in specific ways: under the site's
-[inclusion rule](/methodology/), inference capacity is reserved for one
-customer, so other customers' traffic does not compete for it, and some
+Under the site's [inclusion rule](/methodology/), inference capacity on a
+single-tenant host is reserved for one customer, so other customers' traffic does not compete for it, and some
 vendors let you run the same deployment on your own infrastructure. In the matrix, [Baseten](/vendors/baseten/) and
-[NVIDIA NIM](/vendors/nvidia-nim/) record a self-hosted option, which gives an
-exit route you can test before you need it. It does not remove concentration risk
-if your dedicated capacity sits in the same hyperscaler as everything else.
+[NVIDIA NIM](/vendors/nvidia-nim/) record a self-hosted option. Ask either
+vendor what moving to it would involve, as part of the exit plan SS2/21
+expects.
 
 ## The critical third parties regime
 
 The FCA's [critical third parties page](https://www.fca.org.uk/firms/critical-third-parties-strengthening-uk-financial-services)
 says regulators have overseen systemic services from designated providers
-since 13 July 2026. The regime is meant to "complement, not replace, firms'
-own responsibilities for managing third-party risks". A host being designated
-does not discharge any of the duties above.
+since 13 July 2026 (as of 20 December 2026). The regime is meant to "complement, not replace, firms'
+own responsibilities for managing third-party risks".
 
 ## Data protection
 
-Prompts and outputs often contain personal data. Under the ICO's
+Where prompts or outputs contain personal data, roles matter. Under the ICO's
 [definitions](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/what-are-controllers-and-processors/),
 the controller "determines the purposes and means of the processing" and a
 processor "processes personal data on behalf of the controller". Confirm in
@@ -157,10 +177,8 @@ The PRA's [SS1/23](https://www.bankofengland.co.uk/prudential-regulation/publica
 sets five model risk principles for banks, building societies and
 PRA-designated investment firms with internal model approval for regulatory
 capital, and covers AI "to the extent that it applies to the use of models
-more generally". It was updated on 23 April 2026. The hosting choice is where
-version control lives: a dedicated deployment of a fixed model version means a
-model changes only when you change it, while a shared endpoint can be updated
-by the vendor.
+more generally". It was updated on 23 April 2026. Ask the host whether it pins
+the model version you deploy, and how much notice it gives before any change.
 
 ## Requirement map
 
@@ -170,11 +188,11 @@ for it, and what you will still need to ask the vendor.
 | Requirement | Source clause | What the matrix records | Ask the vendor |
 |---|---|---|---|
 | Outsourcing must not impair internal control or FCA oversight | [SYSC 8.1.1R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Not recorded | How you will monitor the service and its changes |
-| Access to data and premises for the firm, its auditors and the FCA | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | SOC 2 Type II and ISO 27001, each Contractual or Stated | An audit and access clause that names the regulator |
+| Access to data and premises for the firm, its auditors and the FCA | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | SOC 2 Type II and ISO 27001, each Contractual or Stated | An audit and access clause that names the FCA, and the PRA for dual-regulated firms |
 | Termination with immediate effect, without loss of continuity | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Deployment models, including self-hosted options | Notice periods, data return and model portability |
 | Written agreement; sub-outsourcing only with written consent | [SYSC 8.1.9R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Not recorded | Subprocessor list, including the GPU or data centre provider |
 | Notify a material outsourcing arrangement | [SUP 15.3.8G](https://www.handbook.fca.org.uk/handbook/SUP/15/3.html) | Not recorded | Information you will need for the notification |
-| From 18 March 2027, notify material third-party arrangements and file an annual register | [PS26/2](https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting) | Not recorded | Register details: entity, services, locations |
+| From 18 March 2027 (as of 20 December 2026), notify material third-party arrangements and file an annual register | [PS26/2](https://www.fca.org.uk/publications/policy-statements/ps26-2-operational-incident-third-party-reporting) | Not recorded | Register details: entity, services, locations |
 | Identify important business services and stay within impact tolerances | [SYSC 15A.2.1R](https://www.handbook.fca.org.uk/handbook/SYSC/15A/2.html) | Not recorded | Service levels, capacity guarantees and incident reporting |
 | Documented exit plan covering a stressed exit (PRA firms) | [SS2/21](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2024/ss221-november-2024-update.pdf) | Deployment models | Exit assistance and a tested migration path |
 | Risk-based approach to data location (PRA firms) | [SS2/21](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2024/ss221-november-2024-update.pdf) | Regions; data residency; parent jurisdiction | Where logs, backups and support access sit |
@@ -187,8 +205,7 @@ On the [vendor matrix](/vendors/), tick the certificates you need and
 select "Contractual evidence only" to drop claims that rest on the vendor's own
 pages. Then use the "Parent jurisdiction" and "Data residency evidence"
 filters, and check the regions on each profile. The
-matrix cannot tell you what a contract says about audit rights, exit or
-subprocessors, which is most of this table: those are questions for the
-vendor, and "Not verified" in the matrix is one more (see
-[why this site says Not verified so often](/blog/why-not-verified/)). The full
+matrix records no contract terms on audit rights, exit or subprocessors:
+ask the vendor, and treat a field marked "Not verified" as one more question
+(see [why this site says Not verified so often](/blog/why-not-verified/)). The full
 data is in the [open dataset](/data/).
