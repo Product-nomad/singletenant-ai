@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "gen:redirects": "node scripts/gen-redirects.mjs",
-    "build": "node scripts/gen-redirects.mjs && node scripts/data-gates.mjs && astro build && node scripts/md-pages.mjs",
+    "build": "node scripts/gen-redirects.mjs && node scripts/data-gates.mjs && node scripts/cert-figures.mjs && astro build && node scripts/md-pages.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test",
