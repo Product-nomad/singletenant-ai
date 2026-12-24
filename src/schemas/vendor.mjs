@@ -7,6 +7,15 @@
 // 'unknown' as "Not verified", never as an unsourced claim.
 import { z } from 'astro/zod';
 import {
+  CATEGORIES,
+  CERTS,
+  EVIDENCE_LEVELS,
+  ISOLATION_LEVELS,
+} from './enums.mjs';
+
+export { CATEGORIES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS };
+
+import {
   covers,
   isCountry,
   isJurisdiction,
@@ -16,22 +25,6 @@ import {
 // Category is functional only: how the single-tenant service is delivered.
 // Geography lives in sovereignty.parent_jurisdiction, sovereign_for and
 // regions, never in the category.
-export const CATEGORIES = [
-  'dedicated-gpu',
-  'hyperscaler-dedicated',
-  'managed-selfhost',
-];
-
-export const CERTS = [
-  'SOC2_TYPE2',
-  'SOC3',
-  'ISO27001',
-  'HIPAA_BAA',
-  'GDPR_DPA',
-  'C5',
-  'SecNumCloud',
-  'FEDRAMP',
-];
 
 // Region codes come from the jurisdiction vocabulary in jurisdictions.mjs:
 // ISO 3166-1 alpha-2 countries, blocs (EU = EU/EEA) and areas (APAC,
@@ -51,20 +44,11 @@ const jurisdictionCode = z
 //   stated       the vendor's own product, docs or trust pages; not binding
 // Anything weaker ("aligns with", "designed to") or not found is 'unknown'
 // (rendered "Not verified"): a cert is then omitted, residency is 'unknown'.
-export const EVIDENCE_LEVELS = ['contractual', 'stated'];
 
 // Isolation levels (/editorial-policy/#what-qualifies), least to most
 // isolated. reserved-throughput sits below the first level: capacity is held
 // for one customer, but the vendor doesn't say which hardware serves it. A
 // profile records the most isolated level the vendor documents.
-export const ISOLATION_LEVELS = [
-  'reserved-throughput',
-  'dedicated-gpus',
-  'dedicated-nodes',
-  'isolated-network',
-  'customer-vpc',
-  'on-premises',
-];
 
 export const isoDate = z
   .string()
