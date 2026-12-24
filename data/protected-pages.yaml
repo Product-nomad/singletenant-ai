@@ -1,0 +1,4 @@
+# Pages the retrofit desk never merges, retires or redirects (Simon, 20 Dec 2026). Anything linked from the live
+# homepage or the nav is protected as well, without being listed here (src/lib/protected.mjs).
+- path: /blog/what-is-single-tenant-llm-hosting/
+  reason: Linked from the homepage; targets the site's core term
