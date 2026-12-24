@@ -44,6 +44,9 @@
     - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
     - https://www.exoscale.com/dpa/
     - https://www.exoscale.com/terms/
+
+- date: "2026-12-19"
+  type: added
   vendors: [baseten, coreweave, modal, runpod]
   summary: >-
     GPU price tables on four profiles, read at each vendor's pricing page on
