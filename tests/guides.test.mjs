@@ -114,3 +114,25 @@ test('guidesCovering returns published guides for any of the vendors, in guide o
   );
   assert.deepEqual(guidesCovering(all, ['modal']), []);
 });
+
+test('dated_facts: each entry carries the date, as_of, source and the quote (Simon, 20 Dec 2026)', () => {
+  const fact = {
+    date: '2026-12-31',
+    as_of: '2026-12-19',
+    source: 'https://www.dsptoolkit.nhs.uk/',
+    quote: 'must be published by 31 December 2026',
+  };
+  assert.ok(guideSchema.safeParse({ ...stub, dated_facts: [fact] }).success);
+  assert.ok(
+    guideSchema.safeParse({
+      ...stub,
+      dated_facts: [{ ...fact, date: '2027-03' }],
+    }).success,
+    'a month is enough when the source gives only a month',
+  );
+  const { quote, ...noQuote } = fact;
+  assert.equal(
+    guideSchema.safeParse({ ...stub, dated_facts: [noQuote] }).success,
+    false,
+  );
+});

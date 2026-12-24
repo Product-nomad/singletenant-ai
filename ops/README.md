@@ -37,6 +37,11 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
 - **Stacked PRs** (Simon, 19 Dec 2026): when a PR's branch is built on another open PR's branch, the daily job merges
   the base first and the stacked PR waits until its base has merged in the same run. A PR on a held or unlabelled base
   never merges, and nothing is closed by hand (vpc-config `deploy-lib.sh` `order_stacked`).
+- **Default label (Simon, 19 Dec 2026).** Every PR a Claude session opens, interactive or scheduled, is labelled
+  `autopilot-48h` at creation unless the wrapper routes it low, or it is for Simon's review, which is labelled
+  `autopilot-hold`. The window is counted from when the PR was opened. As a safety net the daily health run labels any
+  PR open 72 hours or more with none of `autopilot-48h`, `autopilot-low` or `autopilot-hold` (vpc-config
+  `deploy-lib.sh`, `label_unlabelled`) and leaves an `[autopilot]` note on it; the Friday digest lists those PRs.
 - **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads
   `/version.txt` (cache-busted, served `no-store`) until the live site serves that commit. Only then does it run
   `npm run smoke`, up to 3 times with 30 s and 90 s pauses. It reverts the merge commit on `main` (`git revert`,
@@ -74,7 +79,7 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
   so a run can't loosen its own rules. The wrapper adds `--allowedTools`, `--max-budget-usd` and `--max-turns`.
   It never uses skip-permissions.
 - Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; Doc digest and
-  Drive upload use Haiku, $0.25 each. The month caps from `OWNERSHIP.md` (Claude $40, DataForSEO $20) are enforced by
+  Drive upload use Haiku, $0.25 each. The month cap from `OWNERSHIP.md` ($20 for Claude and DataForSEO together, per UTC calendar month) is enforced by
   `spend.py` before each run.
 - CI (`.github/workflows/ci.yml`) runs the six gates plus `scripts/source-check.mjs`: a vendor field changed in a PR
   must carry a new or re-dated source.

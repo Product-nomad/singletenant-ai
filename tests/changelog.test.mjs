@@ -1,10 +1,12 @@
 // Changelog invariants (SPEC piece 7): entries are typed, dated ISO,
-// ordered newest-first, and every referenced vendor slug has a vendor file.
+// ordered newest-first, and every referenced vendor slug has a vendor file
+// or is a retired vendor (data/retired-vendors.yaml).
 // Also validates the real data/changelog.yaml.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'yaml';
+import { loadRetired } from '../src/lib/retired.mjs';
 import { changelogSchema } from '../src/schemas/changelog.mjs';
 
 const entry = (patch = {}) => ({
@@ -60,6 +62,7 @@ test('data/changelog.yaml validates and references only real vendors', () => {
       .filter((f) => f.endsWith('.yaml'))
       .map((f) => f.replace(/\.yaml$/, '')),
   );
+  for (const r of loadRetired()) slugs.add(r.slug);
   for (const e of entries) {
     for (const slug of e.vendors) {
       assert.ok(slugs.has(slug), `changelog references unknown vendor ${slug}`);
