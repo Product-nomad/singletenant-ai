@@ -24,6 +24,10 @@ How to retrofit:
 - If a source won't load, retry it with `render-text.mjs` (Chromium, then Firefox) before you write around it.
 - Don't change `pub_date` or `last_verified`. Set `updated: "{{TODAY}}"` if the frontmatter has an `updated` field or
   the schema allows one.
+- A comparison (`src/content/pairs/*.md`) is written from the vendor data. When the gate says it is "out of date with our
+  data", read both `src/content/vendors/<slug>.yaml` files and correct every sentence, and the `verdict`, that no longer
+  matches. Cite only pages you read today, and set each source's `verified` and `last_verified` accordingly. Don't edit
+  the `facts` block: the job records it after your run. Never delete, merge or retire a comparison.
 - Edit only {{TARGET}}. Run `node scripts/substance-gate.mjs --retrofit {{TARGET}}` until it passes.
 
 {{PROTECTED}}

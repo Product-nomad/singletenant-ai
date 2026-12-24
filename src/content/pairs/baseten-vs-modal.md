@@ -1,48 +1,71 @@
 ---
 pair: baseten-vs-modal
-last_verified: "2026-12-19"
+last_verified: "2026-12-24"
 verdict: >-
-  Baseten suits teams that need inference payloads to stay inside their own
-  cloud account, which its self-hosted option provides, or that want replicas
-  pinned to the US or the EU on a managed service. Modal suits teams that want
-  per-second billing at lower list GPU rates and a contract term limiting
-  processing to the regions they configure.
+  Baseten suits teams that need prompts and outputs to stay inside their own cloud
+  account, or a dedicated single-tenant environment. Modal suits teams that want lower
+  list prices per GPU, or a contract term on where data is processed.
 sources:
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-19"
-  - url: https://docs.baseten.co/hosting-options/self-hosted
-    verified: "2026-12-19"
-  - url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-12-19"
-  - url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - url: https://modal.com/pricing
-    verified: "2026-12-19"
+    verified: "2026-12-24"
+  - url: https://docs.baseten.co/hosting-options/single-tenant
+    verified: "2026-12-24"
+  - url: https://docs.baseten.co/hosting-options/self-hosted
+    verified: "2026-12-24"
   - url: https://modal.com/legal/terms
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - url: https://modal.com/docs/guide/region-selection
-    verified: "2026-12-19"
+    verified: "2026-12-24"
+  - url: https://docs.baseten.co/deployment/regional-deployments
+    verified: "2026-12-24"
+  - url: https://www.baseten.co/terms-and-conditions/
+    verified: "2026-12-24"
+  - url: https://modal.com/docs/guide/security
+    verified: "2026-12-24"
+facts:
+  baseten:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: customer-vpc
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
+  modal:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - SOC2_TYPE2 contractual
 ---
 
-Both serve models on GPUs they manage; the split is where the workload can run
-and how it is billed.
+Both serve your models on GPUs they manage. They differ in price, where the workload can run, and
+how firmly they commit to a location.
 
-[Baseten](/vendors/baseten/) [bills dedicated deployments per minute](https://www.baseten.co/pricing):
-an H100 is $0.10833 a minute, about $6.50 an hour. [Modal](/vendors/modal/)
-[bills per second](https://modal.com/pricing), about $4.29 an hour for an H100,
-and its list rates are lower for every GPU both publish.
+[Baseten](/vendors/baseten/) [bills GPUs by the minute](https://www.baseten.co/pricing): an H100 is
+about $6.50 an hour. [Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing): an
+H100 is about $4.29 an hour, with processor and memory on top.
 
-Baseten's [self-hosted option](https://docs.baseten.co/hosting-options/self-hosted)
-runs the workload plane in the customer's own cloud account, so inference
-payloads stay in the customer's VPC while Baseten runs the control plane. On
-its own cloud, [regional deployments](https://docs.baseten.co/deployment/regional-deployments)
-restrict every replica to one region, `us` or `eu`. Its
-[terms](https://www.baseten.co/terms-and-conditions/) offer a Business
-Associate Agreement as an addendum that applies only once executed or
-referenced in an order form.
+Baseten has more hosting options. It also offers
+[single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on infrastructure
+dedicated to you, and a [self-hosted](https://docs.baseten.co/hosting-options/self-hosted) option
+that keeps prompts and outputs inside your own cloud account.
 
-Modal's [terms](https://modal.com/legal/terms) commit it to process customer
-data only in the regions the customer configures. Its
-[region selection guide](https://modal.com/docs/guide/region-selection) notes
-that, by default, inputs are routed through its servers in Virginia before
-reaching a container, so set a region explicitly if location matters.
+Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
+regions you choose without your written consent. That is a contract term. Its [guide to
+regions](https://modal.com/docs/guide/region-selection) adds that a chosen region costs 1.15 to 1.75
+times the base price. Baseten's [regional
+deployments](https://docs.baseten.co/deployment/regional-deployments) restrict every copy of a model
+to one region, the US or the EU. That is a product control, not a contract term, so we record it as
+Stated.
+
+For health data, Baseten's [terms](https://www.baseten.co/terms-and-conditions/) offer a HIPAA
+business associate agreement as an addendum. Modal's [security
+guide](https://modal.com/docs/guide/security) offers HIPAA on its Enterprise plan. Both are US
+companies.

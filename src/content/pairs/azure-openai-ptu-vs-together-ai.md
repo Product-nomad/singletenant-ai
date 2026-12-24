@@ -1,42 +1,69 @@
 ---
 pair: azure-openai-ptu-vs-together-ai
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Azure OpenAI suits teams that need OpenAI's models and documented control over which
+  geography processes prompts. Together AI suits teams running open or custom models that
+  want a single-tenant GPU at a public hourly price.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-10-22"
-  - url: https://www.together.ai/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://www.together.ai/pricing
+    verified: "2026-12-24"
   - url: https://www.together.ai/dedicated-endpoints
+    verified: "2026-12-24"
+  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://docs.together.ai/docs/dedicated-endpoints/manage
     verified: "2026-12-24"
-  - url: https://www.together.ai/terms-of-service
-    verified: "2026-10-22"
-  - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-    verified: "2026-10-22"
+facts:
+  azure-openai-ptu:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+  together-ai:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - HIPAA_BAA stated
+      - ISO27001 contractual
+      - SOC2_TYPE2 stated
 ---
 
-Both vendors sell something they call a PTU, and the units are not the same.
-On [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/), a
-provisioned throughput unit reserves capacity on Microsoft-hosted OpenAI models,
-[billed hourly or through 1-month or 1-year reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing). On
-[Together AI](/vendors/together-ai/), [reserved dedicated capacity](https://www.together.ai/pricing)
-is sold in throughput units whose tokens per minute depend on the model, on
-top of per-GPU-hour dedicated endpoints for open models.
+Both vendors sell something called a PTU, and the units aren't the same. [Azure OpenAI Provisioned
+Throughput](/vendors/azure-openai-ptu/) reserves capacity on OpenAI's models. [Together
+AI](/vendors/together-ai/) uses the name for reserved throughput on the open models it hosts, and
+also rents dedicated GPUs by the hour.
 
-Prices are public on both. Microsoft's [table](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) listed GPT-5.5 at
-$1 per PTU per hour on a Global deployment on 22 October 2026, with a 15-PTU
-minimum (labelled estimates). Together lists dedicated endpoint prices per GPU
-per hour.
+The Azure product has a price per unit. It is sold in provisioned throughput units (PTUs), [billed
+by the hour or through one-month or one-year
+reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
+On 24 December 2026, [the price
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
+hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Together
+[publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100.
 
-Isolation and residency differ in strength. Together says
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints), and
-its [placement settings](https://docs.together.ai/docs/dedicated-endpoints/manage) restrict which regions a deployment runs in. But
-neither those pages nor its [terms](https://www.together.ai/terms-of-service) commit to where data is kept, so
-this site records Together's residency as Not verified (re-checked 24 December 2026). Azure's
-[deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) bind processing to a data zone or geography, and
-this site records Azure residency as Contractual (see the profile).
+Together says each dedicated deployment runs on [single-tenant, isolated
+GPUs](https://www.together.ai/dedicated-endpoints). Azure reserves throughput for you, which is not
+the same as dedicated hardware.
 
-Both are US companies; Together Computer, Inc. is a Delaware corporation.
+Azure's [deployment
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
+where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
+Azure geography. That is product documentation, so we record it as Stated. Together lets you
+[restrict a deployment to named regions](https://docs.together.ai/docs/dedicated-endpoints/manage).
+We found no promise about where data is kept, so our data says Not verified.
+
+Both are US companies.

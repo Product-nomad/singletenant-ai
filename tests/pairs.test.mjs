@@ -6,7 +6,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
-import { comparePath, INDEX_OVERRIDES } from '../src/lib/compare.mjs';
+import {
+  comparePath,
+  INDEX_OVERRIDES,
+  pairIsIndexable,
+} from '../src/lib/compare.mjs';
+import { pairFacts, staleFacts } from '../src/lib/pair-facts.mjs';
+import { readVendors } from '../src/lib/vendor-files.mjs';
 import { pairSchema } from '../src/schemas/pair.mjs';
 
 const dir = 'src/content/pairs';
@@ -21,11 +27,52 @@ const vendorSlugs = new Set(
   readdirSync('src/content/vendors').map((f) => f.replace(/\.yaml$/, '')),
 );
 
-test('every index override has written analysis, and vice versa', () => {
-  assert.deepEqual(
-    pairs.map((p) => p.data.pair).sort(),
-    [...INDEX_OVERRIDES.index].sort(),
-  );
+const vendors = readVendors();
+const vendor = (slug) => vendors.find((v) => v.slug === slug);
+
+test('every index override has written analysis', () => {
+  const written = new Set(pairs.map((p) => p.data.pair));
+  for (const p of INDEX_OVERRIDES.index) assert.ok(written.has(p), p);
+});
+
+// Written analysis never brings a page into search by itself: it goes on pages that qualify already.
+test('written analysis only sits on pages that are indexed', () => {
+  for (const { data } of pairs) {
+    const [a, b] = data.pair.split('-vs-').map(vendor);
+    assert.ok(pairIsIndexable(a, b), data.pair);
+  }
+});
+
+test('every comparison records the facts it was written from', () => {
+  for (const { file, data } of pairs)
+    assert.deepEqual(
+      Object.keys(data.facts ?? {}).sort(),
+      data.pair.split('-vs-').sort(),
+      file,
+    );
+});
+
+test('a change in the data is caught, and named', () => {
+  const a = vendor('modal');
+  const b = vendor('runpod');
+  const pair = {
+    pair: 'modal-vs-runpod',
+    facts: { modal: pairFacts(a), runpod: pairFacts(b) },
+  };
+  assert.deepEqual(staleFacts(pair, [a, b]), []);
+  const moved = {
+    ...a,
+    sovereignty: { ...a.sovereignty, data_residency_guarantee: 'stated' },
+  };
+  assert.deepEqual(staleFacts(pair, [moved, b]), [
+    'modal data_residency was "contractual", now "stated"',
+  ]);
+  const lost = { ...b, compliance: b.compliance.slice(1) };
+  assert.match(staleFacts(pair, [a, lost])[0], /^runpod certifications was/);
+  assert.deepEqual(staleFacts({ pair: 'modal-vs-runpod' }, [a, b]), [
+    'modal has no recorded facts',
+    'runpod has no recorded facts',
+  ]);
 });
 
 test('pair files validate, are canonical and name real vendors', () => {

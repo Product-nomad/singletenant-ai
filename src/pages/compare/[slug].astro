@@ -10,6 +10,7 @@ import { differencesSummary, pairIsIndexable } from '../../lib/compare.mjs';
 import { oldest } from '../../lib/dates.mjs';
 import { guidesCovering } from '../../lib/guides.mjs';
 import { deploymentLabel, displayName } from '../../lib/labels.mjs';
+import { staleFacts } from '../../lib/pair-facts.mjs';
 import { vendorComparisonSchema } from '../../lib/schema.mjs';
 import {
   compareDescription,
@@ -54,7 +55,12 @@ const pairSlug = `${a.data.slug}-vs-${b.data.slug}`;
 const analysis = (await getCollection('pairs')).find(
   (p) => p.data.pair === pairSlug,
 );
-const Analysis = analysis ? (await render(analysis)).Content : undefined;
+// Text written from facts that have since changed is hidden, never shown wrong.
+const outdated = analysis
+  ? staleFacts(analysis.data, [a.data, b.data]).length > 0
+  : false;
+const Analysis =
+  analysis && !outdated ? (await render(analysis)).Content : undefined;
 
 // Guides on either vendor's product, so the guide collects the links for its topic.
 const guides = guidesCovering(await getCollection('guides'), [
@@ -137,6 +143,18 @@ const noIndex = !pairIsIndexable(a.data, b.data);
             ))}
           </ul>
         </details>
+      </div>
+    </section>
+  )}
+
+  {outdated && (
+    <section class="border-b border-[var(--color-rule)]">
+      <div class="mx-auto max-w-3xl px-6 py-8">
+        <p class="m-0 text-sm" style="color: var(--color-ink-soft);">
+          Our data on one of these vendors has changed since we wrote about this
+          pair, so we've taken the written analysis down until it is updated.
+          Everything below is current.
+        </p>
       </div>
     </section>
   )}

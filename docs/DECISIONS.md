@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · Comparisons: improve the pages that already get views and add no new ones (Simon). Each written
+  comparison records the vendor facts it was based on (`facts`, `src/lib/pair-facts.mjs`); when the data moves, the page
+  hides the text and the retrofit desk rewrites it. Few clicks count as noise: under 10 clicks, pages are ordered by views.
+- **2026-12-24** · The certification article's figures are recomputed from the vendor data at every build
+  (`scripts/cert-figures.mjs`); the build stops if text and data disagree. Contracts (BAAs, DPAs) aren't counted as
+  certifications, and "unnamed" is never written as "uncovered" (Simon).
 - **2026-12-24** · Six pieces of work, then no other new features until people use the site:
   (1) a buyer shortlist on `/shortlist/` and through MCP: requirements in, a dated printable list with evidence, unknowns
   and questions out; no ranking, sign-up or tracking. (2) Improve comparison pages that already get views, add none, and

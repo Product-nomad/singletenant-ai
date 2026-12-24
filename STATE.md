@@ -11,7 +11,7 @@ improvements and vendor assessments carry on.
 
 **Growth desk (2026-12-24):** first run Wednesday 6 January 2027, 12:40 (vpc-config `growth.py`; `ops/README.md`). Check its first picks in the 8 January digest.
 
-**MCP server 1.2.0 (2026-12-24):** output schemas, read-only annotations, Server Card, AI Catalog, errors that list options. To release a new version: bump `server.json`, merge, then `mcp-publisher publish`. When AI Catalog 1.0 is published, change `specVersion` in `worker/mcp-discovery.mjs`.
+**MCP server 1.3.0 (2026-12-24; adds `build_shortlist`):** output schemas, read-only annotations, Server Card, AI Catalog, errors that list options. To release a new version: bump `server.json`, merge, then `mcp-publisher publish`. When AI Catalog 1.0 is published, change `specVersion` in `worker/mcp-discovery.mjs`.
 
 **Resume here (2026-12-19, third handover):** done: brief minimum of 3 items with carry-over (#77); broken links fixed automatically by health (vpc-config `link_fix.py`, 48h PRs; the ICO link is #78); substance gate (#79); article desk and weekly volume limits (#80, vpc-config `autopilot.sh article`). Two end-to-end dry runs passed on the NHS guide ($0.83 and $0.66; vendor claims checked against the data). Weekly timer off; `singletenant-autopilot-article-first.timer` (daily 09:30) makes the one real run once #79 and #80 are on main, then enables the Wednesday timer and sends the "live" Telegram.
 Next: check that first real run (log `/root/logs/singletenant/`, draft at `<date>-article-draft.md`). Deferred: the Lighthouse floor (spec 5.1). Wayback fallback untested (archive.org blocked in the interactive sandbox).

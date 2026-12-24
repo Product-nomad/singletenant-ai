@@ -3,6 +3,17 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-24"
+  type: updated
+  vendors: []
+  summary: >-
+    All 17 written comparisons re-checked against their sources, with a verdict on
+    who each option suits. Eight contradicted data we had since corrected. Nine
+    more comparison pages now have written analysis. If our data changes, the
+    analysis on a page is taken down until it is rewritten.
+  sources:
+    - https://singletenant.ai/compare/
+
+- date: "2026-12-24"
   type: added
   vendors: []
   summary: >-

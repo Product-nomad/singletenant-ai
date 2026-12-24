@@ -1,37 +1,61 @@
 ---
 pair: azure-openai-ptu-vs-modal
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Azure OpenAI suits teams that want OpenAI's models on reserved capacity. Modal suits
+  teams that want to run open or custom models and pay for GPU time by the second, with a
+  contract term on where data is processed.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://modal.com/pricing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://modal.com/legal/terms
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+facts:
+  azure-openai-ptu:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+  modal:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - SOC2_TYPE2 contractual
 ---
 
 These answer different questions. [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/)
-reserves capacity for Microsoft-hosted OpenAI models. [Modal](/vendors/modal/)
-runs your own models and code on GPUs it manages.
+reserves capacity on OpenAI's models, run by Microsoft. [Modal](/vendors/modal/) runs your own
+models and code on GPUs it manages.
 
-That shows up in billing. Azure sells provisioned throughput units,
-[billed hourly or through 1-month or 1-year Azure Reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing),
-with [per-PTU minimums](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): on 22 October 2026, GPT-5.5 needed at
-least 15 PTUs on a Global deployment at $1 per PTU per hour (Microsoft labels
-these estimates). Modal [bills per second](https://modal.com/pricing) for GPU, CPU and
-memory.
+The Azure product is built around commitment. It is sold in provisioned throughput units (PTUs),
+[billed by the hour or through one-month or one-year
+reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
+On 24 December 2026, [the price
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
+hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Modal [bills by
+the second](https://modal.com/pricing): an H100 is about $4.29 an hour, with processor and memory on
+top.
 
-Both make contractual location commitments. Modal's [terms](https://modal.com/legal/terms) let
-the customer restrict processing of customer data to the regions it specifies,
-and Modal will not process it elsewhere without consent. Azure's
-[deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) keep processing within a US, EU or Asia Pacific
-data zone, or within one Azure geography for Regional deployments.
+Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
+regions you choose without your written consent. That is a contract term. Azure's [deployment
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
+where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
+Azure geography. That is product documentation, so we record it as Stated.
 
-Both parents are US companies (Modal Labs, Inc. is a Delaware corporation per
-its terms), so jurisdiction is not the deciding factor here; the choice is
-between reserved access to one model family and per-second compute for any
-model.
+Both parents are US companies, so jurisdiction doesn't separate them. Modal's location term is the
+stronger evidence of the two.

@@ -1,39 +1,74 @@
 ---
 pair: aws-bedrock-provisioned-vs-azure-openai-ptu
-last_verified: "2026-10-22"
+last_verified: "2026-12-24"
+verdict: >-
+  Amazon Bedrock suits teams that serve a customised model, want the freedom to stop at
+  any time, or need a contract term on where data is stored. Azure OpenAI suits teams that
+  need OpenAI's models and want a published price per unit.
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://aws.amazon.com/agreement/
-    verified: "2026-10-22"
+    verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+facts:
+  aws-bedrock-provisioned:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC3 contractual
+  azure-openai-ptu:
+    data_residency: stated
+    parent_jurisdiction: US
+    isolation: reserved-throughput
+    prices_public: "true"
+    certifications:
+      - C5 contractual
+      - FEDRAMP contractual
+      - GDPR_DPA contractual
+      - HIPAA_BAA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
 ---
 
-Both are US hyperscalers selling reserved model capacity, so the difference is
-in the unit, the term and the price you can see before talking to sales.
+Both reserve capacity on models the cloud provider runs, and both parents are US companies. They
+differ in the unit, the term and how much of the price you can see.
 
-[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) is
-sold in model units (MUs), [billed hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no commitment, a
-1-month or a 6-month term; longer terms lower the hourly rate. If you customise
-a model on Bedrock, provisioned throughput is the only way to serve it. AWS
-[pricing](https://aws.amazon.com/bedrock/pricing/) shows worked examples, such as two Titan Text Express
-model units on a 1-month commitment at $18.40 per hour each.
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
+tokens for one model. It is sold in model units, [billed
+hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
+commitment, or for one or six months. A committed term can't be deleted early, and a customised
+Bedrock model can only be served this way. The [pricing
+page](https://aws.amazon.com/bedrock/pricing/) gives worked examples rather than a full table, such
+as Titan Text Express at $18.40 per unit per hour on a one-month term.
 
-[Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) is sold in
-PTUs, [billed hourly or through Azure Reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing) on 1-month or
-1-year terms. Microsoft [publishes a per-PTU table](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) by model and
-deployment type; on 22 October 2026 GPT-5.5 listed at $1 per PTU per hour on
-Global, $1.10 on Data Zone and $2 on Regional deployments, labelled as
-estimates.
+[Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) does the same for OpenAI's models.
+It is sold in provisioned throughput units (PTUs), [billed by the hour or through one-month or
+one-year
+reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
+On 24 December 2026, [the price
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
+hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum.
 
-On location, the [AWS Customer Agreement](https://aws.amazon.com/agreement/) (section 1.4) lets you
-specify the AWS regions where your content is stored. Azure's
-[deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set where prompts are processed: globally,
-within a US, EU or Asia Pacific data zone, or within one Azure geography.
+The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
+your content is stored, and AWS says it won't move content from them except as the law requires.
+That is a contract term.
+
+Azure's [deployment
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
+where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
+Azure geography. That is product documentation, so we record it as Stated.

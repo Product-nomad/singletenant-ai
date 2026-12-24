@@ -1,44 +1,57 @@
 ---
 pair: modal-vs-runpod
-last_verified: "2026-12-19"
+last_verified: "2026-12-24"
 verdict: >-
-  Modal suits teams that want functions and dedicated endpoints on one
-  per-second bill, with a contract term that keeps processing in the regions
-  they configure. RunPod suits teams that want to rent whole GPUs at a flat
-  hourly rate, with Secure Cloud data centres for production work, and can
-  accept a stated rather than contractual position on where data stays.
+  Modal suits teams that want a managed endpoint and a contract term on where data is
+  processed. RunPod suits teams that want to rent whole GPUs at a low hourly price and run
+  the software themselves.
 sources:
   - url: https://modal.com/pricing
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - url: https://modal.com/docs/guide/endpoints
-    verified: "2026-12-19"
-  - url: https://modal.com/legal/terms
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - url: https://www.runpod.io/pricing
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - url: https://docs.runpod.io/pods/overview
-    verified: "2026-12-19"
+    verified: "2026-12-24"
+  - url: https://modal.com/legal/terms
+    verified: "2026-12-24"
   - url: https://trust.runpod.io
-    verified: "2026-12-19"
+    verified: "2026-12-24"
+facts:
+  modal:
+    data_residency: contractual
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - SOC2_TYPE2 contractual
+  runpod:
+    data_residency: unknown
+    parent_jurisdiction: US
+    isolation: dedicated-gpus
+    prices_public: "true"
+    certifications:
+      - GDPR_DPA contractual
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
 ---
 
-Both are US GPU clouds people use to serve open models; they differ in how
-they bill and in how firmly they commit to a location.
+Both are US companies that people use to serve open models. They differ in how much they run for
+you, and in how firmly they commit to a location.
 
-[Modal](/vendors/modal/) [bills GPU time per second](https://modal.com/pricing)
-(an H100 is $0.001192 a second, about $4.29 an hour), and its
-[Endpoints](https://modal.com/docs/guide/endpoints) deploy models on dedicated
-capacity at those same compute rates. [RunPod](/vendors/runpod/)
-[rents pods by the hour](https://www.runpod.io/pricing), billed per second: an
-H100 SXM is $4.39 an hour and an H100 PCIe $2.89 on Secure Cloud, and the page
-says an on-demand pod cannot be displaced by another customer.
+[Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing): an H100 is about $4.29 an
+hour, with processor and memory on top. Its [Endpoints](https://modal.com/docs/guide/endpoints) run
+a model on dedicated capacity at the same rates. [RunPod](/vendors/runpod/) [rents whole
+GPUs](https://www.runpod.io/pricing), billed by the second: on Secure Cloud an H100 is $2.89 (PCIe)
+or $4.39 (SXM) an hour.
 
-RunPod offers [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud
-in T3/T4 data centres for production, and Community Cloud on vetted
-third-party hosts. Its [trust centre](https://trust.runpod.io) lists SOC 2 Type
-2, SOC 3 and ISO 27001:2022 and says workloads can be placed in the
-jurisdictions a policy requires across 31 regions. That is a statement, not a
-contract term. Modal's [terms](https://modal.com/legal/terms) let a customer
-limit processing to the regions it specifies and commit Modal not to process
-the data elsewhere, which is why we rate Modal's residency Contractual and
-RunPod's Stated.
+RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional (T3/T4)
+data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for business
+data.
+
+Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
+regions you choose without your written consent. That is a contract term. RunPod's [trust
+centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
+require. We found no promise about where data is kept, so our data says Not verified.

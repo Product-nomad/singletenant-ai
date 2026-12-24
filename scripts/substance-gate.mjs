@@ -3,18 +3,20 @@
 // Against a base ref, a page that was already published there is held to that bar and everything else to the full
 // one, stubs and drafts being published included (Simon, 20 Dec 2026; docs/DECISIONS.md).
 // Spec 5.1. Checks every article and guide changed since <base-ref> (default
-// origin/main), or all of them, or the files named. Stub guides and draft
+// origin/main), or all of them, or the files named, plus written comparisons. Stub guides and draft
 // articles are skipped. Exits 1 if any checked file fails. Used by CI on PRs.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { staleFacts } from '../src/lib/pair-facts.mjs';
 import {
   checkArticle,
   existingPages,
   isPublished,
 } from '../src/lib/substance-gate.mjs';
 
-const DIRS = ['src/content/articles', 'src/content/guides'];
+const PAIRS = 'src/content/pairs';
+const DIRS = ['src/content/articles', 'src/content/guides', PAIRS];
 const isContent = (p) =>
   DIRS.some((d) => p.startsWith(`${d}/`)) && /\.mdx?$/.test(p);
 
@@ -58,9 +60,20 @@ for (const path of files) {
     continue;
   }
   checked++;
+  // A comparison sits on top of the site's own data, so it is held to the
+  // existing-page bar, and its text must match that data.
+  const pair = path.startsWith(`${PAIRS}/`);
   const r = checkArticle(text, vendors, {
-    retrofit: retrofit || existing.has(path),
+    retrofit: retrofit || pair || existing.has(path),
   });
+  if (pair) {
+    const front = parse(text.match(/^---\n([\s\S]*?)\n---/)[1]);
+    for (const i of staleFacts(front, vendors))
+      r.failures.push(
+        `out of date with our data: ${i}. Correct the text, then run: node scripts/pair-facts.mjs --write ${path}`,
+      );
+    r.ok = r.failures.length === 0;
+  }
   const counts = `${r.primary.length} primary sources, ${r.readings} "our reading", ${r.datedFacts.length} dated fact(s)${r.datedFacts.length ? ` (${r.datedFacts.join(', ')})` : ''}`;
   if (r.ok) {
     console.log(`✓ ${path}: ${counts}`);
