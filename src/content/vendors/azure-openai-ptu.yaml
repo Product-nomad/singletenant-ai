@@ -5,7 +5,6 @@ url: https://azure.microsoft.com
 category: hyperscaler-dedicated
 tagline: Dedicated PTU capacity for Foundry Models with hourly or reserved billing
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
@@ -27,19 +26,19 @@ sources:
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.C5
     url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.FEDRAMP
     url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
     verified: "2026-12-05"
   - field: compliance.HIPAA_BAA
-    url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-    verified: "2026-12-05"
+    url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
     verified: "2026-12-05"
@@ -47,14 +46,11 @@ sources:
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-05"
   - field: sovereignty.data_residency_guarantee
-    url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-    verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
     url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.microsoft.com/en-gb/privacy/privacystatement
-    verified: "2026-12-05"
+    url: https://www.microsoft.com/en-us/servicesagreement
+    verified: "2026-12-24"
   - field: notes
     url: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
     verified: "2026-12-05"
@@ -95,25 +91,29 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: contractual
+    level: stated
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: Azure-wide; Azure OpenAI not named in scope
   - cert: ISO27001
-    level: contractual
+    level: stated
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: Azure-wide; Azure OpenAI not named in scope
   - cert: C5
-    level: contractual
+    level: stated
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: Azure-wide; Azure OpenAI not named in scope
   - cert: FEDRAMP
     level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
     verified: "2026-12-05"
   - cert: HIPAA_BAA
-    level: contractual
-    evidence_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-    verified: "2026-12-05"
+    level: stated
+    evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+    verified: "2026-12-24"
+    condition: for in-scope Azure services; Azure OpenAI not named
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
@@ -126,10 +126,10 @@ pricing:
   verified: "2026-12-05"
 
 sovereignty:
-  data_residency_guarantee: contractual
+  data_residency_guarantee: stated
   parent_jurisdiction: US
-  evidence_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-  verified: "2026-12-05"
+  evidence_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "Foundry reserves and holds that PTU capacity
 # for the deployment"; no hardware named.

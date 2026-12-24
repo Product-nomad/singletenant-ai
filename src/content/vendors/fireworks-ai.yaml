@@ -4,7 +4,6 @@ url: https://fireworks.ai
 category: dedicated-gpu
 tagline: Serverless and dedicated GPU inference billed per token or GPU-second
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
@@ -25,23 +24,20 @@ sources:
     url: https://docs.fireworks.ai/deployments/regions
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
-    url: https://trust.fireworks.ai/
-    verified: "2026-12-05"
+    url: https://fireworks.ai/security
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://trust.fireworks.ai/
     verified: "2026-12-05"
   - field: compliance.HIPAA_BAA
-    url: https://trust.fireworks.ai/faq
-    verified: "2026-12-05"
+    url: https://fireworks.ai/security
+    verified: "2026-12-24"
   - field: pricing
     url: https://fireworks.ai/pricing
-    verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
-    url: https://docs.fireworks.ai/accounts/data-residency
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://fireworks.ai/terms-of-service
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://docs.fireworks.ai/deployments/regions
     verified: "2026-12-05"
@@ -78,9 +74,9 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: contractual
-    evidence_url: https://trust.fireworks.ai/
-    verified: "2026-12-05"
+    level: stated
+    evidence_url: https://fireworks.ai/security
+    verified: "2026-12-24"
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.fireworks.ai/
@@ -88,20 +84,20 @@ compliance:
 
   - cert: HIPAA_BAA
     level: stated
-    evidence_url: https://trust.fireworks.ai/faq
-    verified: "2026-12-05"
+    evidence_url: https://fireworks.ai/security
+    verified: "2026-12-24"
 
 pricing:
-  model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity
+  model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity on request
   public: true
   evidence_url: https://fireworks.ai/pricing
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://docs.fireworks.ai/accounts/data-residency
-  verified: "2026-12-05"
+  evidence_url: https://fireworks.ai/terms-of-service
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "on-demand Fireworks deployments on dedicated
 # GPUs".

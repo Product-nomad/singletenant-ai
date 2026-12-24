@@ -11,15 +11,16 @@ interface Props {
   level: string;
   evidenceUrl: string;
   verified: string;
+  condition?: string;
 }
 
-const { cert, level, evidenceUrl, verified } = Astro.props;
+const { cert, level, evidenceUrl, verified, condition } = Astro.props;
 const label = CERT_LABELS[cert as keyof typeof CERT_LABELS] ?? cert;
 ---
 
 <span class="cert-badge">
   <span class="cert-name">{label}</span>
-  <span class={`evidence-level level-${level}`}>{evidenceLevelLabel(level)}</span>
+  <span class={`evidence-level level-${level}`}>{evidenceLevelLabel(level)}</span>{condition && <span class="cert-condition">, {condition}</span>}
   <EvidenceLink url={evidenceUrl} />
   <LastVerified date={verified} />
 </span>
@@ -32,6 +33,10 @@ const label = CERT_LABELS[cert as keyof typeof CERT_LABELS] ?? cert;
     flex-wrap: wrap;
   }
 
+  .cert-condition {
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
   .evidence-level {
     font-family: var(--font-mono);
     font-size: 0.7rem;

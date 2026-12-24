@@ -4,6 +4,24 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-24: agent-readiness brief (interactive session)
+
+**Shipped, all live and smoke-tested:** #82 (robots `ai-train=yes`, AI-agent baseline), #83 (data credibility: derived
+`last_verified`, build gates, change log with 204 backfilled rows, `vendors.schema.json`, archive job, accuracy audit),
+#84 (markdown twins and `Accept` negotiation), #85 (MCP server at `/mcp`), #86 (change-log sync fix).
+
+**Accuracy audit, first run (December):** 18 of 20 facts supported (90%, 95% interval 70% to 97%); $0.34. Corrected
+from it: Together AI data residency stated to Not verified (its pages no longer say where data is kept), with the note
+and the Azure OpenAI PTU comparison; Vertex AI Provisioned Throughput pricing summary reworded to the three sources.
+Together AI's terms re-read 24 Dec for parent jurisdiction ("Together Computer, Inc., a Delaware corporation").
+
+**Also:** turned off Astro's `compressHTML`, which had dropped the space before 217 inline links site-wide. Brought
+#55, #72, #74 and #75 up to the Phase 1 rules (derived `last_verified`, change-log rows; derived dates equal the old
+hand-kept ones); they stay on the 48h route. Registered `ai.singletenant/vendors` in the official MCP registry
+(domain proof at `/.well-known/mcp-registry-auth`; key on the Minisforum only).
+
+**Spend (Claude, this session's paid runs):** audit $0.34, MCP tests $0.012. Month so far: $12.34 of $20 (Claude $11.42, DataForSEO $0.92).
+
 ## 2026-12-19: verification desk built (interactive session)
 
 Decisions made under the rules (decide and log), for the desk in `docs/SPEC_phase1_desks.md` 3.1:

@@ -4,7 +4,6 @@ url: https://nebius.com
 category: dedicated-gpu
 tagline: Netherlands-based AI cloud with shared and dedicated inference endpoints
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
@@ -19,8 +18,8 @@ sources:
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"
   - field: regions
-    url: https://nebius.com/services/token-factory/enterprise-grade-inference
-    verified: "2026-12-05"
+    url: https://docs.nebius.com/overview/regions
+    verified: "2026-12-24"
   - field: compliance.SOC2_TYPE2
     url: https://nebius.com/trust-center
     verified: "2026-12-05"
@@ -38,13 +37,13 @@ sources:
     verified: "2026-12-05"
   - field: pricing
     url: https://nebius.com/services/token-factory/inference-service
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"
@@ -101,10 +100,10 @@ compliance:
     verified: "2026-12-05"
 
 pricing:
-  model: Per-token pricing; dedicated endpoints billable while a replica runs (unit not published)
+  model: Per-token pricing, including dedicated endpoints; replicas billed while running
   public: unknown
   evidence_url: https://nebius.com/services/token-factory/inference-service
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 sovereignty:
   # DPA 6.1 (checked 2026-10-22): for Token Factory dedicated endpoints,

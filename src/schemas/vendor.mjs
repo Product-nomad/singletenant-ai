@@ -7,6 +7,15 @@
 // 'unknown' as "Not verified", never as an unsourced claim.
 import { z } from 'astro/zod';
 import {
+  CATEGORIES,
+  CERTS,
+  EVIDENCE_LEVELS,
+  ISOLATION_LEVELS,
+} from './enums.mjs';
+
+export { CATEGORIES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS };
+
+import {
   covers,
   isCountry,
   isJurisdiction,
@@ -16,22 +25,6 @@ import {
 // Category is functional only: how the single-tenant service is delivered.
 // Geography lives in sovereignty.parent_jurisdiction, sovereign_for and
 // regions, never in the category.
-export const CATEGORIES = [
-  'dedicated-gpu',
-  'hyperscaler-dedicated',
-  'managed-selfhost',
-];
-
-export const CERTS = [
-  'SOC2_TYPE2',
-  'SOC3',
-  'ISO27001',
-  'HIPAA_BAA',
-  'GDPR_DPA',
-  'C5',
-  'SecNumCloud',
-  'FEDRAMP',
-];
 
 // Region codes come from the jurisdiction vocabulary in jurisdictions.mjs:
 // ISO 3166-1 alpha-2 countries, blocs (EU = EU/EEA) and areas (APAC,
@@ -51,20 +44,11 @@ const jurisdictionCode = z
 //   stated       the vendor's own product, docs or trust pages; not binding
 // Anything weaker ("aligns with", "designed to") or not found is 'unknown'
 // (rendered "Not verified"): a cert is then omitted, residency is 'unknown'.
-export const EVIDENCE_LEVELS = ['contractual', 'stated'];
 
 // Isolation levels (/editorial-policy/#what-qualifies), least to most
 // isolated. reserved-throughput sits below the first level: capacity is held
 // for one customer, but the vendor doesn't say which hardware serves it. A
 // profile records the most isolated level the vendor documents.
-export const ISOLATION_LEVELS = [
-  'reserved-throughput',
-  'dedicated-gpus',
-  'dedicated-nodes',
-  'isolated-network',
-  'customer-vpc',
-  'on-premises',
-];
 
 export const isoDate = z
   .string()
@@ -106,6 +90,11 @@ export const complianceEntrySchema = z
     level: z.enum(EVIDENCE_LEVELS),
     evidence_url: evidenceUrl,
     verified: isoDate,
+    condition: maxWords(12, 'condition')
+      .optional()
+      .describe(
+        "A condition the source attaches, worded to follow the claim, e.g. 'with an Enterprise Hub subscription'",
+      ),
   })
   .strict();
 
@@ -268,6 +257,17 @@ const factFields = (data) => [
   [data.isolation ?? {}, ['isolation']],
 ];
 
+// A profile's last_verified (/methodology/#last-verified): the oldest check
+// date among its current facts, so one stale field holds the whole profile
+// back. Fact blocks carry the same dates as their sources (checked below).
+export const oldestCheck = (data) =>
+  [
+    ...(data.sources ?? []).map((s) => s.verified),
+    ...factBlocks(data).map((f) => f.verified),
+  ]
+    .filter(Boolean)
+    .sort()[0];
+
 export const vendorSchema = z
   .object({
     slug: z
@@ -292,9 +292,11 @@ export const vendorSchema = z
     url: evidenceUrl.describe('Vendor homepage'),
     category: z.enum(CATEGORIES),
     tagline: maxWords(12, 'tagline').describe('Factual, no hype'),
-    last_verified: isoDate.describe(
-      'Oldest verified date across sources[]: the stalest confirmed field',
-    ),
+    last_verified: isoDate
+      .optional()
+      .describe(
+        'Derived at build: the oldest check date among the facts. Not hand-kept; if given, it must match',
+      ),
     sources: z
       .array(sourceEntrySchema)
       .min(1)
@@ -384,11 +386,12 @@ export const vendorSchema = z
     // Profile-level verification. last_verified is the headline "Last
     // verified" date on vendor and compare pages, so it is exactly the oldest
     // source date: one stale field holds the whole profile back.
-    const oldest = val.sources.map((s) => s.verified).sort()[0];
-    if (oldest && val.last_verified !== oldest) {
+    const oldest = oldestCheck(val);
+    if (val.last_verified !== undefined && val.last_verified !== oldest) {
       issue(
         ['last_verified'],
         `last_verified ${val.last_verified} must equal the oldest source date ${oldest}`,
       );
     }
-  });
+  })
+  .transform((val) => ({ ...val, last_verified: oldestCheck(val) }));

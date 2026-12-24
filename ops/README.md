@@ -14,6 +14,9 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 | Daily 06:20 | `verify` | Verification desk (`docs/SPEC_phase1_desks.md` 3.1). `scripts/verify-desk.mjs` picks the source pages with the oldest verified dates (4 a day; 6 once 4 a day would take more than 45 days to cycle), counting each pricing sheet in `data/pricing/` as its pages, and renders them. Haiku (`ops/prompts/verify.md`, $0.25 cap, no web access) reads only those page files and returns a verdict and an exact quote per claim. Claims it can't confirm on a readable page get a second look from Sonnet ($0.10 cap, one turn, no tools, on passages the script copies from the page); a cut-off second pass is ignored. Claims neither pass confirms, and claims on pages that won't render, go to `docs/SOURCE_UPGRADES.md` for the discovery desk to find a better source (Simon, 19 Dec 2026). The Friday digest shows the confirmation rate for each pass. The script moves a date only where the quote is on the page, by editing the date in place. Date-only refreshes merge on green CI (`autopilot-low`); value changes go to a separate PR on the 48h route. A difference on a field that has other sources is listed for review, never edited. A page that couldn't be fully confirmed waits 7 days. Results go to the Friday digest queue; Telegram only on a second failure in a row. Pause just this desk with `.autopilot-paused-verify`. |
 | Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | First Saturday 09:40 | `monthly` | Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
+| 3rd of the month 08:10 | `audit` | Accuracy audit (since 24 Dec 2026): 20 facts drawn with the month as seed; a fresh Haiku session sees only each claim and its source text and must quote the page; anything unsupported gets one Sonnet reading ($0.30 + $0.30). Results go to `/accuracy/` on the low route; failures are listed for correction and in the digest. `scripts/accuracy-audit.mjs`. |
+| 4th of the month 08:40 | `ai-report` | Free AI-traffic report (private, since 24 Dec 2026; replaced the paid citation tracker the same day): Cloudflare requests by named AI user agent, the pages they fetch most, `.md` and markdown-negotiated responses, `llms.txt`, data files and `/mcp` traffic, as daily averages against the 17 to 23 Dec baseline (vpc-config `ai_report.py`, `baseline-ai-2026-12-24.json`; report in vpc-config `reports/singletenant-ai-traffic/`, headline in the digest). Bot visits are not citations, and the report says so. Search Console Generative AI data is not available through the API, so it is not included; the report reminds Simon to check Bing Webmaster Tools AI Performance and the Search Console Generative AI report by hand. No model calls, no cost. |
+| Mondays 04:17 (GitHub Actions) | `archive.yml` | Internet Archive copies of evidence pages (archive.org refuses this box). The daily health run merges the artifact into `data/archive.yaml` and reconciles `data/changes.yaml` with git history (vpc-config `data-sync.sh`), in one low-route PR. |
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. |
 
 The wrapper is `vpc-config/scripts/singletenant/autopilot.sh <mode>`; units are in `vpc-config/scripts/singletenant/units/`.
@@ -21,6 +24,18 @@ They run as root because only root holds working Claude and `gh` logins; git wor
 `/root/logs/singletenant/`. A lock file means two runs never overlap: a later run waits up to 90 minutes, then gives up
 and alerts. Prompts are in `ops/prompts/` (`_rules.md` is prepended to every mode). Prompts are read from `origin/main`,
 so changing one is a reviewed change.
+
+## Citation tracker (paused)
+
+The API citation tracker (vpc-config `scripts/singletenant/citations/`: 20 frozen buyer questions, `questions-v1.json`,
+asked of ChatGPT, Claude, Gemini and Perplexity with web search on) is paused since 24 Dec 2026 (Simon): its timer
+`singletenant-autopilot@citations.timer` is disabled, and the code and the frozen questions are kept unchanged, so a
+restart stays comparable with v1. It never ran with keys.
+
+Future option, if it is restarted (Simon, 24 Dec 2026): one OpenRouter key for every engine instead of four provider
+keys, with the web search engine set to `"native"` for every model, so each model searches with its own provider's
+engine. Gemini needs this set explicitly. Re-check OpenRouter's current docs and prices before building it, and add the
+model prices to the tracker's price table, which refuses any model it can't price.
 
 ## Merge policy
 

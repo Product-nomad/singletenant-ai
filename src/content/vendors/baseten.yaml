@@ -4,7 +4,6 @@ url: https://www.baseten.co
 category: dedicated-gpu
 tagline: Inference platform with dedicated deployments, self-hosted and hybrid options
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.baseten.co/
@@ -38,7 +37,7 @@ sources:
     verified: "2026-12-12"
   - field: pricing
     url: https://www.baseten.co/pricing
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://docs.baseten.co/deployment/regional-deployments
     verified: "2026-12-12"
@@ -115,10 +114,10 @@ compliance:
     verified: "2026-12-12"
 
 pricing:
-  model: Per 1M tokens (Model APIs); per-minute GPU/CPU instances for dedicated deployments
+  model: Per 1M tokens (Model APIs); per-minute GPU instances for dedicated deployments
   public: true
   evidence_url: https://www.baseten.co/pricing
-  verified: "2026-12-12"
+  verified: "2026-12-24"
 
 sovereignty:
   data_residency_guarantee: stated
