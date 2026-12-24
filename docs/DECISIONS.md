@@ -9,6 +9,28 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · Goal: the most credible, verifiable reference on single-tenant AI hosting, for people and agents;
+  credibility beats traffic or revenue ("agent-readiness" brief). YAML stays the single source of truth; "unknown"
+  means unconfirmed, never "no". `OWNERSHIP.md` mission; `CHANGELOG.md` Phases 0 to 4.
+- **2026-12-24** · Each phase of the brief goes on its own branch and merges as soon as its gates pass (no 48-hour
+  wait for these phase PRs; the label stays `autopilot-48h` for the record). PRs #82 to #86.
+- **2026-12-24** · `robots.txt` says `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; the editorial policy
+  says training is allowed and the site blocks no crawler. `public/robots.txt`, `/editorial-policy/#ai-use`.
+- **2026-12-24** · `last_verified` is the oldest check date among a record's current facts, derived at build, never
+  typed. The build fails on a fact with no source, a future date, or a fact more than 60 days past its check; an
+  overdue fact is re-checked or marked unknown, never re-dated. `/methodology/#last-verified`, `scripts/data-gates.mjs`.
+- **2026-12-24** · Structured change log (`data/changes.yaml`, `/data/changes.json`, RSS) and a JSON Schema for
+  `vendors.json` with additive changes only; a breaking change to `vendors.json` needs Simon. `/data/`.
+- **2026-12-24** · Monthly accuracy audit: a fresh AI session checks 20 random facts against their sources only;
+  results, failures included, are published at `/accuracy/`, which says plainly the audit is done by AI; errors are
+  corrected and logged. `singletenant-autopilot@audit.timer` (3rd, 08:10).
+- **2026-12-24** · Markdown twins of vendor, jurisdiction, guide and methodology pages (noindex), served on
+  `Accept: text/markdown`; a read-only MCP server at `/mcp` (no login, no writes, no caller data; logs tool, filters,
+  time), listed in the official MCP registry as `ai.singletenant/vendors`. It never ranks or recommends.
+- **2026-12-24** · Citation tracker: 20 frozen buyer questions (v1) asked monthly to ChatGPT, Claude, Gemini and
+  Perplexity through their APIs with web search, $5 a run at most, inside the $20 monthly cap (other APIs' spend now
+  counts in `spend.py` as `api_usd`); engines without a key are skipped; reports stay private (vpc-config).
+  `singletenant-autopilot@citations.timer` (4th, 08:40).
 - **2026-12-20** · "Needs work" PRs don't sit: the daily health run lists any PR whose latest reviewer verdict is
   "needs work" and older than 72 hours in the Friday digest; every interactive session checks for them at start-up and
   fixes them before new work; one still unfixed 14 days after the verdict is closed with a `[autopilot]` note and logged
