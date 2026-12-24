@@ -4,6 +4,23 @@
 
 - date: "2026-12-24"
   type: updated
+  vendors: []
+  summary: >-
+    Our editorial policy promises a 48-hour hold on methodology changes. The
+    24 December certification-scope change skipped it, going live 26 minutes
+    after it was proposed. So did four earlier policy or methodology changes
+    that day, covering AI training, "Last verified" dates and the accuracy
+    audit. An automated check now blocks any such change until 48 hours have
+    passed.
+  sources:
+    - https://github.com/Product-nomad/singletenant-ai/pull/91
+    - https://github.com/Product-nomad/singletenant-ai/pull/82
+    - https://github.com/Product-nomad/singletenant-ai/pull/83
+    - https://github.com/Product-nomad/singletenant-ai/pull/89
+    - https://github.com/Product-nomad/singletenant-ai/pull/90
+
+- date: "2026-12-24"
+  type: updated
   vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, modal, nebius, nvidia-nim, ovhcloud, runpod, scaleway, together-ai, vertex-ai-provisioned]
   summary: >-
     Every certification now records its scope: product named, parent service

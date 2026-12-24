@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · The published rules must be true. Changes to the policy and methodology pages wait 48 hours, enforced
+  by the system with no action from Simon, interactive sessions included; the pages never say he reviews a digest or
+  approves changes. The certification-scope change (#91) skipped the hold, which `/changelog/` says. Security headers and
+  `security.txt` need no hold. `src/lib/policy-hold.mjs`, `ops/README.md`.
 - **2026-12-24** · No new tokens: the singletenant.ai jobs, and only they, use the logins already on the box, through the
   gate. GitHub and Claude logins stay out of reach of the jobs and the page reader; never the Hermes key; Cloudflare as
   it is. vpc-config `scripts/singletenant/platform/claude_login.py`.

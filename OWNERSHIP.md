@@ -30,7 +30,8 @@ independence.
   policy, legal interpretation, methodology, schema, monetisation, redesign) are labelled `autopilot-48h` and merge
   after 48 hours if CI is green and nobody has added `autopilot-hold`. A comment no longer stops a merge (Simon,
   24 Dec 2026): it holds the PR until a session resolves it and replies `[autopilot] Resolved: ...`, then the PR merges
-  when checks pass. Claude's own PRs from interactive sessions merge once all CI checks pass. Every merge is
+  when checks pass. Claude's own PRs from interactive sessions merge once all CI checks pass. Changes to the policy and
+  methodology pages wait 48 hours whoever opens them, enforced by the required `policy-hold` check (Simon, 24 Dec 2026). Every merge is
   smoke-tested live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
