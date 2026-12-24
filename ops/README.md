@@ -4,17 +4,17 @@ How singletenant.ai runs itself. `OWNERSHIP.md` holds the mandate and the fixed 
 the machinery. Adopted 2026-11-24 from Simon's autopilot brief (v1, 23 Nov 2026), merged into the 23 Nov ownership
 model (ADR 2026-11-24 in `DECISIONS.md`).
 
-## Schedule (Europe/London, root systemd timers on the Minisforum, all `Persistent=true`)
+## Schedule (Europe/London, systemd timers `st-job@<job>` on the Minisforum, all `Persistent=true`)
 
 | When | Job | What it does |
 |---|---|---|
 | Tuesday 07:40 | `discovery` | Discovery desk (`docs/SPEC_phase1_desks.md` 3.2, `ops/prompts/discovery.md`, Sonnet, $2 cap). Assesses up to 3 leads from the front of `docs/CANDIDATES.md` from the vendors' own pages and opens a profile PR for each that qualifies (48h, as a new vendor); queue-only changes merge on green. On the first Tuesday of the month it also runs the discovery sweep. It also fixes up to 3 rows of `docs/SOURCE_UPGRADES.md` a run (better primary sources for claims the verification desk couldn't confirm). Pauses at 80% of the cap. First run 5 January 2027; Telegram if it fails. Replaces the first-Saturday `monthly` run. |
 | Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings never start a Claude run or a fix PR (since 2026-12-12). **Escalation (since 19 Dec 2026, spec section 4):** only urgent items reach Telegram (the live smoke test failing after its 3 attempts, the 60-day alarm, spend refusals and the 80% pause, a desk failing twice in a row, a comment or issue from anyone but the owner); everything else, including day-50 warnings, link and 404 findings and npm advisories, goes to the Friday digest. A clean day sends nothing. Also runs the dataset step (vpc-config `dataset-release.sh`, `docs/AUTHORITY.md`): a `data-*` release for Zenodo, or a low-route PR refreshing `dataset/`, at most every 28 days. Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
-| Thursday 23:20 | search snapshot | `gsc-weekly-snapshot@singletenant.ai`: Search Console and Bing, read-only, saved locally and uploaded to Drive as "singletenant.ai search snapshot YYYY-MM-DD". |
+| Thursday 23:20 | search snapshot | `snapshot`: Search Console and Bing, read-only, saved on the box (no Drive copy since 24 Dec 2026: it needed a login to all of Drive). |
 | Wednesday 07:40 | `article` | One article or guide a week (spec 3.4): the wrapper picks the topic (remaining stub guides, then `docs/keyword-map.md`'s backlog, top to bottom), Sonnet writes it ($1.50 cap), then `scripts/substance-gate.mjs` and a Haiku second pass ($0.05) check it. Pass: a PR labelled `desk:article` that merges on green. Fail: no PR; the rejection goes to the Friday digest. Skips Claude when the week's article limit is reached (`scripts/volume.mjs`: 1 article, 1 brief, 3 new vendors a week). Kill switch `.autopilot-paused-article`. |
 | Mon, Wed, Fri 10:40 | `retrofit` | Existing pages brought up to the current writing rules and gate (Simon, 20 Dec 2026), without asking. When the rules fingerprint (gate, `ops/prompts/article.md`, the second-reader prompt) changes, every published article and guide is re-checked, highest Search Console traffic (28 days) first: `scripts/substance-gate.mjs --retrofit` plus the Haiku second reader read twice. Pages with fewer than 2 primary sources go first and must reach 2; one that can't is merged into a sourced page or retired with a 301 in `data/redirects.yaml` (48h PR either way), except protected pages (`data/protected-pages.yaml` plus anything the live homepage or nav links to), which are always sourced and never deleted: if one can't reach 2 sources, the PR opens anyway and the digest lists the gap. A page that passes is recorded; one that fails gets one Sonnet run ($0.75 cap, `ops/prompts/retrofit.md`) and, if it then passes, a 48h PR labelled `desk:retrofit`. At most one PR a run and 3 a week; pages with an open PR wait. Pauses at 80% of the spend cap. Kill switch `.autopilot-paused-retrofit`. |
 | Friday 15:00 | `brief` | Scripted, no Claude run (`scripts/brief-desk.mjs`): writes "This week in single-tenant" at `src/content/briefs/<yyyy-ww>.md` from the week's `data/changelog.yaml` entries and the declined or parked rows of `docs/CANDIDATES.md`, every line linked to its source. Each brief covers everything since the last one; with fewer than 3 items nothing is published, the items carry into the next brief and the digest notes "skipped: too few items" (Simon, 19 Dec 2026). One per week (an existing file is left alone); merges on green CI, then live at `/brief/<yyyy-ww>/` and in `/brief/rss.xml`. Kill switch `.autopilot-paused-brief`. |
-| Friday 18:00 | `digest` | Scripted, no Claude run (vpc-config `digest.py`): what shipped, open PRs, and every metric against the 14 Dec baseline (Search Console clicks, impressions, CTR, position with bursts flagged; indexed pages; edge and likely-human views; referring domains; vendors; 60-day freshness; pieces shipped; the search-override pages; spend), then open asks. Telegram plus the watch Doc. Since 2026-12-14. |
+| Friday 18:00 | `digest` | Scripted, no Claude run (vpc-config `digest.py`): what shipped, open PRs, and every metric against the 14 Dec baseline (Search Console clicks, impressions, CTR, position with bursts flagged; indexed pages; edge and likely-human views; referring domains; vendors; 60-day freshness; pieces shipped; the search-override pages; spend), then open asks. Telegram, with a copy on the box (no watch Doc copy since 24 Dec 2026). Since 2026-12-14. |
 | Daily 06:20 | `verify` | Verification desk (`docs/SPEC_phase1_desks.md` 3.1). `scripts/verify-desk.mjs` picks the source pages with the oldest verified dates (4 a day; 6 once 4 a day would take more than 45 days to cycle), counting each pricing sheet in `data/pricing/` as its pages, and renders them. Haiku (`ops/prompts/verify.md`, $0.25 cap, no web access) reads only those page files and returns a verdict and an exact quote per claim. Claims it can't confirm on a readable page get a second look from Sonnet ($0.10 cap, one turn, no tools, on passages the script copies from the page); a cut-off second pass is ignored. Claims neither pass confirms, and claims on pages that won't render, go to `docs/SOURCE_UPGRADES.md` for the discovery desk to find a better source (Simon, 19 Dec 2026). The Friday digest shows the confirmation rate for each pass. The script moves a date only where the quote is on the page, by editing the date in place. Date-only refreshes merge on green CI (`autopilot-low`); value changes go to a separate PR on the 48h route. A difference on a field that has other sources is listed for review, never edited. A page that couldn't be fully confirmed waits 7 days. Results go to the Friday digest queue; Telegram only on a second failure in a row. Pause just this desk with `.autopilot-paused-verify`. |
 | Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | Off since 24 Dec 2026 (was first Saturday 09:40) | `monthly` | Timer disabled, code kept (Simon). Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
@@ -23,9 +23,19 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 | Mondays 04:17 (GitHub Actions) | `archive.yml` | Internet Archive copies of evidence pages (archive.org refuses this box). The daily health run merges the artifact into `data/archive.yaml` and reconciles `data/changes.yaml` with git history (vpc-config `data-sync.sh`), in one low-route PR. |
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. |
 
-The wrapper is `vpc-config/scripts/singletenant/autopilot.sh <mode>`; units are in `vpc-config/scripts/singletenant/units/`.
-They run as root because only root holds working Claude and `gh` logins; git work runs as `vpc`. Logs go to
-`/root/logs/singletenant/`. A lock file means two runs never overlap: a later run waits up to 90 minutes, then gives up
+The wrapper is `vpc-config/scripts/singletenant/autopilot.sh <mode>`. Since 24 Dec 2026 (Simon) it doesn't run as root:
+
+- `st-autopilot` runs the jobs and holds no key. `st-reader` does every step that opens a web page or shows page text to
+  Claude; it holds no key either and can write only to a draft folder, from which content and data files alone are taken.
+  `st-gate` holds the keys and decides pushes, merges and spend by its own rules (`platform/policy.py`).
+- The code, dates, limits and schedules run from a read-only release that `platform/install.sh` takes from vpc-config
+  `main`, and only when its `autopilot` CI check is green. Changing one is a vpc-config pull request, then an install.
+- The gate never merges a PR that touches `.github/`, `.claude/`, `ops/`, `OWNERSHIP.md`, `CLAUDE.md`,
+  `docs/DECISIONS.md`, `data/protected-pages.yaml` or the Wrangler and lefthook config; an interactive session does.
+- A check on GitHub (vpc-config `heartbeat.yml`, hourly) sends a Telegram when the box or a job goes quiet.
+- Details and rollback: vpc-config `scripts/singletenant/platform/README.md`.
+
+Logs: `journalctl -u 'st-job@*'` and `/var/lib/st-autopilot/logs`. A lock file means two runs never overlap: a later run waits up to 90 minutes, then gives up
 and alerts. Prompts are in `ops/prompts/` (`_rules.md` is prepended to every mode). Prompts are read from `origin/main`,
 so changing one is a reviewed change.
 
@@ -84,8 +94,8 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 
 ## Kill switch
 
-- A file `.autopilot-paused` in the repo root, on `origin/main` or in the canonical checkout
-  `/home/vpc/projects/singletenant-ai`, pauses everything. Runs log "paused" and take no write action.
+- A file `.autopilot-paused` in the repo root, on `origin/main` or in the jobs' checkout
+  `/var/lib/st-autopilot/repo` (as root), pauses everything. Runs log "paused" and take no write action.
 - The label `autopilot-hold` on a PR stops the autopilot touching that PR.
 - A file `.autopilot-paused-<desk>` (for example `.autopilot-paused-verify`), in the same places, pauses one desk or run
   only (vpc-config `desk-lib.sh`, `desk_paused`).
@@ -101,9 +111,8 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
   trash, share and update. It also denies edits to `.github/`, `.claude/settings.json`, `OWNERSHIP.md` and `ops/`,
   so a run can't loosen its own rules. The wrapper adds `--allowedTools`, `--max-budget-usd` and `--max-turns`.
   It never uses skip-permissions.
-- Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; Doc digest and
-  Drive upload use Haiku, $0.25 each. The month cap from `OWNERSHIP.md` ($20 for Claude and DataForSEO together, per UTC calendar month) is enforced by
-  `spend.py` before each run.
+- Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150. The month cap from `OWNERSHIP.md` ($20 for Claude and DataForSEO together, per UTC calendar month) is enforced by
+  the gate, which opens each paid step only if 1.5x its cap still fits, and meters the real cost itself (`platform/proxy.py`).
 - CI (`.github/workflows/ci.yml`) runs the six gates plus `scripts/source-check.mjs`: a vendor field changed in a PR
   must carry a new or re-dated source.
 
