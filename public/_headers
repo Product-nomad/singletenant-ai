@@ -1,2 +1,7 @@
 /version.txt
   Cache-Control: no-store
+
+# Markdown twins of pages, for agents: never indexed (the HTML page is canonical).
+/*.md
+  X-Robots-Tag: noindex
+  Content-Type: text/markdown; charset=utf-8

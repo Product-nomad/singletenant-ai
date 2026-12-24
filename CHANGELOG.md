@@ -2,6 +2,13 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Agent readiness, Phase 2: markdown pages (branch `agents/markdown`)
+
+- 2026-12-24: Markdown twins of every vendor profile (`/vendors/<slug>.md`), published guide (`/guides/<slug>.md`), `/jurisdictions.md` and `/methodology.md`, built from the same source as the HTML (`src/lib/markdown.mjs`): vendor YAML and price sheets, guide files, and, for methodology, the built page converted by a converter that fails on any tag it doesn't know. Each fact carries its evidence level, source URL and check date; gaps say "Not verified" and are listed under Unknowns.
+- 2026-12-24: Each page links its twin with `<link rel="alternate" type="text/markdown">`. `.md` files are sent with `X-Robots-Tag: noindex` and `text/markdown`. `llms.txt` is now generated (`src/pages/llms.txt.ts` from `src/llms-base.txt`) and lists every twin, plus `vendors.csv`.
+- 2026-12-24: `Accept` negotiation: a small Worker (`worker/index.mjs`) runs only on `/vendors/*`, `/guides/*`, `/methodology/` and `/jurisdictions/` (`assets.run_worker_first`) and serves the twin when the request ranks `text/markdown` above `text/html`. Browsers always get HTML. Both representations carry `Vary: Accept`. Other paths are plain static assets and never invoke the Worker (free tier: 100,000 Worker requests a day).
+- 2026-12-24: `scripts/md-parity.mjs` (new CI step after linkcheck) checks every twin against its built page: each fact's value, source and date for vendors, sources and dates for guides, and identical text for methodology. Unit tests prove it catches a wrong value, a stale date and a dropped sentence.
+
 ## Agent readiness, Phase 1: data credibility (branch `data/credibility`)
 
 - 2026-12-24: `last_verified` is derived at build: the oldest check date among a record's current facts (`oldestCheck` in `src/schemas/vendor.mjs`), removed from all 16 vendor YAML files. A hand-written value is still accepted only if it matches. Defined on `/methodology/#last-verified`. Scripts outside Astro read vendors through `src/lib/vendor-files.mjs` so they see the derived value.
