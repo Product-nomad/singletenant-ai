@@ -6,6 +6,18 @@
   type: corrected
   vendors: []
   summary: >-
+    We recounted December's accuracy audit. Of 34 changes first listed as
+    corrections, 26 were real errors: 21 wrong or incomplete facts and 5 with
+    the wrong source, 17% of 153. The other 8 were certifications changed over
+    scope alone, and read as they did before. The target is now under 5% a
+    month.
+  sources:
+    - https://singletenant.ai/accuracy/#target
+
+- date: "2026-12-24"
+  type: corrected
+  vendors: []
+  summary: >-
     From 24 November our disclosure page said the site ran no analytics
     script. That was wrong: Cloudflare, our host, had been set to add one
     since 29 April. Its records hold page address, referring site, country,

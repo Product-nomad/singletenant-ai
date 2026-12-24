@@ -120,6 +120,12 @@ export const VERDICTS = ['supported', 'unsupported', 'unreachable'];
 // What became of each fact a reader did not confirm, and how many had only the first reading
 // (the publish step notes those when the run's spend limit stopped the second reader).
 export const SINGLE_READING = 'No second reading was made';
+// What a correction changed, compared with the fact as audited:
+//   fact    the published value, level or condition was wrong or incomplete, and the change stands
+//   source  the fact was right but cited a page that didn't show it
+//   scope   nothing in the end: the level was lowered, or a note added, because the source doesn't name the product;
+//           scope is now its own field (/methodology/#cert-scope), so the fact reads as it did before
+export const CORRECTION_EFFECTS = ['fact', 'source', 'scope'];
 /** @param {{ verdict: string, note?: string | null, correction?: { status: string } | null }[]} items */
 export function correctionCounts(items) {
   const failed = items.filter((i) => i.verdict !== 'supported');
@@ -130,6 +136,70 @@ export function correctionCounts(items) {
     open: n((i) => !i.correction || i.correction.status === 'pending'),
     singleReading: n((i) => (i.note ?? '').includes(SINGLE_READING)),
   };
+}
+
+// Simon, 24 Dec 2026: under 5% of the facts in each monthly audit may need correcting.
+export const ERROR_TARGET = 0.05;
+
+/**
+ * How many audited facts needed correcting: a wrong or incomplete fact, or a wrong source. Counted over every audited
+ * fact, including the ones the reader had passed. `met` is null while any failure is still waiting to be checked.
+ * @param {{ correction?: { status: string, effect?: string } | null }[]} items
+ */
+export function errorRate(items) {
+  const n = (effect) =>
+    items.filter(
+      (i) =>
+        i.correction?.status === 'corrected' && i.correction.effect === effect,
+    ).length;
+  const [fact, source, scope] = CORRECTION_EFFECTS.map(n);
+  const pending = items.filter(
+    (i) => i.correction?.status === 'pending',
+  ).length;
+  const rate = items.length ? (fact + source) / items.length : 0;
+  const met =
+    rate >= ERROR_TARGET ? false : pending > 0 || !items.length ? null : true;
+  return { audited: items.length, fact, source, scope, pending, rate, met };
+}
+
+/**
+ * Settle failures that are waiting, by comparing the audited claim with the published fact: a changed or withdrawn
+ * claim was a wrong fact, a changed source a wrong source, and a fact confirmed again after the audit stands.
+ * Anything else stays pending. Returns new items; `facts` is auditFacts() of today's data.
+ */
+export function settle(items, facts, runDate, today) {
+  const now = new Map(facts.map((f) => [f.key, f]));
+  const done = (status, detail, effect) => ({
+    status,
+    ...(effect && { effect }),
+    detail,
+    date: today,
+  });
+  return items.map((i) => {
+    if (i.correction?.status !== 'pending') return i;
+    const f = now.get(i.key);
+    let correction = i.correction;
+    if (!f)
+      correction = done(
+        'corrected',
+        'Not confirmed by the source; now shown as Not verified or removed.',
+        'fact',
+      );
+    else if (f.claim !== i.claim)
+      correction = done('corrected', `Now reads: ${f.claim}`, 'fact');
+    else if ([...f.urls].sort().join() !== [...i.urls].sort().join())
+      correction = done(
+        'corrected',
+        `Fact unchanged; source replaced with ${f.urls.join(', ')}.`,
+        'source',
+      );
+    else if (f.verified > runDate)
+      correction = done(
+        'no change',
+        `Checked against the same source again on ${f.verified} and confirmed.`,
+      );
+    return { ...i, correction };
+  });
 }
 
 export function summarise(items) {
@@ -175,10 +245,14 @@ export const auditSchema = z
             correction: z
               .object({
                 status: z.enum(['pending', 'corrected', 'no change']),
+                effect: z.enum(CORRECTION_EFFECTS).optional(),
                 detail: z.string(),
                 date: isoDate.nullable(),
               })
               .strict()
+              .refine((c) => (c.status === 'corrected') === !!c.effect, {
+                message: 'a correction needs an effect, and only a correction',
+              })
               .nullable(),
           })
           .strict(),

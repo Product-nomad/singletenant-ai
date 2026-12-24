@@ -21,6 +21,7 @@ items:
     note: The FedRAMP page lists Amazon Bedrock as certified (Class C and Class D), but it never mentions Provisioned Throughput. Its footnote scopes the certification to 'Amazon Bedrock serverless models'. Nothing in the text states that Provisioned Throughput holds FedRAMP.
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec: AWS's footnote limits the certification to \"Amazon Bedrock serverless models\" and never names Provisioned Throughput. Lowered from Contractual to Stated, with that condition shown (supersedes PR #55)."
       date: 2026-12-24
   - key: aws-bedrock-provisioned:compliance.GDPR_DPA
@@ -46,6 +47,7 @@ items:
     note: The HIPAA page lists Amazon Bedrock as HIPAA eligible and says a BAA is required before using eligible services with PHI. It does not name Provisioned Throughput, so the claim that this product offers a BAA is not stated.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: the page lists Amazon Bedrock as HIPAA eligible but does not name Provisioned Throughput, so the level cannot be traced to this product. Lowered to Stated, with the condition shown."
       date: 2026-12-24
   - key: aws-bedrock-provisioned:compliance.SOC2_TYPE2
@@ -60,6 +62,7 @@ items:
     note: The SOC page lists Amazon Bedrock (excluding Bedrock Marketplace) under 'SOC 1,2,3'. It does not mention Provisioned Throughput and does not say 'Type II'.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: AWS lists Amazon Bedrock under "SOC 1,2,3", but no AWS page read states Type II for it. Marked unknown, so SOC 2 Type II is no longer shown for this product.'
       date: 2026-12-24
   - key: aws-bedrock-provisioned:compliance.SOC3
@@ -111,6 +114,7 @@ items:
     note: The documentation page supports billing per MU per hour with no-commitment, 1-month and 6-month terms. It does not support 'Prices are not published'. The pricing page shows per-MU hourly prices for Provisioned Throughput, such as '2 model units * $18.40/hour' and '1 model unit * $39.60'. The docs only say to contact the account manager for per-MU pricing details.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: the pricing page does publish Provisioned Throughput rates per model unit (for example "2 model units * $18.40/hour"). Changed from "prices not published" to published.'
       date: 2026-12-24
   - key: aws-bedrock-provisioned:regions
@@ -151,6 +155,7 @@ items:
     note: The page says Azure has a combined SOC 2 Type 2 / C5:2020 attestation report. Services in scope are listed only in that report, which is not reproduced here. Azure OpenAI and Provisioned Throughput (PTU) are not mentioned, so the claim for that product is not stated.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: Microsoft's C5 page covers Azure as a whole and leaves the in-scope list to the audit report, so Azure OpenAI cannot be traced. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: azure-openai-ptu:compliance.FEDRAMP
@@ -190,6 +195,7 @@ items:
     note: The page is a readable index of Microsoft DPA downloads (editions and languages). It never mentions HIPAA, a Business Associate Agreement, Azure OpenAI, or Provisioned Throughput (PTU). The text is also cut off mid-list.
     correction:
       status: corrected
+      effect: source
       detail: "Reviewed 24 Dec: the source was a DPA download list. Microsoft's HIPAA page says it \"offers a HIPAA BAA as part of the Microsoft Product Terms\" for in-scope Azure services, without naming Azure OpenAI. Source replaced; lowered to Stated, with the condition shown."
       date: 2026-12-24
   - key: azure-openai-ptu:compliance.ISO27001
@@ -204,6 +210,7 @@ items:
     note: The page says Azure, Dynamics 365 and other Microsoft online services are audited for ISO/IEC 27001 and points to a certificate and audit report. It does not name Azure OpenAI or Provisioned Throughput (PTU) as in scope. The service-scope list only gives broad groups (Azure, Dynamics 365, Microsoft 365, Power Platform), so the PTU-specific part is missing.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: the ISO 27001 page covers Azure as a whole and does not name Azure OpenAI. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: azure-openai-ptu:compliance.SOC2_TYPE2
@@ -218,6 +225,7 @@ items:
     note: The page covers SOC 2 Type 2 attestation for Azure, Dynamics 365 and other Microsoft cloud services, with reports available from the Service Trust Portal. It does not name Azure OpenAI or Provisioned Throughput (PTU) as in scope, so the PTU-specific part is missing.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: the SOC 2 page covers Azure as a whole and does not name Azure OpenAI. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: azure-openai-ptu:deployment_models
@@ -281,6 +289,7 @@ items:
     note: The DPA page is only a download index and has no data-location terms. The Foundry docs page says Regional Provisioned prompts and responses are processed 'within the customer-specified Azure geography and might be processed between regions within that geography'. That is a geography, not a region, and it is product documentation rather than a contract, DPA or terms. Global Provisioned can be processed in any Azure region.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: the DPA download page has no location terms. The Foundry docs say Regional Provisioned data is processed "within the customer-specified Azure geography"; Global deployments are not. Lowered from Contractual to Stated, sourced to the docs.'
       date: 2026-12-24
   - key: azure-openai-ptu:sovereignty.parent_jurisdiction
@@ -295,6 +304,7 @@ items:
     note: The Microsoft privacy statement does not say where Microsoft is headquartered or incorporated. It mentions US data frameworks, storage in the United States and Microsoft Ireland Operations Limited, but never says the company is based in the United States.
     correction:
       status: corrected
+      effect: source
       detail: 'Reviewed 24 Dec: the privacy statement never says where Microsoft is based. Source replaced with the Services Agreement: "Microsoft Corporation, One Microsoft Way, Redmond, WA 98052, U.S.A.". US unchanged.'
       date: 2026-12-24
   - key: baseten:compliance.GDPR_DPA
@@ -378,6 +388,7 @@ items:
     note: The pricing page publishes Model APIs token pricing ('$ per 1M tokens') and per-minute GPU prices for Dedicated Inference. The dedicated table lists GPUs only, with no per-minute CPU instances. CPU pricing appears only for Sandboxes, per vCPU per hour.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: the dedicated table lists GPU instances only; CPU prices are for Sandboxes. "GPU/CPU" changed to "GPU".'
       date: 2026-12-24
   - key: baseten:regions
@@ -452,6 +463,7 @@ items:
     note: Bare metal and managed Kubernetes are stated. 'Dedicated GPU inference' is not offered as a deployment option anywhere in the text. The page names Traditional GPU compute (VMs) and Kubernetes GPU cloud as the compute models.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: the page names bare metal, GPU VMs and Kubernetes GPU cloud, not a dedicated inference service. "Dedicated GPU inference" removed.'
       date: 2026-12-24
   - key: civo:pricing
@@ -466,6 +478,7 @@ items:
     note: "On-demand per-GPU-hour prices are published. The pricing tables show only an on-demand column and a 36-month commitment column, so the 6-month to 36-month range is not stated on this page. The 36-month rate is not always lower: B200 is $29.52 on demand and $30.32 at 36 months."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: the tables show on-demand and 36-month rates only, so "6-36 month commitments" was not stated. Reworded to what the page shows.'
       date: 2026-12-24
   - key: civo:regions
@@ -542,6 +555,7 @@ items:
     note: "Not confirmed by the first reader: Stated only in a CoreWeave blog post, not on a product, docs or trust page. The post also limits SOC 2 Type II to Bare Metal and CoreWeave Kubernetes Service (CKS). No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec (first reading only): the source is CoreWeave's own blog post, which limits SOC 2 Type II to Bare Metal and CoreWeave Kubernetes Service. Stated kept; that condition is now shown."
       date: 2026-12-24
   - key: coreweave:deployment_models
@@ -582,6 +596,7 @@ items:
     note: "Not confirmed by the first reader: On-demand and spot prices are per instance-hour (the 8-GPU rows), not per GPU-hour. Per-GPU prices appear only for inference platform customers. The 'up to 60%' committed-usage discount and published prices are supported. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec (first reading only): on-demand and spot prices are per instance-hour (8-GPU nodes), not per GPU-hour. Reworded."
       date: 2026-12-24
   - key: coreweave:regions
@@ -625,6 +640,7 @@ items:
     note: "Not confirmed by the first reader: The FedRAMP page covers Databricks generally, does not name Model Serving, and says feature availability and scope are in the FedRAMP ATO package. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec (first reading only): the FedRAMP page covers Databricks generally and leaves scope to the ATO package. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: databricks-model-serving:compliance.GDPR_DPA
@@ -710,6 +726,7 @@ items:
     note: "Not confirmed by the first reader: GPU DBU/hour rates and the $0.070/DBU price are published, but neither source gives a per-token price for Foundation Model APIs. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec (first reading only): neither source gives per-token prices. "Per-token Foundation Model APIs" removed.'
       date: 2026-12-24
   - key: databricks-model-serving:renamed
@@ -735,6 +752,7 @@ items:
     note: "Not confirmed by the first reader: The docs describe Geo-based processing: customer content is processed in the workspace's Geo, with cross-Geo processing enabled by default outside the US and EU for Designated Services. No customer-chosen region commitment for Model Serving is stated. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec (first reading only): data stays in the workspace's Geo, but cross-Geo processing is on by default outside the US and EU, including the UK. Not a commitment to the chosen region: marked unknown."
       date: 2026-12-24
   - key: databricks-model-serving:sovereignty.parent_jurisdiction
@@ -760,6 +778,7 @@ items:
     note: "Not confirmed by the first reader: The saved file is the trust center homepage, not the FAQ. It does not mention HIPAA, a BAA or a business associate agreement. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: source
       detail: 'Reviewed 24 Dec (first reading only): the FAQ did not render. Source replaced with the security page: "Business Associate Agreements (BAAs) available to all customers". Stated unchanged.'
       date: 2026-12-24
   - key: fireworks-ai:compliance.ISO27001
@@ -785,6 +804,7 @@ items:
     note: "Not confirmed by the first reader: The trust page lists ISO 27001 and ISO 42001 certificates and a 2026 penetration test summary. SOC 2 Type II appears only as a suggested question ('Do you have SOC 2 Type II?'). No SOC 2 certificate, report, or certifying body is named. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec (first reading only): the trust page shows no SOC 2 report. The security page says Fireworks "maintain[s] a SOC 2 Type II report (Security criterion)", with no report offered. Lowered from Contractual to Stated, source replaced.'
       date: 2026-12-24
   - key: fireworks-ai:deployment_models
@@ -811,6 +831,7 @@ items:
     note: "Not confirmed by the first reader: Per-token serverless prices and per-GPU-second On Demand rates are published. Reserved GPU capacity is 'Talk to us about reserved capacity' with no published rate, so 'Prices are published' does not hold for reserved capacity. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec (first reading only): reserved capacity has no published rate ("Talk to us about reserved capacity"). Reworded to say so.'
       date: 2026-12-24
   - key: fireworks-ai:regions
@@ -836,6 +857,7 @@ items:
     note: "Not confirmed by the first reader: The page says the location setting governs where inference and dedicated training run, not where data is stored. It says 'Storage location is not covered' and tells customers to contact Fireworks for a storage location guarantee. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec (first reading only): the location setting governs where inference runs, and the page says "Storage location is not covered". Marked unknown.'
       date: 2026-12-24
   - key: fireworks-ai:sovereignty.parent_jurisdiction
@@ -1059,6 +1081,7 @@ items:
     note: "Not confirmed by the first reader: Per-token pricing and replica-based billing are stated, but the pricing page says dedicated endpoints come with 'transparent per-token pricing', which contradicts 'unit not published'. Dedicated charges also 'may vary depending on your custom contract'. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec (first reading only): the pricing page gives dedicated endpoints "transparent per-token pricing", so "unit not published" was wrong. Reworded.'
       date: 2026-12-24
   - key: nebius:regions
@@ -1073,6 +1096,7 @@ items:
     note: "Not confirmed by the first reader: Source names no hosting regions. It mentions only 'regional routing', with no EU/EEA or United States deployment. No second reading was made (the run's spend limit was reached first)."
     correction:
       status: corrected
+      effect: source
       detail: "Reviewed 24 Dec (first reading only): the product page names no regions. Source replaced with Nebius's regions page (Finland, Iceland, Spain, France; Kansas City, US). Regions unchanged."
       date: 2026-12-24
   - key: nebius:sovereignty.data_residency_guarantee
@@ -1116,6 +1140,7 @@ items:
     note: The page is the NVIDIA Cloud Services DPA. Its Appendix 3 covers only Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev, and NIM is never named. It refers to the EU SCCs under Regulation 2016/679 and says certification or audit reports are provided 'where available', but nothing links a DPA to NIM.
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec: the DPA covers DGX Cloud and NVIDIA Brev and never names NIM. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: nvidia-nim:compliance.ISO27001
@@ -1130,6 +1155,7 @@ items:
     note: The trust page lists ISO 27001 as one of NVIDIA's company-level compliance offerings. It does not say that NIM, or any specific product, holds the certification.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: ISO 27001 is listed at company level; NIM is not named. Stated kept; that condition is now shown."
       date: 2026-12-24
   - key: nvidia-nim:deployment_models
@@ -1145,6 +1171,7 @@ items:
     note: Self-hosted containers ('downloaded for self-hosting as NGC or Docker containers') and NVIDIA-hosted endpoints are stated. 'Dedicated endpoints' is not named as an option. The text mentions only 'dedicated cloud deployment', a Brev single-node instance and NVCF private endpoints. DGX Cloud is only said to accelerate the hosted API endpoints, not offered as a separate way to deploy NIM.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: DGX Cloud is described as accelerating the hosted API, not as a separate way to deploy NIM. "DGX Cloud" removed.'
       date: 2026-12-24
   - key: nvidia-nim:pricing
@@ -1385,6 +1412,7 @@ items:
     note: The Trust Center says Runpod runs across 31 global regions "so you can place workloads in the jurisdictions your policies require". The docs page lists data centers and suggests choosing by data residency compliance. Neither states a commitment to keep customer data in the chosen region. The Data Processing Agreement is only listed, and its text is not given.
     correction:
       status: corrected
+      effect: fact
       detail: 'Reviewed 24 Dec: "place workloads in the jurisdictions your policies require" is not a commitment to keep data there. Marked unknown.'
       date: 2026-12-24
   - key: runpod:sovereignty.parent_jurisdiction
@@ -1603,6 +1631,7 @@ items:
     note: The services-in-scope table does not list Vertex AI Provisioned Throughput. The nearest rows are 'Gemini Enterprise Agent Platform' and 'Generative AI on Gemini Enterprise Agent Platform (formerly Generative AI on Vertex AI)', both marked done for ISO 27001. Applying those rows to Provisioned Throughput would be an inference.
     correction:
       status: corrected
+      effect: scope
       detail: 'Reviewed 24 Dec: the scope table lists "Generative AI on Gemini Enterprise Agent Platform", not Provisioned Throughput. Lowered from Contractual to Stated, with the condition shown.'
       date: 2026-12-24
   - key: vertex-ai-provisioned:compliance.SOC2_TYPE2
@@ -1617,6 +1646,7 @@ items:
     note: Vertex AI Provisioned Throughput is not listed in the table. It lists only 'SOC 1, 2, 3 Reports' as one combined column, and only for the broader generative AI rows. It does not state SOC 2 Type II or name this product.
     correction:
       status: corrected
+      effect: source
       detail: "Reviewed 24 Dec: the scope table combines SOC 1, 2 and 3; Google's SOC 2 page names \"SOC 2 Type II reports\". Provisioned Throughput is not named. Lowered to Stated, with the condition shown."
       date: 2026-12-24
   - key: vertex-ai-provisioned:compliance.SOC3
@@ -1631,6 +1661,7 @@ items:
     note: Vertex AI Provisioned Throughput is not listed in the table. The nearest rows are for the broader generative AI platform. The SOC 3 column is combined with SOC 1 and 2, and the product is not named.
     correction:
       status: corrected
+      effect: scope
       detail: "Reviewed 24 Dec: the scope table lists the generative AI platform, not Provisioned Throughput. Lowered from Contractual to Stated, with the condition shown."
       date: 2026-12-24
   - key: vertex-ai-provisioned:deployment_models

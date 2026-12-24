@@ -8,8 +8,10 @@ import {
   auditFacts,
   auditSchema,
   correctionCounts,
+  errorRate,
   factsOutsideSample,
   sampleFacts,
+  settle,
   summarise,
   wilson,
 } from '../src/lib/accuracy.mjs';
@@ -144,4 +146,56 @@ test('correctionCounts tallies the outcome of every unsupported fact, and single
     open: 1,
     singleReading: 1,
   });
+});
+
+const published = (p) => parse(readFileSync(p, 'utf8')).items;
+
+test("December's 34 changes split into wrong facts, wrong sources and scope-only", () => {
+  const e = errorRate([
+    ...published('data/accuracy/2026-12.yaml'),
+    ...published('data/accuracy/full/2026-12-24.yaml'),
+  ]);
+  assert.deepEqual(
+    [e.audited, e.fact, e.source, e.scope, e.pending, e.met],
+    [153, 21, 5, 8, 0, false],
+  );
+});
+
+test('the target is missed by one error in 20, and undecided while a failure is waiting', () => {
+  const ok = { correction: null };
+  const bad = { correction: { status: 'corrected', effect: 'fact' } };
+  const scope = { correction: { status: 'corrected', effect: 'scope' } };
+  const wait = { correction: { status: 'pending' } };
+  const month = (...x) => [...x, ...Array(20 - x.length).fill(ok)];
+  assert.equal(errorRate(month(bad)).met, false);
+  assert.equal(errorRate(month(scope)).met, true);
+  assert.equal(errorRate(month(wait)).met, null);
+  assert.equal(errorRate(month(bad, wait)).met, false);
+  assert.equal(errorRate(month()).met, true);
+});
+
+test('a waiting failure is settled only by a real change or a later check', () => {
+  const item = {
+    key: 'a:pricing',
+    claim: 'A charges by the hour.',
+    urls: ['https://a.example/p'],
+    correction: { status: 'pending', detail: 'x', date: null },
+  };
+  const fact = { ...item, verified: '2027-01-03' };
+  const after = (facts) =>
+    settle([item], facts, '2027-01-03', '2027-01-09')[0].correction;
+  assert.equal(after([fact]).status, 'pending', 'nothing has happened yet');
+  assert.equal(after([]).effect, 'fact', 'withdrawn');
+  assert.equal(
+    after([{ ...fact, claim: 'A charges by token.' }]).effect,
+    'fact',
+  );
+  assert.equal(
+    after([{ ...fact, urls: ['https://a.example/q'] }]).effect,
+    'source',
+  );
+  assert.equal(
+    after([{ ...fact, verified: '2027-01-05' }]).status,
+    'no change',
+  );
 });

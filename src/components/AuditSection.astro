@@ -4,6 +4,8 @@ import type { z } from 'astro/zod';
 import {
   type auditSchema,
   correctionCounts,
+  ERROR_TARGET,
+  errorRate,
   summarise,
   wilson,
 } from '../lib/accuracy.mjs';
@@ -26,6 +28,11 @@ const VERDICT = {
   unsupported: 'Unsupported',
   unreachable: 'Unreachable',
 } as const;
+const EFFECT = {
+  fact: 'Corrected',
+  source: 'Source corrected',
+  scope: 'Changed, then restored',
+} as const;
 const s = summarise(a.items);
 // A full audit is a census, so it has no sampling interval.
 const [lo, hi] =
@@ -33,6 +40,7 @@ const [lo, hi] =
     ? [null, null]
     : wilson(s.supported, s.supported + s.unsupported);
 const cc = correctionCounts(a.items);
+const er = errorRate(a.items);
 const items = [...a.items].sort(
   (x, y) =>
     ORDER[x.verdict as keyof typeof ORDER] -
@@ -51,10 +59,15 @@ const items = [...a.items].sort(
     </p>
     {s.unsupported + s.unreachable > 0 && (
       <p class="summary">
-        Of the facts not confirmed, after an editorial check against the source: {cc.corrected} corrected, {cc.unchanged} kept with the reason given{cc.open > 0 && `, ${cc.open} still open`}.
+        Of the facts the reader didn't confirm, after a check against the source: {cc.corrected} changed, {cc.unchanged} kept with the reason given{cc.open > 0 && `, ${cc.open} still open`}.
         {cc.singleReading > 0 && ` ${cc.singleReading} had only the first reading, because the run's spend limit stopped the second reader; their rulings rest on that reading and the editorial check.`}
       </p>
     )}
+    <p class="summary">
+      <strong>Needed correcting: {er.fact + er.source} of {er.audited} ({pct(er.rate)})</strong>: {er.fact} wrong or incomplete facts and {er.source} right facts with the wrong source.
+      {er.scope > 0 && ` Another ${er.scope} were changed that day and read the same again now; they aren't counted.`}
+      {er.met === null ? ` ${er.pending} still being checked.` : a.month >= '2027-01' && ` Target, under ${pct(ERROR_TARGET)}: ${er.met ? 'met' : 'missed'}.`}
+    </p>
     <table class="audit-items">
       <thead>
         <tr><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Verdict</th><th scope="col">Evidence or reason</th></tr>
@@ -76,7 +89,7 @@ const items = [...a.items].sort(
               {it.note && <div>{it.note}</div>}
               {it.correction && (
                 <div class="correction">
-                  <strong>{it.correction.status === 'corrected' ? 'Corrected' : it.correction.status === 'pending' ? 'Correction pending' : 'No change'}{it.correction.date && `, ${formatVerified(it.correction.date)}`}:</strong> {it.correction.detail}
+                  <strong>{it.correction.status === 'corrected' ? EFFECT[it.correction.effect as keyof typeof EFFECT] : it.correction.status === 'pending' ? 'Correction pending' : 'No change'}{it.correction.date && `, ${formatVerified(it.correction.date)}`}:</strong> {it.correction.detail}
                 </div>
               )}
             </td>

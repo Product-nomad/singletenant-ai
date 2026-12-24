@@ -8,8 +8,15 @@
 //                           supported by a quote on the page -> .audit/second.json
 //   publish <run_date> <model> [second_model]
 //                           merge first and second readings -> data/accuracy/<month>.yaml
+//   settle <today>          close failures the desks have since dealt with (free; run daily by vpc-config data-sync.sh)
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { parse, stringify } from 'yaml';
 import {
   auditFacts,
@@ -17,6 +24,7 @@ import {
   factsOutsideSample,
   SINGLE_READING,
   sampleFacts,
+  settle,
   summarise,
 } from '../src/lib/accuracy.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
@@ -214,9 +222,34 @@ if (cmd === 'plan' || cmd === 'plan-full') {
     `# ${full ? 'Full' : 'Monthly'} accuracy audit (scripts/accuracy-audit.mjs; /accuracy/). Generated, except correction entries.\n${stringify(audit, { lineWidth: 0 })}`,
   );
   console.log(JSON.stringify(summarise(items)));
+} else if (cmd === 'settle') {
+  const [today] = args;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(today ?? ''))
+    throw new Error('settle <YYYY-MM-DD>');
+  const facts = auditFacts(readVendors());
+  let settled = 0;
+  let waiting = 0;
+  for (const dir of ['data/accuracy', 'data/accuracy/full'])
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.yaml'))) {
+      const text = readFileSync(`${dir}/${f}`, 'utf8');
+      const audit = parse(text);
+      const items = settle(audit.items, facts, audit.run_date, today);
+      const open = (xs) =>
+        xs.filter((i) => i.correction?.status === 'pending').length;
+      const n = open(audit.items) - open(items);
+      waiting += open(items);
+      if (!n) continue;
+      settled += n;
+      const next = auditSchema.parse({ ...audit, items });
+      writeFileSync(
+        `${dir}/${f}`,
+        `${text.slice(0, text.indexOf('\n') + 1)}${stringify(next, { lineWidth: 0 })}`,
+      );
+    }
+  console.log(JSON.stringify({ settled, waiting }));
 } else {
   console.error(
-    'usage: plan <YYYY-MM> [n] | plan-full <YYYY-MM> | render | check | publish <run_date> <model> [second_model]',
+    'usage: plan <YYYY-MM> [n] | plan-full <YYYY-MM> | render | check | publish <run_date> <model> [second_model] | settle <today>',
   );
   process.exit(2);
 }
