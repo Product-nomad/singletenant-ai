@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "gen:redirects": "node scripts/gen-redirects.mjs",
-    "build": "node scripts/gen-redirects.mjs && astro build",
+    "build": "node scripts/gen-redirects.mjs && node scripts/data-gates.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test",
@@ -20,7 +20,9 @@
     "source-check": "node scripts/source-check.mjs",
     "substance-gate": "node scripts/substance-gate.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "freshness": "node scripts/freshness.mjs"
+    "freshness": "node scripts/freshness.mjs",
+    "data-gates": "node scripts/data-gates.mjs",
+    "changes": "node scripts/changes.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",

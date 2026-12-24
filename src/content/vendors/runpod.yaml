@@ -4,7 +4,6 @@ url: https://www.runpod.io
 category: dedicated-gpu
 tagline: GPU cloud with community and secure tiers, priced per hour
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.runpod.io/pricing

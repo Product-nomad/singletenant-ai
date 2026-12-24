@@ -268,6 +268,17 @@ const factFields = (data) => [
   [data.isolation ?? {}, ['isolation']],
 ];
 
+// A profile's last_verified (/methodology/#last-verified): the oldest check
+// date among its current facts, so one stale field holds the whole profile
+// back. Fact blocks carry the same dates as their sources (checked below).
+export const oldestCheck = (data) =>
+  [
+    ...(data.sources ?? []).map((s) => s.verified),
+    ...factBlocks(data).map((f) => f.verified),
+  ]
+    .filter(Boolean)
+    .sort()[0];
+
 export const vendorSchema = z
   .object({
     slug: z
@@ -292,9 +303,11 @@ export const vendorSchema = z
     url: evidenceUrl.describe('Vendor homepage'),
     category: z.enum(CATEGORIES),
     tagline: maxWords(12, 'tagline').describe('Factual, no hype'),
-    last_verified: isoDate.describe(
-      'Oldest verified date across sources[]: the stalest confirmed field',
-    ),
+    last_verified: isoDate
+      .optional()
+      .describe(
+        'Derived at build: the oldest check date among the facts. Not hand-kept; if given, it must match',
+      ),
     sources: z
       .array(sourceEntrySchema)
       .min(1)
@@ -384,11 +397,12 @@ export const vendorSchema = z
     // Profile-level verification. last_verified is the headline "Last
     // verified" date on vendor and compare pages, so it is exactly the oldest
     // source date: one stale field holds the whole profile back.
-    const oldest = val.sources.map((s) => s.verified).sort()[0];
-    if (oldest && val.last_verified !== oldest) {
+    const oldest = oldestCheck(val);
+    if (val.last_verified !== undefined && val.last_verified !== oldest) {
       issue(
         ['last_verified'],
         `last_verified ${val.last_verified} must equal the oldest source date ${oldest}`,
       );
     }
-  });
+  })
+  .transform((val) => ({ ...val, last_verified: oldestCheck(val) }));

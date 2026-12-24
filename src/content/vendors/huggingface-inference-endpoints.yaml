@@ -5,7 +5,6 @@ url: https://huggingface.co
 category: managed-selfhost
 tagline: Managed dedicated endpoints for deploying Hub models per instance-hour
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://huggingface.co/docs/inference-endpoints/en/about

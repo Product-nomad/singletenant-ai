@@ -4,7 +4,6 @@ url: https://www.coreweave.com
 category: dedicated-gpu
 tagline: Bare-metal GPU cloud with single-tenant Kubernetes nodes, per-GPU-hour pricing
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://docs.coreweave.com/products/cks
