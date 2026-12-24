@@ -9,6 +9,13 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · The first-Saturday `monthly` run is turned off now, before 2 January (timer disabled; code, prompt and
+  unit kept). If the discovery desk's first run (5 January) fails, Telegram says so at once. Replaces the 2026-12-19
+  stopgap line. vpc-config `alert-first-discovery` in the state folder, `desk-lib.sh` `desk_outcome`.
+- **2026-12-24** · No paid desk runs before 1 January: the article, retrofit and discovery desks wait for that date, as
+  the verification desk does. vpc-config `autopilot.sh`, `not-before-<desk>`.
+- **2026-12-24** · After a merge, 15 `/version.txt` reads in a row must match the new commit before the smoke test.
+  vpc-config `deploy-lib.sh` `wait_live`.
 - **2026-12-24** · singletenant.ai runs autonomously: Simon doesn't review or approve PRs. Claude's own PRs merge to
   `main` (a production deploy) once all CI checks pass. A comment no longer stops a merge: resolve it, then merge on
   green. Simon is contacted only for new spend, DNS, secrets, permissions or loosening a check, as one yes/no question

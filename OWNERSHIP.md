@@ -140,7 +140,7 @@ monthly run puts "apply to X" in the asks. Gates and progress are tracked in `ST
 ## Run procedure
 
 The schedule, prompts, caps and merge machinery are in `ops/README.md` (daily health 06:50, Thursday search snapshot
-23:20, monthly review on the first Saturday, quarterly report; the Phase 1 desks in `docs/SPEC_phase1_desks.md`).
+23:20, quarterly report; the monthly review is off since 24 Dec 2026; the Phase 1 desks in `docs/SPEC_phase1_desks.md`).
 Each run, and each interactive session, reads this file first and then `docs/DECISIONS.md`.
 
 **Simon's decisions are recorded the same session.** Any decision Simon makes, in any session, gets one dated line in
