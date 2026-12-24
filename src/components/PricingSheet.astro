@@ -2,7 +2,7 @@
 // GPU pricing sheet for a vendor profile (data/pricing/<slug>.yaml), the
 // first slice of the pricing tracker. Shows each rate as published plus the
 // derived per-GPU-hour figure, the date the sheet was checked and its sources.
-import { perGpuHour } from '../lib/pricing.mjs';
+import { perGpuHour, publishedPrice } from '../lib/pricing.mjs';
 import EvidenceLink from './EvidenceLink.astro';
 import LastVerified from './LastVerified.astro';
 
@@ -30,14 +30,6 @@ const LABEL: Record<string, string> = {
   spot: 'Spot',
   reserved: 'Reserved',
 };
-type Offer = Props['sheet']['offers'][number];
-// Hourly prices read as money (two decimals); per-second and per-minute
-// rates keep every digit the vendor publishes.
-const amount = (o: Offer) =>
-  o.per === 'hour' ? o.price.toFixed(2) : String(o.price);
-const unit = (o: Offer) =>
-  o.gpus > 1 ? `${o.gpus}-GPU instance per ${o.per}` : o.per;
-const published = (o: Offer) => `$${amount(o)} per ${unit(o)}`;
 ---
 
 <div>
@@ -62,7 +54,7 @@ const published = (o: Offer) => `$${amount(o)} per ${unit(o)}`;
           <td>{o.gpu}{o.note && <span class="pricing-note"> ({o.note})</span>}</td>
           <td>{o.vram ?? 'Not stated'}</td>
           <td>{LABEL[o.deployment]}</td>
-          <td>{published(o)}</td>
+          <td>{publishedPrice(o)}</td>
           <td>${perGpuHour(o).toFixed(2)}</td>
         </tr>
       ))}

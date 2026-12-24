@@ -12,6 +12,7 @@ import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbra
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { markdownPath } from '../lib/markdown.mjs';
 import { breadcrumbSchema } from '../lib/schema.mjs';
 import {
   loadSearchOverrides,
@@ -51,6 +52,8 @@ const title = override?.title ?? pageTitle;
 const description = override?.description ?? pageDescription;
 const brand = override ? `${title} | singletenant.ai`.length <= 60 : pageBrand;
 const crumbs = breadcrumbs && breadcrumbSchema(breadcrumbs);
+// Markdown twin for agents (src/lib/markdown.mjs); noindex pages (stub guides) have none.
+const markdownTwin = noIndex ? null : markdownPath(Astro.url.pathname);
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const fullOgImage = new URL(ogImage, Astro.site).toString();
@@ -82,6 +85,7 @@ const socialTitle = ogTitle ?? titleWithBrand;
     <title>{titleWithBrand}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {markdownTwin && <link rel="alternate" type="text/markdown" href={markdownTwin} />}
     {noIndex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Open Graph -->

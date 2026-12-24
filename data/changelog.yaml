@@ -2,6 +2,22 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-24"
+  type: corrected
+  vendors: [together-ai, vertex-ai-provisioned]
+  summary: >-
+    Two corrections from the first monthly accuracy audit (/accuracy/).
+    Together AI data residency: "stated" to Not verified; its pages no longer
+    say where data is kept. Vertex AI Provisioned Throughput pricing reworded
+    to what Google's pages say: GSUs can be added mid-term and further orders
+    placed while one is pending.
+  sources:
+    - https://www.together.ai/dedicated-endpoints
+    - https://docs.together.ai/docs/dedicated-endpoints/manage
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+    - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput
+    - https://singletenant.ai/accuracy/
+
 - date: "2026-12-19"
   type: added
   vendors: [exoscale]

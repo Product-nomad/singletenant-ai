@@ -4,7 +4,6 @@ url: https://www.nvidia.com
 category: managed-selfhost
 tagline: Self-hosted NIM inference microservices licensed per GPU via NVIDIA AI Enterprise
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.api.nvidia.com/nim/docs/product

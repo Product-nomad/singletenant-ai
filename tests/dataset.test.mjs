@@ -2,21 +2,16 @@
 // downloads can never disagree with the site, and every fact keeps its
 // evidence URL and verified date.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { parse } from 'yaml';
 import {
   CSV_COLUMNS,
   csvCell,
   datasetRecords,
   toCsv,
 } from '../src/lib/dataset.mjs';
+import { readVendors } from '../src/lib/vendor-files.mjs';
 
-const vendors = readdirSync('src/content/vendors')
-  .filter((f) => f.endsWith('.yaml'))
-  .map((f) => ({
-    data: parse(readFileSync(`src/content/vendors/${f}`, 'utf8')),
-  }));
+const vendors = readVendors().map((data) => ({ data }));
 
 test('one record per vendor, sorted by name', () => {
   const recs = datasetRecords(vendors);

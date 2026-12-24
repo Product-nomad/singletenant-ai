@@ -17,6 +17,7 @@ const exclude = sitemapExclude(root);
 // https://astro.build/config
 export default defineConfig({
   site: 'https://singletenant.ai',
+  compressHTML: false,
   integrations: [
     mdx(),
     sitemap({

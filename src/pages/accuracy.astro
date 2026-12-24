@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadAudits, summarise, wilson } from '../lib/accuracy.mjs';
+import { formatVerified } from '../lib/dates.mjs';
+
+const audits = await loadAudits();
+const pct = (x: number | null) =>
+  x === null ? 'n/a' : `${Math.round(x * 100)}%`;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ORDER = { unsupported: 0, unreachable: 1, supported: 2 } as const;
+const VERDICT = {
+  supported: 'Supported',
+  unsupported: 'Unsupported',
+  unreachable: 'Unreachable',
+} as const;
+const description =
+  'Each month an AI reader checks 20 randomly sampled facts against their sources and marks each supported, unsupported or unreachable. Every result is published, failures included, with the corrections made.';
+---
+
+<BaseLayout
+  title="Accuracy audit"
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Accuracy audit', path: '/accuracy/' },
+  ]}
+>
+  <section>
+    <div class="mx-auto max-w-4xl px-6 py-12 md:py-16">
+      <p class="eyebrow mb-3">Data quality</p>
+      <h1 class="m-0 mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        Accuracy audit
+      </h1>
+
+      <div class="prose">
+        <p>
+          <strong>This audit is done by AI, not by a person.</strong> Once a
+          month a fresh Claude session (an AI model made by Anthropic), with
+          no access to the rest of the database, is given a random sample of
+          20 facts. For each one it sees only the claim, written out in plain
+          English, and the text of its source page or pages, read that day. It
+          marks each claim <em>supported</em> (and must quote the words on the
+          page that show it), <em>unsupported</em>, or <em>unreachable</em>
+          if the page can't be read. A quote that isn't actually on the page
+          doesn't count. Any claim not supported is read again by a second,
+          larger model. Every result is published below, failures included.
+        </p>
+        <p>
+          Failures are re-checked against the source and corrected: the fact
+          is fixed or marked Not verified, and the correction is logged in the
+          <a href="/changelog/">changelog</a> and the
+          <a href="/data/changes.json">change log data</a>.
+        </p>
+        <h2 id="limits">What this does and doesn't show</h2>
+        <ul>
+          <li>
+            Twenty facts is a small sample, so a month's rate is a rough
+            measure. The range shown with each rate is a 95% interval for the
+            share of all audited facts that would pass.
+          </li>
+          <li>
+            An AI reader can be wrong in both directions. That is why it must
+            quote the page and why disagreements get a second reading, but it
+            is not a human audit.
+          </li>
+          <li>
+            The sample covers certifications, data residency, parent
+            jurisdiction, regions, deployment options, pricing models,
+            isolation levels, renames and sovereignty claims. Analyst notes,
+            one-line summaries and categories are summaries rather than single
+            claims, so they aren't sampled.
+          </li>
+          <li>
+            The sample is drawn with the month as its seed, so anyone can
+            redraw it from the public repository
+            (<code>node scripts/accuracy-audit.mjs plan YYYY-MM</code>).
+          </li>
+        </ul>
+      </div>
+
+      {audits.length === 0 && <p>No audit has been published yet.</p>}
+
+      {audits.map((a) => {
+        const s = summarise(a.items);
+        const [lo, hi] = wilson(s.supported, s.supported + s.unsupported);
+        const items = [...a.items].sort((x, y) => ORDER[x.verdict as keyof typeof ORDER] - ORDER[y.verdict as keyof typeof ORDER]);
+        return (
+          <section class="audit" id={a.month}>
+            <h2>{new Date(`${a.month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h2>
+            <p class="font-mono text-xs" style="color: var(--color-mute);">
+              Run {formatVerified(a.run_date)} · reader {a.model}{a.second_reader && ` · second reader ${a.second_reader}`} · {a.items.length} of {a.population} facts · seed {a.seed}
+            </p>
+            <p class="summary">
+              <strong>{s.supported} supported</strong>, {s.unsupported} unsupported, {s.unreachable} unreachable.
+              Support rate {pct(s.support_rate)}{lo !== null && ` (95% interval ${pct(lo)} to ${pct(hi)})`}.
+            </p>
+            <table class="audit-items">
+              <thead>
+                <tr><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Verdict</th><th scope="col">Evidence or reason</th></tr>
+              </thead>
+              <tbody>
+                {items.map((it) => (
+                  <tr class={it.verdict}>
+                    <td>
+                      {it.claim}
+                      <div class="meta"><a href={`/vendors/${it.vendor}/`}>profile</a> · last checked {formatVerified(it.verified)}</div>
+                    </td>
+                    <td>{it.urls.map((u) => <div><a href={u} target="_blank" rel="noopener noreferrer">{host(u)}</a></div>)}</td>
+                    <td>
+                      {VERDICT[it.verdict as keyof typeof VERDICT]}
+                      {it.first_verdict && <div class="meta">first reading: {it.first_verdict}</div>}
+                    </td>
+                    <td>
+                      {it.quote && <q>{it.quote}</q>}
+                      {it.note && <div>{it.note}</div>}
+                      {it.correction && (
+                        <div class="correction">
+                          <strong>{it.correction.status === 'corrected' ? 'Corrected' : it.correction.status === 'pending' ? 'Correction pending' : 'No change'}{it.correction.date && `, ${formatVerified(it.correction.date)}`}:</strong> {it.correction.detail}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="text-xs"><a href={`https://github.com/Product-nomad/singletenant-ai/blob/main/data/accuracy/${a.month}.yaml`}>Raw results (YAML)</a></p>
+          </section>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .audit {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .audit h2 {
+    margin: 0 0 0.25rem;
+  }
+  .summary {
+    margin: 0.75rem 0 1rem;
+  }
+  .audit-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .audit-items th,
+  .audit-items td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.6rem 0.5rem 0;
+    border-top: 1px solid var(--color-rule);
+    overflow-wrap: anywhere;
+  }
+  .audit-items th:nth-child(1) {
+    width: 34%;
+  }
+  .audit-items th:nth-child(2) {
+    width: 17%;
+  }
+  .audit-items th:nth-child(3) {
+    width: 12%;
+  }
+  .audit-items td:nth-child(3) {
+    overflow-wrap: normal;
+  }
+  .audit-items th {
+    font-family: var(--font-mono);
+    font-weight: normal;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .audit-items .meta {
+    font-size: 0.7rem;
+    color: var(--color-mute);
+  }
+  .audit-items tr.unsupported td:nth-child(3),
+  .audit-items tr.unreachable td:nth-child(3) {
+    font-weight: 600;
+  }
+  .correction {
+    margin-top: 0.35rem;
+  }
+  @media (max-width: 640px) {
+    .audit-items thead {
+      display: none;
+    }
+    .audit-items tr,
+    .audit-items td {
+      display: block;
+      width: auto;
+    }
+    .audit-items tr {
+      border-top: 1px solid var(--color-rule);
+      padding: 0.5rem 0;
+    }
+    .audit-items td {
+      border: 0;
+      padding: 0.15rem 0;
+    }
+    .audit-items td:nth-child(3) {
+      font-weight: 600;
+    }
+  }
+</style>
