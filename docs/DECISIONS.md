@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · A growth desk, first run 6 January 2027. Free evidence weekly; once a month one Claude call, at most $1
+  inside the $20 cap, picks at most three actions (improve a page, choose the next article, assess a vendor sooner). The
+  existing desks carry them out under their own checks and holds. It can't edit vendor data, rules, budgets or its own
+  limits. It records whether each action worked and drops approaches that failed twice. At most two promotion drafts a
+  month, never sent. No bulk pages, bought links or fake engagement. If a month's plan doesn't fit the cap, facts and
+  corrections come first. vpc-config `scripts/singletenant/growth.py`, `ops/README.md`.
 - **2026-12-24** · The MCP server is made easy for agents to find and use: structured results beside the unchanged text,
   read-only annotations, a Server Card and AI Catalog that follow the published specs, and errors that list the valid
   options. No vendor data or policy page changes. `worker/mcp-discovery.mjs`, `/mcp/`.
