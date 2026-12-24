@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · No new tokens: the singletenant.ai jobs, and only they, use the logins already on the box, through the
+  gate. GitHub and Claude logins stay out of reach of the jobs and the page reader; never the Hermes key; Cloudflare as
+  it is. vpc-config `scripts/singletenant/platform/claude_login.py`.
 - **2026-12-24** · The autopilot's permissions are tightened, never widened: the jobs leave root for a user that reaches
   only this project; steps that read web pages hold no key and write only drafts; gates, checks and schedules are in
   version control with CI and out of the jobs' reach; an outside heartbeat alerts Simon if the box or a job goes quiet.
