@@ -67,10 +67,12 @@ regions:
 # Infrastructure Services (Inference as a Service)".
 compliance:
   - cert: ISO27001
+    scope: service
     level: contractual
     evidence_url: https://infercom.ai/iso-27001-certificate.pdf
     verified: "2026-12-19"
   - cert: GDPR_DPA
+    scope: company
     level: contractual
     evidence_url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
     verified: "2026-12-19"

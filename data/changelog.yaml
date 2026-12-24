@@ -3,6 +3,41 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-24"
+  type: updated
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, modal, nebius, nvidia-nim, ovhcloud, runpod, scaleway, together-ai, vertex-ai-provisioned]
+  summary: >-
+    Every certification now records its scope: product named, parent service
+    named, company-wide or unclear (/methodology/#cert-scope). Eleven levels
+    lowered earlier for scope alone are back to Contractual; seven scopes are
+    unclear, each with the source quoted. Two conditions added (Nebius HIPAA,
+    OVHcloud ISO 27001). Every source re-read on 24 December.
+  sources:
+    - https://singletenant.ai/methodology/#cert-scope
+    - https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+    - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+    - https://cloud.google.com/security/compliance/services-in-scope
+    - https://www.databricks.com/trust/compliance/fedramp
+    - https://docs.nebius.com/legal/hipaa
+
+- date: "2026-12-24"
+  type: corrected
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, nebius, nvidia-nim, runpod, vertex-ai-provisioned]
+  summary: >-
+    Corrections from the full accuracy audit of 133 facts (/accuracy/#full).
+    Certifications not traced to the product profiled lowered to Stated, with
+    the condition shown; four residency claims and Bedrock SOC 2 Type II set
+    to Not verified; pricing and deployment wording matched to the sources;
+    six sources replaced. Hugging Face's DPA now carries its Enterprise Hub
+    condition.
+  sources:
+    - https://singletenant.ai/accuracy/
+    - https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+    - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+    - https://fireworks.ai/security
+    - https://docs.nebius.com/overview/regions
+    - https://huggingface.co/docs/inference-endpoints/security
+
+- date: "2026-12-24"
   type: corrected
   vendors: [together-ai, vertex-ai-provisioned]
   summary: >-

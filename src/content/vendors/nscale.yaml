@@ -17,10 +17,10 @@ sources:
     verified: "2026-12-19"
   - field: compliance.ISO27001
     url: https://www.nscale.com/security
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - field: compliance.SOC2_TYPE2
     url: https://www.nscale.com/security
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.nscale.com/dedicated-inference
     verified: "2026-12-19"
@@ -52,13 +52,17 @@ regions: []
 # "SOC 2 Type 2 reporting"; certificates and reports come through the account team.
 compliance:
   - cert: ISO27001
+    scope: unclear
+    scope_note: 'Nscale: "ISO/IEC 27001:2022 covers the information security management system activities and locations listed in the certificate." The certificate is not public.'
     level: stated
     evidence_url: https://www.nscale.com/security
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - cert: SOC2_TYPE2
+    scope: unclear
+    scope_note: 'Nscale: "The SOC 2 Type 2 report covers the Security, Availability and Confidentiality controls of Nscale''s Serverless Inference System". The report is not public and does not name Dedicated Inference.'
     level: stated
     evidence_url: https://www.nscale.com/security
-    verified: "2026-12-19"
+    verified: "2026-12-24"
 
 # Pricing: "managed serving on capacity you have already reserved". No prices on the
 # dedicated or AI services pages, and /pricing returned 404 on 2026-12-19.

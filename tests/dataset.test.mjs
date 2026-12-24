@@ -44,6 +44,20 @@ test('CSV has a stable header and one row per vendor', () => {
   assert.equal(lines.length, vendors.length + 1);
 });
 
+test('CSV ends with the scope of each certification, after the existing columns', () => {
+  assert.equal(CSV_COLUMNS.at(-1), 'compliance_scope');
+  const recs = datasetRecords(vendors);
+  const rows = toCsv(recs).trimEnd().split('\r\n').slice(1);
+  const r = recs.find((x) => x.compliance.length > 1);
+  const row = rows.find((l) => l.startsWith(`${r.slug},`));
+  assert.ok(
+    row.endsWith(r.compliance.map((c) => `${c.cert}:${c.scope}`).join('; ')),
+    row,
+  );
+  for (const x of recs)
+    for (const c of x.compliance) assert.ok(c.scope, `${x.slug} ${c.cert}`);
+});
+
 test('CSV cells are quoted, and formula-like cells are neutralised', () => {
   assert.equal(csvCell('plain'), 'plain');
   assert.equal(csvCell('a, b'), '"a, b"');
