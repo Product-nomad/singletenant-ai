@@ -28,7 +28,7 @@ sources:
     verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://trust.fireworks.ai/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
     url: https://fireworks.ai/security
     verified: "2026-12-24"
@@ -77,15 +77,18 @@ compliance:
     level: stated
     evidence_url: https://fireworks.ai/security
     verified: "2026-12-24"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.fireworks.ai/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
   - cert: HIPAA_BAA
     level: stated
     evidence_url: https://fireworks.ai/security
     verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity on request

@@ -1,6 +1,556 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-c5
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.C5
+  old: contractual
+  new: "contractual, scope: service"
+  source_url: https://aws.amazon.com/compliance/services-in-scope/C5/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-fedramp-b
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.FEDRAMP
+  old: stated (for Bedrock serverless models; Provisioned Throughput not named)
+  new: "contractual (for Bedrock serverless models), scope: unclear"
+  source_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://aws.amazon.com/service-terms/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-hipaa-baa-b
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.HIPAA_BAA
+  old: stated (Amazon Bedrock listed; Provisioned Throughput not named)
+  new: "contractual, scope: service"
+  source_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: service"
+  source_url: https://aws.amazon.com/compliance/iso-certified/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-soc3
+  date: 2026-12-24
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.SOC3
+  old: contractual
+  new: "contractual, scope: service"
+  source_url: https://aws.amazon.com/compliance/services-in-scope/SOC/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-c5-b
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.C5
+  old: stated (Azure-wide; Azure OpenAI not named in scope)
+  new: "contractual, scope: unclear"
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-fedramp
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.FEDRAMP
+  old: contractual
+  new: "contractual, scope: service"
+  source_url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-hipaa-baa-b
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.HIPAA_BAA
+  old: stated (for in-scope Azure services; Azure OpenAI not named)
+  new: "contractual, scope: unclear"
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-iso27001-b
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.ISO27001
+  old: stated (Azure-wide; Azure OpenAI not named in scope)
+  new: "contractual, scope: unclear"
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-soc2-type2-b
+  date: 2026-12-24
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.SOC2_TYPE2
+  old: stated (Azure-wide; Azure OpenAI not named in scope)
+  new: "contractual, scope: unclear"
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-baseten-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: baseten
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.baseten.co
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-baseten-compliance-hipaa-baa
+  date: 2026-12-24
+  type: updated
+  vendor: baseten
+  field: compliance.HIPAA_BAA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.baseten.co/terms-and-conditions/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-baseten-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: baseten
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.baseten.co
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-baseten-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: baseten
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.baseten.co
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-baseten-compliance-soc3
+  date: 2026-12-24
+  type: updated
+  vendor: baseten
+  field: compliance.SOC3
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.baseten.co
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-civo-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: civo
+  field: compliance.ISO27001
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-civo-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: civo
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-coreweave-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: coreweave
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-coreweave-compliance-soc2-type2-b
+  date: 2026-12-24
+  type: updated
+  vendor: coreweave
+  field: compliance.SOC2_TYPE2
+  old: stated (for Bare Metal and CoreWeave Kubernetes Service)
+  new: "stated (for Bare Metal and CoreWeave Kubernetes Service), scope: product"
+  source_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-fedramp-b
+  date: 2026-12-24
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.FEDRAMP
+  old: stated (Databricks platform; Model Serving not named)
+  new: "contractual, scope: unclear"
+  source_url: https://www.databricks.com/trust/compliance/fedramp
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.databricks.com/legal/dpa
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-hipaa-baa
+  date: 2026-12-24
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.HIPAA_BAA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.databricks.com/legal/baa
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.databricks.com/trust/compliance/iso-27001
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.databricks.com/trust/compliance/soc
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-fireworks-ai-compliance-hipaa-baa
+  date: 2026-12-24
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.HIPAA_BAA
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://fireworks.ai/security
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-fireworks-ai-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.fireworks.ai/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-fireworks-ai-compliance-soc2-type2-b
+  date: 2026-12-24
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://fireworks.ai/security
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-huggingface-inference-endpoints-compliance-gdpr-dpa-b
+  date: 2026-12-24
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: compliance.GDPR_DPA
+  old: stated (with an Enterprise Hub subscription)
+  new: "stated (with an Enterprise Hub subscription), scope: company"
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-huggingface-inference-endpoints-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: "stated, scope: product"
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-modal-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: modal
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.modal.com/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nebius-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: nebius
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://docs.nebius.com/legal/dpa
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nebius-compliance-hipaa-baa
+  date: 2026-12-24
+  type: updated
+  vendor: nebius
+  field: compliance.HIPAA_BAA
+  old: contractual
+  new: "contractual (with zero data retention, on eligible API methods), scope: product"
+  source_url: https://docs.nebius.com/legal/hipaa
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nebius-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: nebius
+  field: compliance.ISO27001
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://nebius.com/trust-center
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nebius-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: nebius
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://nebius.com/trust-center
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nebius-compliance-soc3
+  date: 2026-12-24
+  type: updated
+  vendor: nebius
+  field: compliance.SOC3
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://nebius.com/trust-center
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nvidia-nim-compliance-gdpr-dpa-b
+  date: 2026-12-24
+  type: updated
+  vendor: nvidia-nim
+  field: compliance.GDPR_DPA
+  old: stated (on DGX Cloud or NVIDIA Brev; NIM not named)
+  new: "contractual (on DGX Cloud or NVIDIA Brev), scope: unclear"
+  source_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-nvidia-nim-compliance-iso27001-b
+  date: 2026-12-24
+  type: updated
+  vendor: nvidia-nim
+  field: compliance.ISO27001
+  old: stated (company-level; NIM not named in scope)
+  new: "stated, scope: company"
+  source_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-ovhcloud-compliance-c5
+  date: 2026-12-24
+  type: updated
+  vendor: ovhcloud
+  field: compliance.C5
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.ovhcloud.com/en/compliance/c5/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-ovhcloud-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: ovhcloud
+  field: compliance.GDPR_DPA
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-ovhcloud-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: ovhcloud
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual (except services in US datacentres), scope: company"
+  source_url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-runpod-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: runpod
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.runpod.io
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-runpod-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: runpod
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.runpod.io
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-runpod-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: runpod
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.runpod.io
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-runpod-compliance-soc3
+  date: 2026-12-24
+  type: updated
+  vendor: runpod
+  field: compliance.SOC3
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://trust.runpod.io
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-scaleway-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: scaleway
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-scaleway-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: scaleway
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://security.scaleway.com/
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-together-ai-compliance-hipaa-baa
+  date: 2026-12-24
+  type: updated
+  vendor: together-ai
+  field: compliance.HIPAA_BAA
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://www.together.ai/blog/soc-2-compliance
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-together-ai-compliance-iso27001
+  date: 2026-12-24
+  type: updated
+  vendor: together-ai
+  field: compliance.ISO27001
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://www.together.ai/blog/iso-27001-2022-certification
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-together-ai-compliance-soc2-type2
+  date: 2026-12-24
+  type: updated
+  vendor: together-ai
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: "stated, scope: company"
+  source_url: https://www.together.ai/blog/soc-2-compliance
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: "contractual, scope: company"
+  source_url: https://cloud.google.com/terms/data-processing-addendum
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-iso27001-b
+  date: 2026-12-24
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.ISO27001
+  old: stated (generative AI platform listed; Provisioned Throughput not named)
+  new: "contractual, scope: service"
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-soc2-type2-b
+  date: 2026-12-24
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC2_TYPE2
+  old: stated (generative AI platform listed; Provisioned Throughput not named)
+  new: "contractual, scope: service"
+  source_url: https://cloud.google.com/security/compliance/soc-2
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-soc3-b
+  date: 2026-12-24
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC3
+  old: stated (generative AI platform listed; Provisioned Throughput not named)
+  new: "contractual, scope: service"
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Every certification now records its scope: product named, parent service named, company-wide or unclear (/methodology/#cert-scope). Eleven levels lowered earlier for scope alone are back to Contractual; seven scopes are unclear, each with the source quoted. Two conditions added (Nebius HIPAA, OVHcloud ISO 27001). Every source re-read on 24 December."
+  commit: null
 - id: 2026-12-24-aws-bedrock-provisioned-compliance-fedramp
   date: 2026-12-24
   type: corrected

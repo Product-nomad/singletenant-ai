@@ -35,13 +35,13 @@ sources:
     verified: "2026-12-24"
   - field: compliance.FEDRAMP
     url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
     url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
     verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-05"
@@ -91,33 +91,39 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
+    level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
     verified: "2026-12-24"
-    condition: Azure-wide; Azure OpenAI not named in scope
+    scope: unclear
+    scope_note: "Microsoft: \"For a list of Microsoft cloud services in audit scope, see the Azure SOC 2 Type 2 attestation report\"\". The list is not on the public page, so Azure OpenAI can't be confirmed."
   - cert: ISO27001
-    level: stated
+    level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
     verified: "2026-12-24"
-    condition: Azure-wide; Azure OpenAI not named in scope
+    scope: unclear
+    scope_note: "Microsoft: \"For a list of Microsoft cloud services in audit scope, see the Azure ISO/IEC 27001 certificate\"\". The list is not on the public page, so Azure OpenAI can't be confirmed."
   - cert: C5
-    level: stated
+    level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
     verified: "2026-12-24"
-    condition: Azure-wide; Azure OpenAI not named in scope
+    scope: unclear
+    scope_note: "Microsoft: \"Microsoft cloud services in audit scope are shown in the Azure SOC 2 Type 2 attestation report\". The list is not on the public page, so Azure OpenAI can't be confirmed."
   - cert: FEDRAMP
     level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: service
   - cert: HIPAA_BAA
-    level: stated
+    level: contractual
     evidence_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
     verified: "2026-12-24"
-    condition: for in-scope Azure services; Azure OpenAI not named
+    scope: unclear
+    scope_note: Microsoft "offers a HIPAA BAA as part of the Microsoft Product Terms" for "in-scope Azure services"; the page doesn't list them, so Azure OpenAI can't be confirmed.
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per PTU per hour; Azure Reservations discount with 1-month or 1-year terms

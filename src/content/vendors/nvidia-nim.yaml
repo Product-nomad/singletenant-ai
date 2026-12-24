@@ -70,12 +70,14 @@ compliance:
     level: stated
     evidence_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
     verified: "2026-12-24"
-    condition: company-level; NIM not named in scope
+    scope: company
   - cert: GDPR_DPA
-    level: stated
+    level: contractual
     evidence_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
     verified: "2026-12-24"
-    condition: on DGX Cloud or NVIDIA Brev; NIM not named
+    condition: on DGX Cloud or NVIDIA Brev
+    scope: unclear
+    scope_note: The Cloud Services DPA lists Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev; NIM is not named.
 
 pricing:
   model: NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs)
