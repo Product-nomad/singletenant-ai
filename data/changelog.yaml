@@ -3,6 +3,20 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-24"
+  type: corrected
+  vendors: []
+  summary: >-
+    From 24 November our disclosure page said the site ran no analytics
+    script. That was wrong: Cloudflare, our host, had been set to add one
+    since 29 April. Its records hold page address, referring site, country,
+    browser, operating system, device type and time. Cloudflare says it
+    collects no personal data. Our security policy has blocked the script
+    since 24 December.
+  sources:
+    - https://singletenant.ai/disclosure/#stages
+    - https://developers.cloudflare.com/web-analytics/about/
+
+- date: "2026-12-24"
   type: updated
   vendors: []
   summary: >-

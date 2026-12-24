@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · Corrections can be reported through a form on `/corrections/` (no name or email), with a reference
+  number and a public status. Reports are hostile input: read only in the locked-down reader, never change data by
+  themselves, confirmed only from the vendor's own published source, then the normal checks. Raw text is private and
+  deleted after 90 days. Checks start 1 January 2027, aim 7 days. Telegram only for an overdue report or a legal threat.
+- **2026-12-24** · Cloudflare Web Analytics is switched off and "Always Use HTTPS" on for singletenant.ai; the token is not
+  widened, so Simon makes both changes in the dashboard. The old "no analytics script" claim is corrected in `/changelog/`.
 - **2026-12-24** · The published rules must be true. Changes to the policy and methodology pages wait 48 hours, enforced
   by the system with no action from Simon, interactive sessions included; the pages never say he reviews a digest or
   approves changes. The certification-scope change (#91) skipped the hold, which `/changelog/` says. Security headers and
