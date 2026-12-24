@@ -31,13 +31,13 @@ sources:
     verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
     url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
     verified: "2026-12-12"
   - field: pricing
     url: https://www.coreweave.com/pricing
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
     verified: "2026-12-12"
@@ -78,17 +78,18 @@ compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    condition: for Bare Metal and CoreWeave Kubernetes Service
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
     verified: "2026-12-12"
 
 pricing:
-  model: Per-GPU-hour on-demand and spot; reserved capacity at up to 60% discount
+  model: Per instance-hour on-demand and spot; reserved capacity at up to 60% discount
   public: true
   evidence_url: https://www.coreweave.com/pricing
-  verified: "2026-12-12"
+  verified: "2026-12-24"
 
 sovereignty:
   data_residency_guarantee: unknown

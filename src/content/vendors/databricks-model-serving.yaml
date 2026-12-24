@@ -40,19 +40,16 @@ sources:
     verified: "2026-12-05"
   - field: compliance.FEDRAMP
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.databricks.com/legal/dpa
     verified: "2026-12-05"
   - field: pricing
     url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
-    verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
-    url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://www.databricks.com/legal/privacynotice
     verified: "2026-12-05"
@@ -109,24 +106,25 @@ compliance:
     evidence_url: https://www.databricks.com/legal/baa
     verified: "2026-12-05"
   - cert: FEDRAMP
-    level: contractual
+    level: stated
     evidence_url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    condition: Databricks platform; Model Serving not named
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.databricks.com/legal/dpa
     verified: "2026-12-05"
 
 pricing:
-  model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs
+  model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour)
   public: true
   evidence_url: https://www.databricks.com/product/pricing/model-serving
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://docs.databricks.com/aws/en/resources/databricks-geos
+  evidence_url: https://www.databricks.com/legal/privacynotice
   verified: "2026-12-05"
 
 # Isolation checked 2026-12-12: "allocate dedicated inference capacity",

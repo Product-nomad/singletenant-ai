@@ -16,7 +16,7 @@ sources:
     verified: "2026-12-12"
   - field: deployment_models
     url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: regions
     url: https://www.civo.com/uk-sovereign-cloud
     verified: "2026-12-12"
@@ -31,7 +31,7 @@ sources:
     verified: "2026-12-12"
   - field: pricing
     url: https://www.civo.com/pricing
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://www.civo.com/uk-sovereign-cloud
     verified: "2026-12-12"
@@ -72,7 +72,6 @@ sources:
 deployment_models:
   - bare-metal
   - managed-kubernetes
-  - dedicated-gpu-inference
 
 # Regions checked 2026-07-18, re-checked 2026-10-17 and 2026-11-24 against
 # https://www.civo.com/uk-sovereign-cloud and https://www.civo.com/ai/cloud-gpu:
@@ -94,10 +93,10 @@ compliance:
     verified: "2026-12-12"
 
 pricing:
-  model: Per-GPU-hour on demand, lower rates on 6-36 month commitments
+  model: Per-GPU-hour on demand; 36-month commitment rates published
   public: true
   evidence_url: https://www.civo.com/pricing
-  verified: "2026-12-12"
+  verified: "2026-12-24"
 
 sovereignty:
   data_residency_guarantee: stated
