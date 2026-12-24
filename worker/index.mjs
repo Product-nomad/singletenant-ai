@@ -11,6 +11,9 @@ import { handleMcp } from './mcp.mjs';
 
 const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
 
+// Asset responses get their security headers from public/_headers; /mcp is generated here, so it needs its own.
+const HSTS = { 'Strict-Transport-Security': 'max-age=31536000' };
+
 /** @param {Response} res @param {Record<string, string>} set @param {boolean} vary */
 export const withHeaders = (res, set, vary) => {
   const out = new Response(res.body, res);
@@ -26,7 +29,7 @@ export default {
   /** @param {Request} request @param {any} env @param {any} ctx */
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/mcp') return handleMcp(request, env, ctx);
+    if (url.pathname === '/mcp') return withHeaders(await handleMcp(request, env, ctx), HSTS, false);
     if (url.pathname.endsWith('.md')) {
       const res = await env.ASSETS.fetch(request);
       return res.ok ? withHeaders(res, MD_HEADERS, false) : res;

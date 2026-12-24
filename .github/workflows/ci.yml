@@ -41,4 +41,5 @@ jobs:
         run: node scripts/substance-gate.mjs "origin/${{ github.base_ref }}"
       - run: npm run build
       - run: npm run linkcheck
+      - run: npm run csp-check
       - run: npm run md-parity
