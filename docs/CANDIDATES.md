@@ -9,7 +9,8 @@ run only adds leads it happens to see.
   leads, never sources. Qualification is decided only from the vendor's own pages against
   `/editorial-policy/#what-qualifies`, and a listing needs every field sourced.
 - **Order:** UK- or EU-parented vendors with UK or EU capacity first, then everyone else; oldest lead first within
-  each group.
+  each group. Once a month the growth desk may ask for a lead to be assessed sooner; that changes timing only, never the
+  outcome or the evidence needed.
 - **Inbound requests** (a vendor asks to be listed) join the queue like any other lead, with the request noted. They
   don't jump the queue or get a faster or friendlier assessment, and the vendor never sees a profile before it's
   public. Simon may ask for one to be assessed sooner; that is about timing only, never the outcome.
