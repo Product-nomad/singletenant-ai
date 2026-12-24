@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { MISSION } from '../lib/mission.mjs';
 import { breadcrumbList, organization } from '../lib/schema.mjs';
 
 const schema = {
@@ -25,6 +26,7 @@ const schema = {
       <h1 class="m-0 mb-6" style="font-size: clamp(2.25rem, 5vw, 3.5rem);">
         An independent reference, not a sales site.
       </h1>
+      <p class="mission m-0 mb-8">{MISSION}</p>
       <div class="prose">
         <p class="drop-cap">
           singletenant.ai is a reference database of dedicated and
@@ -111,3 +113,13 @@ const schema = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .mission {
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-ink);
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+</style>
