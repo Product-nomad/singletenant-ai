@@ -287,3 +287,18 @@ export function changelogTimeline(entries, rows) {
     };
   });
 }
+
+/**
+ * Which rows a branch's sync keeps as they are, and which pending rows it may rebuild. A row already on the base
+ * branch belongs to merged work, even while its commit is still null (the daily backfill fills it in), so a sync
+ * never drops it; only this branch's own pending rows are rebuilt.
+ * @param {{ id: string, commit: string | null }[]} rows the branch's data/changes.yaml
+ * @param {{ id: string }[]} baseRows the base branch's data/changes.yaml
+ */
+export const splitForSync = (rows, baseRows) => {
+  const onBase = new Set(baseRows.map((r) => r.id));
+  return {
+    kept: rows.filter((r) => r.commit !== null || onBase.has(r.id)),
+    pending: rows.filter((r) => r.commit === null && !onBase.has(r.id)),
+  };
+};
