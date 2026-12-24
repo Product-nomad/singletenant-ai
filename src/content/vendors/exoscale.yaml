@@ -23,10 +23,10 @@ sources:
     verified: "2026-12-19"
   - field: compliance.ISO27001
     url: https://www.exoscale.com/compliance/
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - field: compliance.C5
     url: https://www.exoscale.com/compliance/
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.exoscale.com/dpa/
     verified: "2026-12-19"
@@ -71,14 +71,17 @@ regions:
 # type (no SOC 2 Type II entry) and HIPAA compliance with no BAA (no HIPAA entry).
 compliance:
   - cert: ISO27001
+    scope: company
     level: stated
     evidence_url: https://www.exoscale.com/compliance/
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - cert: C5
+    scope: company
     level: stated
     evidence_url: https://www.exoscale.com/compliance/
-    verified: "2026-12-19"
+    verified: "2026-12-24"
   - cert: GDPR_DPA
+    scope: company
     level: contractual
     evidence_url: https://www.exoscale.com/dpa/
     verified: "2026-12-19"

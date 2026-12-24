@@ -8,11 +8,15 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 
 | When | Job | What it does |
 |---|---|---|
-| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings only alert on Telegram: no Claude run, no fix PR (since 2026-12-12). Also runs the dataset step (vpc-config `dataset-release.sh`, `docs/AUTHORITY.md`): a `data-*` release for Zenodo, or a low-route PR refreshing `dataset/`, at most every 28 days. Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
+| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings never start a Claude run or a fix PR (since 2026-12-12). **Escalation (since 19 Dec 2026, spec section 4):** only urgent items reach Telegram (the live smoke test failing after its 3 attempts, the 60-day alarm, spend refusals and the 80% pause, a desk failing twice in a row, a comment or issue from anyone but the owner); everything else, including day-50 warnings, link and 404 findings and npm advisories, goes to the Friday digest. A clean day sends nothing. Also runs the dataset step (vpc-config `dataset-release.sh`, `docs/AUTHORITY.md`): a `data-*` release for Zenodo, or a low-route PR refreshing `dataset/`, at most every 28 days. Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
 | Thursday 23:20 | search snapshot | `gsc-weekly-snapshot@singletenant.ai`: Search Console and Bing, read-only, saved locally and uploaded to Drive as "singletenant.ai search snapshot YYYY-MM-DD". |
 | Friday 18:00 | `digest` | Scripted, no Claude run (vpc-config `digest.py`): what shipped, open PRs, and every metric against the 14 Dec baseline (Search Console clicks, impressions, CTR, position with bursts flagged; indexed pages; edge and likely-human views; referring domains; vendors; 60-day freshness; pieces shipped; the search-override pages; spend), then open asks. Telegram plus the watch Doc. Since 2026-12-14. |
+| Daily 06:20 | `verify` | Verification desk (`docs/SPEC_phase1_desks.md` 3.1). `scripts/verify-desk.mjs` picks the source pages with the oldest verified dates (4 a day; 6 once 4 a day would take more than 45 days to cycle), counting each pricing sheet in `data/pricing/` as its pages, and renders them. Haiku (`ops/prompts/verify.md`, $0.25 cap, no web access) reads only those page files and returns a verdict and an exact quote per claim. Claims it can't confirm on a readable page get a second look from Sonnet ($0.10 cap, one turn, no tools, on passages the script copies from the page); a cut-off second pass is ignored. Claims neither pass confirms, and claims on pages that won't render, go to `docs/SOURCE_UPGRADES.md` for the discovery desk to find a better source (Simon, 19 Dec 2026). The Friday digest shows the confirmation rate for each pass. The script moves a date only where the quote is on the page, by editing the date in place. Date-only refreshes merge on green CI (`autopilot-low`); value changes go to a separate PR on the 48h route. A difference on a field that has other sources is listed for review, never edited. A page that couldn't be fully confirmed waits 7 days. Results go to the Friday digest queue; Telegram only on a second failure in a row. Pause just this desk with `.autopilot-paused-verify`. |
 | Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | First Saturday 09:40 | `monthly` | Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
+| 3rd of the month 08:10 | `audit` | Accuracy audit (since 24 Dec 2026): 20 facts drawn with the month as seed; a fresh Haiku session sees only each claim and its source text and must quote the page; anything unsupported gets one Sonnet reading ($0.30 + $0.30). Results go to `/accuracy/` on the low route; failures are listed for correction and in the digest. `scripts/accuracy-audit.mjs`. |
+| 4th of the month 08:40 | `ai-report` | Free AI-traffic report (private, since 24 Dec 2026; replaced the paid citation tracker the same day): Cloudflare requests by named AI user agent, the pages they fetch most, `.md` and markdown-negotiated responses, `llms.txt`, data files and `/mcp` traffic, as daily averages against the 17 to 23 Dec baseline (vpc-config `ai_report.py`, `baseline-ai-2026-12-24.json`; report in vpc-config `reports/singletenant-ai-traffic/`, headline in the digest). Bot visits are not citations, and the report says so. Search Console Generative AI data is not available through the API, so it is not included; the report reminds Simon to check Bing Webmaster Tools AI Performance and the Search Console Generative AI report by hand. No model calls, no cost. |
+| Mondays 04:17 (GitHub Actions) | `archive.yml` | Internet Archive copies of evidence pages (archive.org refuses this box). The daily health run merges the artifact into `data/archive.yaml` and reconciles `data/changes.yaml` with git history (vpc-config `data-sync.sh`), in one low-route PR. |
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. |
 
 The wrapper is `vpc-config/scripts/singletenant/autopilot.sh <mode>`; units are in `vpc-config/scripts/singletenant/units/`.
@@ -20,6 +24,18 @@ They run as root because only root holds working Claude and `gh` logins; git wor
 `/root/logs/singletenant/`. A lock file means two runs never overlap: a later run waits up to 90 minutes, then gives up
 and alerts. Prompts are in `ops/prompts/` (`_rules.md` is prepended to every mode). Prompts are read from `origin/main`,
 so changing one is a reviewed change.
+
+## Citation tracker (paused)
+
+The API citation tracker (vpc-config `scripts/singletenant/citations/`: 20 frozen buyer questions, `questions-v1.json`,
+asked of ChatGPT, Claude, Gemini and Perplexity with web search on) is paused since 24 Dec 2026 (Simon): its timer
+`singletenant-autopilot@citations.timer` is disabled, and the code and the frozen questions are kept unchanged, so a
+restart stays comparable with v1. It never ran with keys.
+
+Future option, if it is restarted (Simon, 24 Dec 2026): one OpenRouter key for every engine instead of four provider
+keys, with the web search engine set to `"native"` for every model, so each model searches with its own provider's
+engine. Gemini needs this set explicitly. Re-check OpenRouter's current docs and prices before building it, and add the
+model prices to the tracker's price table, which refuses any model it can't price.
 
 ## Merge policy
 
@@ -33,6 +49,9 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
   it isn't labelled `autopilot-hold`, and it has no comment or review other than the autopilot's own (comments start
   with `[autopilot]`). **Any other comment counts as an objection**, so writing anything on the PR stops it.
+- **Stacked PRs** (Simon, 19 Dec 2026): when a PR's branch is built on another open PR's branch, the daily job merges
+  the base first and the stacked PR waits until its base has merged in the same run. A PR on a held or unlabelled base
+  never merges, and nothing is closed by hand (vpc-config `deploy-lib.sh` `order_stacked`).
 - **Default label (Simon, 19 Dec 2026).** Every PR a Claude session opens, interactive or scheduled, is labelled
   `autopilot-48h` at creation unless the wrapper routes it low, or it is for Simon's review, which is labelled
   `autopilot-hold`. The window is counted from when the PR was opened. As a safety net the daily health run labels any
@@ -60,6 +79,12 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 - A file `.autopilot-paused` in the repo root, on `origin/main` or in the canonical checkout
   `/home/vpc/projects/singletenant-ai`, pauses everything. Runs log "paused" and take no write action.
 - The label `autopilot-hold` on a PR stops the autopilot touching that PR.
+- A file `.autopilot-paused-<desk>` (for example `.autopilot-paused-verify`), in the same places, pauses one desk or run
+  only (vpc-config `desk-lib.sh`, `desk_paused`).
+- **80% of the cap:** once the month's spend reaches $16 of the $20 cap, the non-essential runs (articles, discovery
+  research, and the `monthly` run while it stands in for discovery) pause until the 1st, with one Telegram message.
+  Verification, health, brief, digest and quarterly carry on (`spend.py` `pause_nonessential`, `desk-lib.sh`
+  `spend_paused`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
 
 ## Guardrails on the headless run
 

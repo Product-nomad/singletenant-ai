@@ -29,4 +29,7 @@ pnpm-debug.log*
 # Astro
 .astro/
 .wrangler/
+
+# verification desk scratch (scripts/verify-desk.mjs)
+.verify/
 .audit/

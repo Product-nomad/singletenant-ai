@@ -17,7 +17,10 @@ items:
     verdict: supported
     quote: Combining the agility of public cloud with the control of on-premises.
     note: null
-    correction: null
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the quote was a marketing phrase. The same page states it plainly: \"FlexCore brings the full power and simplicity of Civo's public cloud to your on-premises environment. It's a fully integrated hardware and software appliance\". On-premises unchanged."
+      date: 2026-12-24
   - key: vertex-ai-provisioned:sovereignty.parent_jurisdiction
     vendor: vertex-ai-provisioned
     field: sovereignty.parent_jurisdiction
@@ -144,7 +147,10 @@ items:
     verdict: supported
     quote: Hugging Face also offers GDPR data processing agreement through an Enterprise Hub subscription.
     note: null
-    correction: null
+    correction:
+      status: corrected
+      detail: "Reviewed 24 Dec: the claim left out the source's condition. The DPA is offered \"through an Enterprise Hub subscription\"; that condition is now part of the fact on the profile, in vendors.json and in MCP results, and logged in the change log."
+      date: 2026-12-24
   - key: scaleway:deployment_models
     vendor: scaleway
     field: deployment_models
@@ -237,4 +243,7 @@ items:
     verdict: supported
     quote: Baseten Labs, Inc. SOC 2 Type 2 Report 5.31.26.pdf
     note: null
-    correction: null
+    correction:
+      status: no change
+      detail: "Reviewed 24 Dec: the reader's quote was only a file name. The trust centre lists SOC 2 under Compliance and offers the Baseten Labs SOC 2 Type 2 report (dated 31 May 2026) on request, which counts as Contractual (a report available on request). Level unchanged."
+      date: 2026-12-24
