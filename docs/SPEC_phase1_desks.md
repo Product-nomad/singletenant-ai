@@ -71,6 +71,10 @@ So the site never had a recurring article job.
 
 ## 3. The desks
 
+Every desk writes against the mission (Simon, 19 Dec 2026), which `ops/prompts/_rules.md` gives every run:
+
+> singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; there is no paid placement.
+
 Every desk:
 - runs as `autopilot.sh <desk>` under its own `singletenant-autopilot@<desk>.timer` (`Persistent=true`, Telegram on
   failure)
@@ -141,9 +145,11 @@ The cost per run below is an estimate from this month's ledger. The first two we
      - FCA-regulated firms
      - NHS and health data
      - TCO of dedicated vs shared
-  2. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
+  2. The "New pages needed" backlog in `docs/keyword-map.md` (19 Dec 2026), top to bottom: ten mission-fit pages
+     ranked by search demand times fit, skipping any marked blocked on data.
+  3. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
      to 30, with no page aimed at them.
-  3. The regulatory calendar.
+  4. The regulatory calendar.
 
   The quarterly report counts as that week's article.
 - **Model:** Sonnet, `--max-budget-usd 3`. Estimate: $2 a run, $8.60 a month.
