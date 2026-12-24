@@ -120,6 +120,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
   `retrofit_queue.py`; Mon/Wed/Fri): it re-checks every published page when the rules fingerprint changes, highest
   Search Console traffic first (ties: oldest first), one PR a run, label `desk:retrofit`. Existing pages are held to
   every rule except the new-piece bars (5 primary sources, a mapping table): `substance-gate.mjs --retrofit`, PR #79.
+  CI follows this since 24 Dec: `substance-gate.mjs <base>` holds a page already published on the base to that bar, and
+  new pieces, stubs and drafts to the full one. Until then it used the full bar for every page, so no retrofit PR for a
+  page with under 5 sources or no table could have merged.
 - **2026-12-20** · Retrofit everything published under the old rules: the UK public sector and FCA guides, the three
   PTU, Bedrock and throughput guides, and the six older articles. FCA guide first, by hand (PR #81); the rest by the
   retrofit desk.

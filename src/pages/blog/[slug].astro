@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import ResidencyTable from '../../components/ResidencyTable.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 
 export const getStaticPaths = (async () => {
@@ -12,7 +13,11 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { article } = Astro.props;
+// Articles are plain Markdown, so the desks can edit them: `<ResidencyTable />` on a line of its own places the table.
 const { Content } = await render(article);
+const parts = (article.rendered?.html ?? '').split(
+  /<ResidencyTable\s*(?:\/>|><\/ResidencyTable>)/i,
+);
 ---
 
 <ArticleLayout
@@ -27,5 +32,16 @@ const { Content } = await render(article);
   target_keyword={article.data.target_keyword}
   jurisdiction={article.data.jurisdiction}
 >
-  <Content />
+  {
+    parts.length === 1 ? (
+      <Content />
+    ) : (
+      parts.map((html, i) => (
+        <>
+          {i > 0 && <ResidencyTable />}
+          <Fragment set:html={html} />
+        </>
+      ))
+    )
+  }
 </ArticleLayout>
