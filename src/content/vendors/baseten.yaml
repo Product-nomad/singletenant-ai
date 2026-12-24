@@ -4,7 +4,6 @@ url: https://www.baseten.co
 category: dedicated-gpu
 tagline: Inference platform with dedicated deployments, self-hosted and hybrid options
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.baseten.co/

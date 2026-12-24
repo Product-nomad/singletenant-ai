@@ -1,0 +1,2268 @@
+# Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
+# (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json
+# and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-24-exoscale
+  date: 2026-12-24
+  type: added
+  vendor: exoscale
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Added Exoscale Dedicated Inference: managed endpoints on GPUs allocated exclusively to one customer, billed per second, in Swiss, Austrian, German and Croatian zones. The DPA bars moving data between countries without the customer's authorisation. The supplier, Akenes SA in Lausanne, is part of the Austrian A1 Telekom Austria Group."
+  commit: null
+- id: 2026-12-24-infercom
+  date: 2026-12-24
+  type: added
+  vendor: infercom
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Added Infercom Dedicated Capacity: single-tenant inference hardware reserved for one customer in Munich, billed at a flat monthly fee. The DPA keeps inference processing in the EU/EEA; SambaNova, the US chip vendor that operates the software stack, gets account identifiers and request metadata only. Infercom is a Luxembourg company."
+  commit: null
+- id: 2026-12-24-together-ai-notes
+  date: 2026-12-24
+  type: corrected
+  vendor: together-ai
+  field: notes
+  old: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Placement can be restricted to named regions or region patterns at deploy time, but the docs list no EU or UK region and the terms make no geographic commitment, so residency is Stated. ISO 27001:2022 certified by A-LIGN. Reserved capacity is also sold in throughput units (PTUs).
+  new: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Placement can be restricted to named regions or region patterns at deploy time, but no Together page found commits to where data is kept, so residency is Not verified. ISO 27001:2022 certified by A-LIGN. Reserved capacity is also sold in throughput units (PTUs).
+  source_url: https://docs.together.ai/docs/dedicated-endpoints/manage
+  reason: "Two corrections from the first monthly accuracy audit (/accuracy/). Together AI data residency: \"stated\" to Not verified; its pages no longer say where data is kept. Vertex AI Provisioned Throughput pricing reworded to what Google's pages say: GSUs can be added mid-term and further orders placed while one is pending."
+  commit: null
+- id: 2026-12-24-together-ai-sovereignty-data-residency-guarantee
+  date: 2026-12-24
+  type: corrected
+  vendor: together-ai
+  field: sovereignty.data_residency_guarantee
+  old: stated
+  new: unknown
+  source_url: https://www.together.ai/terms-of-service
+  reason: "Two corrections from the first monthly accuracy audit (/accuracy/). Together AI data residency: \"stated\" to Not verified; its pages no longer say where data is kept. Vertex AI Provisioned Throughput pricing reworded to what Google's pages say: GSUs can be added mid-term and further orders placed while one is pending."
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: pricing
+  old:
+    model: Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models; orders allow scope changes, term increases and multiple pending changes
+    public: unknown
+  new:
+    model: Fixed-cost, fixed-term subscription sized in GSUs (generative AI scale units); 1-week terms for select models; GSUs can be added mid-term, and further orders placed while one is pending
+    public: unknown
+  source_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
+  reason: "Two corrections from the first monthly accuracy audit (/accuracy/). Together AI data residency: \"stated\" to Not verified; its pages no longer say where data is kept. Vertex AI Provisioned Throughput pricing reworded to what Google's pages say: GSUs can be added mid-term and further orders placed while one is pending."
+  commit: null
+- id: 2026-12-14-rightnow-ai
+  date: 2026-12-14
+  type: removed
+  vendor: rightnow-ai
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: 'RightNow AI removed. It no longer publicly documents a dedicated or single-tenant deployment option, which the inclusion criteria require: its Dedicated docs and /dedicated page now describe a kernel kit that customers run on their own GPUs, and say hosting it on RightNow GPUs is "coming soon".'
+  commit: de1b065
+- id: 2026-12-14-rightnow-ai-isolation
+  date: 2026-12-14
+  type: updated
+  vendor: rightnow-ai
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+  reason: 'RightNow AI removed. It no longer publicly documents a dedicated or single-tenant deployment option, which the inclusion criteria require: its Dedicated docs and /dedicated page now describe a kernel kit that customers run on their own GPUs, and say hosting it on RightNow GPUs is "coming soon".'
+  commit: "877e836"
+- id: 2026-12-12-vertex-ai-provisioned-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: isolation
+  old: unknown
+  new: reserved-throughput
+  source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-together-ai-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: together-ai
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://www.together.ai/dedicated-model-inference
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-scaleway-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: scaleway
+  field: isolation
+  old: unknown
+  new: isolated-network
+  source_url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/deployments/dedicated-deployment-with-private-network.mdx
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-runpod-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: runpod
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://www.runpod.io/pricing
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-ovhcloud-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: ovhcloud
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-nvidia-nim-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: nvidia-nim
+  field: isolation
+  old: unknown
+  new: on-premises
+  source_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-nebius-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: nebius
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://nebius.com/services/token-factory/enterprise-grade-inference
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-modal-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: modal
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://modal.com/docs/guide/endpoints
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-huggingface-inference-endpoints-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: isolation
+  old: unknown
+  new: isolated-network
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-fireworks-ai-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: fireworks-ai
+  field: isolation
+  old: unknown
+  new: dedicated-gpus
+  source_url: https://docs.fireworks.ai/guides/ondemand-deployments
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-databricks-model-serving-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: databricks-model-serving
+  field: isolation
+  old: unknown
+  new: reserved-throughput
+  source_url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-coreweave-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: coreweave
+  field: isolation
+  old: unknown
+  new: isolated-network
+  source_url: https://docs.coreweave.com/products/cks
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-civo-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: civo
+  field: isolation
+  old: unknown
+  new: on-premises
+  source_url: https://www.civo.com/private-cloud/flexcore
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-baseten-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: baseten
+  field: isolation
+  old: unknown
+  new: customer-vpc
+  source_url: https://docs.baseten.co/hosting-options/self-hosted
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-azure-openai-ptu-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: azure-openai-ptu
+  field: isolation
+  old: unknown
+  new: reserved-throughput
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-aws-bedrock-provisioned-isolation
+  date: 2026-12-12
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: isolation
+  old: unknown
+  new: reserved-throughput
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: "877e836"
+- id: 2026-12-12-scaleway-notes
+  date: 2026-12-12
+  type: updated
+  vendor: scaleway
+  field: notes
+  old: Generative APIs Dedicated Deployment (formerly Managed Inference) runs models on dedicated GPUs at fixed hourly rates (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses are stated as stored only in Europe. Scaleway SAS is registered in Paris, France. Security page lists SecNumCloud as ongoing ("currently undergoing qualification"); not yet qualified. Serverless tier prices cached tokens separately.
+  new: Generative APIs Dedicated Deployment (formerly Managed Inference) runs models on dedicated GPU Instances billed by the minute (an L4 is 0.93 EUR/hour), with Private Network isolation. Prompt content isn't stored; data is stated as stored in Paris. Scaleway's registered office is in Paris. It began SecNumCloud qualification in 2025; not yet qualified. Serverless prices cached tokens separately.
+  source_url: https://github.com/scaleway/docs-content/blob/main/pages/use-cases/benefits-migration/index.mdx
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: 2a76186
+- id: 2026-12-12-rightnow-ai-tagline
+  date: 2026-12-12
+  type: updated
+  vendor: rightnow-ai
+  field: tagline
+  old: Kernel-tuned dedicated endpoints for Hugging Face models, priced per GPU hour
+  new: Dedicated model deployments on workspace-held replicas, priced per GPU hour
+  source_url: https://www.rightnowai.co/docs/open-models/dedicated-deployments
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: f6164e6
+- id: 2026-12-12-rightnow-ai-pricing
+  date: 2026-12-12
+  type: updated
+  vendor: rightnow-ai
+  field: pricing
+  old:
+    model: Per GPU hour for each replica, paid a week or 30 days ahead; H100 $8.00, B300 $11.20
+    public: true
+  new:
+    model: Per GPU hour for each replica, paid a week or 30 days ahead (docs); no rates listed, quote shown in the console
+    public: false
+  source_url: https://www.rightnowai.co/pricing
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: f6164e6
+- id: 2026-12-12-rightnow-ai-notes
+  date: 2026-12-12
+  type: updated
+  vendor: rightnow-ai
+  field: notes
+  old: Dedicated deployments serve Hugging Face models on replicas held for one workspace; the product FAQ adds "on whole machines". They run on Lambda GPU servers in the US; EU or MENA placement is offered where possible. Zero retention is stated in docs, not the DPA. The SOC 2 Type II report (Q1 2026) predates the GPU servers. No HIPAA.
+  new: Dedicated deployments run on replicas held for one workspace, on Lambda GPU servers in the US; EU or MENA placement is offered where possible. The /dedicated page now redirects to Optimizations, and the docs limit Dedicated to requests already made. Zero retention is stated in docs, not the DPA. SOC 2 Type II predates the GPU servers. No HIPAA.
+  source_url: https://www.rightnowai.co/open-models/security
+  reason: "Every profile now records an isolation level: the most isolated option the vendor documents, from reserved throughput through dedicated GPUs, dedicated nodes, isolated network and customer VPC to on-premises, each with its source, read on 12 December. Shown on profiles, compare pages, the matrix and in the open dataset."
+  commit: f6164e6
+- id: 2026-12-05-ovhcloud-notes
+  date: 2026-12-05
+  type: updated
+  vendor: ovhcloud
+  field: notes
+  old: AI Endpoints is a serverless per-token API (more than 20 open-weight models), hosted in the EU; AI Deploy runs customer Docker images and models. Public Cloud terms let the customer choose the datacentre region. SecNumCloud covers named private-cloud and bare-metal products, not the AI services, so it is not listed. Parent OVH Groupe SA is registered in Lille.
+  new: AI Endpoints is a serverless per-token API (over 20 open-weight models), hosted in the EU; AI Deploy runs customer Docker images and models. Public Cloud terms let customers choose the datacentre region. SecNumCloud covers named products such as Bare Metal Pod, not these AI services, so is not listed. Parent OVH Groupe SA is registered in Lille.
+  source_url: https://www.ovhcloud.com/en/compliance/secnumcloud/
+  reason: "OVHcloud note: SecNumCloud wording now says it covers named products such as Bare Metal Pod, not the AI services on this profile. OVHcloud's page also lists SNC Cloud Platform, qualified in September 2026."
+  commit: ce71ebb
+- id: 2026-12-05-nebius-pricing
+  date: 2026-12-05
+  type: corrected
+  vendor: nebius
+  field: pricing
+  old:
+    model: Per 1M input/output tokens; dedicated endpoints billable while a replica runs (unit not published)
+    public: unknown
+  new:
+    model: Per-token pricing; dedicated endpoints billable while a replica runs (unit not published)
+    public: unknown
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: 'Nebius: the note now says customers outside the US and Israel (not all non-US customers) contract with Nebius B.V. under Dutch law. Removed two details that could not be confirmed on re-reading: that per-token prices require sign-in, and the "per 1M" pricing unit.'
+  commit: ce71ebb
+- id: 2026-12-05-nebius-notes
+  date: 2026-12-05
+  type: corrected
+  vendor: nebius
+  field: notes
+  old: Token Factory offers shared or single-tenant endpoints with optional regional deployment in EU or US data centers (Finland, France, US). Non-US customers contract with Nebius B.V. under Dutch law; US Token Factory customers registering from 15 Sep 2026 contract with Nebius Inc. PHI use requires a signed BAA (HIPAA guideline). Per-token prices require sign-in.
+  new: Token Factory offers shared or single-tenant endpoints with optional regional deployment in EU or US data centers (Finland, France, US). Customers outside the US and Israel contract with Nebius B.V. under Dutch law; US Token Factory customers registering from 15 Sep 2026 contract with Nebius Inc. PHI use requires a signed BAA (HIPAA guideline).
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: 'Nebius: the note now says customers outside the US and Israel (not all non-US customers) contract with Nebius B.V. under Dutch law. Removed two details that could not be confirmed on re-reading: that per-token prices require sign-in, and the "per 1M" pricing unit.'
+  commit: ce71ebb
+- id: 2026-12-05-fireworks-ai-notes
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre lists HIPAA, but no BAA was found. ISO 27701/42001 also claimed.
+  new: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre says a BAA can be provided to eligible customers on request. ISO 27701/42001 also claimed.
+  source_url: https://trust.fireworks.ai/
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: ce71ebb
+- id: 2026-12-05-fireworks-ai-compliance-hipaa-baa
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.HIPAA_BAA
+  old: null
+  new: stated
+  source_url: https://trust.fireworks.ai/faq
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: ce71ebb
+- id: 2026-12-05-databricks-model-serving-notes
+  date: 2026-12-05
+  type: corrected
+  vendor: databricks-model-serving
+  field: notes
+  old: Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list ISO 27001:2022 (including AWS single-tenant), SOC 2 Type II, HIPAA options and FedRAMP Class C and D (formerly Moderate and High). A standard BAA and a DPA with SCCs are published.
+  new: Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list ISO 27001:2022, SOC 2 Type II and FedRAMP Class C and D (formerly Moderate and High). A standard BAA and a DPA with SCCs are published.
+  source_url: https://www.databricks.com/legal/dpa
+  reason: 'Databricks note: removed "including AWS single-tenant" (of ISO 27001) and "HIPAA options", which the trust pages re-read today do not show. The published BAA is still listed.'
+  commit: ce71ebb
+- id: 2026-12-05-coreweave-notes
+  date: 2026-12-05
+  type: corrected
+  vendor: coreweave
+  field: notes
+  old: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS. Trust centre shows ISO 27001/27017/27018 badges but the security page uses "aligned with" wording, so ISO 27001 is excluded (https://www.coreweave.com/security). Terms name CoreWeave, Inc. under New York law.
+  new: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS. The security page only says CoreWeave "aligns" its programmes with ISO 27001, so ISO 27001 is not listed. Terms name CoreWeave, Inc. under New York law.
+  source_url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
+  reason: "CoreWeave note: removed the statement that its trust centre shows ISO 27001, 27017 and 27018 badges, which could not be confirmed on re-reading. ISO 27001 remains unlisted."
+  commit: ce71ebb
+- id: 2026-12-05-azure-openai-ptu-notes
+  date: 2026-12-05
+  type: updated
+  vendor: azure-openai-ptu
+  field: notes
+  old: Provisioned throughput is now a Microsoft Foundry (formerly Azure AI Foundry) deployment type billed hourly per PTU, with 1-month or 1-year Azure Reservations. Global, Data Zone (US, EU or APAC), and Regional options set where prompts are processed; stored data stays in the customer-designated geography. FedRAMP scope names Azure OpenAI; SOC 2, ISO 27001, and C5 attest the Azure platform.
+  new: Provisioned throughput is a Microsoft Foundry deployment type billed hourly per PTU, with 1-month or 1-year Azure Reservations. Global, Data Zone (US, EU or APAC), and Regional options set where prompts are processed; stored data stays in the customer-designated geography. FedRAMP scope names Azure OpenAI; SOC 2, ISO 27001, and C5 attest the Azure platform.
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+  reason: Autopilot monthly 2026-12-05 (#43)
+  commit: ce71ebb
+- id: 2026-12-05-modal-notes
+  date: 2026-12-05
+  type: updated
+  vendor: modal
+  field: notes
+  old: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Modal Endpoints serve models on dedicated capacity, with autoscaling, at standard compute rates; the pricing page lists no separate dedicated tier.
+  new: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  source_url: https://trust.modal.com/
+  reason: Revert "Autopilot apply 2026-12-05 (#42)"
+  commit: 623a6cb
+- id: 2026-12-05-fireworks-ai-notes-2
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre says a BAA is available to eligible customers. ISO 27701/42001 also claimed.
+  new: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre lists HIPAA, but no BAA was found. ISO 27701/42001 also claimed.
+  source_url: https://trust.fireworks.ai/
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: 623a6cb
+- id: 2026-12-05-fireworks-ai-compliance-hipaa-baa-2
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.HIPAA_BAA
+  old: stated
+  new: null
+  source_url: null
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: 623a6cb
+- id: 2026-12-05-modal-notes-2
+  date: 2026-12-05
+  type: updated
+  vendor: modal
+  field: notes
+  old: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  new: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Modal Endpoints serve models on dedicated capacity, with autoscaling, at standard compute rates; the pricing page lists no separate dedicated tier.
+  source_url: https://trust.modal.com/
+  reason: Autopilot apply 2026-12-05 (#42)
+  commit: 9c383c8
+- id: 2026-12-05-fireworks-ai-notes-3
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre lists HIPAA, but no BAA was found. ISO 27701/42001 also claimed.
+  new: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre says a BAA is available to eligible customers. ISO 27701/42001 also claimed.
+  source_url: https://trust.fireworks.ai/
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: 9c383c8
+- id: 2026-12-05-fireworks-ai-compliance-hipaa-baa-3
+  date: 2026-12-05
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.HIPAA_BAA
+  old: null
+  new: stated
+  source_url: https://trust.fireworks.ai/faq
+  reason: 'Fireworks AI: HIPAA BAA added at "stated". Its trust centre FAQ says a Business Associate Agreement can be provided to eligible customers on request.'
+  commit: 9c383c8
+- id: 2026-12-01-rightnow-ai
+  date: 2026-12-01
+  type: added
+  vendor: rightnow-ai
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: RightNow AI added. Its Dedicated product serves Hugging Face models on replicas held for one workspace, per GPU hour, on Lambda servers in the US. Zero retention is stated in its docs, not its DPA, and its SOC 2 Type II report predates the GPU servers. Its shared per-token API is not covered.
+  commit: c2d6b63
+- id: 2026-11-28-coreweave-notes
+  date: 2026-11-28
+  type: corrected
+  vendor: coreweave
+  field: notes
+  old: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes without a hypervisor. SOC 2 Type II scope covers Bare Metal and CKS. Trust centre shows ISO 27001/27017/27018 badges but the security page uses "aligned with" wording, so ISO 27001 is excluded (https://www.coreweave.com/security). Terms name CoreWeave, Inc. under New York law.
+  new: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS. Trust centre shows ISO 27001/27017/27018 badges but the security page uses "aligned with" wording, so ISO 27001 is excluded (https://www.coreweave.com/security). Terms name CoreWeave, Inc. under New York law.
+  source_url: https://docs.coreweave.com/products/cks
+  reason: 'CoreWeave note corrected: it said CKS runs Kubernetes on bare-metal nodes "without a hypervisor", but the CKS docs only say it runs Kubernetes directly on bare metal, and add that Kata runtimes can run individual Pods inside VMs. The single-tenant node statement on the security page still holds.'
+  commit: c881a57
+- id: 2026-11-24-baseten-notes
+  date: 2026-11-24
+  type: updated
+  vendor: baseten
+  field: notes
+  old: Dedicated deployments and an enterprise self-hosted option position Baseten for single-tenant use. Trust centre lists ISO 27001:2022, SOC 2 Type 2 and SOC 3. Regional deployments pin replicas to the US or EU, but no contractual data-residency guarantee found; trust centre lists subprocessors across multiple clouds. Egress allow-lists of IP ranges and domains (Truss egress_restrictions; support-enabled) restrict outbound traffic.
+  new: Baseten documents a Single-tenant hosting option (dedicated, fully managed infrastructure with isolated compute and networking) and Self-hosted, which keeps inference payloads in the customer's VPC. Trust centre lists ISO 27001:2022, SOC 2 Type 2 and SOC 3. Regional deployments pin replicas to the US or EU; no contractual residency guarantee found. Support-enabled egress allow-lists restrict outbound traffic.
+  source_url: https://docs.baseten.co/hosting-options/self-hosted
+  reason: Baseten re-verified field by field. Its docs now describe a Single-tenant hosting option (dedicated, fully managed infrastructure with isolated compute and networking) alongside Self-hosted, which keeps inference payloads in the customer's VPC; the analyst note says so. All other facts were confirmed, including SOC 3, ISO 27001 and GDPR on the trust centre.
+  commit: adf035f
+- id: 2026-11-24-runpod-notes
+  date: 2026-11-24
+  type: updated
+  vendor: runpod
+  field: notes
+  old: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. A HIPAA programme is stated, but no BAA was found. This site has an affiliate relationship with RunPod.
+  new: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. A HIPAA programme is stated, but no BAA was found. The site's owner holds a RunPod referral account; no referral link is used.
+  source_url: https://trust.runpod.io
+  reason: RunPod re-verified field by field; every fact still holds (SOC 2 Type 2, SOC 3, ISO 27001:2022, Secure and Community Cloud tiers, hourly billing, US, EU and Australian data centres, Delaware-law terms). The note now says the site's owner holds a referral account and no referral link is used.
+  commit: bdf4f52
+- id: 2026-11-24-civo-tagline
+  date: 2026-11-24
+  type: corrected
+  vendor: civo
+  field: tagline
+  old: UK cloud offering single-tenant dedicated NVIDIA GPU compute and inference
+  new: UK cloud offering bare-metal and managed Kubernetes NVIDIA GPU compute
+  source_url: https://www.civo.com/uk-sovereign-cloud
+  reason: "Civo re-verified field by field. Tagline corrected: it said \"single-tenant dedicated\" GPU compute and inference, but Civo's Cloud GPU page describes bare-metal and managed Kubernetes NVIDIA GPU compute and doesn't say single-tenant. All other fields were confirmed (UK residency and law, ISO 27001 and SOC 2 Type II as stated, 6 to 36 month commitment pricing, UK-resident sole PSC)."
+  commit: bdf4f52
+- id: 2026-11-23-together-ai-notes
+  date: 2026-11-23
+  type: updated
+  vendor: together-ai
+  field: notes
+  old: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. The dedicated endpoints page says customers choose the deployment region for data residency; the terms make no geographic commitment, so residency is Stated. ISO 27001:2022 certified by A-LIGN, an ANAB-accredited body. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  new: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Placement can be restricted to named regions or region patterns at deploy time, but the docs list no EU or UK region and the terms make no geographic commitment, so residency is Stated. ISO 27001:2022 certified by A-LIGN. Reserved capacity is also sold in throughput units (PTUs).
+  source_url: https://docs.together.ai/docs/dedicated-endpoints/manage
+  reason: "Together AI notes updated: dedicated endpoint placement can now be restricted to named regions or region patterns (such as us-*) when a deployment is created, and can't be changed afterwards. The docs list no EU or UK region and the terms still make no geographic commitment, so residency stays Stated and regions stay not verified. Verified 2026-11-23."
+  commit: f279192
+- id: 2026-10-22-together-ai-sovereignty-data-residency-guarantee
+  date: 2026-10-22
+  type: updated
+  vendor: together-ai
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://www.together.ai/dedicated-endpoints
+  reason: "Together AI data residency moves from Not verified to Stated: the dedicated endpoints page says customers choose the deployment region for data residency. Its terms still make no geographic commitment, and no regions are named, so regions stay not verified. Verified 2026-10-22."
+  commit: 330ecf7
+- id: 2026-10-22-together-ai-notes
+  date: 2026-10-22
+  type: updated
+  vendor: together-ai
+  field: notes
+  old: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Terms make no geographic storage commitment, so residency is not verified. ISO 27001:2022 certified by A-LIGN, an ANAB-accredited body. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  new: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. The dedicated endpoints page says customers choose the deployment region for data residency; the terms make no geographic commitment, so residency is Stated. ISO 27001:2022 certified by A-LIGN, an ANAB-accredited body. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  source_url: https://www.together.ai/dedicated-endpoints
+  reason: "Together AI data residency moves from Not verified to Stated: the dedicated endpoints page says customers choose the deployment region for data residency. Its terms still make no geographic commitment, and no regions are named, so regions stay not verified. Verified 2026-10-22."
+  commit: 330ecf7
+- id: 2026-10-22-nebius-sovereignty-data-residency-guarantee
+  date: 2026-10-22
+  type: updated
+  vendor: nebius
+  field: sovereignty.data_residency_guarantee
+  old: stated
+  new: contractual
+  source_url: https://docs.nebius.com/legal/dpa
+  reason: "Nebius data residency upgraded from Stated to Contractual: Data Processing Agreement section 6.1 now commits Token Factory dedicated endpoints to process Customer Content in the region the customer selects (public model endpoints follow the processing location shown in the API). Verified 2026-10-22."
+  commit: 330ecf7
+- id: 2026-10-22-scaleway-sovereign-for
+  date: 2026-10-22
+  type: updated
+  vendor: scaleway
+  field: sovereign_for
+  old: []
+  new:
+    - EU
+  source_url: https://www.scaleway.com/en/legal-notice/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-scaleway-regions
+  date: 2026-10-22
+  type: updated
+  vendor: scaleway
+  field: regions
+  old:
+    - europe
+  new:
+    - EU
+  source_url: https://www.scaleway.com/en/generative-apis/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-scaleway-category
+  date: 2026-10-22
+  type: updated
+  vendor: scaleway
+  field: category
+  old: eu-sovereign
+  new: dedicated-gpu
+  source_url: https://www.scaleway.com/en/inference/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-ovhcloud-sovereign-for
+  date: 2026-10-22
+  type: updated
+  vendor: ovhcloud
+  field: sovereign_for
+  old: []
+  new:
+    - EU
+  source_url: https://www.ovhcloud.com/en/terms-and-conditions/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-ovhcloud-regions
+  date: 2026-10-22
+  type: updated
+  vendor: ovhcloud
+  field: regions
+  old:
+    - europe
+  new:
+    - EU
+  source_url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-ovhcloud-category
+  date: 2026-10-22
+  type: updated
+  vendor: ovhcloud
+  field: category
+  old: eu-sovereign
+  new: managed-selfhost
+  source_url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-nebius-regions
+  date: 2026-10-22
+  type: updated
+  vendor: nebius
+  field: regions
+  old:
+    - europe
+    - us
+  new:
+    - EU
+    - US
+  source_url: https://nebius.com/services/token-factory/enterprise-grade-inference
+  reason: "Nebius data residency upgraded from Stated to Contractual: Data Processing Agreement section 6.1 now commits Token Factory dedicated endpoints to process Customer Content in the region the customer selects (public model endpoints follow the processing location shown in the API). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-nebius-category
+  date: 2026-10-22
+  type: updated
+  vendor: nebius
+  field: category
+  old: eu-sovereign
+  new: dedicated-gpu
+  source_url: https://nebius.com/services/token-factory/enterprise-grade-inference
+  reason: "Nebius data residency upgraded from Stated to Contractual: Data Processing Agreement section 6.1 now commits Token Factory dedicated endpoints to process Customer Content in the region the customer selects (public model endpoints follow the processing location shown in the API). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-civo-sovereignty-parent-jurisdiction
+  date: 2026-10-22
+  type: updated
+  vendor: civo
+  field: sovereignty.parent_jurisdiction
+  old: UK
+  new: GB
+  source_url: https://www.civo.com/uk-sovereign-cloud
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-civo-sovereign-for
+  date: 2026-10-22
+  type: updated
+  vendor: civo
+  field: sovereign_for
+  old: []
+  new:
+    - GB
+  source_url: https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-civo-regions
+  date: 2026-10-22
+  type: updated
+  vendor: civo
+  field: regions
+  old:
+    - uk
+  new:
+    - GB
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-22-civo-category
+  date: 2026-10-22
+  type: updated
+  vendor: civo
+  field: category
+  old: uk-sovereign
+  new: dedicated-gpu
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Schema change: category is now functional only; geography moves to parent jurisdiction (ISO codes, Civo UK to GB), regions (country/bloc codes) and a new sourced Sovereign for field. Recategorised: Civo, Nebius, Scaleway to Dedicated GPU; OVHcloud to Managed self-host. Sovereign for: Civo GB; OVHcloud, Scaleway EU; Nebius none (no claim found). Verified 2026-10-22."
+  commit: 3632b51
+- id: 2026-10-19-vertex-ai-provisioned-regions
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - APAC
+    - EU
+    - US
+  source_url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: 3632b51
+- id: 2026-10-19-baseten-regions
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: regions
+  old:
+    - europe
+    - us
+  new:
+    - EU
+    - US
+  source_url: https://docs.baseten.co/deployment/regional-deployments
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: 3632b51
+- id: 2026-10-19-vertex-ai-provisioned-pricing
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: pricing
+  old:
+    model: Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models
+    public: unknown
+  new:
+    model: Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models; orders allow scope changes, term increases and multiple pending changes
+    public: unknown
+  source_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: a7dd7ef
+- id: 2026-10-19-scaleway-notes
+  date: 2026-10-19
+  type: updated
+  vendor: scaleway
+  field: notes
+  old: Generative APIs Dedicated Deployment (formerly Managed Inference) runs models on dedicated GPUs at fixed hourly rates (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses are stated as stored only in Europe. Scaleway SAS is registered in Paris, France (legal notice). Security page lists SecNumCloud as ongoing ("currently undergoing qualification"); not yet qualified.
+  new: Generative APIs Dedicated Deployment (formerly Managed Inference) runs models on dedicated GPUs at fixed hourly rates (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses are stated as stored only in Europe. Scaleway SAS is registered in Paris, France. Security page lists SecNumCloud as ongoing ("currently undergoing qualification"); not yet qualified. Serverless tier prices cached tokens separately.
+  source_url: https://www.scaleway.com/en/generative-apis/
+  reason: "Scaleway analyst note now records that the serverless Generative APIs tier prices cached tokens separately. Source: https://www.scaleway.com/en/generative-apis/ (announced 13 October 2026: https://www.scaleway.com/fr/news/scaleway-accelere-pour-donner-a-leurope-les-moyens-de-ses-ambitions-dans-lia/). Verified 2026-10-19."
+  commit: a7dd7ef
+- id: 2026-10-19-baseten-notes
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: notes
+  old: Dedicated deployments and an enterprise self-hosted option position Baseten for single-tenant use. Trust centre lists ISO 27001:2022 alongside SOC 2 Type 2 and SOC 3. Regional deployments pin replicas to the US or EU, but no contractual data-residency guarantee found at review; trust centre lists subprocessors across multiple clouds.
+  new: Dedicated deployments and an enterprise self-hosted option position Baseten for single-tenant use. Trust centre lists ISO 27001:2022, SOC 2 Type 2 and SOC 3. Regional deployments pin replicas to the US or EU, but no contractual data-residency guarantee found; trust centre lists subprocessors across multiple clouds. Egress allow-lists of IP ranges and domains (Truss egress_restrictions; support-enabled) restrict outbound traffic.
+  source_url: https://www.baseten.co/resources/changelog/egress-restrictions/
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: a7dd7ef
+- id: 2026-10-19-vertex-ai-provisioned-sovereignty-data-residency-guarantee
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: contractual
+  source_url: https://cloud.google.com/terms/service-terms
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-renamed
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: renamed
+  old: null
+  new:
+    from: Vertex AI Provisioned Throughput
+    to: Gemini Enterprise Agent Platform Provisioned Throughput
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-notes
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: notes
+  old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google Cloud docs now brand the platform Gemini Enterprise Agent Platform. Google's SOC 1/2/3 and ISO 27001 scope lists Generative AI on Gemini Enterprise Agent Platform; public GSU price list not verified.
+  new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google now brands the platform Gemini Enterprise Agent Platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Public GSU price list not verified.
+  source_url: https://cloud.google.com/terms/service-terms
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-compliance-soc3
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC3
+  old: true
+  new: contractual
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-compliance-soc2-type2
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-compliance-iso27001
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-vertex-ai-provisioned-compliance-gdpr-dpa
+  date: 2026-10-19
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://cloud.google.com/terms/data-processing-addendum
+  reason: "Provisioned Throughput commitment terms updated: orders can now change scope and increase term (28 September 2026) and support multiple pending orders and change requests (10 September 2026). Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-scaleway-sovereignty-data-residency-guarantee
+  date: 2026-10-19
+  type: updated
+  vendor: scaleway
+  field: sovereignty.data_residency_guarantee
+  old: true
+  new: contractual
+  source_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+  reason: "Scaleway analyst note now records that the serverless Generative APIs tier prices cached tokens separately. Source: https://www.scaleway.com/en/generative-apis/ (announced 13 October 2026: https://www.scaleway.com/fr/news/scaleway-accelere-pour-donner-a-leurope-les-moyens-de-ses-ambitions-dans-lia/). Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-scaleway-renamed
+  date: 2026-10-19
+  type: updated
+  vendor: scaleway
+  field: renamed
+  old: null
+  new:
+    from: Scaleway Managed Inference
+    to: Generative APIs Dedicated Deployment
+  source_url: https://www.scaleway.com/en/inference/
+  reason: "Scaleway analyst note now records that the serverless Generative APIs tier prices cached tokens separately. Source: https://www.scaleway.com/en/generative-apis/ (announced 13 October 2026: https://www.scaleway.com/fr/news/scaleway-accelere-pour-donner-a-leurope-les-moyens-de-ses-ambitions-dans-lia/). Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-scaleway-compliance-iso27001
+  date: 2026-10-19
+  type: updated
+  vendor: scaleway
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://security.scaleway.com/
+  reason: "Scaleway analyst note now records that the serverless Generative APIs tier prices cached tokens separately. Source: https://www.scaleway.com/en/generative-apis/ (announced 13 October 2026: https://www.scaleway.com/fr/news/scaleway-accelere-pour-donner-a-leurope-les-moyens-de-ses-ambitions-dans-lia/). Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-scaleway-compliance-gdpr-dpa
+  date: 2026-10-19
+  type: updated
+  vendor: scaleway
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://www.scaleway.com/en/contracts/
+  reason: "Scaleway analyst note now records that the serverless Generative APIs tier prices cached tokens separately. Source: https://www.scaleway.com/en/generative-apis/ (announced 13 October 2026: https://www.scaleway.com/fr/news/scaleway-accelere-pour-donner-a-leurope-les-moyens-de-ses-ambitions-dans-lia/). Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-sovereignty-data-residency-guarantee
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://docs.baseten.co/deployment/regional-deployments
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-compliance-soc3
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: compliance.SOC3
+  old: true
+  new: contractual
+  source_url: https://trust.baseten.co
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-compliance-soc2-type2
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://trust.baseten.co
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-compliance-iso27001
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://trust.baseten.co
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-compliance-hipaa-baa
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: compliance.HIPAA_BAA
+  old: true
+  new: contractual
+  source_url: https://www.baseten.co/terms-and-conditions/
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-19-baseten-compliance-gdpr-dpa
+  date: 2026-10-19
+  type: updated
+  vendor: baseten
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://trust.baseten.co
+  reason: "Baseten egress restrictions added to the analyst note: deployments can limit outbound traffic to allow-listed IP ranges and domains via egress_restrictions in Truss, enabled by support (changelog, 12 October 2026). Sources: https://www.baseten.co/resources/changelog/egress-restrictions/ and https://docs.baseten.co/development/model/egress-restrictions. Verified 2026-10-19."
+  commit: "4973221"
+- id: 2026-10-17-runpod-regions
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - APAC
+    - EU
+    - US
+  source_url: https://docs.runpod.io/pods/networking
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-modal-regions
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: regions
+  old:
+    - apac
+    - europe
+    - uk
+    - us
+  new:
+    - APAC
+    - EU
+    - GB
+    - US
+  source_url: https://modal.com/docs/guide/region-selection
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-huggingface-inference-endpoints-regions
+  date: 2026-10-17
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: regions
+  old:
+    - europe
+    - us
+  new:
+    - EU
+    - US
+  source_url: https://huggingface.co/docs/inference-endpoints/en/faq
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-fireworks-ai-regions
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: regions
+  old:
+    - apac
+    - europe
+    - global
+    - us
+  new:
+    - APAC
+    - EU
+    - GLOBAL
+    - US
+  source_url: https://docs.fireworks.ai/deployments/regions
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-databricks-model-serving-regions
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: regions
+  old:
+    - apac
+    - europe
+    - uk
+    - us
+  new:
+    - APAC
+    - EU
+    - GB
+    - US
+  source_url: https://docs.databricks.com/aws/en/resources/feature-region-support
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-coreweave-regions
+  date: 2026-10-17
+  type: updated
+  vendor: coreweave
+  field: regions
+  old:
+    - europe
+    - uk
+    - us
+  new:
+    - EU
+    - GB
+    - US
+  source_url: https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-azure-openai-ptu-regions
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: regions
+  old:
+    - apac
+    - europe
+    - global
+    - us
+  new:
+    - APAC
+    - EU
+    - GLOBAL
+    - US
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-aws-bedrock-provisioned-regions
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: regions
+  old:
+    - apac
+    - europe
+    - uk
+    - us
+  new:
+    - APAC
+    - EU
+    - GB
+    - US
+  source_url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 3632b51
+- id: 2026-10-17-together-ai-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: sovereignty.data_residency_guarantee
+  old: false
+  new: unknown
+  source_url: https://www.together.ai/terms-of-service
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-together-ai-notes
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: notes
+  old: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Terms of service make no geographic storage commitment, so residency guarantee is recorded as none. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  new: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Terms make no geographic storage commitment, so residency is not verified. ISO 27001:2022 certified by A-LIGN, an ANAB-accredited body. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  source_url: https://www.together.ai/blog/iso-27001-2022-certification
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-together-ai-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: stated
+  source_url: https://www.together.ai/blog/soc-2-compliance
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-together-ai-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: compliance.ISO27001
+  old: null
+  new: contractual
+  source_url: https://www.together.ai/blog/iso-27001-2022-certification
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-together-ai-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: compliance.HIPAA_BAA
+  old: true
+  new: stated
+  source_url: https://www.together.ai/blog/soc-2-compliance
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-notes
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: notes
+  old: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms set a shared-responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod. See the disclosure page.
+  new: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. A HIPAA programme is stated, but no BAA was found. This site has an affiliate relationship with RunPod.
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-compliance-soc3
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.SOC3
+  old: true
+  new: contractual
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.HIPAA_BAA
+  old: true
+  new: null
+  source_url: null
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-runpod-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: contractual
+  source_url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-notes
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: notes
+  old: AI Endpoints is a serverless per-token API (more than 20 open-weight models), hosted in the EU, keeping only data needed for billing; AI Deploy runs customer Docker images and models. Compliance page lists SecNumCloud (ANSSI), BSI C5, ISO 27001 and GDPR compliance. Parent OVH Groupe SA is registered in Lille, France. No contractual AI-product residency guarantee found.
+  new: AI Endpoints is a serverless per-token API (more than 20 open-weight models), hosted in the EU; AI Deploy runs customer Docker images and models. Public Cloud terms let the customer choose the datacentre region. SecNumCloud covers named private-cloud and bare-metal products, not the AI services, so it is not listed. Parent OVH Groupe SA is registered in Lille.
+  source_url: https://www.ovhcloud.com/en/compliance/secnumcloud/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-compliance-secnumcloud
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: compliance.SecNumCloud
+  old: true
+  new: null
+  source_url: null
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: compliance.GDPR_DPA
+  old: true
+  new: stated
+  source_url: https://www.ovhcloud.com/en/compliance/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-ovhcloud-compliance-c5
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: compliance.C5
+  old: true
+  new: contractual
+  source_url: https://www.ovhcloud.com/en/compliance/c5/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nvidia-nim-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: nvidia-nim
+  field: compliance.ISO27001
+  old: true
+  new: stated
+  source_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nvidia-nim-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: nvidia-nim
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://nebius.com/services/token-factory/enterprise-grade-inference
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-compliance-soc3
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.SOC3
+  old: true
+  new: stated
+  source_url: https://nebius.com/trust-center
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: stated
+  source_url: https://nebius.com/trust-center
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.ISO27001
+  old: true
+  new: stated
+  source_url: https://nebius.com/trust-center
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.HIPAA_BAA
+  old: true
+  new: contractual
+  source_url: https://docs.nebius.com/legal/hipaa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-nebius-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://docs.nebius.com/legal/dpa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-modal-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: sovereignty.data_residency_guarantee
+  old: true
+  new: contractual
+  source_url: https://modal.com/legal/terms
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-modal-notes
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: notes
+  old: Terms commit to processing customer data only in customer-specified regions. HIPAA BAA is Enterprise-plan only, and scoped (Volumes v2 in, some features out). Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  new: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  source_url: https://trust.modal.com/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-modal-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://trust.modal.com/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-modal-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: compliance.HIPAA_BAA
+  old: true
+  new: null
+  source_url: null
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-huggingface-inference-endpoints-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: stated
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-huggingface-inference-endpoints-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: compliance.GDPR_DPA
+  old: true
+  new: stated
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-fireworks-ai-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://docs.fireworks.ai/accounts/data-residency
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-fireworks-ai-notes
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contractual guarantee, with no EU option listed. The privacy policy places servers in the US, with SCCs for transfers. ISO 27701/42001 also claimed in vendor docs.
+  new: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre lists HIPAA, but no BAA was found. ISO 27701/42001 also claimed.
+  source_url: https://trust.fireworks.ai/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-fireworks-ai-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://trust.fireworks.ai/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-fireworks-ai-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://trust.fireworks.ai/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-fireworks-ai-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: compliance.HIPAA_BAA
+  old: true
+  new: null
+  source_url: null
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: sovereignty.data_residency_guarantee
+  old: unknown
+  new: stated
+  source_url: https://docs.databricks.com/aws/en/resources/databricks-geos
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-renamed
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: renamed
+  old: null
+  new:
+    from: Databricks Mosaic AI Model Serving
+    to: Databricks Model Serving
+  source_url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://www.databricks.com/trust/compliance/soc
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://www.databricks.com/trust/compliance/iso-27001
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.HIPAA_BAA
+  old: true
+  new: contractual
+  source_url: https://www.databricks.com/legal/baa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://www.databricks.com/legal/dpa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-databricks-model-serving-compliance-fedramp
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: compliance.FEDRAMP
+  old: true
+  new: contractual
+  source_url: https://www.databricks.com/trust/compliance/fedramp
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-coreweave-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: coreweave
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: stated
+  source_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-coreweave-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: coreweave
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-civo-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: civo
+  field: sovereignty.data_residency_guarantee
+  old: true
+  new: stated
+  source_url: https://www.civo.com/uk-sovereign-cloud
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-civo-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: civo
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: stated
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-civo-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: civo
+  field: compliance.ISO27001
+  old: true
+  new: stated
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: sovereignty.data_residency_guarantee
+  old: true
+  new: contractual
+  source_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.HIPAA_BAA
+  old: true
+  new: contractual
+  source_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-fedramp
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.FEDRAMP
+  old: true
+  new: contractual
+  source_url: https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-azure-openai-ptu-compliance-c5
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: compliance.C5
+  old: true
+  new: contractual
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-sovereignty-data-residency-guarantee
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: sovereignty.data_residency_guarantee
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/agreement/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-soc3
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.SOC3
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/services-in-scope/SOC/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-soc2-type2
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.SOC2_TYPE2
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/services-in-scope/SOC/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.ISO27001
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/iso-certified/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-hipaa-baa
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.HIPAA_BAA
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-gdpr-dpa
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.GDPR_DPA
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/service-terms/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-fedramp
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.FEDRAMP
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-aws-bedrock-provisioned-compliance-c5
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: compliance.C5
+  old: true
+  new: contractual
+  source_url: https://aws.amazon.com/compliance/services-in-scope/C5/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: "4973221"
+- id: 2026-10-17-vertex-ai-provisioned-notes
+  date: 2026-10-17
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: notes
+  old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google Cloud docs now brand the platform Gemini Enterprise Agent Platform. Vertex AI Platform appears in Google's SOC 1/2/3 and ISO 27001 scope; public GSU price list not verified at review.
+  new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google Cloud docs now brand the platform Gemini Enterprise Agent Platform. Google's SOC 1/2/3 and ISO 27001 scope lists Generative AI on Gemini Enterprise Agent Platform; public GSU price list not verified.
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-together-ai-notes-2
+  date: 2026-10-17
+  type: updated
+  vendor: together-ai
+  field: notes
+  old: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Terms of service make no geographic storage commitment, so residency guarantee is recorded as none.
+  new: Dedicated endpoints are explicitly single-tenant GPU instances with public per-hour pricing. Terms of service make no geographic storage commitment, so residency guarantee is recorded as none. Reserved dedicated capacity is also sold in throughput units (PTUs).
+  source_url: https://www.together.ai/terms-of-service
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-scaleway-pricing
+  date: 2026-10-17
+  type: updated
+  vendor: scaleway
+  field: pricing
+  old:
+    model: Per-hour dedicated GPU (Managed Inference); per token (Generative APIs)
+    public: true
+  new:
+    model: Per-hour dedicated GPU (Generative APIs Dedicated Deployment); per million tokens (Generative APIs serverless)
+    public: true
+  source_url: https://www.scaleway.com/en/inference/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-scaleway-notes
+  date: 2026-10-17
+  type: updated
+  vendor: scaleway
+  field: notes
+  old: Managed Inference runs models on dedicated GPUs at fixed hourly rates (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses are stated as stored only in Europe. Scaleway SAS is registered in Paris, France (legal notice). Security page says the SecNumCloud qualification process was entered in January 2025; not yet listed as qualified.
+  new: Generative APIs Dedicated Deployment (formerly Managed Inference) runs models on dedicated GPUs at fixed hourly rates (e.g. Llama 3.1-8b at 0.93 EUR/hour) inside a VPC; prompts and responses are stated as stored only in Europe. Scaleway SAS is registered in Paris, France (legal notice). Security page lists SecNumCloud as ongoing ("currently undergoing qualification"); not yet qualified.
+  source_url: https://www.scaleway.com/en/security-and-compliance/
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-runpod-notes-2
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: notes
+  old: Secure Cloud tier targets isolation needs; terms establish a shared responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod. See the disclosure page.
+  new: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms set a shared-responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod. See the disclosure page.
+  source_url: https://www.runpod.io/legal/terms-of-service
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-runpod-compliance-iso27001-2
+  date: 2026-10-17
+  type: updated
+  vendor: runpod
+  field: compliance.ISO27001
+  old: null
+  new: true
+  source_url: https://trust.runpod.io
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-ovhcloud-notes-2
+  date: 2026-10-17
+  type: updated
+  vendor: ovhcloud
+  field: notes
+  old: AI Endpoints is a serverless per-token API (40+ models) with zero data retention beyond billing data; AI Deploy runs customer containers and models. Certifications page lists SecNumCloud (ANSSI), BSI C5, ISO 27001 and GDPR compliance. Parent OVH Groupe SA is registered in Lille, France. No explicit AI-product data-residency guarantee found at review.
+  new: AI Endpoints is a serverless per-token API (more than 20 open-weight models), hosted in the EU, keeping only data needed for billing; AI Deploy runs customer Docker images and models. Compliance page lists SecNumCloud (ANSSI), BSI C5, ISO 27001 and GDPR compliance. Parent OVH Groupe SA is registered in Lille, France. No contractual AI-product residency guarantee found.
+  source_url: https://www.ovhcloud.com/en/terms-and-conditions/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-nvidia-nim-notes
+  date: 2026-10-17
+  type: updated
+  vendor: nvidia-nim
+  field: notes
+  old: NIM containers self-host GPU-accelerated inference microservices for pretrained and customized models; production use is licensed via NVIDIA AI Enterprise. Dedicated endpoints are available through partners including Hugging Face; DGX Cloud pricing is via private marketplace offers. AI Trust Center lists ISO 27001; SOC 2 type not specified. Cloud Services DPA includes SCCs.
+  new: NIM containers self-host inference microservices, licensed for production via NVIDIA AI Enterprise. Dedicated deployments run in CSP model gardens, on NVIDIA Brev instances, or as private VPC endpoints via NVIDIA Cloud Functions; Hugging Face offers selected serverless NIM endpoints. AI Trust Center lists ISO 27001; SOC 2 type not specified. Cloud Services DPA includes SCCs.
+  source_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-nebius-tagline
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: tagline
+  old: Netherlands-based AI cloud with shared and dedicated per-token inference endpoints
+  new: Netherlands-based AI cloud with shared and dedicated inference endpoints
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-nebius-pricing
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: pricing
+  old:
+    model: Per 1M input/output tokens; shared and dedicated endpoint tiers
+    public: unknown
+  new:
+    model: Per 1M input/output tokens; dedicated endpoints billable while a replica runs (unit not published)
+    public: unknown
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-nebius-notes
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: notes
+  old: Token Factory offers shared or single-tenant endpoints with optional regional deployment in EU or US data centers (Finland, France, US). Contracting entity Nebius B.V. is a Dutch company governed by Netherlands law. Trust center lists HIPAA alongside SOC 2 Type II; no explicit BAA statement found at review. Per-token price list requires account sign-in.
+  new: Token Factory offers shared or single-tenant endpoints with optional regional deployment in EU or US data centers (Finland, France, US). Non-US customers contract with Nebius B.V. under Dutch law; US Token Factory customers registering from 15 Sep 2026 contract with Nebius Inc. PHI use requires a signed BAA (HIPAA guideline). Per-token prices require sign-in.
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-nebius-compliance-hipaa-baa-2
+  date: 2026-10-17
+  type: updated
+  vendor: nebius
+  field: compliance.HIPAA_BAA
+  old: null
+  new: true
+  source_url: https://docs.nebius.com/legal/hipaa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-modal-notes-2
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: notes
+  old: Terms commit to processing customer data only in customer-specified regions. HIPAA BAA is Enterprise-plan only, and scoped (Volumes v2 in, some features out). No dedicated/single-tenant tier on the public pricing page at review.
+  new: Terms commit to processing customer data only in customer-specified regions. HIPAA BAA is Enterprise-plan only, and scoped (Volumes v2 in, some features out). Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  source_url: https://modal.com/pricing
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-modal-deployment-models
+  date: 2026-10-17
+  type: updated
+  vendor: modal
+  field: deployment_models
+  old:
+    - serverless
+  new:
+    - dedicated-endpoints
+    - serverless
+  source_url: https://modal.com/docs/guide/dedicated-endpoints
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-fireworks-ai-notes-2
+  date: 2026-10-17
+  type: updated
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). No public data-residency guarantee found at review; the privacy policy states servers are in the US with SCCs for cross-border transfers. ISO 27701/42001 also claimed in vendor docs.
+  new: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contractual guarantee, with no EU option listed. The privacy policy places servers in the US, with SCCs for transfers. ISO 27701/42001 also claimed in vendor docs.
+  source_url: https://docs.fireworks.ai/guides/security_compliance/data_security
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-databricks-model-serving-regions-2
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - apac
+    - europe
+    - uk
+    - us
+  source_url: https://docs.databricks.com/aws/en/resources/feature-region-support
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-databricks-model-serving-notes
+  date: 2026-10-17
+  type: updated
+  vendor: databricks-model-serving
+  field: notes
+  old: Mosaic AI Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list ISO 27001:2022 (including AWS single-tenant), SOC 2 Type II report on request, HIPAA options, FedRAMP Moderate/High; a standard BAA is published. DPA with SCCs published. Databricks, Inc. is headquartered in San Francisco.
+  new: Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list ISO 27001:2022 (including AWS single-tenant), SOC 2 Type II, HIPAA options and FedRAMP Class C and D (formerly Moderate and High). A standard BAA and a DPA with SCCs are published.
+  source_url: https://www.databricks.com/legal/dpa
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-civo-notes
+  date: 2026-10-17
+  type: updated
+  vendor: civo
+  field: notes
+  old: Civo Limited is UK-registered (Companies House 09568551); its sole person with significant control is a UK-resident individual, with no foreign parent. Dedicated single-tenant GPU uses VFIO passthrough. The UK Sovereign Cloud page states data stays in the UK under UK law only, contrasting the US CLOUD Act.
+  new: Civo Limited is UK-registered (Companies House 09568551); its sole person with significant control is a UK-resident individual, with no foreign parent. Bare-metal GPU compute is offered, and the FlexCore private cloud supports GPU passthrough. The UK Sovereign Cloud page states data stays in the UK under UK law only, contrasting the US CLOUD Act.
+  source_url: https://www.civo.com/uk-sovereign-cloud
+  reason: "Every certification and residency fact regraded on one evidence rule: Contractual (contract terms, or a certificate, audit report or certifying body), Stated (the vendor's own pages) or Not verified. Residency is now an evidence level rather than yes or no. The rule is on the methodology page. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-baseten-regions
+  date: 2026-10-17
+  type: updated
+  vendor: baseten
+  field: regions
+  old:
+    - apac
+    - europe
+    - uk
+    - us
+  new:
+    - europe
+    - us
+  source_url: https://docs.baseten.co/deployment/regional-deployments
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-baseten-notes
+  date: 2026-10-17
+  type: updated
+  vendor: baseten
+  field: notes
+  old: Dedicated deployments and an enterprise self-hosted option position Baseten for single-tenant use. No public data-residency guarantee found at review; trust centre lists subprocessors across multiple clouds.
+  new: Dedicated deployments and an enterprise self-hosted option position Baseten for single-tenant use. Trust centre lists ISO 27001:2022 alongside SOC 2 Type 2 and SOC 3. Regional deployments pin replicas to the US or EU, but no contractual data-residency guarantee found at review; trust centre lists subprocessors across multiple clouds.
+  source_url: https://docs.baseten.co/deployment/regional-deployments
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-baseten-compliance-iso27001
+  date: 2026-10-17
+  type: updated
+  vendor: baseten
+  field: compliance.ISO27001
+  old: null
+  new: true
+  source_url: https://trust.baseten.co
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-azure-openai-ptu-regions-2
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: regions
+  old:
+    - europe
+    - global
+    - us
+  new:
+    - apac
+    - europe
+    - global
+    - us
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-azure-openai-ptu-notes
+  date: 2026-10-17
+  type: updated
+  vendor: azure-openai-ptu
+  field: notes
+  old: Provisioned throughput is now a Microsoft Foundry (formerly Azure AI Foundry) deployment type billed hourly per PTU, with 1-month or 1-year Azure Reservations. Global, Data Zone (US/EU), and Regional options set where prompts are processed; stored data stays in the customer-designated geography. FedRAMP scope names Azure OpenAI; SOC 2, ISO 27001, and C5 attest the Azure platform.
+  new: Provisioned throughput is now a Microsoft Foundry (formerly Azure AI Foundry) deployment type billed hourly per PTU, with 1-month or 1-year Azure Reservations. Global, Data Zone (US, EU or APAC), and Regional options set where prompts are processed; stored data stays in the customer-designated geography. FedRAMP scope names Azure OpenAI; SOC 2, ISO 27001, and C5 attest the Azure platform.
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-10-17-aws-bedrock-provisioned-regions-2
+  date: 2026-10-17
+  type: updated
+  vendor: aws-bedrock-provisioned
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - apac
+    - europe
+    - uk
+    - us
+  source_url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+  reason: "This week's vendor changes: AWS Provisioned Throughput now in London (eu-west-2); Azure Data Zone adds APAC; Modal adds Dedicated Endpoints; Nebius offers a HIPAA BAA; Baseten no longer lists UK or Australia regions. Renamed: Vertex AI to Gemini Enterprise Agent Platform, Scaleway Managed Inference to Generative APIs Dedicated Deployment, Databricks drops Mosaic AI. Verified 2026-10-17."
+  commit: 823b27b
+- id: 2026-07-18-modal-regions
+  date: 2026-07-18
+  type: updated
+  vendor: modal
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - apac
+    - europe
+    - uk
+    - us
+  source_url: null
+  reason: UK added to Modal's regions. Modal's region-selection doc lists "uk" (United Kingdom) as a broad region distinct from "eu" (EEA); it was omitted before the UK bucket existed. Checked 2026-07-18.
+  commit: d699cf2
+- id: 2026-07-18-coreweave-regions
+  date: 2026-07-18
+  type: updated
+  vendor: coreweave
+  field: regions
+  old:
+    - europe
+    - us
+  new:
+    - europe
+    - uk
+    - us
+  source_url: null
+  reason: UK added to CoreWeave's regions. CoreWeave's newsroom confirms two UK data centres, Crawley and London Docklands, operational since 2024 and hosting its NVIDIA GPU platform. Checked 2026-07-18.
+  commit: d699cf2
+- id: 2026-07-18-civo
+  date: 2026-07-18
+  type: added
+  vendor: civo
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: Civo added as the first uk-sovereign vendor. UK-registered (Companies House 09568551, UK-resident sole PSC, no foreign parent); single-tenant dedicated NVIDIA GPU via VFIO passthrough; UK Sovereign Cloud states data stays in the UK under UK law. ISO 27001 and SOC 2. Verified 2026-07-18.
+  commit: d699cf2
+- id: 2026-07-18-baseten-regions
+  date: 2026-07-18
+  type: updated
+  vendor: baseten
+  field: regions
+  old:
+    - apac
+    - europe
+    - us
+  new:
+    - apac
+    - europe
+    - uk
+    - us
+  source_url: null
+  reason: UK added to Baseten's regions. Its regional-environments documentation names "US, EU, UK, and Australia" as available regions; with the new UK bucket, UK is recorded separately rather than omitted. Source re-checked 2026-07-18.
+  commit: d699cf2
+- id: 2026-07-13-coreweave-notes
+  date: 2026-07-13
+  type: updated
+  vendor: coreweave
+  field: notes
+  old: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes without a hypervisor. SOC 2 Type II scope covers Bare Metal and CKS. Trust centre shows ISO 27001/27017/27018 badges but uses "aligned with" wording, so ISO 27001 is not listed. Terms name CoreWeave, Inc. under New York law.
+  new: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes without a hypervisor. SOC 2 Type II scope covers Bare Metal and CKS. Trust centre shows ISO 27001/27017/27018 badges but the security page uses "aligned with" wording, so ISO 27001 is excluded (https://www.coreweave.com/security). Terms name CoreWeave, Inc. under New York law.
+  source_url: null
+  reason: 'CoreWeave profile note now cites the primary source for the ISO 27001 exclusion: its security page aligns programs "to industry-standard SOC2 and ISO 27001 frameworks" rather than claiming certification, so ISO 27001 stays off the profile. Updated 2026-07-13.'
+  commit: 7699f99
+- id: 2026-07-13-baseten-regions
+  date: 2026-07-13
+  type: corrected
+  vendor: baseten
+  field: regions
+  old: []
+  new:
+    - apac
+    - europe
+    - us
+  source_url: null
+  reason: "Jurisdiction analysis article updated to match verified region data: Baseten and Vertex AI move into the US-parented-with-EU-region walk now that their regions are verified; NVIDIA NIM and Together AI remain not verified. Corrected 2026-07-13."
+  commit: 611824e
+- id: 2026-07-13-vertex-ai-provisioned-regions
+  date: 2026-07-13
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: regions
+  old: []
+  new:
+    - apac
+    - europe
+    - us
+  source_url: null
+  reason: "Jurisdiction analysis article updated to match verified region data: Baseten and Vertex AI move into the US-parented-with-EU-region walk now that their regions are verified; NVIDIA NIM and Together AI remain not verified. Corrected 2026-07-13."
+  commit: a348b62
+- id: 2026-07-13-vertex-ai-provisioned-notes
+  date: 2026-07-13
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: notes
+  old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google Cloud docs now brand the platform Gemini Enterprise Agent Platform. Vertex AI Platform appears in Google's SOC 1/2/3 and ISO 27001 scope; public GSU price list and regional availability not verified at review.
+  new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google Cloud docs now brand the platform Gemini Enterprise Agent Platform. Vertex AI Platform appears in Google's SOC 1/2/3 and ISO 27001 scope; public GSU price list not verified at review.
+  source_url: null
+  reason: "Jurisdiction analysis article updated to match verified region data: Baseten and Vertex AI move into the US-parented-with-EU-region walk now that their regions are verified; NVIDIA NIM and Together AI remain not verified. Corrected 2026-07-13."
+  commit: a348b62
+- id: 2026-07-12-runpod-notes
+  date: 2026-07-12
+  type: updated
+  vendor: runpod
+  field: notes
+  old: Secure Cloud tier targets isolation needs; terms establish a shared responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod — see the disclosure page.
+  new: Secure Cloud tier targets isolation needs; terms establish a shared responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod. See the disclosure page.
+  source_url: null
+  reason: RunPod regions populated (US, Europe, Asia-Pacific) from the Global Networking data-centre list. Verified 2026-07-12. Coarse continent buckets; RunPod runs further data centres beyond that set.
+  commit: b8e219d
+- id: 2026-07-12-runpod-regions
+  date: 2026-07-12
+  type: updated
+  vendor: runpod
+  field: regions
+  old: []
+  new:
+    - apac
+    - europe
+    - us
+  source_url: null
+  reason: RunPod regions populated (US, Europe, Asia-Pacific) from the Global Networking data-centre list. Verified 2026-07-12. Coarse continent buckets; RunPod runs further data centres beyond that set.
+  commit: ff9a514
+- id: 2026-07-12-modal-regions
+  date: 2026-07-12
+  type: updated
+  vendor: modal
+  field: regions
+  old: []
+  new:
+    - apac
+    - europe
+    - us
+  source_url: null
+  reason: Modal regions populated (US, Europe, Asia-Pacific) from the region-selection documentation, which supports region pinning across these continents. Verified 2026-07-12.
+  commit: ff9a514
+- id: 2026-07-12-huggingface-inference-endpoints-regions
+  date: 2026-07-12
+  type: updated
+  vendor: huggingface-inference-endpoints
+  field: regions
+  old: []
+  new:
+    - europe
+    - us
+  source_url: null
+  reason: Hugging Face Inference Endpoints regions populated (US, Europe) from the FAQ, which names AWS us-east-1 and eu-west-1, Azure eastus and GCP us-east4. No Asia-Pacific region documented. Verified 2026-07-12.
+  commit: ff9a514
+- id: 2026-07-12-databricks-model-serving-regions
+  date: 2026-07-12
+  type: updated
+  vendor: databricks-model-serving
+  field: regions
+  old: []
+  new:
+    - apac
+    - europe
+    - us
+  source_url: null
+  reason: Databricks Model Serving regions populated (US, Europe, Asia-Pacific) from the Model Serving limits documentation, which lists supported regions per cloud. Verified 2026-07-12.
+  commit: ff9a514
+- id: 2026-07-08-runpod-notes
+  date: 2026-07-08
+  type: updated
+  vendor: runpod
+  field: notes
+  old: Secure Cloud tier targets isolation needs; terms establish a shared responsibility model with no explicit residency guarantee. Existing affiliate relationship — link withheld until the disclosure page ships.
+  new: Secure Cloud tier targets isolation needs; terms establish a shared responsibility model with no explicit residency guarantee. This site has an affiliate relationship with RunPod — see the disclosure page.
+  source_url: null
+  reason: "RunPod analyst note updated: the affiliate relationship is now documented on the site's disclosure page, published today alongside the privacy policy, terms of use, and methodology pages. No referral link is live yet; when one goes live it will be marked on the page it appears."
+  commit: edb2b7a
+- id: 2026-07-08-vertex-ai-provisioned
+  date: 2026-07-08
+  type: added
+  vendor: vertex-ai-provisioned
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Hyperscaler dedicated tier added: Amazon Bedrock Provisioned Throughput, Azure OpenAI provisioned (PTU), and Vertex AI Provisioned Throughput. Compliance certifications checked per service against each provider's published services-in-scope pages; facts that could not be verified per-service are recorded as not verified rather than assumed."
+  commit: e414eb1
+- id: 2026-07-08-azure-openai-ptu
+  date: 2026-07-08
+  type: added
+  vendor: azure-openai-ptu
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Hyperscaler dedicated tier added: Amazon Bedrock Provisioned Throughput, Azure OpenAI provisioned (PTU), and Vertex AI Provisioned Throughput. Compliance certifications checked per service against each provider's published services-in-scope pages; facts that could not be verified per-service are recorded as not verified rather than assumed."
+  commit: c088ecb
+- id: 2026-07-08-aws-bedrock-provisioned
+  date: 2026-07-08
+  type: added
+  vendor: aws-bedrock-provisioned
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Hyperscaler dedicated tier added: Amazon Bedrock Provisioned Throughput, Azure OpenAI provisioned (PTU), and Vertex AI Provisioned Throughput. Compliance certifications checked per service against each provider's published services-in-scope pages; facts that could not be verified per-service are recorded as not verified rather than assumed."
+  commit: 6132fe4
+- id: 2026-07-08-databricks-model-serving
+  date: 2026-07-08
+  type: added
+  vendor: databricks-model-serving
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Managed self-host tier completed: NVIDIA NIM and Databricks Model Serving. All facts from vendor documentation, trust pages, published agreements, and pricing pages fetched at review."
+  commit: 9eda75e
+- id: 2026-07-08-nvidia-nim
+  date: 2026-07-08
+  type: added
+  vendor: nvidia-nim
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Managed self-host tier completed: NVIDIA NIM and Databricks Model Serving. All facts from vendor documentation, trust pages, published agreements, and pricing pages fetched at review."
+  commit: d785773
+- id: 2026-07-08-scaleway
+  date: 2026-07-08
+  type: added
+  vendor: scaleway
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: EU sovereign tier added (OVHcloud, Scaleway, Nebius) along with Hugging Face Inference Endpoints. Facts verified against primary sources on 2026-07-07; data-residency guarantees recorded as not verified where no explicit product-level commitment was found.
+  commit: 2e40ed6
+- id: 2026-07-08-ovhcloud
+  date: 2026-07-08
+  type: added
+  vendor: ovhcloud
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: EU sovereign tier added (OVHcloud, Scaleway, Nebius) along with Hugging Face Inference Endpoints. Facts verified against primary sources on 2026-07-07; data-residency guarantees recorded as not verified where no explicit product-level commitment was found.
+  commit: a77400a
+- id: 2026-07-08-nebius
+  date: 2026-07-08
+  type: added
+  vendor: nebius
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: EU sovereign tier added (OVHcloud, Scaleway, Nebius) along with Hugging Face Inference Endpoints. Facts verified against primary sources on 2026-07-07; data-residency guarantees recorded as not verified where no explicit product-level commitment was found.
+  commit: 37830a8
+- id: 2026-07-08-huggingface-inference-endpoints
+  date: 2026-07-08
+  type: added
+  vendor: huggingface-inference-endpoints
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: EU sovereign tier added (OVHcloud, Scaleway, Nebius) along with Hugging Face Inference Endpoints. Facts verified against primary sources on 2026-07-07; data-residency guarantees recorded as not verified where no explicit product-level commitment was found.
+  commit: c883a68
+- id: 2026-07-07-coreweave
+  date: 2026-07-07
+  type: added
+  vendor: coreweave
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: Fireworks AI and CoreWeave added to the dedicated GPU tier, researched from vendor docs, trust centres, and pricing pages.
+  commit: adc7633
+- id: 2026-07-07-fireworks-ai
+  date: 2026-07-07
+  type: added
+  vendor: fireworks-ai
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: Fireworks AI and CoreWeave added to the dedicated GPU tier, researched from vendor docs, trust centres, and pricing pages.
+  commit: 67ec2bd
+- id: 2026-07-07-together-ai
+  date: 2026-07-07
+  type: added
+  vendor: together-ai
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "All four launch vendors migrated to schema v2: every populated fact now carries a primary-source link and the date it was last verified. Facts re-checked against vendor trust centres, pricing pages, and terms; claims that could not be re-verified were removed or marked not verified."
+  commit: 57e678c
+- id: 2026-07-07-runpod
+  date: 2026-07-07
+  type: added
+  vendor: runpod
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "All four launch vendors migrated to schema v2: every populated fact now carries a primary-source link and the date it was last verified. Facts re-checked against vendor trust centres, pricing pages, and terms; claims that could not be re-verified were removed or marked not verified."
+  commit: 57e678c
+- id: 2026-07-07-modal
+  date: 2026-07-07
+  type: added
+  vendor: modal
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "All four launch vendors migrated to schema v2: every populated fact now carries a primary-source link and the date it was last verified. Facts re-checked against vendor trust centres, pricing pages, and terms; claims that could not be re-verified were removed or marked not verified."
+  commit: 57e678c
+- id: 2026-07-07-baseten
+  date: 2026-07-07
+  type: added
+  vendor: baseten
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "All four launch vendors migrated to schema v2: every populated fact now carries a primary-source link and the date it was last verified. Facts re-checked against vendor trust centres, pricing pages, and terms; claims that could not be re-verified were removed or marked not verified."
+  commit: 57e678c

@@ -7,7 +7,6 @@ url: https://www.databricks.com
 category: managed-selfhost
 tagline: Serverless serving of custom and foundation models with provisioned throughput
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
