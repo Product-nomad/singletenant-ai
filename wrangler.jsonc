@@ -10,10 +10,15 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/", "/mcp"]
+    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/", "/mcp", "/corrections/report", "/corrections/reports/", "/api/reports/*"]
   },
   // MCP: 60 requests a minute per caller IP, per Cloudflare location (the IP is the counter key only; never logged).
-  "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1701", "simple": { "limit": 60, "period": 60 } }],
+  "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1701", "simple": { "limit": 60, "period": 60 } },
+    // Correction reports: 3 a minute per sender; daily limits are in src/lib/reports.mjs.
+    { "name": "REPORT_RATE_LIMITER", "namespace_id": "1702", "simple": { "limit": 3, "period": 60 } }],
+  // Correction reports (worker/reports-store.mjs). No id: Wrangler creates the namespace on the first upload and finds it
+  // again after that.
+  "kv_namespaces": [{ "binding": "REPORTS" }],
   // Workers Logs keeps only what the code logs (one line per MCP call: tool, filters, time); no per-request
   // invocation logs, so no IPs, headers or URLs are stored.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }

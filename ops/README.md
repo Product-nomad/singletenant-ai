@@ -136,3 +136,18 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 
 New fields (for example an isolation level) only by PR on the `autopilot-48h` route, with the migration, validation and
 sourced back-filled values for every vendor in the same PR. A field is never half-populated.
+
+## Correction reports
+
+The form on `/corrections/` posts to the Worker (`worker/reports.mjs`), which keeps reports in a private KV namespace
+(`worker/reports-store.mjs`). `FEATURES.reports` switches the form and the status page on; while it is off only the box can
+reach them. Limits (size, per sender, per day, 90 days for raw text) are in `src/lib/reports.mjs`.
+
+- **Private channel:** `/api/reports/{open,status,remove}` answers only requests signed with the box's Ed25519 key
+  (`/etc/st-autopilot/credentials/reports-key`, read by the gate); the Worker holds the public half. Everyone else gets a 404.
+- **Checks:** the box's daily `corrections` job (vpc-config `scripts/singletenant/corrections.py`), from 1 January 2027.
+  Raw text goes to one Claude call with no tools, which may only name fact ids we already hold. A second call, which never
+  sees the report, reads the vendor's page against those facts, and its quote must be on the page. A correction is a
+  normal 48-hour pull request with a change-log entry; the report becomes "corrected" when that merges.
+- **Published:** fixed wording, our field name, the page's own quote and its address. Never the sender's text.
+- Telegram only for a report open more than 7 days or a possible legal threat.
