@@ -1,5 +1,8 @@
 # singletenant.ai — STATE
 
+**Resume here (2026-12-19, third handover):** done: brief minimum of 3 items with carry-over (#77); broken links fixed automatically by health (vpc-config `link_fix.py`, 48h PRs; the ICO link is #78); substance gate (#79); article desk and weekly volume limits (#80, vpc-config `autopilot.sh article`). Two end-to-end dry runs passed on the NHS guide ($0.83 and $0.66; vendor claims checked against the data). Weekly timer off; `singletenant-autopilot-article-first.timer` (daily 09:30) makes the one real run once #79 and #80 are on main, then enables the Wednesday timer and sends the "live" Telegram.
+Next: check that first real run (log `/root/logs/singletenant/`, draft at `<date>-article-draft.md`). Deferred: the Lighthouse floor (spec 5.1). Wayback fallback untested (archive.org blocked in the interactive sandbox).
+
 **Goal**: An evidence-linked reference database for dedicated/single-tenant LLM hosting, aimed at compliance and procurement buyers in regulated industries (legal, healthcare, regulated finance, public sector). An **independent reference site, not a sales site** (reposition 2026-10-17). Credibility comes first; monetisation is secondary and kept apart from the data under `/disclosure/`: affiliate links, plus labelled ads, sponsorship and a newsletter, all prepared behind flags that are off. Consulting has been removed (ADR 2026-10-17, which supersedes decision 7).
 **Phase**: **Shipped, iterating**. v2 plus the v2.1 audit-fix/analysis layer and a 2026-07-13 polish pass are live on `main` (15-vendor bench, legal pages, 105 compare pages, sitemap, three articles, RSS). Auto-deploys to `singletenant.ai` from `main`.
 **Status**: v2 serves on `singletenant.ai` via Cloudflare Workers static assets. A read-only post-ship integrity audit (`docs/example_runs/v2-launch/audit-report.md`) found two medium issues, both fixed in v2.1; pieces A1–G merged from `feat/v2.1-analysis` into `main` via PR #3 on 2026-07-13. Pieces 0–13 (v2) plus A1–G (v2.1) complete; a 2026-07-13 polish pass (P1–P6) followed. **Still owed** (browser-gated, deferred to Simon): Lighthouse ≥ 90 perf/SEO/a11y and screenshots against live — the two Lighthouse findings that were code-fixable (a11y heading order, perf font CLS + render-blocking) were addressed in the polish pass and now need a live re-measure to confirm the scores. Piece 14 (drift watch) still open.
@@ -9,8 +12,8 @@
 2026-11-24; machinery in `ops/README.md`, charter `OWNERSHIP.md`). Root systemd timers on the Minisforum: daily health
 06:50 (also merges qualified `autopilot-48h` PRs), Thursday 23:20 search snapshot, Saturday 07:40 apply, first-Saturday
 09:40 monthly review, quarterly report. Wrapper `vpc-config/scripts/singletenant/autopilot.sh`; prompts `ops/prompts/`;
-logs `/root/logs/singletenant/`; spend ledger `/root/.local/state/singletenant-owner/spend.jsonl` (Claude $40,
-DataForSEO $20 a month). Low-risk PRs merge on green CI; higher-risk ones wait 48 hours. Every merge is smoke-tested
+logs `/root/logs/singletenant/`; spend ledger `/root/.local/state/singletenant-owner/spend.jsonl` ($20 a month for
+Claude and DataForSEO together). Low-risk PRs merge on green CI; higher-risk ones wait 48 hours. Every merge is smoke-tested
 live (`npm run smoke`) and reverted on failure. Kill switch: `.autopilot-paused`, or label `autopilot-hold`. Digests go
 to the watch Doc under the anchor "Applied by Claude Code (autopilot digests, newest first)". GitHub can't require
 checks (private free-plan repo), so the wrapper enforces green CI.

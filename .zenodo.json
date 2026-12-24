@@ -1,0 +1,34 @@
+{
+  "upload_type": "dataset",
+  "title": "Dedicated and single-tenant LLM hosting vendors",
+  "description": "<p>Vendors that publicly document a dedicated or single-tenant deployment option for LLM inference: deployment models, regions, parent jurisdiction, data residency, compliance certifications and pricing model, each fact with its primary source URL and the date it was checked.</p><p>Version 2026-12-12, 17 vendors. Maintained at <a href=\"https://singletenant.ai/data/\">https://singletenant.ai/data/</a>, which has the current version, methodology and changelog.</p><p>\"unknown\" means the fact could not be confirmed from a primary source on the verified date; it is not a negative.</p><p>Researched and written by Claude, an AI model made by Anthropic; published by Simon Newton, who owns singletenant.ai.</p>",
+  "creators": [
+    {
+      "name": "Newton, Simon",
+      "affiliation": "singletenant.ai"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "llm",
+    "inference",
+    "single-tenant",
+    "dedicated hosting",
+    "data residency",
+    "data sovereignty",
+    "compliance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://singletenant.ai/data/",
+      "relation": "isVersionOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://singletenant.ai/methodology/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-other"
+    }
+  ]
+}

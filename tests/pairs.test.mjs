@@ -62,3 +62,27 @@ test('pair schema rejects a stale last_verified', () => {
   });
   assert.equal(res.success, false);
 });
+
+// Simon, 19 Dec 2026: a pair is indexed only with a short sourced verdict on who
+// each option suits. Analyses checked from that date on must carry one.
+const sentences = (t) =>
+  t.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length;
+
+test('analyses checked from 19 Dec 2026 carry a verdict of two or three sentences', () => {
+  for (const { file, data } of pairs) {
+    if (data.last_verified < '2026-12-19') continue;
+    assert.ok(data.verdict, `${file} needs a verdict`);
+    const n = sentences(data.verdict);
+    assert.ok(n >= 2 && n <= 3, `${file}: verdict has ${n} sentences`);
+  }
+});
+
+test('the searched pairs from the keyword map are indexed', () => {
+  for (const pair of [
+    'baseten-vs-modal',
+    'databricks-model-serving-vs-together-ai',
+    'modal-vs-runpod',
+  ]) {
+    assert.ok(INDEX_OVERRIDES.index.includes(pair), pair);
+  }
+});

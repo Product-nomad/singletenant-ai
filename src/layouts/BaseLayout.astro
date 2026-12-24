@@ -13,6 +13,10 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { breadcrumbSchema } from '../lib/schema.mjs';
+import {
+  loadSearchOverrides,
+  searchOverride,
+} from '../lib/search-overrides.mjs';
 
 interface Props {
   title: string;
@@ -30,16 +34,22 @@ interface Props {
   brand?: boolean;
 }
 
+// A hand-written search title and description (data/search-overrides.yaml)
+// replaces the page's own in <head>; the visible page is unchanged.
+const override = searchOverride(loadSearchOverrides(), Astro.url.pathname);
 const {
-  title,
-  description,
+  title: pageTitle,
+  description: pageDescription,
   ogTitle,
   ogImage = '/og-default.png',
   noIndex = false,
   schema,
   breadcrumbs,
-  brand = true,
+  brand: pageBrand = true,
 } = Astro.props;
+const title = override?.title ?? pageTitle;
+const description = override?.description ?? pageDescription;
+const brand = override ? `${title} | singletenant.ai`.length <= 60 : pageBrand;
 const crumbs = breadcrumbs && breadcrumbSchema(breadcrumbs);
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
@@ -108,6 +118,7 @@ const socialTitle = ogTitle ?? titleWithBrand;
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml"
           title="singletenant.ai" href="/rss.xml" />
+    <slot name="head" />
   </head>
   <body class="grain">
     <Header />

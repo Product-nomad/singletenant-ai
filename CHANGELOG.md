@@ -2,6 +2,21 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Homepage hero and mission statement (branch `content/homepage-hero-mission`, 48-hour route)
+
+- 2026-12-19: New homepage hero ("Your data can't share a GPU. Here's who can host it."), with the subline and trust line Simon wrote. The stat strip shows vendors, jurisdictions (the sections /jurisdictions/ lists from vendor data) and the last data change, all computed at build time (`src/lib/home-stats.mjs`); the copy holds no count. The homepage `<title>` is now search-led ("Dedicated & Single-Tenant LLM Hosting for Enterprise") and the meta and og descriptions open with the hero line. Homepage CTR before and after is reported in the Friday digest.
+- 2026-12-19: Mission statement (Simon) at the top of /about/, in `OWNERSHIP.md`, in `ops/prompts/_rules.md` (the brief every run reads) and in the desks spec. `src/lib/mission.mjs` holds it; a test keeps all four copies identical.
+
+## Compare verdicts and GPU pricing slice (branch `content/compare-verdicts-pricing`, 48-hour route)
+
+- 2026-12-19: Three searched compare pairs indexed (Modal vs RunPod, Baseten vs Modal, Databricks Model Serving vs Together AI), each with written analysis and a two-sentence "Who each suits" verdict from sources read on 19 Dec. Pair analyses checked from that date must carry a verdict (`tests/pairs.test.mjs`). Other pairs without search demand stay noindex.
+- 2026-12-19: GPU price tables on the RunPod, Modal, CoreWeave and Baseten profiles, from `data/pricing/<vendor>.yaml` (schema `src/schemas/pricing.mjs`): rates stored as published, per-GPU-hour derived (`src/lib/pricing.mjs`). The first slice of the pricing tracker; other vendors are added sheet by sheet.
+
+## Guides, December 2026 (branch `content/uk-guides-2026-12`, 48-hour route)
+
+- 2026-12-14: "Buying single-tenant LLM hosting in the UK public sector" published from its stub. 14 primary sources (gov.uk classification and Cloud First policies, NCSC Cloud Security Principles 2 and 3, G-Cloud 15 on gca.gov.uk, Procurement Act 2023 ss41, 45 and 47, PPN 09/14, the ATRS hub, the AI Playbook, ICO transfer guidance), all read on 14 Dec with the site renderer. New: a requirement map linking each clause to the matrix field that answers it and the question left for the vendor. Back-links from the five profiles with a UK region.
+- 2026-12-14: "Dedicated LLM hosting for FCA-regulated firms" published from its stub. 13 primary sources (FCA Handbook SYSC 8.1, SYSC 15A.2 and SUP 15.3; FG16/5; PS21/3; PS26/2 and the material third-party reporting page, from 18 March 2027; the critical third parties page; PRA SS2/21 and its November 2024 text; PRA SS1/23; ICO controller and processor definitions), all read on 14 Dec. New: a requirement map from each rule to the matrix field and the contract question. Back-links from the two profiles with a self-hosted option.
+
 ## v2.6 search optimisation 1 (2026-10-22, branch `gsc-optimise-1`, merged to main)
 
 Driven by Search Console data Simon supplied (21 Jul to 20 Oct 2026: compare pages 72% of impressions, 87% of clicks, CTR 0.7%, position ~19-25; unclicked Azure PTU, Bedrock PT and pricing clusters). Every new claim re-fetched and checked 2026-10-22.

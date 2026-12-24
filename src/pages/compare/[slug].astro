@@ -119,6 +119,12 @@ const noIndex = !pairIsIndexable(a.data, b.data);
       <div class="mx-auto max-w-3xl px-6 py-12">
         <p class="eyebrow mb-3">Analysis</p>
         <h2 class="mt-0 mb-4 pt-0 border-none">What separates them</h2>
+        {analysis.data.verdict && (
+          <div class="pair-verdict">
+            <p class="eyebrow mb-2">Who each suits</p>
+            <p class="m-0">{analysis.data.verdict}</p>
+          </div>
+        )}
         <div class="prose pair-analysis">
           <Analysis />
         </div>
@@ -299,6 +305,14 @@ const noIndex = !pairIsIndexable(a.data, b.data);
 </BaseLayout>
 
 <style>
+  .pair-verdict {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-paper-deep);
+    line-height: 1.6;
+  }
+
   .diff-line {
     display: flex;
     gap: 1rem;

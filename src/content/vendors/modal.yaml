@@ -54,6 +54,9 @@ sources:
   - field: notes
     url: https://trust.modal.com/
     verified: "2026-12-05"
+  - field: isolation
+    url: https://modal.com/docs/guide/endpoints
+    verified: "2026-12-12"
 
 deployment_models:
   - serverless
@@ -87,6 +90,13 @@ sovereignty:
   parent_jurisdiction: US
   evidence_url: https://modal.com/legal/terms
   verified: "2026-12-05"
+
+# Isolation checked 2026-12-12: "production-ready inference APIs on dedicated
+# capacity".
+isolation:
+  level: dedicated-gpus
+  evidence_url: https://modal.com/docs/guide/endpoints
+  verified: "2026-12-12"
 
 notes: >-
   Terms commit to processing customer data only in customer-specified regions.

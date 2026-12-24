@@ -8,9 +8,10 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 
 | When | Job | What it does |
 |---|---|---|
-| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings only alert on Telegram: no Claude run, no fix PR (since 2026-12-12). Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
+| Daily 06:50 | `health` | Scripted checks: CI on `main`, outbound source links, live smoke test, 404s, npm advisories, profile freshness (`npm run freshness`: Telegram warning from day 50, alarm from day 60). Merges any `autopilot-48h` PR that has qualified (below). Findings only alert on Telegram: no Claude run, no fix PR (since 2026-12-12). Also runs the dataset step (vpc-config `dataset-release.sh`, `docs/AUTHORITY.md`): a `data-*` release for Zenodo, or a low-route PR refreshing `dataset/`, at most every 28 days. Known scanner paths (`wp-*`, `.env`, `xmlrpc.php`, `phpmyadmin`, `.git` and similar) never count as 404 findings. |
 | Thursday 23:20 | search snapshot | `gsc-weekly-snapshot@singletenant.ai`: Search Console and Bing, read-only, saved locally and uploaded to Drive as "singletenant.ai search snapshot YYYY-MM-DD". |
-| Saturday 07:40 | `apply` | Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
+| Friday 18:00 | `digest` | Scripted, no Claude run (vpc-config `digest.py`): what shipped, open PRs, and every metric against the 14 Dec baseline (Search Console clicks, impressions, CTR, position with bursts flagged; indexed pages; edge and likely-human views; referring domains; vendors; 60-day freshness; pieces shipped; the search-override pages; spend), then open asks. Telegram plus the watch Doc. Since 2026-12-14. |
+| Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | First Saturday 09:40 | `monthly` | Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. |
 
@@ -32,6 +33,11 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
   it isn't labelled `autopilot-hold`, and it has no comment or review other than the autopilot's own (comments start
   with `[autopilot]`). **Any other comment counts as an objection**, so writing anything on the PR stops it.
+- **Default label (Simon, 19 Dec 2026).** Every PR a Claude session opens, interactive or scheduled, is labelled
+  `autopilot-48h` at creation unless the wrapper routes it low, or it is for Simon's review, which is labelled
+  `autopilot-hold`. The window is counted from when the PR was opened. As a safety net the daily health run labels any
+  PR open 72 hours or more with none of `autopilot-48h`, `autopilot-low` or `autopilot-hold` (vpc-config
+  `deploy-lib.sh`, `label_unlabelled`) and leaves an `[autopilot]` note on it; the Friday digest lists those PRs.
 - **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads
   `/version.txt` (cache-busted, served `no-store`) until the live site serves that commit. Only then does it run
   `npm run smoke`, up to 3 times with 30 s and 90 s pauses. It reverts the merge commit on `main` (`git revert`,
@@ -63,7 +69,7 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
   so a run can't loosen its own rules. The wrapper adds `--allowedTools`, `--max-budget-usd` and `--max-turns`.
   It never uses skip-permissions.
 - Per-run caps: apply $4 / 120 turns; monthly $7 / 200; quarterly $5 / 150; Doc digest and
-  Drive upload use Haiku, $0.25 each. The month caps from `OWNERSHIP.md` (Claude $40, DataForSEO $20) are enforced by
+  Drive upload use Haiku, $0.25 each. The month cap from `OWNERSHIP.md` ($20 for Claude and DataForSEO together, per UTC calendar month) is enforced by
   `spend.py` before each run.
 - CI (`.github/workflows/ci.yml`) runs the six gates plus `scripts/source-check.mjs`: a vendor field changed in a PR
   must carry a new or re-dated source.

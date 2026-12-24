@@ -4,6 +4,7 @@
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
+  isolationLabel,
   jurisdictionName,
   NOT_VERIFIED,
 } from './labels.mjs';
@@ -45,6 +46,20 @@ export const differencesSummary = (a, b) => {
       a.category === b.category
         ? `Both are ${CATEGORY_LABELS[a.category]} offerings.`
         : `${a.name} is a ${CATEGORY_LABELS[a.category]} offering; ${b.name} is ${CATEGORY_LABELS[b.category]}.`,
+  });
+
+  // Isolation: the most isolated option each vendor documents
+  // (/editorial-policy/#what-qualifies).
+  const iso = (v) => {
+    const l = isolationLabel(v.isolation?.level ?? 'unknown');
+    return l.charAt(0).toLowerCase() + l.slice(1);
+  };
+  lines.push({
+    topic: 'Isolation',
+    text:
+      iso(a) === iso(b) && (a.isolation?.level ?? 'unknown') !== 'unknown'
+        ? `Both document ${iso(a)} as their most isolated option.`
+        : `Most isolated option documented: ${a.name} ${iso(a)}, ${b.name} ${iso(b)}.`,
   });
 
   const certsA = a.compliance.map((c) => c.cert);
@@ -159,6 +174,9 @@ export const INDEX_MIN_SCORE = 40;
 // Every `index` entry must have written analysis in src/content/pairs/
 // (enforced by tests/pairs.test.mjs). 2026-10-22: the pairs with search demand
 // (Search Console, 21 Jul to 20 Oct 2026) that the score excluded.
+// 2026-12-19: three more with search demand in docs/keyword-map.md, each with
+// a verdict (baseten-vs-modal, databricks-model-serving-vs-together-ai,
+// modal-vs-runpod). Pairs without impressions or volume stay noindex.
 export const INDEX_OVERRIDES = {
   index: [
     'aws-bedrock-provisioned-vs-azure-openai-ptu',
@@ -169,11 +187,14 @@ export const INDEX_OVERRIDES = {
     'baseten-vs-coreweave',
     'baseten-vs-databricks-model-serving',
     'baseten-vs-nebius',
+    'baseten-vs-modal',
     'baseten-vs-together-ai',
     'coreweave-vs-fireworks-ai',
     'databricks-model-serving-vs-fireworks-ai',
+    'databricks-model-serving-vs-together-ai',
     'fireworks-ai-vs-nebius',
     'huggingface-inference-endpoints-vs-nvidia-nim',
+    'modal-vs-runpod',
     'nebius-vs-together-ai',
   ],
   noindex: [],
