@@ -112,7 +112,7 @@ test('get_vendor lists unknown facts; an unknown slug is an error naming the kno
     t.markdown_url,
     'https://singletenant.ai/vendors/together-ai.md',
   );
-  assert.throws(() => getVendor(dataset, 'nope'), /known slugs: .*civo/);
+  assert.throws(() => getVendor(dataset, 'nope'), /Valid vendor slugs: .*civo/);
 });
 
 test('compare_vendors takes 2 to 4 vendors and fills gaps with unknown', () => {

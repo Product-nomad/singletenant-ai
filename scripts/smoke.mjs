@@ -19,6 +19,8 @@ const checks = [
   ['/methodology/', {}],
   ['/editorial-policy/', {}],
   ['/changelog/', {}],
+  ['/mcp/server-card', {}],
+  ['/.well-known/ai-catalog.json', {}],
   ['/robots.txt', {}],
   ['/sitemap-index.xml', {}],
 ];

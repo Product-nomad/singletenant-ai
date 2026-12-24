@@ -5,10 +5,12 @@
 // 2. .md files get Content-Type text/markdown and X-Robots-Tag: noindex (public/_headers may not apply to responses
 //    a Worker returns).
 // 3. /mcp is the read-only MCP server (worker/mcp.mjs).
+//    /mcp/server-card and /.well-known/ai-catalog.json tell agents it exists (worker/mcp-discovery.mjs).
 // 4. Correction reports (worker/reports.mjs), the only thing here that stores anything.
 // The MCP server logs only tool name, filters and time; reports are never logged.
 import { markdownPath, prefersMarkdown } from '../src/lib/markdown-path.mjs';
-import { handleMcp } from './mcp.mjs';
+import { handleMcp, rateLimited } from './mcp.mjs';
+import { handleDiscovery, isDiscoveryPath } from './mcp-discovery.mjs';
 import { handleReports, isReportsPath } from './reports.mjs';
 
 const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
@@ -32,6 +34,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/mcp') return withHeaders(await handleMcp(request, env, ctx), HSTS, false);
+    if (isDiscoveryPath(url.pathname)) return withHeaders((await rateLimited(request, env)) ?? (await handleDiscovery(request)), HSTS, false);
     if (isReportsPath(url.pathname)) return withHeaders(await handleReports(request, env), HSTS, false);
     if (url.pathname.endsWith('.md')) {
       const res = await env.ASSETS.fetch(request);

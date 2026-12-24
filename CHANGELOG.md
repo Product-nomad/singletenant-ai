@@ -2,6 +2,13 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## MCP server 1.2.0: discovery, structured results, clear errors (branch `mcp/reliable-discovery`)
+
+- 2026-12-24: All four tools publish an `outputSchema` and return `structuredContent`; the text output is the same JSON as before. All four carry read-only annotations (`readOnlyHint`, not destructive, idempotent, closed world) and a title. Schemas in `worker/mcp-schemas.mjs`.
+- 2026-12-24: Discovery. Server Card at `/mcp/server-card` (SEP-2127, Final; `ext-server-card` at `28db12c`) and AI Catalog at `/.well-known/ai-catalog.json` (v0.9 release candidate, `579333f`), both from `server.json` (`worker/mcp-discovery.mjs`), with CORS, ETag and one-hour caching. The catalog says `specVersion` `0.9`, as its spec requires; change it when 1.0 is published. `<link rel="ai-catalog">` on `/`, `/data/` and `/mcp/`.
+- 2026-12-24: `serverInfo.name` is now `ai.singletenant/vendors` (was `singletenant-ai`), so the live server, card and registry agree.
+- 2026-12-24: Errors name the bad value and list the valid options. Fixed three silent failures: a misspelt filter was ignored and returned every vendor; `get_changes` returned an empty success for an unknown vendor or an impossible date. `parent_jurisdiction` no longer accepts `APAC` or `GLOBAL`, which are not jurisdictions and never matched. Text that isn't a slug is never logged.
+
 ## Agent readiness, Phase 3: read-only MCP server (branch `agents/mcp`)
 
 - 2026-12-24: `https://singletenant.ai/mcp`: a stateless Streamable HTTP MCP server in the site's Worker, built with Cloudflare's `createMcpHandler` (`agents/mcp/server`) and `@modelcontextprotocol/server` as Cloudflare's current docs describe. Four tools over the published `vendors.json` and `changes.json`: `search_vendors` (category, isolation, region, parent jurisdiction, certification, evidence level), `get_vendor`, `compare_vendors` (2 to 4) and `get_changes` (since a date, optionally one vendor). Every fact returns its evidence level, source URL, check date and profile URL. Vendors with an unknown fact for a filter come back in a separate list, never as non-matches (an unlisted certification is unconfirmed, not "does not hold"). Alphabetical; never ranked.

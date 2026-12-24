@@ -40,6 +40,7 @@ const schema = websiteSchema({ description: schemaDescription });
   description={description}
   schema={schema}
 >
+  <link slot="head" rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json" />
   <!-- Hero: the matrix is the product -->
   <section class="border-b border-[var(--color-rule)]">
     <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">

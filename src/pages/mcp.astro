@@ -1,8 +1,12 @@
 ---
+import { PROTOCOL_VERSIONS } from '../../worker/mcp-discovery.mjs';
+import { searchInput } from '../../worker/mcp-schemas.mjs';
 // /mcp/: how to connect an AI assistant or agent to the read-only MCP server at /mcp (worker/mcp.mjs).
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const ENDPOINT = 'https://singletenant.ai/mcp';
+const example = searchInput.safeParse({ region: 'UK' }).error?.issues[0]
+  .message;
 ---
 
 <BaseLayout
@@ -14,6 +18,7 @@ const ENDPOINT = 'https://singletenant.ai/mcp';
     { name: 'MCP server', path: '/mcp/' },
   ]}
 >
+  <link slot="head" rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json" />
   <section>
     <div class="mx-auto max-w-3xl px-6 py-12 md:py-16">
       <p class="eyebrow mb-3">Data</p>
@@ -50,7 +55,40 @@ const ENDPOINT = 'https://singletenant.ai/mcp';
         </p>
         <pre><code>npx @modelcontextprotocol/inspector --cli {ENDPOINT} --transport http --method tools/list</code></pre>
 
+        <h2>Automatic discovery</h2>
+        <p>
+          A client that supports it needs only the domain
+          <code>singletenant.ai</code>:
+        </p>
+        <ul>
+          <li>
+            <a href="/.well-known/ai-catalog.json">AI Catalog</a>
+            (<code>/.well-known/ai-catalog.json</code>) lists the server. It
+            follows version 0.9 of the
+            <a href="https://github.com/Agent-Card/ai-catalog">AI Catalog specification</a>,
+            the release candidate for 1.0.
+          </li>
+          <li>
+            <a href="/mcp/server-card">Server Card</a>
+            (<code>/mcp/server-card</code>) gives its name, version, endpoint
+            and protocol versions, as set out in
+            <a href="https://modelcontextprotocol.io/seps/2127-mcp-server-cards">SEP-2127</a>.
+          </li>
+          <li>
+            The official MCP registry lists it as
+            <code>ai.singletenant/vendors</code>.
+          </li>
+        </ul>
+        <p>
+          Protocol versions: {PROTOCOL_VERSIONS.join(', ')}.
+        </p>
+
         <h2>Tools</h2>
+        <p>
+          All four are marked read-only. Each publishes an output schema and
+          returns structured data, with the same data as text for clients that
+          read only text.
+        </p>
         <ul>
           <li>
             <code>search_vendors</code>: filter by category, isolation level,
@@ -70,6 +108,14 @@ const ENDPOINT = 'https://singletenant.ai/mcp';
             since a date, optionally for one vendor.
           </li>
         </ul>
+
+        <h2>Errors</h2>
+        <p>
+          A filter value or argument the server doesn't know is an error that
+          lists the valid options. An unknown vendor is an error that lists
+          every vendor slug. For example, <code>region: "UK"</code> returns:
+        </p>
+        <pre><code>{example}</code></pre>
 
         <h2>Rules it follows</h2>
         <ul>
