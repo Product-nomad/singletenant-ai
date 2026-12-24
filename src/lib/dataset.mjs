@@ -37,6 +37,7 @@ export const datasetRecords = (vendors, archives = new Map()) =>
         level: c.level,
         evidence_url: c.evidence_url,
         verified: c.verified,
+        ...(c.condition && { condition: c.condition }),
         ...(archives.has(c.evidence_url) && {
           archive_url: archives.get(c.evidence_url),
         }),

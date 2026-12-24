@@ -2,6 +2,7 @@
 // steps around one fresh AI reading, run by vpc-config autopilot.sh `audit`:
 //   plan <YYYY-MM> [n=20]   seeded sample -> .audit/plan.json, and .audit/task.json
 //                           (only the claims and source URLs, what the reader sees)
+//   plan-full <YYYY-MM>     every fact not in that month's published sample (a full audit)
 //   render                  page text of every source URL -> .audit/pages/
 //   check                   quote-check the reader's .audit/results.json; claims not
 //                           supported by a quote on the page -> .audit/second.json
@@ -9,10 +10,12 @@
 //                           merge first and second readings -> data/accuracy/<month>.yaml
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { stringify } from 'yaml';
+import { parse, stringify } from 'yaml';
 import {
   auditFacts,
   auditSchema,
+  factsOutsideSample,
+  SINGLE_READING,
   sampleFacts,
   summarise,
 } from '../src/lib/accuracy.mjs';
@@ -24,19 +27,30 @@ const put = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`);
 const norm = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
 const [cmd, ...args] = process.argv.slice(2);
 
-if (cmd === 'plan') {
+if (cmd === 'plan' || cmd === 'plan-full') {
+  const full = cmd === 'plan-full';
   const [month, n = '20'] = args;
-  if (!/^\d{4}-\d{2}$/.test(month ?? '')) throw new Error('plan <YYYY-MM> [n]');
+  if (!/^\d{4}-\d{2}$/.test(month ?? ''))
+    throw new Error('plan <YYYY-MM> [n] | plan-full <YYYY-MM>');
   mkdirSync(`${D}/pages`, { recursive: true });
   const facts = auditFacts(readVendors());
-  const items = sampleFacts(facts, month, Number(n)).map((f, i) => ({
+  const sampleFile = `data/accuracy/${month}.yaml`;
+  if (full && !existsSync(sampleFile))
+    throw new Error(
+      `${sampleFile} not found: a full audit excludes a published sample`,
+    );
+  const chosen = full
+    ? factsOutsideSample(facts, parse(readFileSync(sampleFile, 'utf8')).items)
+    : sampleFacts(facts, month, Number(n));
+  const items = chosen.map((f, i) => ({
     id: i + 1,
     ...f,
     pages: f.urls.map((_, j) => `${D}/pages/${i + 1}-${j + 1}.txt`),
   }));
   put(`${D}/plan.json`, {
     month,
-    seed: month,
+    seed: full ? 'none (every fact outside the sample)' : month,
+    ...(full && { kind: 'full', excludes: month }),
     population: facts.length,
     items,
   });
@@ -144,11 +158,17 @@ if (cmd === 'plan') {
               note: s.note ?? null,
             };
     }
-    final ??= {
-      verdict: 'unsupported',
-      quote: null,
-      note: 'Neither reading found the claim on the source.',
-    };
+    final ??= s
+      ? {
+          verdict: 'unsupported',
+          quote: null,
+          note: 'Neither reading found the claim on the source.',
+        }
+      : {
+          verdict: 'unsupported',
+          quote: null,
+          note: `Not confirmed by the first reader${it.first?.note ? `: ${it.first.note}` : '.'} ${SINGLE_READING} (the run's spend limit was reached first).`,
+        };
     return {
       key: it.key,
       vendor: it.vendor,
@@ -174,27 +194,29 @@ if (cmd === 'plan') {
             },
     };
   });
+  const full = plan.kind === 'full';
   const audit = {
     month: plan.month,
+    ...(full && { kind: 'full', excludes: plan.excludes }),
     run_date: runDate,
     seed: plan.seed,
-    method:
-      'A fresh AI session, with no access to the rest of the database, was given each claim and the text of its source URL(s) as read that day, and marked it supported (with a quote from the page), unsupported or unreachable. Claims not supported by a quote found on the page were read again by a second model. Done by AI, not by a person.',
+    method: `${full ? `Every auditable fact not in the ${plan.excludes} sample, in batches of about 20. ` : ''}A fresh AI session, with no access to the rest of the database, was given each claim and the text of its source URL(s) as read that day, and marked it supported (with a quote from the page), unsupported or unreachable. Claims not supported by a quote found on the page were read again by a second model. Done by AI, not by a person.`,
     model,
     second_reader: secondModel,
     population: plan.population,
     items,
   };
   auditSchema.parse(audit);
-  mkdirSync('data/accuracy', { recursive: true });
+  const dir = full ? 'data/accuracy/full' : 'data/accuracy';
+  mkdirSync(dir, { recursive: true });
   writeFileSync(
-    `data/accuracy/${plan.month}.yaml`,
-    `# Monthly accuracy audit (scripts/accuracy-audit.mjs; /accuracy/). Generated, except correction entries.\n${stringify(audit, { lineWidth: 0 })}`,
+    `${dir}/${full ? runDate : plan.month}.yaml`,
+    `# ${full ? 'Full' : 'Monthly'} accuracy audit (scripts/accuracy-audit.mjs; /accuracy/). Generated, except correction entries.\n${stringify(audit, { lineWidth: 0 })}`,
   );
   console.log(JSON.stringify(summarise(items)));
 } else {
   console.error(
-    'usage: plan <YYYY-MM> [n] | render | check | publish <run_date> <model> [second_model]',
+    'usage: plan <YYYY-MM> [n] | plan-full <YYYY-MM> | render | check | publish <run_date> <model> [second_model]',
   );
   process.exit(2);
 }

@@ -95,7 +95,9 @@ export const vendorFacts = (d) => {
     ...d.compliance.map((c) => ({
       section: 'Compliance',
       label: CERT_LABELS[c.cert] ?? c.cert,
-      value: evidenceLevelLabel(c.level),
+      value: c.condition
+        ? `${evidenceLevelLabel(c.level)}, ${c.condition}`
+        : evidenceLevelLabel(c.level),
       url: c.evidence_url,
       verified: c.verified,
     })),

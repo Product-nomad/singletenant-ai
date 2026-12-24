@@ -55,9 +55,10 @@ export const vendorParity = (vendor, html, md) => {
     const row = `${f.label}: ${f.value}`;
     // The HTML cell: the label (perhaps with a parenthetical link such as "(levels)") followed by the value.
     if (
-      !new RegExp(`${esc(f.label)}(?: \\([^)]{1,40}\\))? ${esc(f.value)}`).test(
-        page,
-      )
+      // A tag boundary reads as a space, so "Stated , with" in the page text matches "Stated, with".
+      !new RegExp(
+        `${esc(f.label)}(?: \\([^)]{1,40}\\))? ${esc(f.value).replace(/,/g, ' ?,')}`,
+      ).test(page)
     )
       problems.push(`HTML lacks ${row}`);
     const mdRow = md.split('\n').find((l) => l.startsWith(`| ${f.label} |`));

@@ -1,6 +1,336 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-fedramp
+  date: 2026-12-24
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: compliance.FEDRAMP
+  old: contractual
+  new: stated (for Bedrock serverless models; Provisioned Throughput not named)
+  source_url: https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-hipaa-baa
+  date: 2026-12-24
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: compliance.HIPAA_BAA
+  old: contractual
+  new: stated (Amazon Bedrock listed; Provisioned Throughput not named)
+  source_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-compliance-soc2-type2
+  date: 2026-12-24
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: null
+  source_url: null
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-aws-bedrock-provisioned-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: pricing
+  old:
+    model: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms
+    public: false
+  new:
+    model: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms
+    public: true
+  source_url: https://aws.amazon.com/bedrock/pricing/
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-c5
+  date: 2026-12-24
+  type: corrected
+  vendor: azure-openai-ptu
+  field: compliance.C5
+  old: contractual
+  new: stated (Azure-wide; Azure OpenAI not named in scope)
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-germany-c5
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-hipaa-baa
+  date: 2026-12-24
+  type: corrected
+  vendor: azure-openai-ptu
+  field: compliance.HIPAA_BAA
+  old: contractual
+  new: stated (for in-scope Azure services; Azure OpenAI not named)
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-iso27001
+  date: 2026-12-24
+  type: corrected
+  vendor: azure-openai-ptu
+  field: compliance.ISO27001
+  old: contractual
+  new: stated (Azure-wide; Azure OpenAI not named in scope)
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-iso-27001
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-compliance-soc2-type2
+  date: 2026-12-24
+  type: corrected
+  vendor: azure-openai-ptu
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: stated (Azure-wide; Azure OpenAI not named in scope)
+  source_url: https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-azure-openai-ptu-sovereignty-data-residency-guarantee
+  date: 2026-12-24
+  type: corrected
+  vendor: azure-openai-ptu
+  field: sovereignty.data_residency_guarantee
+  old: contractual
+  new: stated
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-baseten-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: baseten
+  field: pricing
+  old:
+    model: Per 1M tokens (Model APIs); per-minute GPU/CPU instances for dedicated deployments
+    public: true
+  new:
+    model: Per 1M tokens (Model APIs); per-minute GPU instances for dedicated deployments
+    public: true
+  source_url: https://www.baseten.co/pricing
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-civo-deployment-models
+  date: 2026-12-24
+  type: corrected
+  vendor: civo
+  field: deployment_models
+  old:
+    - bare-metal
+    - dedicated-gpu-inference
+    - managed-kubernetes
+  new:
+    - bare-metal
+    - managed-kubernetes
+  source_url: https://www.civo.com/ai/cloud-gpu
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-civo-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: civo
+  field: pricing
+  old:
+    model: Per-GPU-hour on demand, lower rates on 6-36 month commitments
+    public: true
+  new:
+    model: Per-GPU-hour on demand; 36-month commitment rates published
+    public: true
+  source_url: https://www.civo.com/pricing
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-coreweave-compliance-soc2-type2
+  date: 2026-12-24
+  type: corrected
+  vendor: coreweave
+  field: compliance.SOC2_TYPE2
+  old: stated
+  new: stated (for Bare Metal and CoreWeave Kubernetes Service)
+  source_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-coreweave-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: coreweave
+  field: pricing
+  old:
+    model: Per-GPU-hour on-demand and spot; reserved capacity at up to 60% discount
+    public: true
+  new:
+    model: Per instance-hour on-demand and spot; reserved capacity at up to 60% discount
+    public: true
+  source_url: https://www.coreweave.com/pricing
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-databricks-model-serving-compliance-fedramp
+  date: 2026-12-24
+  type: corrected
+  vendor: databricks-model-serving
+  field: compliance.FEDRAMP
+  old: contractual
+  new: stated (Databricks platform; Model Serving not named)
+  source_url: https://www.databricks.com/trust/compliance/fedramp
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-databricks-model-serving-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: databricks-model-serving
+  field: pricing
+  old:
+    model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour); per-token Foundation Model APIs
+    public: true
+  new:
+    model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour)
+    public: true
+  source_url: https://www.databricks.com/product/pricing/model-serving
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-databricks-model-serving-sovereignty-data-residency-guarantee
+  date: 2026-12-24
+  type: corrected
+  vendor: databricks-model-serving
+  field: sovereignty.data_residency_guarantee
+  old: stated
+  new: unknown
+  source_url: https://www.databricks.com/legal/privacynotice
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-fireworks-ai-compliance-soc2-type2
+  date: 2026-12-24
+  type: corrected
+  vendor: fireworks-ai
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: stated
+  source_url: https://fireworks.ai/security
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-fireworks-ai-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: fireworks-ai
+  field: pricing
+  old:
+    model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity
+    public: true
+  new:
+    model: Per 1M tokens (serverless); per-GPU-second on-demand deployments; reserved capacity on request
+    public: true
+  source_url: https://fireworks.ai/pricing
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-fireworks-ai-sovereignty-data-residency-guarantee
+  date: 2026-12-24
+  type: corrected
+  vendor: fireworks-ai
+  field: sovereignty.data_residency_guarantee
+  old: stated
+  new: unknown
+  source_url: https://fireworks.ai/terms-of-service
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-huggingface-inference-endpoints-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: corrected
+  vendor: huggingface-inference-endpoints
+  field: compliance.GDPR_DPA
+  old: stated
+  new: stated (with an Enterprise Hub subscription)
+  source_url: https://huggingface.co/docs/inference-endpoints/security
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-nebius-pricing
+  date: 2026-12-24
+  type: corrected
+  vendor: nebius
+  field: pricing
+  old:
+    model: Per-token pricing; dedicated endpoints billable while a replica runs (unit not published)
+    public: unknown
+  new:
+    model: Per-token pricing, including dedicated endpoints; replicas billed while running
+    public: unknown
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-nvidia-nim-compliance-gdpr-dpa
+  date: 2026-12-24
+  type: corrected
+  vendor: nvidia-nim
+  field: compliance.GDPR_DPA
+  old: contractual
+  new: stated (on DGX Cloud or NVIDIA Brev; NIM not named)
+  source_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-nvidia-nim-compliance-iso27001
+  date: 2026-12-24
+  type: corrected
+  vendor: nvidia-nim
+  field: compliance.ISO27001
+  old: stated
+  new: stated (company-level; NIM not named in scope)
+  source_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-nvidia-nim-deployment-models
+  date: 2026-12-24
+  type: corrected
+  vendor: nvidia-nim
+  field: deployment_models
+  old:
+    - dedicated-endpoints
+    - dgx-cloud
+    - nvidia-hosted-api
+    - self-hosted-containers
+  new:
+    - dedicated-endpoints
+    - nvidia-hosted-api
+    - self-hosted-containers
+  source_url: https://docs.api.nvidia.com/nim/docs/product
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-runpod-sovereignty-data-residency-guarantee
+  date: 2026-12-24
+  type: corrected
+  vendor: runpod
+  field: sovereignty.data_residency_guarantee
+  old: stated
+  new: unknown
+  source_url: https://www.runpod.io/legal/terms-of-service
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-iso27001
+  date: 2026-12-24
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: compliance.ISO27001
+  old: contractual
+  new: stated (generative AI platform listed; Provisioned Throughput not named)
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-soc2-type2
+  date: 2026-12-24
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC2_TYPE2
+  old: contractual
+  new: stated (generative AI platform listed; Provisioned Throughput not named)
+  source_url: https://cloud.google.com/security/compliance/soc-2
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
+- id: 2026-12-24-vertex-ai-provisioned-compliance-soc3
+  date: 2026-12-24
+  type: corrected
+  vendor: vertex-ai-provisioned
+  field: compliance.SOC3
+  old: contractual
+  new: stated (generative AI platform listed; Provisioned Throughput not named)
+  source_url: https://cloud.google.com/security/compliance/services-in-scope
+  reason: Corrections from the full accuracy audit of 133 facts (/accuracy/#full). Certifications not traced to the product profiled lowered to Stated, with the condition shown; four residency claims and Bedrock SOC 2 Type II set to Not verified; pricing and deployment wording matched to the sources; six sources replaced. Hugging Face's DPA now carries its Enterprise Hub condition.
+  commit: null
 - id: 2026-12-24-together-ai-notes
   date: 2026-12-24
   type: corrected

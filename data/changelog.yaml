@@ -4,6 +4,24 @@
 
 - date: "2026-12-24"
   type: corrected
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, fireworks-ai, huggingface-inference-endpoints, nebius, nvidia-nim, runpod, vertex-ai-provisioned]
+  summary: >-
+    Corrections from the full accuracy audit of 133 facts (/accuracy/#full).
+    Certifications not traced to the product profiled lowered to Stated, with
+    the condition shown; four residency claims and Bedrock SOC 2 Type II set
+    to Not verified; pricing and deployment wording matched to the sources;
+    six sources replaced. Hugging Face's DPA now carries its Enterprise Hub
+    condition.
+  sources:
+    - https://singletenant.ai/accuracy/
+    - https://aws.amazon.com/compliance/services-in-scope/FedRAMP/
+    - https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us
+    - https://fireworks.ai/security
+    - https://docs.nebius.com/overview/regions
+    - https://huggingface.co/docs/inference-endpoints/security
+
+- date: "2026-12-24"
+  type: corrected
   vendors: [together-ai, vertex-ai-provisioned]
   summary: >-
     Two corrections from the first monthly accuracy audit (/accuracy/).
