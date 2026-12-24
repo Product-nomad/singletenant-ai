@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · The autopilot's permissions are tightened, never widened: the jobs leave root for a user that reaches
+  only this project; steps that read web pages hold no key and write only drafts; gates, checks and schedules are in
+  version control with CI and out of the jobs' reach; an outside heartbeat alerts Simon if the box or a job goes quiet.
+  vpc-config `scripts/singletenant/platform/`, `ops/README.md`.
 - **2026-12-24** · The first-Saturday `monthly` run is turned off now, before 2 January (timer disabled; code, prompt and
   unit kept). If the discovery desk's first run (5 January) fails, Telegram says so at once. Replaces the 2026-12-19
   stopgap line. vpc-config `alert-first-discovery` in the state folder, `desk-lib.sh` `desk_outcome`.
