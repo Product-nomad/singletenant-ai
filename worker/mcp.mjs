@@ -13,10 +13,12 @@ import {
   compareOutput,
   searchInput,
   searchOutput,
+  shortlistInput,
+  shortlistOutput,
   vendorInput,
   vendorOutput,
 } from './mcp-schemas.mjs';
-import { compareVendors, getChanges, getVendor, searchVendors } from './mcp-tools.mjs';
+import { compareVendors, getChanges, getVendor, searchVendors, shortlist } from './mcp-tools.mjs';
 
 export const VERSION = SERVER_INFO.version;
 
@@ -127,6 +129,25 @@ export const createServer = (env) => {
     async ({ since, vendor, limit }) =>
       run('get_changes', { since, vendor: vendor && loggable(vendor) }, async () =>
         getChanges(await loadJson(env, '/data/changes.json'), { since, vendor, limit }, await loadJson(env, '/data/vendors.json')),
+      )(),
+  );
+
+  server.registerTool(
+    'build_shortlist',
+    {
+      title: 'Build a buyer shortlist',
+      description:
+        'Requirements in (data region, dedicated hardware, certifications, parent company, published prices), and a dated ' +
+        'shortlist out: for each vendor what the evidence shows, what is unconfirmed, the source of each fact and the ' +
+        'questions to ask. Vendors are grouped by what the evidence covers and alphabetical in each group; never ranked. ' +
+        'Pass on the unconfirmed vendors and the questions too: unconfirmed is not a no.',
+      inputSchema: shortlistInput,
+      outputSchema: shortlistOutput,
+      annotations: READ_ONLY,
+    },
+    async (args) =>
+      run('build_shortlist', args, async () =>
+        shortlist(await loadJson(env, '/data/vendors.json'), args, new Date().toISOString().slice(0, 10)),
       )(),
   );
   return server;

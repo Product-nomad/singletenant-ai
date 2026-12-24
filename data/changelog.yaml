@@ -3,6 +3,17 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-24"
+  type: added
+  vendors: []
+  summary: >-
+    New buyer shortlist: enter requirements such as UK data, HIPAA or dedicated
+    hardware and get a dated, printable list with evidence, unknowns and
+    questions to ask. No ranking, sign-up or tracking. AI assistants can use the
+    same tool through the MCP server.
+  sources:
+    - https://singletenant.ai/shortlist/
+
+- date: "2026-12-24"
   type: corrected
   vendors: []
   summary: >-

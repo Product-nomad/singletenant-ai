@@ -4,6 +4,7 @@
 // Rules (brief, Simon 24 Dec 2026): every fact comes with its evidence level, source URL, check date and profile URL;
 // vendors whose fact is unknown for a filter are returned separately from non-matches; results are in alphabetical
 // order and are never ranked, scored or recommended.
+import { buildShortlist, UNKNOWN_NOTE } from '../src/lib/shortlist.mjs';
 import { covers, isRegionCode } from '../src/schemas/jurisdictions.mjs';
 
 export const ORDER_NOTE =
@@ -222,5 +223,34 @@ export const getChanges = (changes, { since, vendor, limit = 100 }, dataset = { 
     returned: Math.min(rows.length, limit),
     changes: rows.slice(0, limit).map((c) => ({ ...c, profile_url: c.vendor ? `https://singletenant.ai/vendors/${c.vendor}/` : null })),
     feed: 'https://singletenant.ai/data/changes.json',
+  };
+};
+
+/**
+ * build_shortlist: the /shortlist/ page's result for one set of requirements. Vendors in three groups by what the
+ * evidence covers, alphabetical in each. A vendor whose documented facts conflict is returned with the reasons only.
+ */
+export const shortlist = (dataset, requirements, today) => {
+  const s = buildShortlist(dataset, requirements, today);
+  const group = (id) => s.vendors.filter((v) => v.group === id).map(({ group: _, ...v }) => v);
+  return {
+    created: s.created,
+    data_version: s.data_version,
+    requirements: s.requirements,
+    order: s.order,
+    unknown_note: UNKNOWN_NOTE,
+    evidence_for_every_requirement: group('met'),
+    something_unconfirmed: group('unconfirmed'),
+    documented_fact_does_not_match: s.vendors
+      .filter((v) => v.group === 'not_met')
+      .map((v) => ({
+        slug: v.slug,
+        name: v.name,
+        profile_url: v.profile_url,
+        last_verified: v.last_verified,
+        reasons: v.findings.filter((f) => f.status === 'not_met').map((f) => `${f.requirement}: ${f.finding}`),
+      })),
+    total_vendors: s.vendors.length,
+    page: 'https://singletenant.ai/shortlist/',
   };
 };

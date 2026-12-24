@@ -85,7 +85,7 @@ const example = searchInput.safeParse({ region: 'UK' }).error?.issues[0]
 
         <h2>Tools</h2>
         <p>
-          All four are marked read-only. Each publishes an output schema and
+          All five are marked read-only. Each publishes an output schema and
           returns structured data, with the same data as text for clients that
           read only text.
         </p>
@@ -106,6 +106,12 @@ const example = searchInput.safeParse({ region: 'UK' }).error?.issues[0]
           <li>
             <code>get_changes</code>: the <a href="/changelog/">structured change log</a>
             since a date, optionally for one vendor.
+          </li>
+          <li>
+            <code>build_shortlist</code>: a buyer's requirements in, and a
+            dated list out with the evidence, what is unconfirmed and the
+            questions to ask each vendor. The same tool as a page:
+            <a href="/shortlist/">buyer shortlist</a>.
           </li>
         </ul>
 

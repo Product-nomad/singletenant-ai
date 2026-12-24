@@ -16,7 +16,7 @@ const vendors = datasetRecords(
   readVendors('src/content/vendors').map((data) => ({ data })),
 );
 const FILES = {
-  '/data/vendors.json': { vendors },
+  '/data/vendors.json': { version: '2026-12-24', vendors },
   '/data/changes.json': { changes: parse(read('data/changes.yaml')) },
 };
 let limited = false;
@@ -85,6 +85,7 @@ const errorOf = async (name, args, version) => {
 };
 
 const TOOLS = [
+  'build_shortlist',
   'compare_vendors',
   'get_changes',
   'get_vendor',
@@ -92,7 +93,7 @@ const TOOLS = [
 ];
 
 for (const version of [MODERN, LEGACY]) {
-  test(`${version}: all four tools have an output schema and are marked read-only`, async () => {
+  test(`${version}: all five tools have an output schema and are marked read-only`, async () => {
     const { tools } = await rpc(version, 'tools/list');
     assert.deepEqual(tools.map((t) => t.name).sort(), TOOLS);
     for (const t of tools) {
@@ -136,6 +137,23 @@ for (const version of [MODERN, LEGACY]) {
       ['compare_vendors', { slugs: ['civo', 'ovhcloud', 'modal'] }],
       ['get_changes', { since: '2026-01-01', limit: 500 }],
       ['get_changes', { since: '2026-01-01', vendor: 'civo' }],
+      [
+        'build_shortlist',
+        {
+          data_region: 'GB',
+          dedicated_hardware: true,
+          certifications: ['HIPAA_BAA'],
+        },
+      ],
+      [
+        'build_shortlist',
+        {
+          certifications: CERTS,
+          avoid_parent_jurisdiction: 'US',
+          contract_evidence_only: true,
+          published_prices: true,
+        },
+      ],
     ];
     for (const [name, args] of calls) {
       const r = await call(name, args, version);
@@ -334,4 +352,16 @@ test('the card is rate limited, and the Worker is routed to both documents', asy
   )[1];
   for (const p of ['/mcp', '/mcp/server-card', '/.well-known/ai-catalog.json'])
     assert.ok(JSON.parse(routed).includes(p), p);
+});
+
+test('build_shortlist needs a requirement and names the valid options', async () => {
+  assert.match(
+    await errorOf('build_shortlist', {}),
+    /at least one requirement/i,
+  );
+  assert.match(
+    await errorOf('build_shortlist', { certifications: ['HIPPA'] }),
+    /HIPAA_BAA/,
+  );
+  assert.match(await errorOf('build_shortlist', { data_region: 'Mars' }), /GB/);
 });

@@ -1,8 +1,9 @@
-// Input and output schemas of the four MCP tools. Input errors name the bad value and list the valid options, and an
+// Input and output schemas of the five MCP tools. Input errors name the bad value and list the valid options, and an
 // argument a tool doesn't know is an error: ignoring a misspelt filter would return every vendor as if it matched.
 // Output objects are open, like /data/vendors.schema.json, so fields can be added without breaking a client.
 import { z } from 'zod';
 import { CATEGORIES, CERT_SCOPES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS } from '../src/schemas/enums.mjs';
+import { DATA_REGIONS } from '../src/lib/shortlist.mjs';
 import { AREAS, BLOCS, COUNTRIES, jurisdictionName } from '../src/schemas/jurisdictions.mjs';
 import { FILTERS, LIST_VENDORS_TIP, quote } from './mcp-tools.mjs';
 
@@ -78,6 +79,27 @@ export const changesInput = args({
     .describe('Most rows to return (default 100)'),
 });
 
+const yes = (what) => z.boolean({ error: `${what} must be true or false` }).optional();
+export const shortlistInput = args({
+  data_region: option('data region', DATA_REGIONS, named)
+    .optional()
+    .describe(`Where data must be processed and kept: ${DATA_REGIONS.map(named).join(', ')}`),
+  dedicated_hardware: yes('dedicated_hardware').describe('Hardware reserved for one customer, not only reserved throughput'),
+  certifications: z
+    .array(option('certification', CERTS), { error: `certifications must be a list. Valid options: ${CERTS.join(', ')}` })
+    .max(CERTS.length)
+    .optional()
+    .describe('Every certification or agreement needed'),
+  parent_jurisdiction: option('parent jurisdiction', JURISDICTIONS, named).optional().describe('The parent company must be incorporated here'),
+  avoid_parent_jurisdiction: option('parent jurisdiction', JURISDICTIONS, named)
+    .optional()
+    .describe('The parent company must not be incorporated here, e.g. US'),
+  contract_evidence_only: yes('contract_evidence_only').describe(
+    'Count data residency and certifications only where a contract, certificate or audit report shows them',
+  ),
+  published_prices: yes('published_prices').describe('Prices must be published'),
+});
+
 // ---------- outputs ----------
 const open = (shape) => z.object(shape).loose();
 const date = z.string().describe('YYYY-MM-DD');
@@ -112,6 +134,39 @@ export const searchOutput = published(
       .describe('Vendors with an unconfirmed fact for at least one filter: neither a match nor a non-match'),
     non_matches: z.int().describe('How many vendors have a known fact that fails a filter'),
     total_vendors: z.int(),
+  }),
+);
+
+const finding = open({
+  requirement: z.string(),
+  status: z.enum(['met', 'unconfirmed', 'not_met']).describe('unconfirmed means not confirmed from a public source, never "no"'),
+  finding: z.string(),
+  evidence: z.array(
+    open({
+      evidence_level: z.string().describe('contractual, stated, unknown, or not graded'),
+      source_url: z.string().nullable(),
+      checked: date.nullable(),
+      scope: z.enum(CERT_SCOPES).optional(),
+      scope_note: z.string().optional(),
+      condition: z.string().optional(),
+    }),
+  ),
+  question: z.string().describe('What to ask the vendor about this requirement'),
+});
+const listed = open({ ...head, findings: z.array(finding), questions: z.array(z.string()) });
+
+export const shortlistOutput = published(
+  open({
+    created: date.describe('The day this shortlist was made; facts and evidence change'),
+    data_version: z.string(),
+    requirements: z.array(z.string()),
+    order: z.string(),
+    unknown_note: z.string(),
+    evidence_for_every_requirement: z.array(listed),
+    something_unconfirmed: z.array(listed).describe('At least one requirement could not be confirmed: ask the vendor, not a no'),
+    documented_fact_does_not_match: z.array(open({ ...head, reasons: z.array(z.string()) })),
+    total_vendors: z.int(),
+    page: z.string().describe('The same tool as a page a person can print'),
   }),
 );
 
