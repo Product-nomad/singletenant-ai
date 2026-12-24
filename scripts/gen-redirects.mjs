@@ -13,10 +13,11 @@
 // NOT carry a redirect here — a _redirects rule would shadow the static page.
 //
 // Run: node scripts/gen-redirects.mjs  (also wired as `npm run gen:redirects`)
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compareRedirects } from '../src/lib/redirects.mjs';
+import { parse } from 'yaml';
+import { compareRedirects, pageRedirects } from '../src/lib/redirects.mjs';
 import { loadRetired, retiredRedirectLines } from '../src/lib/retired.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,6 +52,20 @@ const retired = loadRetired();
 if (retired.length > 0) {
   lines.push('', '# Retired vendors (data/retired-vendors.yaml).');
   lines.push(...retiredRedirectLines(retired, slugs));
+}
+
+// Retired or merged pages (data/redirects.yaml, written by the retrofit desk; Simon, 20 Dec 2026).
+const pageFile = join(root, 'data/redirects.yaml');
+const pages = existsSync(pageFile)
+  ? (parse(readFileSync(pageFile, 'utf8')) ?? [])
+  : [];
+if (pages.length) {
+  lines.push(
+    '',
+    '# Retired or merged pages -> the page that replaces them (data/redirects.yaml).',
+  );
+  for (const r of pageRedirects(pages))
+    lines.push(`${r.from}  ${r.to}  ${r.status}`);
 }
 
 writeFileSync(join(root, 'public/_redirects'), `${lines.join('\n')}\n`);

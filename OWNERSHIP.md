@@ -24,8 +24,9 @@ independence.
   `npm run typecheck`, `npm run validate`, `npm run build`, `npm run linkcheck` and, on PRs, the source check, all run
   by the `ci` workflow.
 - **Merge policy (since 2026-11-24, `ops/README.md`):** low-risk changes (sourced data refreshes, typos, link fixes,
-  metadata, corrections, and the weekly brief, which is composed by script from already-merged changelog entries)
-  merge when CI is green. Higher-risk changes (new or removed vendor, new or deleted page,
+  metadata, corrections, the weekly brief, which is composed by script from already-merged changelog entries, and
+  articles and guides from the article desk that pass the substance gate (spec 5.1)) merge when CI is green.
+  Higher-risk changes (new or removed vendor, new or deleted page,
   policy, legal interpretation, methodology, schema, monetisation, redesign) are labelled `autopilot-48h` and merge
   after 48 hours if CI is green and nobody has added `autopilot-hold`. A comment no longer stops a merge (Simon,
   24 Dec 2026): it holds the PR until a session resolves it and replies `[autopilot] Resolved: ...`, then the PR merges
