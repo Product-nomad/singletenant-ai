@@ -11,6 +11,16 @@
   source_url: null
   reason: "Added Exoscale Dedicated Inference: managed endpoints on GPUs allocated exclusively to one customer, billed per second, in Swiss, Austrian, German and Croatian zones. The DPA bars moving data between countries without the customer's authorisation. The supplier, Akenes SA in Lausanne, is part of the Austrian A1 Telekom Austria Group."
   commit: null
+- id: 2026-12-24-infercom
+  date: 2026-12-24
+  type: added
+  vendor: infercom
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Added Infercom Dedicated Capacity: single-tenant inference hardware reserved for one customer in Munich, billed at a flat monthly fee. The DPA keeps inference processing in the EU/EEA; SambaNova, the US chip vendor that operates the software stack, gets account identifiers and request metadata only. Infercom is a Luxembourg company."
+  commit: null
 - id: 2026-12-24-aws-bedrock-provisioned-compliance-c5
   date: 2026-12-24
   type: updated

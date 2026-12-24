@@ -37,6 +37,23 @@ Decisions made under the rules (decide and log), for the desk in `docs/SPEC_phas
   (agreement clause 1.4 for residency; the HIPAA reference for the BAA), 7 not confirmed, Haiku cost $0.015 (13
   turns). Not committed: the trial ran on the build branch.
 
+## 2026-12-19: Infercom Dedicated Capacity added (interactive session)
+
+Every field read on 2026-12-19 at its source with `scripts/render-text.mjs` (dedicated page, about, legal notice, DPA
+v1.4 PDF, ISO certificate PDF).
+- **Qualifies (dedicated nodes):** "on single-tenant hardware nobody else touches"; the comparison table: "Reserved
+  (single-tenant)" against the per-token API's "Shared (multi-tenant)"; "Every listed model runs on one rack".
+- **Residency contractual:** DPA 2(1): processing "exclusively in a Member State of the European Union or in another
+  contracting state of the Agreement on the European Economic Area", with no routing outside for "fallback, overflow
+  or load-balancing".
+- **Recorded in the notes, not hidden:** SambaNova Systems, Inc. (US) operates the software stack as a sub-processor
+  under SCCs, with access to account identifiers and request metadata; the DPA says prompts and outputs are not
+  transferred to the United States.
+- **Parent LU:** Infercom SCS, RCS Luxembourg B298727 (legal notice); "a Luxembourg company, controlled in Europe,
+  with no US parent company" (about). `LU` added to `src/schemas/jurisdictions.mjs` (EU bloc).
+- **Not recorded:** dedicated pricing (flat monthly, on request: `public: false`).
+- Built on the Exoscale branch (#72), which also edits the jurisdictions file; the health run merges #72 first.
+
 ## 2026-12-19: Exoscale Dedicated Inference added (interactive session)
 
 Every field read on 2026-12-19 at its source with `scripts/render-text.mjs`. Redoes closed PR #40 on current main.

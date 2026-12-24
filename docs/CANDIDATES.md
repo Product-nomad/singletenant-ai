@@ -51,7 +51,6 @@ below.
 | Nublue | 2026-12-01 | Search: vendor page | UK; managed GPU hosting incl. inference | lead |
 | stack8s | 2026-12-01 | G-Cloud listing | UK; sovereign LLM endpoints across UK and EU clouds; listing says per-token, so likely shared | lead |
 | NexGen Cloud | 2026-12-01 | Search: Forrester blog | UK parent; European infrastructure | lead |
-| Infercom (with SambaNova) | 2026-12-01 | Search: Luxembourg press | LU; token API to dedicated racks | lead, gate passed 2026-12-12: "Larger models on capacity reserved for you in Munich, run by us" ([infercom.ai](https://infercom.ai/)). Profile due week of 14 Dec |
 | Lyceum | 2026-12-01 | Search: vendor magazine | EU; dedicated endpoints said to be in beta | lead |
 | Novita AI | 2026-12-01 | Search: vendor page and blog | US and EU regions; dedicated endpoint on reserved GPUs | lead |
 | GMI Cloud | 2026-12-01 | Search: vendor blog | APAC, North America, Europe; "single-tenant GPU isolation" | lead |
@@ -75,6 +74,7 @@ below.
 
 | Vendor | Found | How | Decision | Date |
 |---|---|---|---|---|
+| Infercom (with SambaNova) | 2026-12-01 | Search: Luxembourg press | listed, PR "data(vendor): add Infercom Dedicated Capacity" (single-tenant racks in Munich, dedicated nodes; contractual EU/EEA processing; parent LU) | 2026-12-19 |
 | Exoscale Dedicated Inference | 2026-10-26 | Weekly watch | listed, PR "data(vendor): add Exoscale Dedicated Inference" (dedicated GPUs, CH and EU zones, contractual residency; parent AT via A1 Telekom Austria) | 2026-12-19 |
 | RightNow AI | 2026-12-01 | Inbound request from the vendor | listed, PR #35 (dedicated nodes stated; US only). **Removed 2026-12-14**: Dedicated is no longer publicly documented (now a kernel kit run on the customer's own GPUs), so it fails the inclusion criteria | 2026-12-14 |
 | Argyll Data Development (with SambaNova) | 2026-12-01 | Search: UK trade press, May 2026 | parked: Argyll's own site wasn't found (argyll.ai is an unrelated music site); the hardware partner's [case study](https://sambanova.ai/case-study/argyll) describes a sovereign shared inference cloud and no capacity reserved for one customer. Re-check 2027-03-01 | 2026-12-12 |
