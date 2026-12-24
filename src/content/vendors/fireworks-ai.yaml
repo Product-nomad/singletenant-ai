@@ -37,7 +37,7 @@ sources:
     verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://fireworks.ai/terms-of-service
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://docs.fireworks.ai/deployments/regions
     verified: "2026-12-05"
@@ -97,7 +97,7 @@ sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://fireworks.ai/terms-of-service
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "on-demand Fireworks deployments on dedicated
 # GPUs".

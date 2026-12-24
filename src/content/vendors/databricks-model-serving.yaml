@@ -52,7 +52,7 @@ sources:
     verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
     url: https://www.databricks.com/legal/privacynotice
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-05"
@@ -125,7 +125,7 @@ sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://www.databricks.com/legal/privacynotice
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "allocate dedicated inference capacity",
 # provisioned in model units; no hardware named.
