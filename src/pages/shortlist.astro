@@ -1,0 +1,315 @@
+---
+// The buyer shortlist (Simon, 24 Dec 2026). The rules are in src/lib/shortlist.mjs, which the MCP tool build_shortlist
+// uses too. Everything runs in the reader's browser on /data/vendors.json; the choices are kept after the "#" of the
+// address, which browsers never send. No ranking, sign-up or tracking.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CERT_LABELS, jurisdictionName } from '../lib/labels.mjs';
+import { DATA_REGIONS, PLACES } from '../lib/shortlist.mjs';
+import { CERTS } from '../schemas/enums.mjs';
+
+const byName = (a: string, b: string) =>
+  jurisdictionName(a).localeCompare(jurisdictionName(b));
+---
+
+<BaseLayout
+  title="Shortlist builder for dedicated LLM hosting"
+  description="Enter requirements such as UK data, HIPAA or dedicated hardware and get a dated, printable shortlist of LLM hosts with evidence, unknowns and questions to ask."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Buyer shortlist', path: '/shortlist/' },
+  ]}
+>
+  <section>
+    <div class="mx-auto max-w-4xl px-6 py-12 md:py-16" data-shortlist>
+      <div class="sl-intro">
+        <p class="eyebrow mb-3">For buyers</p>
+        <h1 class="m-0 mb-4" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+          Build a shortlist
+        </h1>
+        <p class="m-0 mb-3 max-w-3xl" style="color: var(--color-ink-soft);">
+          Say what you need. You get a dated list to print: what each vendor has
+          evidence for, what we couldn't confirm, where each fact comes from and
+          what to ask.
+        </p>
+        <p class="m-0 mb-8 max-w-3xl text-sm" style="color: var(--color-mute);">
+          No ranking, no sign-up, no tracking. Your choices stay in your
+          browser. AI assistants can use the same tool through our
+          <a href="/mcp/">MCP server</a>.
+        </p>
+      </div>
+
+      <noscript>
+        <p>
+          The shortlist needs JavaScript. Without it, the
+          <a href="/vendors/">vendor table</a> has the same facts.
+        </p>
+      </noscript>
+
+      <form class="sl-form" data-form hidden>
+        <label class="sl-label" for="sl-text">Type what you need, separated by commas</label>
+        <div class="sl-row">
+          <input id="sl-text" type="text" maxlength="500" autocomplete="off" placeholder="UK data, HIPAA, dedicated hardware" data-text />
+          <button type="button" data-read>Fill in the form</button>
+        </div>
+        <p class="sl-hint" data-read-note aria-live="polite"></p>
+
+        <div class="sl-grid">
+          <label class="sl-field">
+            <span class="sl-label">Data kept in</span>
+            <select data-f="data_region">
+              <option value="">Any region</option>
+              {[...DATA_REGIONS].sort(byName).map((c) => <option value={c}>{jurisdictionName(c)}</option>)}
+            </select>
+          </label>
+          <label class="sl-field">
+            <span class="sl-label">Parent company in</span>
+            <select data-f="parent_jurisdiction">
+              <option value="">Any country</option>
+              {[...PLACES].sort(byName).map((c) => <option value={c}>{jurisdictionName(c)}</option>)}
+            </select>
+          </label>
+          <label class="sl-field">
+            <span class="sl-label">No parent company in</span>
+            <select data-f="avoid_parent_jurisdiction">
+              <option value="">No limit</option>
+              {[...PLACES].sort(byName).map((c) => <option value={c}>{jurisdictionName(c)}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="sl-checks">
+          <legend class="sl-label">Certifications and agreements</legend>
+          {CERTS.map((c) => (
+            <label><input type="checkbox" value={c} data-cert /> {CERT_LABELS[c as keyof typeof CERT_LABELS]}</label>
+          ))}
+        </fieldset>
+        <fieldset class="sl-checks">
+          <legend class="sl-label">Other requirements</legend>
+          <label><input type="checkbox" data-f="dedicated_hardware" /> Dedicated hardware</label>
+          <label><input type="checkbox" data-f="published_prices" /> Published prices</label>
+          <label><input type="checkbox" data-f="contract_evidence_only" /> Count contracts, certificates and audit reports only</label>
+        </fieldset>
+
+        <div class="sl-row">
+          <button type="submit" class="sl-go">Make the shortlist</button>
+          <button type="button" data-clear>Clear</button>
+        </div>
+        <p class="sl-hint" data-error role="alert"></p>
+      </form>
+
+      <div data-result hidden tabindex="-1" aria-label="Your shortlist"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    buildShortlist,
+    fromHash,
+    GROUPS,
+    readRequirements,
+    toHash,
+  } from '../lib/shortlist.mjs';
+
+  type R = ReturnType<typeof fromHash>;
+  const root = document.querySelector<HTMLElement>('[data-shortlist]');
+  const form = root?.querySelector<HTMLFormElement>('[data-form]');
+  const result = root?.querySelector<HTMLElement>('[data-result]');
+  const error = root?.querySelector<HTMLElement>('[data-error]');
+  const text = root?.querySelector<HTMLInputElement>('[data-text]');
+  const note = root?.querySelector<HTMLElement>('[data-read-note]');
+
+  // Text only: nothing from the data or the reader is ever parsed as HTML.
+  const el = (tag: string, cls = '', ...kids: (Node | string)[]) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    n.append(...kids);
+    return n;
+  };
+  const link = (url: string, label: string, cls = '') => {
+    const a = el('a', cls, label) as HTMLAnchorElement;
+    if (/^https:\/\//.test(url)) a.href = url;
+    return a;
+  };
+  const day = (iso: string) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const STATUS: Record<string, string> = { met: 'Evidence found', unconfirmed: 'Unconfirmed', not_met: "Doesn't match" };
+
+  if (form && result && error && text && note) {
+    const fields = [...form.querySelectorAll<HTMLSelectElement | HTMLInputElement>('[data-f]')];
+    const certs = [...form.querySelectorAll<HTMLInputElement>('[data-cert]')];
+
+    const read = (): R => {
+      const r: Record<string, unknown> = {};
+      for (const f of fields) {
+        const v = f instanceof HTMLInputElement ? f.checked : f.value;
+        if (v) r[f.dataset.f ?? ''] = v;
+      }
+      const c = certs.filter((b) => b.checked).map((b) => b.value);
+      if (c.length) r.certifications = c;
+      return r as R;
+    };
+    const fill = (r: R) => {
+      const get = r as Record<string, unknown>;
+      for (const f of fields) {
+        if (f instanceof HTMLInputElement) f.checked = !!get[f.dataset.f ?? ''];
+        else f.value = String(get[f.dataset.f ?? ''] ?? '');
+      }
+      for (const b of certs) b.checked = !!r.certifications?.includes(b.value);
+    };
+
+    let data: Promise<{ version: string; vendors: unknown[] }> | undefined;
+    const load = () => {
+      data ??= fetch('/data/vendors.json').then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      });
+      data.catch(() => { data = undefined; });
+      return data;
+    };
+
+    type List = ReturnType<typeof buildShortlist>;
+    const vendorCard = (v: List['vendors'][number]) => {
+      const card = el('article', 'sl-vendor', el('h4', '', link(v.profile_url, v.name)));
+      const rows = el('ul', 'sl-findings');
+      for (const f of v.findings) {
+        const li = el('li', `sl-${f.status}`, el('p', 'sl-req', el('strong', '', f.requirement), ` · ${STATUS[f.status]}`), el('p', '', f.finding));
+        for (const e of f.evidence as { source_url: string | null; checked: string | null; scope_note?: string }[]) {
+          if (e.scope_note) li.append(el('p', 'sl-src', e.scope_note));
+          if (e.source_url && e.checked) li.append(el('p', 'sl-src', 'Source: ', link(e.source_url, e.source_url), `, checked ${day(e.checked)}`));
+        }
+        rows.append(li);
+      }
+      card.append(rows, el('p', 'sl-ask', 'Ask the vendor'), el('ul', 'sl-questions', ...v.questions.map((q) => el('li', '', q))));
+      return card;
+    };
+    const missCard = (v: List['vendors'][number]) =>
+      el('li', '', link(v.profile_url, v.name), `: ${v.findings.filter((f) => f.status === 'not_met').map((f) => `${f.requirement}: ${f.finding}`).join(' ')}`);
+
+    const show = (s: List, focus: boolean) => {
+      const print = el('button', 'sl-go', 'Print or save as PDF') as HTMLButtonElement;
+      print.type = 'button';
+      print.addEventListener('click', () => window.print());
+      const parts: Node[] = [
+        el('h2', 'sl-title', 'Shortlist: dedicated LLM hosting'),
+        el('p', 'sl-meta', `Made ${day(s.created)} from singletenant.ai data of ${day(s.data_version)}. ${s.order}`),
+        el('p', 'sl-meta', 'Requirements: ', el('strong', '', s.requirements.join('; '))),
+        el('p', 'sl-meta', s.unknown_note),
+        el('p', 'sl-tools', print),
+      ];
+      for (const g of GROUPS) {
+        const vs = s.vendors.filter((v) => v.group === g.id);
+        parts.push(el('h3', 'sl-group', `${g.title} (${vs.length} of ${s.vendors.length})`), el('p', 'sl-meta', g.text));
+        if (!vs.length) {
+          parts.push(el('p', '', 'None in our data.'));
+          continue;
+        }
+        if (g.id === 'not_met') parts.push(el('ul', 'sl-misses', ...vs.map(missCard)));
+        else parts.push(...vs.map(vendorCard));
+      }
+      parts.push(el('p', 'sl-meta', 'Facts are read from each vendor\'s own public pages and can change. Confirm them with the vendor before you sign. Data: singletenant.ai, CC BY 4.0. How we check: https://singletenant.ai/methodology/'));
+      result.replaceChildren(...parts);
+      result.hidden = false;
+      if (focus) result.focus();
+    };
+
+    const make = async (focus: boolean) => {
+      error.textContent = '';
+      const r = read();
+      const hash = toHash(r);
+      if (!hash || hash === 'contract=1') {
+        result.hidden = true;
+        error.textContent = 'Choose at least one requirement.';
+        return;
+      }
+      try {
+        const d = await load();
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+        show(buildShortlist(d, r, today), focus);
+        history.replaceState(null, '', `#${hash}`);
+      } catch {
+        result.hidden = true;
+        error.textContent = "The vendor data didn't load. Check your connection and try again.";
+      }
+    };
+
+    const fromText = () => {
+      const { requirements, unread } = readRequirements(text.value);
+      const found = toHash(requirements) !== '';
+      if (found) fill(requirements);
+      note.textContent = [
+        found ? 'Filled in below. Check it says what you meant.' : '',
+        unread.length ? `Not understood, so left out: ${unread.join('; ')}.` : '',
+      ].filter(Boolean).join(' ') || 'Type something first.';
+      return found && !unread.length;
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); void make(true); });
+    form.querySelector('[data-read]')?.addEventListener('click', fromText);
+    // Enter in the text box reads it, and makes the list only when every part was understood.
+    text.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (fromText()) void make(true);
+    });
+    form.querySelector('[data-clear]')?.addEventListener('click', () => {
+      form.reset();
+      note.textContent = error.textContent = '';
+      result.hidden = true;
+      history.replaceState(null, '', location.pathname);
+    });
+    const open = () => {
+      const r = fromHash(location.hash);
+      if (!toHash(r)) return;
+      fill(r);
+      void make(false);
+    };
+    window.addEventListener('hashchange', open);
+    form.hidden = false;
+    open();
+  }
+</script>
+
+<style is:global>
+  .sl-form { display: grid; gap: 1.25rem; padding-bottom: 2rem; border-bottom: 1px solid var(--color-rule); }
+  .sl-form[hidden] { display: none; }
+  .sl-label { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-mute); margin-bottom: 0.35rem; }
+  .sl-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .sl-row input { flex: 1 1 18rem; min-width: 0; }
+  .sl-form input[type='text'], .sl-form select { width: 100%; padding: 0.55rem 0.7rem; font: inherit; font-size: 1rem; border: 1px solid var(--color-rule); border-radius: 2px; background: var(--color-paper); color: var(--color-ink); }
+  .sl-row input[type='text'] { width: auto; }
+  .sl-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .sl-checks { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.95rem; }
+  .sl-checks legend { float: left; width: 100%; }
+  .sl-checks input { accent-color: var(--color-accent); }
+  .sl-form button, .sl-go { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.6rem 1rem; border: 1px solid var(--color-ink); border-radius: 2px; background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
+  .sl-form .sl-go, .sl-go { background: var(--color-ink); color: var(--color-paper); }
+  .sl-form :focus-visible, .sl-go:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .sl-hint { margin: 0; font-size: 0.85rem; color: var(--color-ink-soft); }
+  .sl-hint:empty { display: none; }
+  [data-result]:focus { outline: none; }
+  .sl-title { margin: 2rem 0 0.5rem; padding: 0; border: 0; }
+  .sl-meta { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--color-ink-soft); }
+  .sl-tools { margin: 1rem 0; }
+  .sl-group { margin: 2rem 0 0.35rem; padding-top: 1rem; border-top: 2px solid var(--color-ink); font-size: 1.15rem; }
+  .sl-vendor { padding: 1rem 0; border-bottom: 1px solid var(--color-rule); }
+  .sl-vendor h4 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .sl-findings, .sl-questions, .sl-misses { margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }
+  .sl-findings li { padding: 0.35rem 0 0.35rem 0.8rem; border-left: 3px solid var(--color-rule); margin-bottom: 0.5rem; }
+  .sl-findings li.sl-met { border-color: var(--color-ink); }
+  .sl-findings li.sl-unconfirmed { border-left-style: dashed; border-color: var(--color-accent); }
+  .sl-findings p { margin: 0; }
+  .sl-src { font-size: 0.78rem; color: var(--color-mute); overflow-wrap: anywhere; }
+  .sl-ask { margin: 0.6rem 0 0.2rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-mute); }
+  .sl-questions li { padding: 0.15rem 0 0.15rem 1.4rem; position: relative; }
+  .sl-questions li::before { content: '\2610'; position: absolute; left: 0; }
+  .sl-misses li { padding: 0.35rem 0; border-bottom: 1px solid var(--color-rule); }
+  @media print {
+    body > header, body > footer, .sl-intro, .sl-form, .sl-tools { display: none !important; }
+    body.grain, body.grain::before { background: none !important; }
+    [data-shortlist] { max-width: none; padding: 0; }
+    .sl-title { margin-top: 0; }
+    .sl-vendor, .sl-findings li, .sl-misses li { break-inside: avoid; }
+    .sl-group { break-after: avoid; }
+  }
+</style>

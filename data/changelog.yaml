@@ -3,6 +3,29 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-24"
+  type: added
+  vendors: []
+  summary: >-
+    New buyer shortlist: enter requirements such as UK data, HIPAA or dedicated
+    hardware and get a dated, printable list with evidence, unknowns and
+    questions to ask. No ranking, sign-up or tracking. AI assistants can use the
+    same tool through the MCP server.
+  sources:
+    - https://singletenant.ai/shortlist/
+
+- date: "2026-12-24"
+  type: corrected
+  vendors: []
+  summary: >-
+    We recounted December's accuracy audit. Of 34 changes first listed as
+    corrections, 26 were real errors: 21 wrong or incomplete facts and 5 with
+    the wrong source, 17% of 153. The other 8 were certifications changed over
+    scope alone, and read as they did before. The target is now under 5% a
+    month.
+  sources:
+    - https://singletenant.ai/accuracy/#target
+
+- date: "2026-12-24"
   type: corrected
   vendors: []
   summary: >-
