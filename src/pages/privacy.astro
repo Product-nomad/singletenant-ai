@@ -72,6 +72,49 @@ const LAST_UPDATED = '2026-12-24';
           (operating and protecting the service).
         </p>
 
+        {FEATURES.reports && (
+          <>
+            <h2 id="reports">Correction reports</h2>
+            <p>
+              The <a href="/corrections/#form">correction form</a> asks for a
+              page, what is wrong, a link to a source and whether you work for
+              the vendor. It doesn't ask who you are, so please leave out names
+              and other personal details.
+            </p>
+            <ul>
+              <li>
+                <strong>What you write and your link</strong> are stored
+                privately at Cloudflare and deleted after 90 days. We never
+                publish them.
+              </li>
+              <li>
+                <strong>The public record</strong> is the reference number,
+                page, date, status, our finding and our source. It stays on the
+                <a href="/corrections/reports/">report status page</a>.
+              </li>
+              <li>
+                <strong>Your IP address</strong> isn't stored with the report.
+                To stop spam, Cloudflare counts requests by address for a
+                minute, and we keep a scrambled form of it (a salted hash) for
+                up to two days.
+              </li>
+              <li>
+                <strong>Automated checking.</strong> From 1 January 2027 a
+                program on our own computer in the UK reads the report and
+                sends it to Claude, an AI service from Anthropic in the United
+                States, to work out which fact it is about. Anthropic handles
+                it under its
+                <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">own privacy terms</a>.
+              </li>
+            </ul>
+            <p>
+              The lawful basis is legitimate interests: keeping the site
+              accurate and protecting it from abuse. To have a report deleted
+              sooner, email us its reference number.
+            </p>
+          </>
+        )}
+
         {FEATURES.newsletter && (
           <>
             <h2 id="newsletter">Newsletter</h2>

@@ -58,7 +58,8 @@ const newest = (...dates) => dates.filter(Boolean).sort().at(-1);
  * @returns {Set<string>}
  */
 export const sitemapExclude = (root) => {
-  const exclude = new Set();
+  // The status of correction reports: noindex, and filled in by the Worker.
+  const exclude = new Set([`${SITE}/corrections/reports/`]);
   const vendors = yamlDir(join(root, 'src/content/vendors'));
   for (let i = 0; i < vendors.length; i++) {
     for (let j = i + 1; j < vendors.length; j++) {
