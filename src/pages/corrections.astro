@@ -1,11 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
+import ReportForm from '../components/ReportForm.astro';
+import { FEATURES } from '../config/features.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { corrections } from '../lib/corrections.mjs';
 import { loadRetired } from '../lib/retired.mjs';
 
-const LAST_UPDATED = '2026-11-24';
+const LAST_UPDATED = '2026-12-24';
 const log: ReturnType<typeof loadChangelog> = corrections(loadChangelog());
 const vendors = await getCollection('vendors');
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
@@ -46,7 +48,25 @@ const formatDate = (iso: string) =>
           saying what changed.
         </p>
 
-        <h2 id="report">Reporting an error</h2>
+        {FEATURES.reports && (
+          <>
+            <h2 id="form">Report an error here</h2>
+            <p>
+              No name or email needed. You get a reference number, and the
+              <a href="/corrections/reports/">report status page</a> shows
+              what we found and the source we used. We never publish what you
+              write.
+            </p>
+            <p>
+              Checks start on 1 January 2027. From then we aim to give a
+              result within 7 days. A report never changes a page by itself:
+              we confirm it from the vendor's own published source first.
+            </p>
+            <ReportForm />
+          </>
+        )}
+
+        <h2 id="report">Reporting an error by email</h2>
         <p>
           Email <a href="mailto:simon@singletenant.ai">simon@singletenant.ai</a>
           with the page, the claim you think is wrong, and a link to the
