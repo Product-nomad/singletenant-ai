@@ -5,7 +5,6 @@ url: https://www.exoscale.com
 category: dedicated-gpu
 tagline: Managed inference endpoints on dedicated GPUs in Swiss and EU zones
 
-last_verified: "2026-12-19"
 sources:
   - field: category
     url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
