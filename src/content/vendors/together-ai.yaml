@@ -34,7 +34,7 @@ sources:
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://www.together.ai/terms-of-service
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://www.together.ai/dedicated-endpoints
     verified: "2026-12-24"
@@ -98,7 +98,7 @@ sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
   evidence_url: https://www.together.ai/terms-of-service
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "Every dedicated deployment runs on
 # single-tenant, isolated GPUs".
