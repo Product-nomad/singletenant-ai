@@ -5,7 +5,7 @@ import { loadChangelog } from '../lib/changelog.mjs';
 import { corrections } from '../lib/corrections.mjs';
 import { loadRetired } from '../lib/retired.mjs';
 
-const LAST_UPDATED = '2026-11-24';
+const LAST_UPDATED = '2026-12-24';
 const log: ReturnType<typeof loadChangelog> = corrections(loadChangelog());
 const vendors = await getCollection('vendors');
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
@@ -51,8 +51,10 @@ const formatDate = (iso: string) =>
           Email <a href="mailto:simon@singletenant.ai">simon@singletenant.ai</a>
           with the page, the claim you think is wrong, and a link to the
           primary source that contradicts it, such as the vendor's own
-          documentation, terms or trust centre. The claim is re-checked
-          against that source. If it fails, the page is corrected and the
+          documentation, terms or trust centre. The address is the owner's
+          inbox, which the automated runs can't read, so a request is handled
+          once it has been passed on, and we don't promise a time. The claim
+          is then re-checked against that source. If it fails, the page is corrected and the
           correction is logged here.
         </p>
 
@@ -63,8 +65,8 @@ const formatDate = (iso: string) =>
           primary source that supports the change: your own published
           documentation, terms, pricing or trust centre page. If it supports
           the change, the profile is updated, its source and date are
-          recorded, and the change is logged. If it doesn't, you'll be told
-          which source the site relied on and why the fact stands.
+          recorded, and the change is logged. If it doesn't, the fact stands, and the source it relies on is
+          linked on the profile.
         </p>
         <p>
           Corrections are free and are treated the same whether or not a
