@@ -15,3 +15,26 @@ export function compareRedirects(slugs) {
   }
   return rules;
 }
+
+// Retired or merged pages -> the page that replaces them (data/redirects.yaml; retrofit desk, Simon 20 Dec 2026).
+// Same-site paths only, no self-redirects and no chains, so every rule lands on a real page in one hop.
+/** @param {{from: string, to: string}[]} entries */
+export function pageRedirects(entries) {
+  const path = (p) => typeof p === 'string' && /^\/[a-z0-9/-]*\/$/.test(p);
+  const froms = new Set(entries.map((e) => e.from));
+  const rules = [];
+  for (const { from, to } of entries) {
+    if (!path(from) || !path(to))
+      throw new Error(
+        `redirect ${from} -> ${to}: both must be site paths like /blog/x/`,
+      );
+    if (from === to) throw new Error(`redirect ${from} points at itself`);
+    if (froms.has(to))
+      throw new Error(
+        `redirect ${from} -> ${to} is a chain: ${to} redirects too`,
+      );
+    rules.push({ from, to, status: 301 });
+    rules.push({ from: from.replace(/\/$/, ''), to, status: 301 });
+  }
+  return rules;
+}
