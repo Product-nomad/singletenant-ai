@@ -2,8 +2,7 @@
 // versions must have a source for that field (or one of its sub-keys) that is
 // new or carries a later verified date than before. The schema already makes
 // every claimed field carry a source; this closes the gap where a value is
-// edited but its source date is left alone. A source dated today counts as
-// re-read, so a second edit on the day of a check isn't refused.
+// edited but its source date is left alone.
 
 const EXEMPT = new Set([
   'slug',
@@ -21,8 +20,7 @@ const belongsTo = (sourceField, field) =>
 
 const sourceKey = (s) => `${s.field} ${s.url}`;
 
-/** @param {string} [today] YYYY-MM-DD, Europe/London */
-export function unsourcedChanges(base, head, today) {
+export function unsourcedChanges(base, head) {
   if (!base) return [];
   const before = new Map(
     (base.sources ?? []).map((s) => [sourceKey(s), s.verified]),
@@ -34,7 +32,7 @@ export function unsourcedChanges(base, head, today) {
     const refreshed = (head.sources ?? []).some((s) => {
       if (!belongsTo(s.field, field)) return false;
       const old = before.get(sourceKey(s));
-      return old === undefined || s.verified > old || s.verified === today;
+      return old === undefined || s.verified > old;
     });
     if (!refreshed) findings.push(field);
   }

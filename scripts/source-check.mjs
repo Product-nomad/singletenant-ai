@@ -26,16 +26,12 @@ const show = (ref, path) => {
   }
 };
 
-// Today in Europe/London (en-CA formats as YYYY-MM-DD), the site's date for checks.
-const today = new Date().toLocaleDateString('en-CA', {
-  timeZone: 'Europe/London',
-});
 let failed = 0;
 for (const path of changed) {
   const head = show('HEAD', path);
   if (!head) continue; // vendor removed: covered by review, not by sourcing
   const base = show(git('merge-base', baseRef, 'HEAD').trim(), path);
-  const findings = unsourcedChanges(base, head, today);
+  const findings = unsourcedChanges(base, head);
   if (findings.length) {
     failed++;
     console.error(
