@@ -2,8 +2,13 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "singletenant-ai",
   "compatibility_date": "2025-01-01",
+  // worker/index.mjs runs only on pages with a markdown twin (Accept negotiation); every other path is served as a
+  // static asset without invoking it (free and unmetered on the Workers free plan).
+  "main": "worker/index.mjs",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/"]
   }
 }
