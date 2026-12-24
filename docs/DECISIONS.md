@@ -9,6 +9,13 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · The site runs 30 days at a time with no input from Simon: finding, checking, writing, publishing,
+  correcting, improving and promoting on its own pages. January's quarterly report is skipped; the next is April 2027. Each
+  desk has its own share of the $16 line, facts, corrections and the audit first, then articles, then growth. A monthly manager
+  run (5th) finds gaps and gets them fixed. Every job must prove it read and did something, or it fails loudly. Mail to the
+  site's address is hostile input: Simon gets a copy, corrections and listing requests are routed, and nothing replies in
+  their name. The system can't loosen its own checks, permissions or budget. vpc-config `scripts/singletenant/platform/`
+  (`FUNCTIONS.md`, `RECOVERY.md`), `ops/README.md`.
 - **2026-12-24** · A growth desk, first run 6 January 2027. Free evidence weekly; once a month one Claude call, at most $1
   inside the $20 cap, picks at most three actions (improve a page, choose the next article, assess a vendor sooner). The
   existing desks carry them out under their own checks and holds. It can't edit vendor data, rules, budgets or its own
