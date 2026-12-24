@@ -9,6 +9,16 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · Six pieces of work, then no other new features until people use the site:
+  (1) a buyer shortlist on `/shortlist/` and through MCP: requirements in, a dated printable list with evidence, unknowns
+  and questions out; no ranking, sign-up or tracking. (2) Improve comparison pages that already get views, add none, and
+  shift the monthly plan towards them; 14 clicks is a weak signal. (3) The NHS and dedicated-versus-shared cost guides are
+  written in session, from primary sources only, and leave the article desk's queue. (4) Accuracy target: under 5% of facts
+  needing correction in each monthly audit, counting wrong facts and wrong sources, not levels changed over scope alone.
+  (5) An article on what AI hosting certifications name: figures are computed from the published data and the build fails
+  if text and data disagree. Contracts (HIPAA BAA, GDPR DPA) are never counted as certifications. (6) The proof ladder
+  (grading isolation claims by how they can be checked) moves from January to February 2027, with its "still shared?"
+  fields and five-vendor pilot. `src/lib/shortlist.mjs`, `src/lib/accuracy.mjs`, `src/lib/cert-scope.mjs`, `STATE.md`.
 - **2026-12-24** · The site runs 30 days at a time with no input from Simon: finding, checking, writing, publishing,
   correcting, improving and promoting on its own pages. January's quarterly report is skipped; the next is April 2027. Each
   desk has its own share of the $16 line, facts, corrections and the audit first, then articles, then growth. A monthly manager

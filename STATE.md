@@ -1,5 +1,10 @@
 # singletenant.ai — STATE
 
+**Feature pause (Simon, 24 Dec 2026):** no new features after the buyer shortlist until people use what exists. The proof
+ladder (how each isolation claim can be checked: vendor says so, contract, independent audit, hardware proof), its "still
+shared?" fields and the five-vendor pilot start in **February 2027**, not January. Fact checks, corrections, articles, page
+improvements and vendor assessments carry on.
+
 **Agent readiness (2026-12-24, Simon's brief; all live):** Phase 0 robots `ai-train=yes`, AI-agent baseline (`docs/baseline-ai-2026-12-24.md`, #82). Phase 1 derived `last_verified`, build gates, structured change log + `/data/changes.json` + RSS, `vendors.schema.json`, Internet Archive job, monthly AI accuracy audit at `/accuracy/` (Dec: 18/20) (#83). Full audit of the other 133 facts on 24 Dec: 74 supported; of 59 not confirmed, 31 corrected and 28 kept with reasons; 24 had one reading (spend limit) (#89). Phase 2 markdown twins, `Accept` negotiation via `worker/index.mjs`, parity check (#84). Phase 3 read-only MCP server at `/mcp`, in the MCP registry as `ai.singletenant/vendors` (#85). Phase 4 citation tracker (vpc-config `scripts/singletenant/citations/`) paused the same day (Simon) and replaced by the free monthly AI-traffic report (`ai-report`, 4th; `ops/README.md`). Sync fix #86. New monthly timers: audit (3rd), ai-report (4th). Decisions in `docs/DECISIONS.md` (#69).
 
 **Autonomous month (2026-12-24):** new jobs `mail`, `manager`, backup and retry; shares of the month's money; receipts; rehearsed with a free stand-in for January (vpc-config `platform/tests/rehearse_month.py`). First things to read: the 1 January digest, and the manager's first review on 5 January (`ops/README.md`).

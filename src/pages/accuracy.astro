@@ -1,11 +1,22 @@
 ---
 import AuditSection from '../components/AuditSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { loadAudits, loadFullAudits } from '../lib/accuracy.mjs';
+import {
+  ERROR_TARGET,
+  errorRate,
+  loadAudits,
+  loadFullAudits,
+} from '../lib/accuracy.mjs';
 import { formatVerified } from '../lib/dates.mjs';
 
 const audits = await loadAudits();
 const full = await loadFullAudits();
+// December 2026 is the only month with every fact audited: the sample plus the full audit of the rest.
+const first = errorRate([
+  ...audits.filter((a) => a.month === '2026-12').flatMap((a) => a.items),
+  ...full.filter((a) => a.month === '2026-12').flatMap((a) => a.items),
+]);
+const pct = (x: number) => `${Math.round(x * 100)}%`;
 const description =
   'An AI reader checks facts against their sources, 20 sampled each month plus a full audit of the rest, and marks each supported, unsupported or unreachable. Every result is published, failures included, with the corrections made.';
 ---
@@ -53,6 +64,28 @@ const description =
           is fixed or marked Not verified, and the correction is logged in the
           <a href="/changelog/">changelog</a> and the
           <a href="/data/changes.json">change log data</a>.
+        </p>
+        <h2 id="target">Our target: under {pct(ERROR_TARGET)}</h2>
+        <p>
+          From January 2027 the target is that under {pct(ERROR_TARGET)} of the
+          facts in each monthly audit need correcting. With 20 facts, one error
+          is already {pct(1 / 20)}, so only a month with none meets it. A clean
+          month isn't proof that under {pct(ERROR_TARGET)} of the whole
+          database is wrong: the sample is too small for that.
+        </p>
+        <p>
+          The starting point is December 2026, when every fact was audited:
+          <strong>{first.fact + first.source} of {first.audited} facts ({pct(first.rate)}) needed correcting</strong>.
+          In {first.fact} the fact itself was wrong or incomplete, and in
+          {first.source} it was right but the source cited didn't show it.
+        </p>
+        <p>
+          We first described the full audit as 31 corrections. That overstated
+          the errors. {first.scope} of them were certifications we had marked
+          down because the source didn't name the exact product, which is about
+          <a href="/methodology/#cert-scope">what a certification covers</a>
+          rather than whether the vendor holds it. That is now recorded
+          separately, and those {first.scope} read as they did before the audit.
         </p>
         <h2 id="limits">What this does and doesn't show</h2>
         <ul>

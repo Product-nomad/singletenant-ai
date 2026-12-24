@@ -68,6 +68,7 @@ items:
     note: "Partly stated: the overview calls PT a \"fixed-cost, fixed-term subscription\", the blog announces \"1-week PT terms for select models\", and the purchase page documents Change scope and Increase term. Two parts are missing. (1) No text gives pricing per GSU. GSUs appear only as the unit of purchase, and the text gives no per-GSU price. (2) \"Multiple pending changes\" is not stated. The page says only that you can submit multiple orders for the same model and region while a prior order is pending or approved. It also lists an existing pending or approved change request as a condition under which you can't change an order, which points the other way."
     correction:
       status: corrected
+      effect: fact
       detail: Pricing summary reworded to what the three sources say; re-read 24 Dec. See the changelog entry of 24 Dec 2026.
       date: 2026-12-24
   - key: aws-bedrock-provisioned:compliance.C5
@@ -149,6 +150,7 @@ items:
     note: null
     correction:
       status: corrected
+      effect: fact
       detail: "Reviewed 24 Dec: the claim left out the source's condition. The DPA is offered \"through an Enterprise Hub subscription\"; that condition is now part of the fact on the profile, in vendors.json and in MCP results, and logged in the change log."
       date: 2026-12-24
   - key: scaleway:deployment_models
@@ -220,6 +222,7 @@ items:
     note: The page says dedicated deployments run on single-tenant GPUs, that data and weights stay under the customer's control, and that Together does not train on customer data. It also mentions multi-region failover with "preferred regions". It makes no commitment to keep customer data in a region the customer chooses, and failover that shifts traffic between regions does not imply one.
     correction:
       status: corrected
+      effect: fact
       detail: Data residency moved from stated to Not verified; the analyst note and the Azure OpenAI PTU comparison were corrected to match. See the changelog entry of 24 Dec 2026.
       date: 2026-12-24
   - key: huggingface-inference-endpoints:compliance.SOC2_TYPE2
