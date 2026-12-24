@@ -16,10 +16,9 @@
   "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1701", "simple": { "limit": 60, "period": 60 } },
     // Correction reports: 3 a minute per sender; daily limits are in src/lib/reports.mjs.
     { "name": "REPORT_RATE_LIMITER", "namespace_id": "1702", "simple": { "limit": 3, "period": 60 } }],
-  // Correction reports are stored in one SQLite-backed Durable Object (free plan). Removing the class later needs a
-  // "deleted_classes" migration.
-  "durable_objects": { "bindings": [{ "name": "REPORTS", "class_name": "ReportsObject" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReportsObject"] }],
+  // Correction reports (worker/reports-store.mjs). No id: Wrangler creates the namespace on the first upload and finds it
+  // again after that.
+  "kv_namespaces": [{ "binding": "REPORTS" }],
   // Workers Logs keeps only what the code logs (one line per MCP call: tool, filters, time); no per-request
   // invocation logs, so no IPs, headers or URLs are stored.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }

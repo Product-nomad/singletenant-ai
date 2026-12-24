@@ -51,8 +51,10 @@ export const LIMITS = {
   rawDays: 90,
 };
 
-export const refOf = (n) => `C-${String(n).padStart(4, '0')}`;
-export const REF = /^C-\d{4,7}$/;
+const REF_CHARS = '23456789CDFGHJKMNPQRTVWX'; // no vowels or look-alikes
+export const newRef = () =>
+  `C-${[...crypto.getRandomValues(new Uint32Array(6))].map((n) => REF_CHARS[n % REF_CHARS.length]).join('')}`;
+export const REF = /^C-[2-9CDFGHJKMNPQRTVWX]{6}$/;
 export const TARGET = /^\/(vendors|guides|blog)\/[a-z0-9]+(-[a-z0-9]+)*\/$/;
 
 // Control, zero-width and text-direction characters can hide or reorder text.
@@ -103,7 +105,7 @@ export function parseOutcome(o) {
   const quote = cleanText(o.quote);
   const source = String(o.source ?? '');
   if (field.length > 80 || quote.length > 240) return null;
-  if (source && (source.length > 500 || !/^https:\/\/[^\s"'<>]+$/.test(source)))
+  if (source && (source.length > 400 || !/^https:\/\/[^\s"'<>]+$/.test(source)))
     return null;
   return { ref: o.ref, status: o.status, code: o.code, field, quote, source };
 }
@@ -129,7 +131,7 @@ export const reportRows = (rows) =>
   rows.length
     ? rows
         .map((r) => {
-          const ref = refOf(r.n);
+          const { ref } = r;
           const found = r.code
             ? [
                 FINDINGS[r.code][1],
@@ -147,6 +149,8 @@ export const reportRows = (rows) =>
         })
         .join('\n')
     : '<tr><td colspan="6">No reports yet.</td></tr>';
+export const LIST_DOWN =
+  '<tr><td colspan="6">The list can’t be read right now. Try again later.</td></tr>';
 
 /** The message above the table, from the address's own query: only known values are ever shown. */
 export function reportNotice(params) {
@@ -166,7 +170,7 @@ export function reportNotice(params) {
     not_recorded: 'Your report was not recorded. Please email us instead.',
   };
   const text = REF.test(ref)
-    ? `Thank you. Your report’s reference is ${ref}. Keep it: this page shows its status, and we have no other way to reach you.`
+    ? `Thank you. Your report’s reference is ${ref}. Keep it: this page shows its status (allow a minute for it to appear), and we have no other way to reach you.`
     : Object.hasOwn(problems, bad) && problems[bad];
   return text
     ? `<p class="notice" role="status"><strong>${escapeHtml(text)}</strong></p>`

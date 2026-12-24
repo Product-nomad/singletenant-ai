@@ -139,7 +139,7 @@ sourced back-filled values for every vendor in the same PR. A field is never hal
 
 ## Correction reports
 
-The form on `/corrections/` posts to the Worker (`worker/reports.mjs`), which keeps reports in one private Durable Object
+The form on `/corrections/` posts to the Worker (`worker/reports.mjs`), which keeps reports in a private KV namespace
 (`worker/reports-store.mjs`). `FEATURES.reports` switches the form and the status page on; while it is off only the box can
 reach them. Limits (size, per sender, per day, 90 days for raw text) are in `src/lib/reports.mjs`.
 

@@ -11,8 +11,6 @@ import { markdownPath, prefersMarkdown } from '../src/lib/markdown-path.mjs';
 import { handleMcp } from './mcp.mjs';
 import { handleReports, isReportsPath } from './reports.mjs';
 
-export { ReportsObject } from './reports-store.mjs';
-
 const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
 
 // Asset responses get their security headers from public/_headers; /mcp is generated here, so it needs its own.

@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
-import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import {
   cleanText,
@@ -8,6 +7,7 @@ import {
   LIMITS,
   parseOutcome,
   parseReport,
+  REF,
   reportNotice,
   reportRows,
   STATUSES,
@@ -24,11 +24,39 @@ const good = {
 const form = (over = {}) => new URLSearchParams({ ...good, ...over });
 const report = (over = {}) => parseReport(form(over)).report;
 
+// A stand-in for Workers KV with expiry on a clock the test moves.
 const db = (at = Date.parse('2027-01-02T10:00:00Z')) => {
-  const d = new DatabaseSync(':memory:');
   const clock = { t: at };
-  const exec = (q, ...a) => d.prepare(q).all(...a);
-  return { r: new Reports({ exec }, () => clock.t), clock, d };
+  const m = new Map();
+  const live = (k) => {
+    const e = m.get(k);
+    if (e && e.until <= clock.t) m.delete(k);
+    return m.get(k);
+  };
+  const kv = {
+    get: async (k) => live(k)?.value ?? null,
+    getWithMetadata: async (k) => ({
+      value: live(k)?.value ?? null,
+      metadata: live(k)?.metadata ?? null,
+    }),
+    put: async (k, value, o = {}) => {
+      assert.ok(Buffer.byteLength(JSON.stringify(o.metadata ?? {})) <= 1024);
+      m.set(k, {
+        value,
+        metadata: o.metadata,
+        until: o.expirationTtl ? clock.t + o.expirationTtl * 1000 : Infinity,
+      });
+    },
+    delete: async (k) => m.delete(k),
+    list: async ({ prefix }) => ({
+      keys: [...m.keys()]
+        .filter((k) => k.startsWith(prefix) && live(k))
+        .map((name) => ({ name, metadata: m.get(name).metadata })),
+    }),
+  };
+  const all = () =>
+    JSON.stringify([...m.keys()].filter(live).map((k) => [k, m.get(k)]));
+  return { r: new Reports(kv, () => clock.t), clock, all };
 };
 
 test('a good report parses; a filled trap field, bad page, size or link does not', () => {
@@ -55,20 +83,25 @@ test('hidden and text-direction characters are removed', () => {
 
 test('reports get references, repeats share one, and the public list has no raw text', async () => {
   const { r } = db();
-  assert.deepEqual(await r.submit(report(), '1.1.1.1'), { ref: 'C-0001' });
-  assert.deepEqual(await r.submit(report(), '2.2.2.2'), { ref: 'C-0001' });
-  assert.deepEqual(
-    await r.submit(
-      report({ what: 'Another mistake on this page.' }),
-      '1.1.1.1',
-    ),
-    { ref: 'C-0002' },
+  const { ref } = await r.submit(report(), '1.1.1.1');
+  assert.match(ref, REF);
+  assert.deepEqual(await r.submit(report(), '2.2.2.2'), { ref });
+  const two = await r.submit(
+    report({ what: 'Another mistake on this page.' }),
+    '1.1.1.1',
   );
-  const list = r.list();
+  assert.notEqual(two.ref, ref);
+  const list = await r.list();
   assert.equal(list.length, 2);
-  for (const k of ['what', 'link', 'vendor_side', 'hash'])
-    assert.ok(!(k in list[0]), k);
-  assert.equal(r.open()[0].what, good.what);
+  assert.doesNotMatch(
+    JSON.stringify(list),
+    /out of date|modal\.com|vendorSide|hash/,
+  );
+  assert.ok(
+    (await r.open()).some(
+      (o) => o.what === good.what && o.link === good.source,
+    ),
+  );
 });
 
 test('daily limits hold for one sender and for everyone', async () => {
@@ -85,47 +118,55 @@ test('daily limits hold for one sender and for everyone', async () => {
   assert.ok((await send(500, 'a')).ref, 'a new day starts afresh');
 });
 
-test('the sender address is never stored, and its hash goes the next day', async () => {
-  const { r, clock, d } = db();
+test('the sender address is never stored, and its hash goes within two days', async () => {
+  const { r, clock, all } = db();
   await r.submit(report(), '203.0.113.9');
-  const all = () =>
-    JSON.stringify(
-      ['reports', 'counts', 'meta'].map((t) =>
-        d.prepare(`SELECT * FROM ${t}`).all(),
-      ),
-    );
-  assert.ok(!all().includes('203.0.113.9'));
-  clock.t += 86_400_000;
-  r.purge();
-  assert.equal(d.prepare('SELECT count(*) AS n FROM counts').all()[0].n, 0);
-  assert.ok(!all().includes('salt-'));
+  assert.doesNotMatch(all(), /203\.0\.113\.9/);
+  assert.match(all(), /"n:|"salt:/);
+  clock.t += 2 * 86_400_000;
+  assert.doesNotMatch(all(), /"n:|"salt:/);
 });
 
 test('raw text goes after 90 days whatever the status; the public record stays', async () => {
-  const { r, clock } = db();
+  const { r, clock, all } = db();
   await r.submit(report(), 'a');
   clock.t += 89 * 86_400_000;
-  assert.equal(r.open()[0].what, good.what);
-  clock.t += 2 * 86_400_000;
-  const [o] = r.open();
-  assert.deepEqual([o.what, o.link, o.vendor_side], [null, null, null]);
-  assert.equal(r.list().length, 1);
+  assert.equal((await r.open())[0].what, good.what);
+  clock.t += 86_400_000;
+  const [o] = await r.open();
+  assert.deepEqual([o.what, o.link, o.vendorSide], [null, null, null]);
+  assert.doesNotMatch(all(), /out of date/);
+  assert.equal((await r.list()).length, 1);
 });
 
-test('a closed report cannot be reopened or changed', async () => {
-  const { r } = db();
-  await r.submit(report(), 'a');
-  const o = (status, code) => parseOutcome({ ref: 'C-0001', status, code });
-  assert.deepEqual(r.set(o('checking')), { ok: true });
-  assert.deepEqual(r.set(o('not-upheld', 'source-agrees')), { ok: true });
-  assert.deepEqual(r.set(o('corrected', 'corrected')), { error: 'closed' });
-  assert.deepEqual(r.remove(['C-0001']), { left: 0 });
-  assert.deepEqual(await r.submit(report(), 'a'), { ref: 'C-0001' });
+test('a closed report cannot be reopened or changed, and removal leaves nothing', async () => {
+  const { r, clock, all } = db();
+  const { ref } = await r.submit(report(), 'a');
+  const o = (status, code, more) =>
+    parseOutcome({ ref, status, code, ...more });
+  assert.deepEqual(await r.set(o('checking')), { ok: true });
+  const long = {
+    quote: '\u20ac'.repeat(240),
+    source: `https://modal.com/${'x'.repeat(380)}`,
+  };
+  assert.deepEqual(await r.set(o('not-upheld', 'source-agrees', long)), {
+    ok: true,
+  });
+  assert.deepEqual(await r.set(o('corrected', 'corrected')), {
+    error: 'closed',
+  });
+  assert.deepEqual(
+    await r.set(parseOutcome({ ref: 'C-222222', status: 'checking' })),
+    { error: 'unknown' },
+  );
+  await r.remove([ref]);
+  clock.t += 2 * 86_400_000;
+  assert.equal(all(), '[]');
 });
 
 test('only fixed outcomes can be published', () => {
   const ok = {
-    ref: 'C-0001',
+    ref: 'C-234567',
     status: 'not-upheld',
     code: 'source-agrees',
     field: 'pricing',
@@ -147,7 +188,7 @@ test('only fixed outcomes can be published', () => {
 
 test('the page escapes everything it shows and echoes nothing from the address', () => {
   const row = {
-    n: 1,
+    ref: 'C-234567',
     target: '/vendors/modal/',
     received: 0,
     status: 'not-upheld',
@@ -158,13 +199,16 @@ test('the page escapes everything it shows and echoes nothing from the address',
   };
   const html = reportRows([row]);
   assert.doesNotMatch(html, /<script|<b>/);
-  assert.match(html, /id="C-0001"/);
+  assert.match(html, /id="C-234567"/);
   assert.equal(reportNotice(new URLSearchParams({ new: '<img src=x>' })), '');
   assert.equal(
     reportNotice(new URLSearchParams({ problem: 'constructor' })),
     '',
   );
-  assert.match(reportNotice(new URLSearchParams({ new: 'C-0001' })), /C-0001/);
+  assert.match(
+    reportNotice(new URLSearchParams({ new: 'C-234567' })),
+    /C-234567/,
+  );
 });
 
 test('only the box key opens the private channel, for one path and body, for five minutes', async () => {

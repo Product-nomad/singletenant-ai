@@ -3,7 +3,8 @@
 //   GET  /corrections/reports/   the status page: a static template with the rows filled in here
 //   /api/reports/{open,status,remove}   only with a signature from the box's private key (this file has the public half)
 import { FEATURES } from '../src/config/features.mjs';
-import { LIMITS, parseOutcome, parseReport, REF, reportNotice, reportRows } from '../src/lib/reports.mjs';
+import { LIMITS, LIST_DOWN, parseOutcome, parseReport, REF, reportNotice, reportRows } from '../src/lib/reports.mjs';
+import { Reports } from './reports-store.mjs';
 
 const BOX_KEY = '3iv7wDmXwzqJXP4SP7/4cuaB4ahxrf7cEg2sjGqB1Jg=';
 const SKEW_MS = 300_000;
@@ -46,14 +47,7 @@ async function readBody(request, limit) {
   return out;
 }
 
-const store = async (env, op, ...args) => {
-  const res = await env.REPORTS.get(env.REPORTS.idFromName('reports')).fetch('https://reports.internal/', {
-    method: 'POST',
-    body: JSON.stringify({ op, args }),
-  });
-  if (!res.ok) throw new Error(`store ${op}: ${res.status}`);
-  return res.json();
-};
+const store = (env) => new Reports(env.REPORTS);
 
 const notFound = () => new Response('Not found\n', { status: 404 });
 const back = (query) =>
@@ -80,15 +74,34 @@ async function submit(request, env, signed, body) {
   if ('error' in parsed) return back(`problem=${parsed.error}`);
   const page = await env.ASSETS.fetch(new Request(new URL(parsed.report.target, request.url)));
   if (page.status !== 200) return back('problem=page');
-  const saved = await store(env, 'submit', parsed.report, who);
-  return back(saved.ref ? `new=${saved.ref}` : 'problem=limit');
+  try {
+    const saved = await store(env).submit(parsed.report, who);
+    return back(saved.ref ? `new=${saved.ref}` : 'problem=limit');
+  } catch {
+    return back('problem=limit'); // the free plan's daily writes are used up, or the store is down
+  }
+}
+
+// The free plan allows 1,000 list calls a day, so visitors share one a minute per Cloudflare location.
+async function publicRows(env) {
+  const cache = globalThis.caches?.default;
+  const key = 'https://singletenant.ai/corrections/reports/rows';
+  const hit = await cache?.match(key);
+  if (hit) return hit.text();
+  try {
+    const rows = reportRows(await store(env).list());
+    await cache?.put(key, new Response(rows, { headers: { 'Cache-Control': 'max-age=60' } }));
+    return rows;
+  } catch {
+    return LIST_DOWN;
+  }
 }
 
 async function statusPage(request, env) {
   const url = new URL(request.url);
   const page = await env.ASSETS.fetch(new Request(new URL(STATUS_PAGE, url), { headers: { Accept: 'text/html' } }));
   if (page.status !== 200) return notFound();
-  const rows = reportRows(await store(env, 'list'));
+  const rows = await publicRows(env);
   const html = (await page.text())
     .replace('<!--notice-->', () => reportNotice(url.searchParams))
     .replace('<!--rows-->', () => rows);
@@ -100,7 +113,7 @@ async function statusPage(request, env) {
 
 async function box(op, body, env) {
   const json = (v, status = 200) => Response.json(v, { status, headers: { 'Cache-Control': 'no-store' } });
-  if (op === 'open') return json(await store(env, 'open'));
+  if (op === 'open') return json(await store(env).open());
   let sent;
   try {
     sent = JSON.parse(new TextDecoder().decode(body));
@@ -109,10 +122,10 @@ async function box(op, body, env) {
   }
   if (op === 'status') {
     const o = parseOutcome(sent);
-    return o ? json(await store(env, 'set', o)) : json({ error: 'outcome' }, 400);
+    return o ? json(await store(env).set(o)) : json({ error: 'outcome' }, 400);
   }
   if (op === 'remove' && Array.isArray(sent?.refs) && sent.refs.length <= 50 && sent.refs.every((r) => REF.test(r)))
-    return json(await store(env, 'remove', sent.refs));
+    return json(await store(env).remove(sent.refs));
   return json({ error: 'request' }, 400);
 }
 
