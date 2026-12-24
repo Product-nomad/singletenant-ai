@@ -21,6 +21,16 @@
   source_url: null
   reason: "Added Infercom Dedicated Capacity: single-tenant inference hardware reserved for one customer in Munich, billed at a flat monthly fee. The DPA keeps inference processing in the EU/EEA; SambaNova, the US chip vendor that operates the software stack, gets account identifiers and request metadata only. Infercom is a Luxembourg company."
   commit: null
+- id: 2026-12-24-nscale
+  date: 2026-12-24
+  type: added
+  vendor: nscale
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Added Nscale Dedicated Inference: managed endpoints on GPU nodes reserved for one customer in one region, currently in beta for private cloud organisations. ISO 27001 and SOC 2 Type 2 are stated. The parent is British; regions and a residency commitment are not published, so both show as Not verified."
+  commit: null
 - id: 2026-12-24-together-ai-notes
   date: 2026-12-24
   type: corrected

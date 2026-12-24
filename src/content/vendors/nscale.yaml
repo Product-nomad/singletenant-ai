@@ -5,7 +5,6 @@ url: https://www.nscale.com
 category: dedicated-gpu
 tagline: Managed inference endpoints on reserved, single-tenant GPU nodes
 
-last_verified: "2026-12-19"
 sources:
   - field: category
     url: https://www.nscale.com/services/ai-services
