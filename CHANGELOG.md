@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Agent readiness, Phase 0: baseline and robots (branch `ops/ai-baseline`, 48-hour route)
+
+- 2026-12-24: robots.txt Content Signal is now `search=yes, ai-input=yes, ai-train=yes` (was `ai-train=no`), at Simon's request. The editorial policy's "How AI systems may use this site" section says the same, and a test (`tests/robots.test.mjs`) fails if the two disagree. Cloudflare's bot settings were checked over the API; none blocks AI crawlers or rewrites robots.txt.
+- 2026-12-24: AI user-agent baseline for 17 to 23 Dec in `docs/baseline-ai-2026-12-24.md`, measured by vpc-config `scripts/singletenant/cf-ai-agents.sh` so later months can repeat it.
+
 ## Homepage hero and mission statement (branch `content/homepage-hero-mission`, 48-hour route)
 
 - 2026-12-19: New homepage hero ("Your data can't share a GPU. Here's who can host it."), with the subline and trust line Simon wrote. The stat strip shows vendors, jurisdictions (the sections /jurisdictions/ lists from vendor data) and the last data change, all computed at build time (`src/lib/home-stats.mjs`); the copy holds no count. The homepage `<title>` is now search-led ("Dedicated & Single-Tenant LLM Hosting for Enterprise") and the meta and og descriptions open with the hero line. Homepage CTR before and after is reported in the Friday digest.
