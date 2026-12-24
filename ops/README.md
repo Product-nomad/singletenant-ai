@@ -58,7 +58,7 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
 - **Low risk: merge when CI is green.** Sourced data refreshes, typos, broken-link fixes, metadata tightening and
   corrections. These are edits to existing vendor YAML, pairs, articles and guides, plus `data/`, `docs/` and
   `STATE.md`. Squash-merged as soon as the `ci` workflow passes.
-- **Higher risk: label `autopilot-48h`.** A new or removed vendor, a new or deleted page or article, policy or legal
+- **Higher risk: label `autopilot-48h`** (scheduled runs; an interactive session's own PRs merge on green). A new or removed vendor, a new or deleted page or article, policy or legal
   wording (`/editorial-policy/`, `/methodology/`, `/disclosure/`, `/corrections/`, `/privacy/`, `/terms/`), schema,
   components, layouts, config, monetisation or redesign. The daily job merges it once it is 48 hours old, CI is green,
   it isn't labelled `autopilot-hold`, and no comment is waiting for a resolution. **A comment no longer stops a
@@ -74,6 +74,13 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   `autopilot-hold`. The window is counted from when the PR was opened. As a safety net the daily health run labels any
   PR open 72 hours or more with none of `autopilot-48h`, `autopilot-low` or `autopilot-hold` (vpc-config
   `deploy-lib.sh`, `label_unlabelled`) and leaves an `[autopilot]` note on it; the Friday digest lists those PRs.
+- **Rule changes always wait 48 hours (Simon, 24 Dec 2026).** A PR that touches `/editorial-policy/`, `/methodology/`,
+  `/disclosure/`, `/corrections/`, `/privacy/` or `/terms/`, or the hold's own code, can't merge until its latest commit
+  has been public for 48 hours. This holds for interactive sessions too, and nobody has to approve it. The required
+  `policy-hold` check enforces it (`src/lib/policy-hold.mjs`, set by `.github/workflows/policy-hold.yml` from main's
+  copy on every push and each half hour). Pushing again restarts the clock. Never merge past it with `--admin`; the only
+  way round it is the automatic revert of a change that broke the live site. Keep `ops/`, `OWNERSHIP.md`,
+  `docs/DECISIONS.md` and workflow edits out of such a PR, or the daily job can't merge it.
 - **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads
   `/version.txt` (cache-busted, served `no-store`) until 15 reads in a row match that commit, because Cloudflare serves
   old and new builds side by side during a rollout; any other answer restarts the count. Only then does it run
@@ -86,7 +93,7 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   - The logic and its regression tests are `vpc-config/scripts/singletenant/deploy-lib.sh` and `test_deploy_lib.py`.
 
 GitHub enforces the gate too (since 2026-11-24, when Simon made the repo public): `main` is protected and requires
-the `gates` check, force-pushes and branch deletion are blocked, and auto-merge is enabled. Reviews aren't required,
+the `gates` and `policy-hold` checks, force-pushes and branch deletion are blocked, and auto-merge is enabled. Reviews aren't required,
 because the autopilot merges its own low-risk PRs. Admins aren't bound (`enforce_admins: false`), which is how the
 wrapper's automatic revert can still push to `main`. The wrapper keeps its own check as well: it never merges unless
 the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret may ever be committed, including in
