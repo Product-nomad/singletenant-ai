@@ -29,11 +29,14 @@ export default defineConfig({
       },
     }),
   ],
+  // Scripts, styles and fonts are always files, never inlined: the content security policy (public/_headers) allows
+  // nothing inline.
   vite: {
     plugins: [tailwindcss()],
+    build: { assetsInlineLimit: 0 },
   },
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'never',
   },
   prefetch: {
     prefetchAll: false,
