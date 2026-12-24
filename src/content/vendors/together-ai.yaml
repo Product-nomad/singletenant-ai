@@ -32,15 +32,12 @@ sources:
   - field: pricing
     url: https://www.together.ai/pricing
     verified: "2026-12-05"
-  - field: sovereignty.data_residency_guarantee
-    url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://www.together.ai/terms-of-service
     verified: "2026-12-05"
   - field: notes
     url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: notes
     url: https://www.together.ai/pricing
     verified: "2026-12-05"
@@ -52,7 +49,7 @@ sources:
     verified: "2026-12-05"
   - field: notes
     url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: isolation
     url: https://www.together.ai/dedicated-model-inference
     verified: "2026-12-12"
@@ -93,10 +90,14 @@ pricing:
   evidence_url: https://www.together.ai/pricing
   verified: "2026-12-05"
 
+# Residency re-checked 2026-12-24 (accuracy audit): the dedicated endpoints
+# page no longer mentions data residency, and the placement docs
+# (docs.together.ai/docs/dedicated-endpoints/manage) control where a deployment
+# runs, not where data is kept. Not verified until a source states it.
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://www.together.ai/dedicated-endpoints
+  evidence_url: https://www.together.ai/terms-of-service
   verified: "2026-12-05"
 
 # Isolation checked 2026-12-12: "Every dedicated deployment runs on
@@ -109,8 +110,8 @@ isolation:
 notes: >-
   Dedicated endpoints are explicitly single-tenant GPU instances with public
   per-hour pricing. Placement can be restricted to named regions or region
-  patterns at deploy time, but the docs list no EU or UK region and the terms
-  make no geographic commitment, so residency is Stated. ISO 27001:2022
+  patterns at deploy time, but no Together page found commits to where data
+  is kept, so residency is Not verified. ISO 27001:2022
   certified by A-LIGN. Reserved capacity is also sold in throughput units (PTUs).
 
 featured: true

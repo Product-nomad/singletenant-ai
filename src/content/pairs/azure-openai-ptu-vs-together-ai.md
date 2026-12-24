@@ -9,7 +9,9 @@ sources:
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     verified: "2026-10-22"
   - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-10-22"
+    verified: "2026-12-24"
+  - url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    verified: "2026-12-24"
   - url: https://www.together.ai/terms-of-service
     verified: "2026-10-22"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
@@ -30,9 +32,10 @@ minimum (labelled estimates). Together lists dedicated endpoint prices per GPU
 per hour.
 
 Isolation and residency differ in strength. Together says
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints) and
-that customers choose the deployment region for data residency, but its
-[terms](https://www.together.ai/terms-of-service) make no geographic commitment, so residency is Stated. Azure's
+[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints), and
+its [placement settings](https://docs.together.ai/docs/dedicated-endpoints/manage) restrict which regions a deployment runs in. But
+neither those pages nor its [terms](https://www.together.ai/terms-of-service) commit to where data is kept, so
+this site records Together's residency as Not verified (re-checked 24 December 2026). Azure's
 [deployment types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) bind processing to a data zone or geography, and
 this site records Azure residency as Contractual (see the profile).
 

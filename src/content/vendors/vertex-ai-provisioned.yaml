@@ -46,13 +46,13 @@ sources:
     verified: "2026-12-05"
   - field: pricing
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://cloud.google.com/terms/service-terms
     verified: "2026-12-12"
@@ -115,10 +115,10 @@ compliance:
     verified: "2026-12-05"
 
 pricing:
-  model: Per GSU (generative AI scale unit) fixed-cost term; 1-week terms for select models; orders allow scope changes, term increases and multiple pending changes
+  model: Fixed-cost, fixed-term subscription sized in GSUs (generative AI scale units); 1-week terms for select models; GSUs can be added mid-term, and further orders placed while one is pending
   public: unknown
   evidence_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-  verified: "2026-12-05"
+  verified: "2026-12-24"
 
 # Service Specific Terms read 2026-12-12 (section text is in the page HTML; the
 # collapsed sections don't render): 16, AI/ML Data Location: Customer may
