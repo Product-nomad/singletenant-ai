@@ -1,9 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
+import { briefSchema } from './schemas/brief.mjs';
 import { glossaryTermSchema, guideSchema } from './schemas/guide.mjs';
 import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
-import { isoDate, vendorSchema } from './schemas/vendor.mjs';
+import { datedFactsSchema, isoDate, vendorSchema } from './schemas/vendor.mjs';
 
 /* ─────────────────────────────────────────────────────────────
    Vendor collection: the core directory database.
@@ -59,6 +60,7 @@ const articles = defineCollection({
       .describe('Sponsor name; ArticleLayout then labels the piece Sponsored'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    dated_facts: datedFactsSchema,
   }),
 });
 
@@ -91,4 +93,22 @@ const pairs = defineCollection({
   schema: pairSchema,
 });
 
-export const collections = { vendors, articles, guides, glossary, pairs };
+/* ─────────────────────────────────────────────────────────────
+   Briefs: "This week in single-tenant", one file per ISO week at
+   src/content/briefs/<yyyy-ww>.md, written by the brief desk from
+   the week's changelog entries. See src/schemas/brief.mjs.
+   ───────────────────────────────────────────────────────────── */
+
+const briefs = defineCollection({
+  loader: glob({ pattern: '[0-9]*.md', base: './src/content/briefs' }),
+  schema: briefSchema,
+});
+
+export const collections = {
+  vendors,
+  articles,
+  guides,
+  glossary,
+  pairs,
+  briefs,
+};
