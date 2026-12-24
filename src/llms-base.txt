@@ -14,6 +14,7 @@
 - [Changelog](https://singletenant.ai/changelog/): every data change, dated, with sources
 - [vendors.json](https://singletenant.ai/data/vendors.json): the full dataset; contract in [vendors.schema.json](https://singletenant.ai/data/vendors.schema.json) (JSON Schema, additive changes only)
 - [changes.json](https://singletenant.ai/data/changes.json): structured change log, one row per changed field with old value, new value and source ([schema](https://singletenant.ai/data/changes.schema.json), [RSS](https://singletenant.ai/data/changes.xml))
+- [MCP server](https://singletenant.ai/mcp/): read-only Model Context Protocol endpoint at https://singletenant.ai/mcp (search_vendors, get_vendor, compare_vendors, get_changes; no login)
 - [Accuracy audit](https://singletenant.ai/accuracy/): monthly AI check of 20 random facts against their sources, failures included
 - [vendors.csv](https://singletenant.ai/data/vendors.csv): the same dataset as CSV
 
