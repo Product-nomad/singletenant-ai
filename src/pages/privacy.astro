@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // never describes processing that is not happening. Turning the flag on must
 // come with a fresh LAST_UPDATED date and, once chosen, the service that
 // sends the emails named as a processor.
-const LAST_UPDATED = '2026-10-17';
+const LAST_UPDATED = '2026-12-24';
 ---
 
 <BaseLayout
@@ -58,6 +58,18 @@ const LAST_UPDATED = '2026-10-17';
           basis is legitimate interests (responding to correspondence you
           initiated). Correspondence is kept for as long as needed to
           handle the matter and is not added to any marketing list.
+        </p>
+
+        <p id="mcp">
+          <strong>MCP server.</strong> The read-only
+          <a href="/mcp/">MCP server</a> at <code>/mcp</code> needs no login,
+          accepts no writes and stores nothing about the caller. For each tool
+          call it logs one line: the tool name, the filters or vendor names
+          asked for, and the time. Your IP address is used only as the key for
+          a rate limit (60 requests a minute), held by Cloudflare's counter for
+          at most a minute, and is never logged. Per-request logs for the
+          server are switched off. The lawful basis is legitimate interests
+          (operating and protecting the service).
         </p>
 
         {FEATURES.newsletter && (

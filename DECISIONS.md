@@ -1,5 +1,7 @@
 # Decisions
 
+Simon's own decisions, one dated line each, are in `docs/DECISIONS.md`. This file is for architecture decisions.
+
 One paragraph per decision, dated, chronological. Migrate to `docs/adr/` if this crosses ~10 active decisions (WoW §9).
 
 ## 2026-04-29 — Astro 5 + Tailwind 4 + MDX, YAML-driven programmatic pages

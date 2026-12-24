@@ -9,15 +9,18 @@
 // not jurisdictions (no law attaches to them).
 
 export const COUNTRIES = {
+  AT: 'Austria',
+  CH: 'Switzerland',
   FR: 'France',
   GB: 'United Kingdom',
+  LU: 'Luxembourg',
   NL: 'Netherlands',
   US: 'United States',
 };
 
 // EU means the EU/EEA, the same scope as the former 'europe' region bucket.
 export const BLOCS = {
-  EU: { name: 'EU/EEA', members: ['FR', 'NL'] },
+  EU: { name: 'EU/EEA', members: ['AT', 'FR', 'LU', 'NL'] },
 };
 
 export const AREAS = {

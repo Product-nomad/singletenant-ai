@@ -4,7 +4,6 @@ url: https://www.ovhcloud.com
 category: managed-selfhost
 tagline: French cloud with per-token AI Endpoints and managed model deployment
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
@@ -29,13 +28,13 @@ sources:
     verified: "2026-12-05"
   - field: compliance.ISO27001
     url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.C5
     url: https://www.ovhcloud.com/en/compliance/c5/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
     verified: "2026-12-05"
@@ -84,15 +83,19 @@ compliance:
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
+    condition: except services in US datacentres
   - cert: C5
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/c5/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: GDPR_DPA
     level: stated
     evidence_url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per 1M tokens (AI Endpoints, input/output priced separately)

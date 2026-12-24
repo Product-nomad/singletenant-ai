@@ -31,7 +31,7 @@ if (!url || !/^https?:\/\//.test(url)) {
   console.error('usage: node scripts/render-text.mjs <https-url> [term ...]');
   process.exit(2);
 }
-const LIMIT = 60000;
+const LIMIT = Number(process.env.RENDER_TEXT_LIMIT) || 60000; // the verification desk reads whole pages
 
 const fromFile = (buf, kind) => {
   const dir = mkdtempSync(join(tmpdir(), 'render-'));

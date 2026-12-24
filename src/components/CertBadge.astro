@@ -2,7 +2,11 @@
 // CertBadge: a compliance certification with its evidence level, evidence
 // link and verification date. A cert never renders without its source
 // (spec §4); the level follows /methodology/#evidence-levels.
-import { CERT_LABELS, evidenceLevelLabel } from '../lib/labels.mjs';
+import {
+  CERT_LABELS,
+  certScopeLabel,
+  evidenceLevelLabel,
+} from '../lib/labels.mjs';
 import EvidenceLink from './EvidenceLink.astro';
 import LastVerified from './LastVerified.astro';
 
@@ -11,17 +15,22 @@ interface Props {
   level: string;
   evidenceUrl: string;
   verified: string;
+  condition?: string;
+  scope: string;
+  scopeNote?: string;
 }
 
-const { cert, level, evidenceUrl, verified } = Astro.props;
+const { cert, level, evidenceUrl, verified, condition, scope, scopeNote } =
+  Astro.props;
 const label = CERT_LABELS[cert as keyof typeof CERT_LABELS] ?? cert;
 ---
 
 <span class="cert-badge">
   <span class="cert-name">{label}</span>
-  <span class={`evidence-level level-${level}`}>{evidenceLevelLabel(level)}</span>
+  <span class={`evidence-level level-${level}`}>{evidenceLevelLabel(level)}</span>{condition && <span class="cert-condition">, {condition}</span>}<span class={`cert-scope scope-${scope}`}>, scope: {certScopeLabel(scope)}</span>
   <EvidenceLink url={evidenceUrl} />
   <LastVerified date={verified} />
+  {scopeNote && <span class="scope-note">{scopeNote}</span>}
 </span>
 
 <style>
@@ -32,6 +41,25 @@ const label = CERT_LABELS[cert as keyof typeof CERT_LABELS] ?? cert;
     flex-wrap: wrap;
   }
 
+  .cert-scope {
+    font-size: 0.75rem;
+    color: var(--color-ink-soft);
+  }
+
+  .scope-unclear {
+    font-weight: 600;
+  }
+
+  .scope-note {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
+
+  .cert-condition {
+    font-size: 0.75rem;
+    color: var(--color-mute);
+  }
   .evidence-level {
     font-family: var(--font-mono);
     font-size: 0.7rem;

@@ -27,8 +27,10 @@ independence.
   metadata, corrections, and the weekly brief, which is composed by script from already-merged changelog entries)
   merge when CI is green. Higher-risk changes (new or removed vendor, new or deleted page,
   policy, legal interpretation, methodology, schema, monetisation, redesign) are labelled `autopilot-48h` and merge
-  after 48 hours only if CI is green and nobody has added `autopilot-hold` or commented. Every merge is smoke-tested
-  live and reverted automatically if the test fails.
+  after 48 hours if CI is green and nobody has added `autopilot-hold`. A comment no longer stops a merge (Simon,
+  24 Dec 2026): it holds the PR until a session resolves it and replies `[autopilot] Resolved: ...`, then the PR merges
+  when checks pass. Claude's own PRs from interactive sessions merge once all CI checks pass. Every merge is
+  smoke-tested live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
 - **Spend cap per calendar month (UTC):** $20 across all autonomous runs, Claude and DataForSEO together (Simon,
@@ -137,7 +139,11 @@ monthly run puts "apply to X" in the asks. Gates and progress are tracked in `ST
 ## Run procedure
 
 The schedule, prompts, caps and merge machinery are in `ops/README.md` (daily health 06:50, Thursday search snapshot
-23:20, Saturday apply 07:40, monthly review on the first Saturday, quarterly report). Each run reads this file first.
+23:20, monthly review on the first Saturday, quarterly report; the Phase 1 desks in `docs/SPEC_phase1_desks.md`).
+Each run, and each interactive session, reads this file first and then `docs/DECISIONS.md`.
+
+**Simon's decisions are recorded the same session.** Any decision Simon makes, in any session, gets one dated line in
+`docs/DECISIONS.md` in a PR opened in that session (Simon, 2026-12-19).
 
 **Rollback:** every change is a squash commit on `main`. `git revert <sha>` and push to undo; the wrapper does this
 itself when the post-deploy smoke test fails.
