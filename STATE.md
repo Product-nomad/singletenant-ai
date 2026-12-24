@@ -2,6 +2,8 @@
 
 **Agent readiness (2026-12-24, Simon's brief; all live):** Phase 0 robots `ai-train=yes`, AI-agent baseline (`docs/baseline-ai-2026-12-24.md`, #82). Phase 1 derived `last_verified`, build gates, structured change log + `/data/changes.json` + RSS, `vendors.schema.json`, Internet Archive job, monthly AI accuracy audit at `/accuracy/` (Dec: 18/20) (#83). Full audit of the other 133 facts on 24 Dec: 74 supported; of 59 not confirmed, 31 corrected and 28 kept with reasons; 24 had one reading (spend limit) (#89). Phase 2 markdown twins, `Accept` negotiation via `worker/index.mjs`, parity check (#84). Phase 3 read-only MCP server at `/mcp`, in the MCP registry as `ai.singletenant/vendors` (#85). Phase 4 citation tracker (vpc-config `scripts/singletenant/citations/`) paused the same day (Simon) and replaced by the free monthly AI-traffic report (`ai-report`, 4th; `ops/README.md`). Sync fix #86. New monthly timers: audit (3rd), ai-report (4th). Decisions in `docs/DECISIONS.md` (#69).
 
+**Autonomous month (2026-12-24):** new jobs `mail`, `manager`, backup and retry; shares of the month's money; receipts; rehearsed with a free stand-in for January (vpc-config `platform/tests/rehearse_month.py`). First things to read: the 1 January digest, and the manager's first review on 5 January (`ops/README.md`).
+
 **Growth desk (2026-12-24):** first run Wednesday 6 January 2027, 12:40 (vpc-config `growth.py`; `ops/README.md`). Check its first picks in the 8 January digest.
 
 **MCP server 1.2.0 (2026-12-24):** output schemas, read-only annotations, Server Card, AI Catalog, errors that list options. To release a new version: bump `server.json`, merge, then `mcp-publisher publish`. When AI Catalog 1.0 is published, change `specVersion` in `worker/mcp-discovery.mjs`.
