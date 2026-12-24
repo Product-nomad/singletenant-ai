@@ -34,7 +34,7 @@ function claimFor(v, field) {
         : c.cert === 'GDPR_DPA'
           ? 'offers a GDPR data processing agreement'
           : `holds ${CERT_LABELS[c.cert] ?? c.cert}`;
-    return `${name} ${what}, ${CERT_LEVEL[c.level]}.`;
+    return `${name} ${what}${c.condition ? ` ${c.condition}` : ''}, ${CERT_LEVEL[c.level]}.`;
   }
   if (field.startsWith('sovereign_for.')) {
     const j = jurisdictionName(field.slice('sovereign_for.'.length));
@@ -109,7 +109,28 @@ export function sampleFacts(facts, seed, n = 20) {
   return pool.slice(0, n);
 }
 
+/** The facts a full audit checks: every auditable fact not in the given sample's items. */
+export function factsOutsideSample(facts, sample) {
+  const done = new Set(sample.map((f) => f.key));
+  return facts.filter((f) => !done.has(f.key));
+}
+
 export const VERDICTS = ['supported', 'unsupported', 'unreachable'];
+
+// What became of each fact a reader did not confirm, and how many had only the first reading
+// (the publish step notes those when the run's spend limit stopped the second reader).
+export const SINGLE_READING = 'No second reading was made';
+/** @param {{ verdict: string, note?: string | null, correction?: { status: string } | null }[]} items */
+export function correctionCounts(items) {
+  const failed = items.filter((i) => i.verdict !== 'supported');
+  const n = (f) => failed.filter(f).length;
+  return {
+    corrected: n((i) => i.correction?.status === 'corrected'),
+    unchanged: n((i) => i.correction?.status === 'no change'),
+    open: n((i) => !i.correction || i.correction.status === 'pending'),
+    singleReading: n((i) => (i.note ?? '').includes(SINGLE_READING)),
+  };
+}
 
 export function summarise(items) {
   const n = (v) => items.filter((i) => i.verdict === v).length;
@@ -128,6 +149,9 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const auditSchema = z
   .object({
     month: z.string().regex(/^\d{4}-\d{2}$/),
+    // A full audit reads every fact the month's sample did not; samples carry no kind.
+    kind: z.literal('full').optional(),
+    excludes: z.string().optional(),
     run_date: isoDate,
     seed: z.string(),
     method: z.string().min(20),
@@ -186,3 +210,7 @@ const loadDir = async (dir) => {
 /** Every published audit, newest month first. */
 export const loadAudits = (root = process.cwd()) =>
   loadDir(`${root}/data/accuracy`);
+
+/** Every published full audit, newest month first. */
+export const loadFullAudits = (root = process.cwd()) =>
+  loadDir(`${root}/data/accuracy/full`);

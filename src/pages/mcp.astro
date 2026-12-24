@@ -57,6 +57,11 @@ const ENDPOINT = 'https://singletenant.ai/mcp';
             region, parent jurisdiction, certification and evidence level.
             Vendors whose fact is unknown for a filter are returned in a
             separate list, never mixed with matches or dropped as non-matches.
+            With a certification filter, matches are vendors whose source
+            names the product; those whose source names only the parent
+            service or the whole company are listed separately, and an
+            unclear <a href="/methodology/#cert-scope">scope</a> counts as
+            unknown.
           </li>
           <li><code>get_vendor</code>: one profile, every fact with its evidence, and its unknowns.</li>
           <li><code>compare_vendors</code>: 2 to 4 vendors side by side, the same facts for each.</li>

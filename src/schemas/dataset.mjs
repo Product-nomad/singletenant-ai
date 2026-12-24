@@ -6,6 +6,7 @@
 import { z } from 'astro/zod';
 import {
   CATEGORIES,
+  CERT_SCOPES,
   CERTS,
   EVIDENCE_LEVELS,
   ISOLATION_LEVELS,
@@ -58,6 +59,23 @@ export const datasetVendorSchema = z
           level: z.enum(EVIDENCE_LEVELS),
           evidence_url: url,
           verified: date,
+          scope: z
+            .enum(CERT_SCOPES)
+            .describe(
+              'What the certification covers, as its source says: product (the product profiled is named), service (its parent service is named), company (the whole company or platform) or unclear (see scope_note). Separate from level, the strength of the evidence. https://singletenant.ai/methodology/#cert-scope',
+            ),
+          scope_note: z
+            .string()
+            .optional()
+            .describe(
+              'Why the scope is what it is, quoting the source; always present when scope is unclear',
+            ),
+          condition: z
+            .string()
+            .optional()
+            .describe(
+              'A condition the source attaches to the certification or agreement, e.g. "with an Enterprise Hub subscription"',
+            ),
           archive_url: url
             .nullable()
             .optional()

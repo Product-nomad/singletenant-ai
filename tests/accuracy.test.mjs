@@ -7,6 +7,8 @@ import { parse } from 'yaml';
 import {
   auditFacts,
   auditSchema,
+  correctionCounts,
+  factsOutsideSample,
   sampleFacts,
   summarise,
   wilson,
@@ -36,6 +38,31 @@ test('a certification claim names the vendor, the cert and the evidence level', 
   assert.match(f.claim, /^.+ (holds|has|signs|offers|is) /);
 });
 
+test('a certification with a condition is audited with the condition in the claim', () => {
+  const v = structuredClone(vendors[0]);
+  v.compliance = [
+    {
+      cert: 'GDPR_DPA',
+      level: 'stated',
+      evidence_url: 'https://acme.example/dpa',
+      verified: '2026-12-20',
+      condition: 'with an Enterprise plan',
+    },
+  ];
+  v.sources = [
+    {
+      field: 'compliance.GDPR_DPA',
+      url: 'https://acme.example/dpa',
+      verified: '2026-12-20',
+    },
+  ];
+  const [f] = auditFacts([v]).filter((x) => x.field === 'compliance.GDPR_DPA');
+  assert.match(
+    f.claim,
+    /data processing agreement with an Enterprise plan, as stated/,
+  );
+});
+
 test('the sample is reproducible from its seed and has no repeats', () => {
   const facts = auditFacts(vendors);
   const a = sampleFacts(facts, '2026-12', 20);
@@ -60,13 +87,28 @@ test('summary counts each verdict and the support rate excludes unreachable sour
   });
 });
 
-test('published audit files validate', () => {
-  for (const f of readdirSync('data/accuracy').filter((x) =>
-    x.endsWith('.yaml'),
-  )) {
-    const res = auditSchema.safeParse(
-      parse(readFileSync(`data/accuracy/${f}`, 'utf8')),
-    );
+test('a full audit covers every fact the sample did not, and nothing twice', () => {
+  const facts = auditFacts(vendors);
+  const sample = sampleFacts(facts, '2026-12', 20);
+  const rest = factsOutsideSample(facts, sample);
+  assert.equal(rest.length, facts.length - 20);
+  const keys = new Set(sample.map((f) => f.key));
+  assert.ok(rest.every((f) => !keys.has(f.key)));
+});
+
+test('published audit files validate, monthly samples and full audits', () => {
+  const files = [
+    ...readdirSync('data/accuracy')
+      .filter((x) => x.endsWith('.yaml'))
+      .map((f) => `data/accuracy/${f}`),
+    ...readdirSync('data/accuracy/full')
+      .filter((x) => x.endsWith('.yaml'))
+      .map((f) => `data/accuracy/full/${f}`),
+  ];
+  for (const f of files) {
+    const doc = parse(readFileSync(f, 'utf8'));
+    assert.equal(doc.kind === 'full', f.includes('/full/'), `${f}: kind`);
+    const res = auditSchema.safeParse(doc);
     assert.ok(
       res.success,
       `${f}: ${JSON.stringify(res.error?.issues?.slice(0, 3))}`,
@@ -81,4 +123,25 @@ test('the Wilson interval for 18 of 20 is about 70% to 97%', () => {
     `${lo} ${hi}`,
   );
   assert.deepEqual(wilson(0, 0), [null, null]);
+});
+
+test('correctionCounts tallies the outcome of every unsupported fact, and single readings', () => {
+  const c = (status) => ({ status, detail: 'x', date: '2026-12-24' });
+  const items = [
+    { verdict: 'supported', note: null, correction: null },
+    { verdict: 'unsupported', note: 'a', correction: c('corrected') },
+    {
+      verdict: 'unsupported',
+      note: 'b No second reading was made (limit).',
+      correction: c('no change'),
+    },
+    { verdict: 'unsupported', note: 'c', correction: null },
+    { verdict: 'unreachable', note: 'd', correction: c('corrected') },
+  ];
+  assert.deepEqual(correctionCounts(items), {
+    corrected: 2,
+    unchanged: 1,
+    open: 1,
+    singleReading: 1,
+  });
 });

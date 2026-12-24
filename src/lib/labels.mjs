@@ -72,6 +72,27 @@ export const NOT_VERIFIED = 'Not verified';
 
 // Evidence levels (src/schemas/vendor.mjs EVIDENCE_LEVELS); the rule is on
 // /methodology/#evidence-levels. Covered by tests/labels.test.mjs.
+// Certification scope (src/schemas/enums.mjs CERT_SCOPES), worded to follow "scope:"; /methodology/#cert-scope.
+export const CERT_SCOPE_LABELS = {
+  product: 'product named',
+  service: 'parent service named',
+  company: 'company-wide',
+  unclear: 'unclear',
+};
+
+/** @param {string} scope */
+export const certScopeLabel = (scope) => CERT_SCOPE_LABELS[scope] ?? scope;
+
+/** A certification's value as the profile, its twin and the change log state it: level, condition, scope. */
+export const certValue = (c) =>
+  [
+    evidenceLevelLabel(c.level),
+    c.condition,
+    c.scope && `scope: ${certScopeLabel(c.scope)}`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+
 export const EVIDENCE_LEVEL_LABELS = {
   contractual: 'Contractual',
   stated: 'Stated',

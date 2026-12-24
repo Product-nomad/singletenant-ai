@@ -63,6 +63,35 @@ test('unknown facts are written "Not verified" and listed under Unknowns, never 
   assert.ok(md.includes('It does not mean "no".'));
 });
 
+test('a certification row gives its level, condition and scope, and an unclear scope its note', () => {
+  const v = structuredClone(bySlug('together-ai'));
+  v.compliance = [
+    {
+      cert: 'FEDRAMP',
+      level: 'contractual',
+      scope: 'unclear',
+      condition: 'for serverless models',
+      scope_note: 'Footnote limits it to serverless models.',
+      evidence_url: 'https://x.example/f',
+      verified: '2026-12-24',
+    },
+    {
+      cert: 'SOC3',
+      level: 'stated',
+      scope: 'company',
+      evidence_url: 'https://x.example/s',
+      verified: '2026-12-24',
+    },
+  ];
+  const md = vendorMarkdown(v);
+  assert.match(
+    md,
+    /\| FedRAMP \| Contractual, for serverless models, scope: unclear \|/,
+  );
+  assert.match(md, /\| SOC 3 \| Stated, scope: company-wide \|/);
+  assert.ok(md.includes('Footnote limits it to serverless models.'));
+});
+
 test('a price sheet appears with the published rate and the per-GPU-hour figure', () => {
   const v = bySlug('baseten');
   const sheet = {

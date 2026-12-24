@@ -4,6 +4,39 @@ One entry per owner run, newest first: what was checked, what changed (with sour
 search data, and spend. The earlier weekly-watch log (16 Oct to 23 Nov 2026) is in the Google Doc
 "singletenant.ai: weekly watch".
 
+## 2026-12-24: agent-readiness brief (interactive session)
+
+**Shipped, all live and smoke-tested:** #82 (robots `ai-train=yes`, AI-agent baseline), #83 (data credibility: derived
+`last_verified`, build gates, change log with 204 backfilled rows, `vendors.schema.json`, archive job, accuracy audit),
+#84 (markdown twins and `Accept` negotiation), #85 (MCP server at `/mcp`), #86 (change-log sync fix).
+
+**Accuracy audit, first run (December):** 18 of 20 facts supported (90%, 95% interval 70% to 97%); $0.34. Corrected
+from it: Together AI data residency stated to Not verified (its pages no longer say where data is kept), with the note
+and the Azure OpenAI PTU comparison; Vertex AI Provisioned Throughput pricing summary reworded to the three sources.
+Together AI's terms re-read 24 Dec for parent jurisdiction ("Together Computer, Inc., a Delaware corporation").
+
+**Also:** turned off Astro's `compressHTML`, which had dropped the space before 217 inline links site-wide. Brought
+#55, #72, #74 and #75 up to the Phase 1 rules (derived `last_verified`, change-log rows; derived dates equal the old
+hand-kept ones); they stay on the 48h route. Registered `ai.singletenant/vendors` in the official MCP registry
+(domain proof at `/.well-known/mcp-registry-auth`; key on the Minisforum only).
+
+**Spend (Claude, this session's paid runs):** audit $0.34, MCP tests $0.012. Month so far: $12.34 of $20 (Claude $11.42, DataForSEO $0.92).
+
+## 2026-12-19: verification desk built (interactive session)
+
+Decisions made under the rules (decide and log), for the desk in `docs/SPEC_phase1_desks.md` 3.1:
+- **Date-only refreshes get no `data/changelog.yaml` entry.** The profile's "Last verified" date already shows them,
+  and a daily entry would bury real changes in `/changelog/` and the weekly brief. Value changes get an `updated`
+  entry with their source.
+- **A difference on a field with more than one source is listed for review, not edited.** In a trial on 19 Dec,
+  Haiku proposed downgrading Bedrock's residency from `contractual` because the FAQ only states it, while the AWS
+  Customer Agreement (clause 1.4) holds the commitment. A page with weaker evidence isn't a contradiction.
+- **Whole pages, not 60,000 characters.** The desk renders with `RENDER_TEXT_LIMIT=500000`, so a quote near the end
+  of a long agreement can still be checked. The default for other callers is unchanged.
+- **Trial, 19 Dec, today's 4 oldest pages (all Bedrock, dated 2026-12-05):** 9 claims, 2 confirmed with exact quotes
+  (agreement clause 1.4 for residency; the HIPAA reference for the BAA), 7 not confirmed, Haiku cost $0.015 (13
+  turns). Not committed: the trial ran on the build branch.
+
 ## 2026-12-19: Infercom Dedicated Capacity added (interactive session)
 
 Every field read on 2026-12-19 at its source with `scripts/render-text.mjs` (dedicated page, about, legal notice, DPA
