@@ -28,7 +28,7 @@
 
 ## Guides and analysis
 
-- [Guides](https://singletenant.ai/guides/): provisioned throughput on Azure OpenAI and Amazon Bedrock, dedicated vs pay-per-token
+- [Guides](https://singletenant.ai/guides/): provisioned throughput on Azure OpenAI and Amazon Bedrock, dedicated vs pay-per-token, what dedicated hosting costs compared with shared, NHS health data
 - [Analysis](https://singletenant.ai/blog/): data residency vs sovereignty, the jurisdiction problem, sovereignty washing, the UK buyer's position
 
 ## Optional

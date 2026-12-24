@@ -30,7 +30,7 @@ Ranked by demand times fit. "(noindex)" pages exist but are kept out of search; 
 | 5 | `/guides/azure-openai-ptu-explained/` | azure ptu (90 / 18; 95 impr, pos 20.7)<br>azure openai ptu (20 / 8; 49 impr, pos 22.0)<br>azure ptu pricing (30 / 10; 1 impr, pos 29.0)<br>ptu ai (17 impr, pos 13.6) | Answer the query in the title, H1 or first paragraph. |
 | 6 | `/compare/coreweave-vs-nebius/` | coreweave vs nebius (480 / 7; 23 impr, pos 21.1) | Add a section aimed at the query. |
 | 7 | `/blog/residency-vs-sovereignty/` | data sovereignty vs data residency (70 / 5; 101 impr, pos 83.0) | Add a section aimed at the query. |
-| 8 | `/guides/nhs-health-data/ (stub)` | nhs dspt (20 / ?) | Publish the stub guide. |
+| 8 | `/guides/nhs-health-data/` | nhs dspt (20 / ?) | Published 24 Dec 2026. |
 | 9 | `/vendors/baseten/` | baseten pricing (260 / 15; 9 impr, pos 77.3)<br>what makes baseten different from traditional cloud ai platforms? (19 impr, pos 8.1) | Answer the query in the title, H1 or first paragraph. |
 | 10 | `/guides/bedrock-provisioned-throughput/` | bedrock provisioned throughput (110 / 13; 51 impr, pos 23.8) | Add a section aimed at the query. |
 | 11 | `/vendors/azure-openai-ptu/` | azure openai vs openai (50 / 0) | Add a section aimed at the query. |
