@@ -37,6 +37,20 @@ Decisions made under the rules (decide and log), for the desk in `docs/SPEC_phas
   (agreement clause 1.4 for residency; the HIPAA reference for the BAA), 7 not confirmed, Haiku cost $0.015 (13
   turns). Not committed: the trial ran on the build branch.
 
+## 2026-12-19: Nscale Dedicated Inference added (interactive session)
+
+Every field read on 2026-12-19 (AI services and dedicated pages, security page, privacy policy, website terms, docs on
+environments, placements and deploying a model).
+- **Qualifies (dedicated nodes):** "An environment cluster is a set of GPU nodes in one region, dedicated to your
+  workloads"; "Dedicated hardware. The model runs on your environment cluster. No other customer shares it."
+- **Beta:** "Deploying models into Environments is in beta for private cloud organizations." Publicly documented, so it
+  qualifies; said in the notes and changelog.
+- **Parent GB:** privacy policy, Nscale Limited, company number 16925886 (England and Wales), and Nscale Global
+  Holdings Limited, London. The website terms name Nscale AS (a Norwegian company form); the group structure isn't set
+  out, so the UK holding company named in the privacy policy is used.
+- **Not verified:** regions (the docs say clusters sit in one region chosen by VPC, but name none) and residency (no
+  commitment found). ISO 27001 and SOC 2 Type 2 are `stated` (documents through the account team only).
+
 ## 2026-12-19: Infercom Dedicated Capacity added (interactive session)
 
 Every field read on 2026-12-19 at its source with `scripts/render-text.mjs` (dedicated page, about, legal notice, DPA

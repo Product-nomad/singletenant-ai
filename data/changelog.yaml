@@ -55,6 +55,20 @@
 
 - date: "2026-12-19"
   type: added
+  vendors: [nscale]
+  summary: >-
+    Added Nscale Dedicated Inference: managed endpoints on GPU nodes reserved
+    for one customer in one region, currently in beta for private cloud
+    organisations. ISO 27001 and SOC 2 Type 2 are stated. The parent is
+    British; regions and a residency commitment are not published, so both
+    show as Not verified.
+  sources:
+    - https://docs.nscale.com/docs/platform-services/environments
+    - https://www.nscale.com/dedicated-inference
+    - https://www.nscale.com/policies/privacy-policy
+
+- date: "2026-12-19"
+  type: added
   vendors: [infercom]
   summary: >-
     Added Infercom Dedicated Capacity: single-tenant inference hardware
