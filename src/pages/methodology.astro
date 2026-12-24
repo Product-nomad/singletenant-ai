@@ -179,9 +179,15 @@ const LAST_UPDATED = '2026-11-24';
           or, if the source no longer supports it, by marking it Not verified.
           Its date is never moved forward without a fresh check.
         </p>
-        <p>
+        <p id="accuracy-audit">
           Once a month an AI reader checks 20 randomly sampled facts against
-          their sources, seeing only each claim and its source. Every result,
+          their sources, seeing only each claim and its source. A full audit
+          reads every other fact the same way. A claim the first reader can't
+          confirm with a quote from the page is read again by a second model.
+          Until December 2026 that second reader was also Claude, so Claude was
+          checking Claude's work; once a key for another provider's model
+          (OpenAI or Google) is set up, that model does the second reading
+          instead, and each result names the model used. Every result,
           including failures and the corrections made, is on the
           <a href="/accuracy/">accuracy audit</a> page.
         </p>

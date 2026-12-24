@@ -1,0 +1,152 @@
+---
+// One published audit (monthly sample or full audit) on /accuracy/.
+import type { z } from 'astro/zod';
+import { type auditSchema, summarise, wilson } from '../lib/accuracy.mjs';
+import { formatVerified } from '../lib/dates.mjs';
+
+interface Props {
+  a: z.infer<typeof auditSchema>;
+  heading: string;
+  id: string;
+  yaml: string;
+  scope: string;
+}
+const { a, heading, id, yaml, scope } = Astro.props;
+const pct = (x: number | null) =>
+  x === null ? 'n/a' : `${Math.round(x * 100)}%`;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ORDER = { unsupported: 0, unreachable: 1, supported: 2 } as const;
+const VERDICT = {
+  supported: 'Supported',
+  unsupported: 'Unsupported',
+  unreachable: 'Unreachable',
+} as const;
+const s = summarise(a.items);
+const [lo, hi] = wilson(s.supported, s.supported + s.unsupported);
+const items = [...a.items].sort(
+  (x, y) =>
+    ORDER[x.verdict as keyof typeof ORDER] -
+    ORDER[y.verdict as keyof typeof ORDER],
+);
+---
+
+  <section class="audit" id={id}>
+    <h3>{heading}</h3>
+    <p class="font-mono text-xs" style="color: var(--color-mute);">
+      Run {formatVerified(a.run_date)} · reader {a.model}{a.second_reader && ` · second reader ${a.second_reader}`} · {a.items.length} of {a.population} facts · {scope}
+    </p>
+    <p class="summary">
+      <strong>{s.supported} supported</strong>, {s.unsupported} unsupported, {s.unreachable} unreachable.
+      Support rate {pct(s.support_rate)}{lo !== null && ` (95% interval ${pct(lo)} to ${pct(hi)})`}.
+    </p>
+    <table class="audit-items">
+      <thead>
+        <tr><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Verdict</th><th scope="col">Evidence or reason</th></tr>
+      </thead>
+      <tbody>
+        {items.map((it) => (
+          <tr class={it.verdict}>
+            <td>
+              {it.claim}
+              <div class="meta"><a href={`/vendors/${it.vendor}/`}>profile</a> · last checked {formatVerified(it.verified)}</div>
+            </td>
+            <td>{it.urls.map((u) => <div><a href={u} target="_blank" rel="noopener noreferrer">{host(u)}</a></div>)}</td>
+            <td>
+              {VERDICT[it.verdict as keyof typeof VERDICT]}
+              {it.first_verdict && <div class="meta">first reading: {it.first_verdict}</div>}
+            </td>
+            <td>
+              {it.quote && <q>{it.quote}</q>}
+              {it.note && <div>{it.note}</div>}
+              {it.correction && (
+                <div class="correction">
+                  <strong>{it.correction.status === 'corrected' ? 'Corrected' : it.correction.status === 'pending' ? 'Correction pending' : 'No change'}{it.correction.date && `, ${formatVerified(it.correction.date)}`}:</strong> {it.correction.detail}
+                </div>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="text-xs"><a href={`https://github.com/Product-nomad/singletenant-ai/blob/main/${yaml}`}>Raw results (YAML)</a></p>
+  </section>
+
+<style>
+  .audit {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .audit h3 {
+    margin: 0 0 0.25rem;
+  }
+  .summary {
+    margin: 0.75rem 0 1rem;
+  }
+  .audit-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .audit-items th,
+  .audit-items td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.6rem 0.5rem 0;
+    border-top: 1px solid var(--color-rule);
+    overflow-wrap: anywhere;
+  }
+  .audit-items th:nth-child(1) {
+    width: 34%;
+  }
+  .audit-items th:nth-child(2) {
+    width: 17%;
+  }
+  .audit-items th:nth-child(3) {
+    width: 12%;
+  }
+  .audit-items td:nth-child(3) {
+    overflow-wrap: normal;
+  }
+  .audit-items th {
+    font-family: var(--font-mono);
+    font-weight: normal;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .audit-items .meta {
+    font-size: 0.7rem;
+    color: var(--color-mute);
+  }
+  .audit-items tr.unsupported td:nth-child(3),
+  .audit-items tr.unreachable td:nth-child(3) {
+    font-weight: 600;
+  }
+  .correction {
+    margin-top: 0.35rem;
+  }
+  @media (max-width: 640px) {
+    .audit-items thead {
+      display: none;
+    }
+    .audit-items tr,
+    .audit-items td {
+      display: block;
+      width: auto;
+    }
+    .audit-items tr {
+      border-top: 1px solid var(--color-rule);
+      padding: 0.5rem 0;
+    }
+    .audit-items td {
+      border: 0;
+      padding: 0.15rem 0;
+    }
+    .audit-items td:nth-child(3) {
+      font-weight: 600;
+    }
+  }
+</style>
