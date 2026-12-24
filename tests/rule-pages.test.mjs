@@ -8,13 +8,22 @@ const page = (p) =>
     .replace(/\s+/g, ' ');
 
 test('no page claims a person reviews or approves changes', () => {
-  for (const p of ['editorial-policy', 'methodology', 'about', 'disclosure', 'corrections'])
+  for (const p of [
+    'editorial-policy',
+    'methodology',
+    'about',
+    'disclosure',
+    'corrections',
+  ])
     assert.doesNotMatch(
       page(p),
       /weekly digest|Simon (reviews|approves|checks)|reviewed change|reviewed in that/i,
       p,
     );
-  assert.match(page('editorial-policy'), /does not review or approve individual changes/);
+  assert.match(
+    page('editorial-policy'),
+    /does not review or approve individual changes/,
+  );
 });
 
 test('the policy states the 48-hour hold and the 60-day limit the build enforces', () => {
