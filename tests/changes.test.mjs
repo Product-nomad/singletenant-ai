@@ -114,6 +114,24 @@ test('certifications are diffed one by one, including added and removed', () => 
   );
 });
 
+test('adding a condition to a certification is a change to it', () => {
+  const entry = {
+    cert: 'GDPR_DPA',
+    level: 'stated',
+    evidence_url: 'https://acme.example/dpa',
+    verified: '2026-12-20',
+  };
+  const b = patch({ compliance: [entry] });
+  const a = patch({
+    compliance: [{ ...entry, condition: 'with an Enterprise plan' }],
+  });
+  const rows = diffVendor(b, a);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].field, 'compliance.GDPR_DPA');
+  assert.equal(rows[0].old, 'stated');
+  assert.equal(rows[0].new, 'stated (with an Enterprise plan)');
+});
+
 test('a new vendor is one "added" row and a removed one is one "removed" row', () => {
   assert.deepEqual(diffVendor(null, base), [
     { field: null, old: null, new: null, source_url: null, type: 'added' },

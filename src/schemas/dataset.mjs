@@ -58,6 +58,12 @@ export const datasetVendorSchema = z
           level: z.enum(EVIDENCE_LEVELS),
           evidence_url: url,
           verified: date,
+          condition: z
+            .string()
+            .optional()
+            .describe(
+              'A condition the source attaches to the certification or agreement, e.g. "with an Enterprise Hub subscription"',
+            ),
           archive_url: url
             .nullable()
             .optional()

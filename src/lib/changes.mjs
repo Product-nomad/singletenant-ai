@@ -87,7 +87,13 @@ export function diffVendor(before, after) {
   }
   const [cb, ca] = [certs(before), certs(after)];
   for (const cert of [...new Set([...cb.keys(), ...ca.keys()])].sort()) {
-    const level = (c) => (c ? (c.level ?? true) : null);
+    // A condition is part of the fact: adding or changing one is a change to the certification.
+    const level = (c) =>
+      c
+        ? c.condition
+          ? `${c.level} (${c.condition})`
+          : (c.level ?? true)
+        : null;
     const [o, n] = [level(cb.get(cert)), level(ca.get(cert))];
     const field = `compliance.${cert}`;
     if (!isDeepStrictEqual(o, n))

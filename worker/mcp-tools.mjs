@@ -42,7 +42,10 @@ export const vendorFacts = (v) => [
   }),
   fact(v, 'sovereign_for', v.sovereign_for, UNGRADED, sourceFor(v, v.sovereign_for[0] ? `sovereign_for.${v.sovereign_for[0]}` : 'sovereign_for')),
   ...v.compliance.map((c) =>
-    fact(v, `compliance.${c.cert}`, true, c.level, { source_url: c.evidence_url, checked: c.verified }),
+    ({
+      ...fact(v, `compliance.${c.cert}`, true, c.level, { source_url: c.evidence_url, checked: c.verified }),
+      ...(c.condition && { condition: c.condition }),
+    }),
   ),
   fact(v, 'pricing.model', v.pricing.model, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),
   fact(v, 'pricing.public', v.pricing.public, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),

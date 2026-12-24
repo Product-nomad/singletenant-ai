@@ -90,6 +90,11 @@ export const complianceEntrySchema = z
     level: z.enum(EVIDENCE_LEVELS),
     evidence_url: evidenceUrl,
     verified: isoDate,
+    condition: maxWords(12, 'condition')
+      .optional()
+      .describe(
+        "A condition the source attaches, worded to follow the claim, e.g. 'with an Enterprise Hub subscription'",
+      ),
   })
   .strict();
 
