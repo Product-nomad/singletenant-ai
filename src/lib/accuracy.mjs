@@ -117,6 +117,21 @@ export function factsOutsideSample(facts, sample) {
 
 export const VERDICTS = ['supported', 'unsupported', 'unreachable'];
 
+// What became of each fact a reader did not confirm, and how many had only the first reading
+// (the publish step notes those when the run's spend limit stopped the second reader).
+export const SINGLE_READING = 'No second reading was made';
+/** @param {{ verdict: string, note?: string | null, correction?: { status: string } | null }[]} items */
+export function correctionCounts(items) {
+  const failed = items.filter((i) => i.verdict !== 'supported');
+  const n = (f) => failed.filter(f).length;
+  return {
+    corrected: n((i) => i.correction?.status === 'corrected'),
+    unchanged: n((i) => i.correction?.status === 'no change'),
+    open: n((i) => !i.correction || i.correction.status === 'pending'),
+    singleReading: n((i) => (i.note ?? '').includes(SINGLE_READING)),
+  };
+}
+
 export function summarise(items) {
   const n = (v) => items.filter((i) => i.verdict === v).length;
   const [supported, unsupported, unreachable] = VERDICTS.map(n);

@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import {
   auditFacts,
   auditSchema,
+  correctionCounts,
   factsOutsideSample,
   sampleFacts,
   summarise,
@@ -122,4 +123,25 @@ test('the Wilson interval for 18 of 20 is about 70% to 97%', () => {
     `${lo} ${hi}`,
   );
   assert.deepEqual(wilson(0, 0), [null, null]);
+});
+
+test('correctionCounts tallies the outcome of every unsupported fact, and single readings', () => {
+  const c = (status) => ({ status, detail: 'x', date: '2026-12-24' });
+  const items = [
+    { verdict: 'supported', note: null, correction: null },
+    { verdict: 'unsupported', note: 'a', correction: c('corrected') },
+    {
+      verdict: 'unsupported',
+      note: 'b No second reading was made (limit).',
+      correction: c('no change'),
+    },
+    { verdict: 'unsupported', note: 'c', correction: null },
+    { verdict: 'unreachable', note: 'd', correction: c('corrected') },
+  ];
+  assert.deepEqual(correctionCounts(items), {
+    corrected: 2,
+    unchanged: 1,
+    open: 1,
+    singleReading: 1,
+  });
 });

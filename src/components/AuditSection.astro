@@ -1,7 +1,12 @@
 ---
 // One published audit (monthly sample or full audit) on /accuracy/.
 import type { z } from 'astro/zod';
-import { type auditSchema, summarise, wilson } from '../lib/accuracy.mjs';
+import {
+  type auditSchema,
+  correctionCounts,
+  summarise,
+  wilson,
+} from '../lib/accuracy.mjs';
 import { formatVerified } from '../lib/dates.mjs';
 
 interface Props {
@@ -22,7 +27,12 @@ const VERDICT = {
   unreachable: 'Unreachable',
 } as const;
 const s = summarise(a.items);
-const [lo, hi] = wilson(s.supported, s.supported + s.unsupported);
+// A full audit is a census, so it has no sampling interval.
+const [lo, hi] =
+  a.kind === 'full'
+    ? [null, null]
+    : wilson(s.supported, s.supported + s.unsupported);
+const cc = correctionCounts(a.items);
 const items = [...a.items].sort(
   (x, y) =>
     ORDER[x.verdict as keyof typeof ORDER] -
@@ -39,6 +49,12 @@ const items = [...a.items].sort(
       <strong>{s.supported} supported</strong>, {s.unsupported} unsupported, {s.unreachable} unreachable.
       Support rate {pct(s.support_rate)}{lo !== null && ` (95% interval ${pct(lo)} to ${pct(hi)})`}.
     </p>
+    {s.unsupported + s.unreachable > 0 && (
+      <p class="summary">
+        Of the facts not confirmed, after an editorial check against the source: {cc.corrected} corrected, {cc.unchanged} kept with the reason given{cc.open > 0 && `, ${cc.open} still open`}.
+        {cc.singleReading > 0 && ` ${cc.singleReading} had only the first reading, because the run's spend limit stopped the second reader; their rulings rest on that reading and the editorial check.`}
+      </p>
+    )}
     <table class="audit-items">
       <thead>
         <tr><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Verdict</th><th scope="col">Evidence or reason</th></tr>

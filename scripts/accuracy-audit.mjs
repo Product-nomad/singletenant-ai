@@ -15,6 +15,7 @@ import {
   auditFacts,
   auditSchema,
   factsOutsideSample,
+  SINGLE_READING,
   sampleFacts,
   summarise,
 } from '../src/lib/accuracy.mjs';
@@ -157,11 +158,17 @@ if (cmd === 'plan' || cmd === 'plan-full') {
               note: s.note ?? null,
             };
     }
-    final ??= {
-      verdict: 'unsupported',
-      quote: null,
-      note: 'Neither reading found the claim on the source.',
-    };
+    final ??= s
+      ? {
+          verdict: 'unsupported',
+          quote: null,
+          note: 'Neither reading found the claim on the source.',
+        }
+      : {
+          verdict: 'unsupported',
+          quote: null,
+          note: `Not confirmed by the first reader${it.first?.note ? `: ${it.first.note}` : '.'} ${SINGLE_READING} (the run's spend limit was reached first).`,
+        };
     return {
       key: it.key,
       vendor: it.vendor,
