@@ -6,11 +6,12 @@
 //    a Worker returns).
 // 3. /mcp is the read-only MCP server (worker/mcp.mjs).
 //    /mcp/server-card and /.well-known/ai-catalog.json tell agents it exists (worker/mcp-discovery.mjs).
-// 4. Correction reports (worker/reports.mjs), the only thing here that stores anything.
-// The MCP server logs only tool name, filters and time; reports are never logged.
+// 4. Correction reports (worker/reports.mjs) and mail (worker/mail.mjs), the only things here that store anything.
+// The MCP server logs only tool name, filters and time; reports and mail are never logged.
 import { markdownPath, prefersMarkdown } from '../src/lib/markdown-path.mjs';
 import { handleMcp, rateLimited } from './mcp.mjs';
 import { handleDiscovery, isDiscoveryPath } from './mcp-discovery.mjs';
+import { handleMail, handleMailApi, isMailPath } from './mail.mjs';
 import { handleReports, isReportsPath } from './reports.mjs';
 
 const MD_HEADERS = { 'Content-Type': 'text/markdown; charset=utf-8', 'X-Robots-Tag': 'noindex' };
@@ -36,6 +37,7 @@ export default {
     if (url.pathname === '/mcp') return withHeaders(await handleMcp(request, env, ctx), HSTS, false);
     if (isDiscoveryPath(url.pathname)) return withHeaders((await rateLimited(request, env)) ?? (await handleDiscovery(request)), HSTS, false);
     if (isReportsPath(url.pathname)) return withHeaders(await handleReports(request, env), HSTS, false);
+    if (isMailPath(url.pathname)) return withHeaders(await handleMailApi(request, env), HSTS, false);
     if (url.pathname.endsWith('.md')) {
       const res = await env.ASSETS.fetch(request);
       return res.ok ? withHeaders(res, MD_HEADERS, false) : res;
@@ -47,5 +49,9 @@ export default {
       if (md.ok) return withHeaders(md, { ...MD_HEADERS, 'Content-Location': twin }, true);
     }
     return withHeaders(await env.ASSETS.fetch(request), {}, true);
+  },
+  /** @param {any} message @param {any} env */
+  async email(message, env) {
+    await handleMail(message, env);
   },
 };

@@ -10,13 +10,13 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/", "/mcp", "/mcp/server-card", "/.well-known/ai-catalog.json", "/corrections/report", "/corrections/reports/", "/api/reports/*"]
+    "run_worker_first": ["/vendors/*", "/guides/*", "/methodology/", "/jurisdictions/", "/mcp", "/mcp/server-card", "/.well-known/ai-catalog.json", "/corrections/report", "/corrections/reports/", "/api/reports/*", "/api/mail/*"]
   },
   // MCP: 60 requests a minute per caller IP, per Cloudflare location (the IP is the counter key only; never logged).
   "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1701", "simple": { "limit": 60, "period": 60 } },
     // Correction reports: 3 a minute per sender; daily limits are in src/lib/reports.mjs.
     { "name": "REPORT_RATE_LIMITER", "namespace_id": "1702", "simple": { "limit": 3, "period": 60 } }],
-  // Correction reports (worker/reports-store.mjs): private, free plan. The id is not a secret.
+  // Correction reports (worker/reports-store.mjs) and mail waiting to be sorted (worker/mail.mjs): private, free plan. The id is not a secret.
   "kv_namespaces": [{ "binding": "REPORTS", "id": "a05e791d33ce45bab61b312e6a194bc4" }],
   // Workers Logs keeps only what the code logs (one line per MCP call: tool, filters, time); no per-request
   // invocation logs, so no IPs, headers or URLs are stored.
