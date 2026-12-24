@@ -4,7 +4,6 @@ url: https://www.together.ai
 category: dedicated-gpu
 tagline: Serverless tokens plus single-tenant dedicated endpoints and GPU clusters
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://www.together.ai/pricing

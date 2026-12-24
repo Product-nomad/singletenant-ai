@@ -162,6 +162,24 @@ const LAST_UPDATED = '2026-11-24';
           and analysis grouped by jurisdiction.
         </p>
 
+        <h2 id="last-verified">What "Last verified" means</h2>
+        <p>
+          Every fact on a profile carries the date its source was last read.
+          A profile's "Last verified" date is the <strong>oldest</strong> of
+          those dates among its current facts: one stale field holds the whole
+          profile back, so the headline date never overstates how fresh the
+          profile is. Nobody types this date in. It is worked out from the
+          per-fact dates each time the site is built, and the same value is in
+          the <a href="/data/">open dataset</a> as <code>last_verified</code>.
+        </p>
+        <p>
+          The build refuses to publish if a fact has no source, if any check
+          date is in the future, or if any fact is more than 60 days past its
+          last check. An overdue fact is resolved by reading its source again
+          or, if the source no longer supports it, by marking it Not verified.
+          Its date is never moved forward without a fresh check.
+        </p>
+
         <h2>Update cadence</h2>
         <p>
           The research, writing and updates are done by Claude, an AI model

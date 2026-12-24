@@ -1,0 +1,100 @@
+---
+// Field-level rows from the structured change log (data/changes.yaml) under a
+// changelog entry: field, old value, new value, source. Long text values fold.
+import { getCollection } from 'astro:content';
+import { formatChangeValue } from '../lib/changes.mjs';
+import { sourceFieldLabel } from '../lib/labels.mjs';
+import { loadRetired } from '../lib/retired.mjs';
+
+interface Props {
+  rows: {
+    id: string;
+    type: string;
+    vendor: string;
+    field: string | null;
+    old: unknown;
+    new: unknown;
+    source_url: string | null;
+  }[];
+}
+const { rows } = Astro.props;
+const names = new Map<string, string>([
+  ...loadRetired().map(
+    (r: { slug: string; name: string }) => [r.slug, r.name] as [string, string],
+  ),
+  ...(await getCollection('vendors')).map(
+    (v) => [v.data.slug, v.data.name] as [string, string],
+  ),
+]);
+const LONG = 80;
+const label = (field: string | null, type: string) =>
+  field === null
+    ? type === 'added'
+      ? 'Added to the database'
+      : 'Removed from the database'
+    : ((
+        {
+          sovereign_for: 'Sovereign for',
+          name: 'Name',
+          url: 'Website',
+        } as Record<string, string>
+      )[field] ?? sourceFieldLabel(field));
+---
+
+<table class="change-rows">
+  <thead>
+    <tr><th scope="col">Vendor</th><th scope="col">Field</th><th scope="col">Was</th><th scope="col">Now</th><th scope="col">Source</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((r) => {
+      const [was, now] = [formatChangeValue(r.old), formatChangeValue(r.new)];
+      const fold = was.length > LONG || now.length > LONG;
+      return (
+        <tr id={r.id}>
+          <td>{names.get(r.vendor) ?? r.vendor}</td>
+          <td>{label(r.field, r.type)}{r.type === 'corrected' && ' (correction)'}</td>
+          {r.field === null ? (
+            <td colspan="2">{''}</td>
+          ) : fold ? (
+            <td colspan="2"><details><summary>Text changed</summary><p><strong>Was:</strong> {was}</p><p><strong>Now:</strong> {now}</p></details></td>
+          ) : (
+            <>
+              <td>{was}</td>
+              <td>{now}</td>
+            </>
+          )}
+          <td>{r.source_url ? <a href={r.source_url} target="_blank" rel="noopener noreferrer">{new URL(r.source_url).hostname.replace(/^www\./, '')}</a> : <span style="color: var(--color-mute);">not recorded</span>}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+
+<style>
+  .change-rows {
+    width: 100%;
+    margin: 0.75rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .change-rows th,
+  .change-rows td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.3rem 0.5rem 0.3rem 0;
+    border-top: 1px solid var(--color-rule);
+    overflow-wrap: anywhere;
+  }
+  .change-rows th {
+    font-family: var(--font-mono);
+    font-weight: normal;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .change-rows details p {
+    margin: 0.25rem 0;
+  }
+</style>

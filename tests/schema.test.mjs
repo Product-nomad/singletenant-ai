@@ -317,7 +317,27 @@ test('every vendor YAML in the repo validates against schema v2', () => {
   }
 });
 
-test('last_verified must equal the oldest source date', () => {
+test('last_verified is derived: the oldest check date among the facts', () => {
+  const { last_verified, ...rest } = structuredClone(valid);
+  for (const s of rest.sources) s.verified = '2026-10-17';
+  rest.compliance[0].verified = '2026-10-17';
+  rest.pricing.verified = '2026-10-17';
+  rest.sovereignty.verified = '2026-10-17';
+  rest.sources.find((s) => s.field === 'regions').verified = '2026-09-01';
+  const res = vendorSchema.safeParse(rest);
+  assert.ok(res.success, JSON.stringify(res.error?.issues));
+  assert.equal(res.data.last_verified, '2026-09-01');
+});
+
+test('no vendor YAML hand-keeps last_verified', () => {
+  const dir = 'src/content/vendors';
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.yaml'))) {
+    const raw = parse(readFileSync(join(dir, f), 'utf8'));
+    assert.equal(raw.last_verified, undefined, `${f} sets last_verified`);
+  }
+});
+
+test('a hand-written last_verified must still equal the oldest source date', () => {
   const later = vendorSchema.safeParse(
     withPatch({ last_verified: '2026-07-08' }),
   );

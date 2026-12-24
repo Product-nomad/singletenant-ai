@@ -7,7 +7,6 @@ url: https://cloud.google.com/vertex-ai
 category: hyperscaler-dedicated
 tagline: Reserved Vertex AI model throughput purchased in generative AI scale units
 
-last_verified: "2026-12-05"
 sources:
   - field: category
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput

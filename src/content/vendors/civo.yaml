@@ -4,7 +4,6 @@ url: https://www.civo.com
 category: dedicated-gpu
 tagline: UK cloud offering bare-metal and managed Kubernetes NVIDIA GPU compute
 
-last_verified: "2026-12-12"
 sources:
   - field: category
     url: https://www.civo.com/ai/cloud-gpu
