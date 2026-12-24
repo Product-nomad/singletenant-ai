@@ -76,10 +76,47 @@ const LAST_UPDATED = '2026-11-24';
           it. Stated means the vendor's pages say data stays in a region, or
           document a product control that keeps it there. A HIPAA BAA or GDPR
           DPA counts only when a BAA or DPA is named: "HIPAA compliant" or a
-          HIPAA programme alone does not. A certification must cover the
-          product being profiled; one held for an unrelated product line is
-          not listed. Equivalent wording always gets the same level, whichever
-          vendor uses it.
+          HIPAA programme alone does not. A certification held only for an
+          unrelated product line is not listed. Equivalent wording always gets
+          the same level, whichever vendor uses it.
+        </p>
+
+        <h2 id="cert-scope">Certification scope</h2>
+        <p>
+          Each certification and agreement also records its scope: what the
+          source says it covers. Scope is separate from the evidence level.
+          The level says how strong the evidence is that the certification
+          exists; the scope says whether that evidence reaches the product
+          profiled. A certification is never lowered because of its scope.
+        </p>
+        <ul>
+          <li>
+            <strong>Product named</strong>: the source names the product
+            profiled, or the offering it is sold as.
+          </li>
+          <li>
+            <strong>Parent service named</strong>: the source names the
+            service the product is part of (for example Amazon Bedrock for
+            Bedrock Provisioned Throughput) and does not exclude the product.
+          </li>
+          <li>
+            <strong>Company-wide</strong>: the source describes the whole
+            company or platform, with no list of services.
+          </li>
+          <li>
+            <strong>Unclear</strong>: the source leaves coverage to a document
+            that isn't public (an audit report or authorisation package), or
+            attaches a condition that may exclude the product. An unclear scope
+            always quotes the source, and the MCP server lists it as unknown
+            for that certification.
+          </li>
+        </ul>
+        <p>
+          The build fails if any certification lacks a scope, or if an unclear
+          scope has no quote. The matrix can filter to certifications whose
+          source names the product or its parent service, and the MCP server's
+          <code>search_vendors</code> returns product-named matches apart
+          from parent-service and company-wide ones.
         </p>
 
         <h2>Inclusion criteria</h2>
