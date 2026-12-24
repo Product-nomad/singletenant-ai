@@ -1,0 +1,159 @@
+# Simon's decisions
+
+One dated line for every decision Simon makes, in any session (interactive or a desk run), written in that same
+session with a PR. Newest first. Desks and interactive sessions read this file at start-up, next to `OWNERSHIP.md`.
+A later line overrides an earlier one; say which one it replaces. Architecture decisions and ADRs stay in the root
+`DECISIONS.md`; decisions the runs make themselves under the rules go in `docs/owner-log.md`.
+
+Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
+
+## Log
+
+- **2026-12-24** · Citation tracker paused before its first run (timer disabled; code and `questions-v1.json` kept);
+  replaced by a free monthly AI-traffic report from Cloudflare analytics (4th, 08:40), private, which says plainly that
+  bot visits are not citations and reminds Simon to check Bing AI Performance and Search Console Generative AI by hand.
+  Future option: one OpenRouter key, web search engine "native" for every model. Replaces the citation-tracker line
+  below. `ops/README.md`.
+- **2026-12-24** · Full accuracy audit of every fact outside the December sample ($4 cap), published separately on
+  `/accuracy/`; failures corrected or marked unknown and logged. Once an OpenAI or Gemini key exists, that model is the
+  audit's second reader; until then `/accuracy/` says Claude models do the checking. `/methodology/#accuracy-audit`.
+- **2026-12-24** · Goal: the most credible, verifiable reference on single-tenant AI hosting, for people and agents;
+  credibility beats traffic or revenue ("agent-readiness" brief). YAML stays the single source of truth; "unknown"
+  means unconfirmed, never "no". `OWNERSHIP.md` mission; `CHANGELOG.md` Phases 0 to 4.
+- **2026-12-24** · Each phase of the brief goes on its own branch and merges as soon as its gates pass (no 48-hour
+  wait for these phase PRs; the label stays `autopilot-48h` for the record). PRs #82 to #86.
+- **2026-12-24** · `robots.txt` says `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; the editorial policy
+  says training is allowed and the site blocks no crawler. `public/robots.txt`, `/editorial-policy/#ai-use`.
+- **2026-12-24** · `last_verified` is the oldest check date among a record's current facts, derived at build, never
+  typed. The build fails on a fact with no source, a future date, or a fact more than 60 days past its check; an
+  overdue fact is re-checked or marked unknown, never re-dated. `/methodology/#last-verified`, `scripts/data-gates.mjs`.
+- **2026-12-24** · Structured change log (`data/changes.yaml`, `/data/changes.json`, RSS) and a JSON Schema for
+  `vendors.json` with additive changes only; a breaking change to `vendors.json` needs Simon. `/data/`.
+- **2026-12-24** · Monthly accuracy audit: a fresh AI session checks 20 random facts against their sources only;
+  results, failures included, are published at `/accuracy/`, which says plainly the audit is done by AI; errors are
+  corrected and logged. `singletenant-autopilot@audit.timer` (3rd, 08:10).
+- **2026-12-24** · Markdown twins of vendor, jurisdiction, guide and methodology pages (noindex), served on
+  `Accept: text/markdown`; a read-only MCP server at `/mcp` (no login, no writes, no caller data; logs tool, filters,
+  time), listed in the official MCP registry as `ai.singletenant/vendors`. It never ranks or recommends.
+- **2026-12-24** · Citation tracker: 20 frozen buyer questions (v1) asked monthly to ChatGPT, Claude, Gemini and
+  Perplexity through their APIs with web search, $5 a run at most, inside the $20 monthly cap (other APIs' spend now
+  counts in `spend.py` as `api_usd`); engines without a key are skipped; reports stay private (vpc-config).
+  `singletenant-autopilot@citations.timer` (4th, 08:40).
+- **2026-12-20** · "Needs work" PRs don't sit: the daily health run lists any PR whose latest reviewer verdict is
+  "needs work" and older than 72 hours in the Friday digest; every interactive session checks for them at start-up and
+  fixes them before new work; one still unfixed 14 days after the verdict is closed with a `[autopilot]` note and logged
+  in the digest. Built with the reviewer, after the first real article run.
+- **2026-12-20** · Article desk gets a planner step before the writer, built after the first real article run (22 Dec):
+  Sonnet, $0.25 cap, writes an outline file (target queries from `docs/keyword-map.md`, required primary sources,
+  requirement-map rows, dated facts to include). The writer writes only from that outline, and the second reader also
+  checks the article delivers it. The 1.5x headroom check covers the whole run (planner plus writer, 1.5 x $1.75) before
+  the planner starts, so a run never stops between the two.
+- **2026-12-20** · PRs from interactive sessions are reviewed before they get `autopilot-48h`, built after the first
+  real article run: a read-only reviewer subagent in vpc-config's Claude Code setup (no edit or write tools) checks the
+  diff against the stated intent and this file, and posts a short verdict on the PR starting `[autopilot] Review:`
+  (so it isn't read as an objection). "Needs work" means no merge label until it's fixed and re-reviewed, and the 72h
+  default labeller skips those PRs. Scheduled desks keep their own gates.
+- **2026-12-20** · Cornerstone pages are protected from MERGE and RETIRE: `what-is-single-tenant-llm-hosting` and any
+  page linked from the homepage or the nav. The retrofit sources them (vendor documentation, standards bodies'
+  definitions of multi-tenancy and isolation, our methodology) and never deletes them; if one can't reach 2 primary
+  sources, it opens a 48h PR with what it found and the digest lists the gap. List: `data/protected-pages.yaml` plus
+  the live homepage's links (all pages count as protected if it can't be read); a test keeps them out of
+  `data/redirects.yaml` (PR #80; vpc-config `autopilot.sh retrofit`).
+- **2026-12-20** · Per-run budget flags are soft (a $0.01 cap spent $0.10), so before any run the spend guard requires
+  headroom of 1.5x that run's cap below the $16 pause line, and the ledger records actual against capped cost per run;
+  overshoots show in the Friday digest (vpc-config `spend.py`, `digest.py`). To fit Tuesday's first real article run,
+  the article desk's cap is now $1.50 (was $3; the 19 Dec dry runs cost $0.66 and $0.83).
+- **2026-12-20** · No page stays without primary sources, because the homepage promises every fact links to one. In
+  the retrofit, pages under 2 primary sources go first (`what-is-single-tenant-llm-hosting` and `why-not-verified`)
+  and must reach 2 (`substance-gate.mjs --retrofit`, PR #79). A page that can't be sourced is merged into a sourced
+  page or retired, with a 301 in `data/redirects.yaml` (PR #80), as a 48h PR either way. Applied by the retrofit desk.
+- **2026-12-20** · Accepted: highest search traffic first (ties: oldest); older pages exempt from the 5-source and
+  mapping-table bars (now: at least 2 sources); the second reader reads twice and only agreed flags count; version
+  names ("the November 2024 update") and FCA Handbook references are not numeric claims or deadlines.
+- **2026-12-20** · Standing rule: when the writing rules or the substance gate change, existing content is brought up
+  to the new rules automatically, oldest-traffic-first, as separate 48h PRs, at most 3 a week so new content isn't
+  crowded out, without asking Simon. Applied by the retrofit desk (vpc-config `autopilot.sh retrofit`,
+  `retrofit_queue.py`; Mon/Wed/Fri): it re-checks every published page when the rules fingerprint changes, highest
+  Search Console traffic first (ties: oldest first), one PR a run, label `desk:retrofit`. Existing pages are held to
+  every rule except the new-piece bars (5 primary sources, a mapping table): `substance-gate.mjs --retrofit`, PR #79.
+- **2026-12-20** · Retrofit everything published under the old rules: the UK public sector and FCA guides, the three
+  PTU, Bedrock and throughput guides, and the six older articles. FCA guide first, by hand (PR #81); the rest by the
+  retrofit desk.
+- **2026-12-20** · Standard and legal identifiers (DCB0129/0160, ISO 27001, SOC 2, Article 9, DSPT and the like) are
+  names, not numeric claims, and need no link of their own. Substance gate, PR #79; spec 5.1.
+- **2026-12-20** · Articles link each source once per section and refer back to it after that; each vendor profile is
+  linked once per article. Gate (fails a repeat) and writer rules, PRs #79 and #80; the second reader accepts refer-backs.
+- **2026-12-20** · Named bodies are named exactly as the source names them, or quoted; never a vague paraphrase. Writer
+  rules (#80) and the Haiku second reader (vpc-config `autopilot.sh`), which rejects a vague name.
+- **2026-12-20** · Dated facts (deadlines, effective dates) carry "as of <date>" and a `dated_facts` entry; the
+  verification desk re-checks each within 7 days of its date (vpc-config `dated_facts.py`, digest). The DSPT
+  31 December 2026 deadline is the first case. Gate and schema #79, writer rules #80.
+- **2026-12-20** · Unsourced judgements only when labelled "our reading", at most 2 an article; the gate counts them and
+  the second reader rejects an unlabelled one. PRs #79, #80; vpc-config `autopilot.sh`.
+- **2026-12-20** · If a key source can't be read, the writer retries it with `scripts/render-text.mjs` (Chromium, then
+  Firefox) before writing around the gap. Writer rules, PR #80.
+- **2026-12-20** · Confirmed: broken outbound links arrive as 48h fix PRs from the daily health run, not as digest lines
+  (restates 2026-12-19; proved by a dry run with empty state that reached "would open a 48h link-fix PR" for the ICO
+  link, which is already fixed in PR #78).
+- **2026-12-19** · Broken links in our own content are fixed, not just reported. The health run finds the source's
+  current URL, or an archived copy if the page is gone, opens a fix PR on the 48h route and lists it in the digest.
+  The first was the ICO transfers link on the UK public sector guide (#78).
+- **2026-12-19** · The brief desk stays model-free ($0). A brief is published only when it has at least 3 items;
+  otherwise the items carry into the next week's brief and the digest logs "skipped: too few items".
+- **2026-12-19** · Next after the brief desk: the substance gate (spec 5.1, with fixture tests), then the article desk
+  with the weekly volume limits (Wednesdays 07:40). Topics: the remaining stub guides first, then the keyword-map
+  backlog. One article goes end to end as a dry run, then one real run, before the timer is enabled.
+- **2026-12-19** · Stacked PRs: the health run merges a PR's base first when one PR is built on another (#70 before
+  #71), and nothing is closed by hand. vpc-config `deploy-lib.sh` `order_stacked`, `autopilot.sh` `merge_qualified`.
+- **2026-12-19** · Verification second pass: a claim the first reader can't confirm is re-checked by Sonnet (capped at
+  $0.10 a run) before it counts as unconfirmed. Claims still unconfirmed go to a source-upgrade queue for the
+  discovery desk instead of waiting for the day-50 warning. The Friday digest reports the confirmation rate.
+  `docs/SOURCE_UPGRADES.md`, #70, #71.
+- **2026-12-19** · Escalation routing comes before the brief desk: urgent items only on Telegram, everything else in
+  the Friday digest, and no more daily "all checks pass" messages. vpc-config `desk-lib.sh` `notify`.
+- **2026-12-19** · Verification desk details: the 4 pricing sheets (`data/pricing/`) are in its rotation from version
+  1; it must be live well before 24 Jan; Telegram only on a second consecutive failure, plus one message when it goes
+  live. Built in #70 and vpc-config `autopilot.sh verify`.
+- **2026-12-19** · The first-Saturday `monthly` run on 2 Jan stays as a stopgap. It is retired the day the discovery
+  desk goes live, with a line here. vpc-config `singletenant-autopilot@monthly.timer`.
+- **2026-12-19** · Phase 1 desks spec (#53) reconfirmed. Build order: verification desk (live before any profile
+  reaches day 50), then the 80% pause and desk kill switches, discovery desk with Exoscale, Infercom and Nscale, brief
+  desk (first brief may slip to 1 Jan), substance gate, then the article desk (first run once the gate passes its
+  tests). Build in interactive sessions where possible, to save the cap. `docs/SPEC_phase1_desks.md`.
+- **2026-12-19** · This ledger: every Simon decision gets a dated line here in the same session, with a PR. Desks and
+  interactive sessions read it at start-up. `OWNERSHIP.md`, `ops/prompts/_rules.md`.
+- **2026-12-19** · Merge conflicts in the changelogs and spec are resolved by the runs as PRs merge. No Telegram alert
+  for a rebase. vpc-config `deploy-lib.sh`, Friday digest.
+- **2026-12-19** · Every PR a Claude session opens gets `autopilot-48h` at creation unless it is for Simon's review
+  (`autopilot-hold`). The daily health run labels any PR open 72 hours with no merge label. `ops/README.md`.
+- **2026-12-19** · #55, #57, #59 and #60 approved (labelled `autopilot-48h`).
+- **2026-12-19** · Compare pages: index only pairs with search impressions or keyword-map volume, each with a 2–3
+  sentence sourced verdict first. The rest stay noindex. Started with Modal vs RunPod, Baseten vs Modal and Databricks
+  vs Together AI (#67).
+- **2026-12-19** · Vendor pricing sections for RunPod, Modal, CoreWeave and Baseten, as the first slice of the
+  pricing tracker in its data structure (`data/pricing/`, #67).
+- **2026-12-19** · If a desk run would trip the 80% pause, its work moves to an interactive session. The Friday digest
+  shows the projected month-end spend.
+- **2026-12-19** · Keyword research: up to $1 of DataForSEO, counted against the cap (`docs/keyword-map.md`, #66).
+- **2026-12-19** · Mission statement, used at the top of /about/, in `OWNERSHIP.md` and as every desk's brief, ending
+  "there is no paid placement" (replaces "nothing is paid for"). New homepage hero (#65).
+- **2026-12-14** · Saturday `apply` run retired after its last run on 19 Dec (the verification desk replaces its
+  rotation). vpc-config `singletenant-autopilot@apply.timer`.
+- **2026-12-14** · Decide and log: if the methodology or editorial policy answers a question, the runs decide it and
+  log it. Simon is asked only about accounts, money, legal, or anything sent in his name. `OWNERSHIP.md`.
+- **2026-12-14** · Vendor-reply email through Resend's free tier; Workers Paid declined. `docs/OWNER_ASKS.md`.
+- **2026-12-14** · Hugging Face copy of the dataset dropped. `docs/AUTHORITY.md`.
+- **2026-12-14** · Zenodo through its GitHub integration (Simon enables the repo; no token): a `data-*` release at
+  most every 28 days. `docs/AUTHORITY.md`.
+- **2026-12-14** · Standing approval for up to two PRs a month from Product-nomad to genuinely relevant third-party
+  lists. `OWNERSHIP.md`.
+- **2026-12-14** · Template replies to vendor listing requests are sent by the runs, signed "singletenant.ai
+  editorial", never in Simon's name, with no promises on timing, placement or outcome. `OWNERSHIP.md`.
+- **2026-12-12** · Phase 1 desks spec (#53) approved: "go on #53, start the week of 14 Dec". Not recorded at the time;
+  recorded and reconfirmed 19 Dec.
+- **2026-12-12** · No newsletter: the weekly brief is a page and an RSS feed only (Content Plan decision 10.3).
+- **2026-12-12** · Articles auto-merge once every gate, including the substance gate, passes (Content Plan 10.2).
+- **2026-12-12** · No hands-on testing: content never claims testing that didn't happen; reviews are desk research and
+  say so (Content Plan 10.1).
+- **2026-12-12** · Spend cap: $20 a month across all autonomous runs, Claude and DataForSEO together; interactive
+  sessions don't count (Content Plan 10.1; was $40 Claude and $20 DataForSEO).
