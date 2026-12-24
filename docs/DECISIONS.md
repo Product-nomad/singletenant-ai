@@ -9,6 +9,14 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · Citation tracker paused before its first run (timer disabled; code and `questions-v1.json` kept);
+  replaced by a free monthly AI-traffic report from Cloudflare analytics (4th, 08:40), private, which says plainly that
+  bot visits are not citations and reminds Simon to check Bing AI Performance and Search Console Generative AI by hand.
+  Future option: one OpenRouter key, web search engine "native" for every model. Replaces the citation-tracker line
+  below. `ops/README.md`.
+- **2026-12-24** · Full accuracy audit of every fact outside the December sample ($4 cap), published separately on
+  `/accuracy/`; failures corrected or marked unknown and logged. Once an OpenAI or Gemini key exists, that model is the
+  audit's second reader; until then `/accuracy/` says Claude models do the checking. `/methodology/#accuracy-audit`.
 - **2026-12-24** · Goal: the most credible, verifiable reference on single-tenant AI hosting, for people and agents;
   credibility beats traffic or revenue ("agent-readiness" brief). YAML stays the single source of truth; "unknown"
   means unconfirmed, never "no". `OWNERSHIP.md` mission; `CHANGELOG.md` Phases 0 to 4.
