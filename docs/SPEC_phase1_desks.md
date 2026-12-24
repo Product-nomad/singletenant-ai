@@ -71,6 +71,10 @@ So the site never had a recurring article job.
 
 ## 3. The desks
 
+Every desk writes against the mission (Simon, 19 Dec 2026), which `ops/prompts/_rules.md` gives every run:
+
+> singletenant.ai is the independent global reference for dedicated and single-tenant LLM hosting: who offers it, where, under which jurisdiction, and with what evidence. Every fact is sourced and dated; there is no paid placement.
+
 Every desk:
 - runs as `autopilot.sh <desk>` under its own `singletenant-autopilot@<desk>.timer` (`Persistent=true`, Telegram on
   failure)
@@ -141,9 +145,11 @@ The cost per run below is an estimate from this month's ledger. The first two we
      - FCA-regulated firms
      - NHS and health data
      - TCO of dedicated vs shared
-  2. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
+  2. The "New pages needed" backlog in `docs/keyword-map.md` (19 Dec 2026), top to bottom: ten mission-fit pages
+     ranked by search demand times fit, skipping any marked blocked on data.
+  3. Search Console near-miss queries (from the weekly snapshot). These are queries the site ranks for in positions 8
      to 30, with no page aimed at them.
-  3. The regulatory calendar.
+  4. The regulatory calendar.
 
   The quarterly report counts as that week's article.
 - **Model:** Sonnet, `--max-budget-usd 3`. Estimate: $2 a run, $8.60 a month.
@@ -207,9 +213,27 @@ A new script, `scripts/substance-gate.mjs`, is run by CI on any PR that adds or 
   mapping table with each row linked to its clause.
 - **No unsourced claims.** Every numeric claim or vendor claim is within a sentence that carries a link. This is checked
   mechanically by sentence. A second pass by Haiku ($0.05) lists any claim sentence it judges unsourced, and one such
-  sentence fails the gate.
+  sentence fails the gate. (Built 19 Dec 2026: the mechanical checks are `scripts/substance-gate.mjs` in CI; the Haiku
+  pass runs in the article desk wrapper, because CI holds no Claude credentials.)
+- **Identifiers are names** (Simon, 20 Dec 2026). Standard and legal identifiers (DCB0129/0160, ISO 27001, SOC 2,
+  Article 9, NIS2, DSPT v8, 45 CFR 164.504, Regulation (EU) 2016/679) are not numeric claims, so they need no link of
+  their own. A real number in the same sentence still does.
+- **Link once, refer back** (Simon, 20 Dec 2026). A source is linked once per section (`##` heading); later sentences in
+  that section that use it refer back ("the same page says ...") without a link. A vendor profile is linked once per
+  article, and later mentions of that vendor need no link. Table rows keep a link each. The gate fails a source linked
+  twice in a section, or a vendor profile linked twice in an article.
+- **Named bodies exactly** (Simon, 20 Dec 2026). Bodies are named as the source names them, or quoted; never a vague
+  paraphrase ("the national executive"). The Haiku second reader checks this, since it can't be checked mechanically.
+- **Dated facts** (Simon, 20 Dec 2026). A deadline or effective date carries "as of <date>" in its sentence and an entry
+  in the frontmatter `dated_facts` (date, as_of, source, verbatim quote). The verification desk re-checks each one
+  within 7 days of its date. The gate fails an unmarked or unlisted dated fact.
+- **"Our reading"** (Simon, 20 Dec 2026). An unsourced judgement is allowed only when labelled "our reading", at most 2
+  per article; the gate counts them and fails a third. The second reader fails an unlabelled judgement.
+- **Unreadable sources** (Simon, 20 Dec 2026). If a key source can't be read, the writer retries it with
+  `scripts/render-text.mjs` (Chromium, then Firefox) before writing around the gap, and says so if it still can't.
 - **The usual checks.** Build, link check and `npm run validate` pass.
-- **Lighthouse floor** on the PR preview: Performance 90 and Accessibility, Best Practices and SEO 100. The site
+- **Lighthouse floor** (deferred 19 Dec 2026: the 19 Dec handover's list for the gate leaves it out, and it is the
+  only new dependency; revisit once the article desk has run) on the PR preview: Performance 90 and Accessibility, Best Practices and SEO 100. The site
   scores 96/100/100/100 today. This needs `lighthouse` as a pinned devDependency, the only new dependency, because no
   stdlib route exists.
 
@@ -251,8 +275,24 @@ enforced by `spend.py` since 12 Dec.
 - articles
 - the discovery desk's new research (queue bookkeeping continues)
 
-Verification, health, brief and digest continue. Pausing sends one urgent message. December already shows $8.31 of
-spend from the old schedule.
+Verification, health, brief and digest continue. Pausing sends one urgent message; it must never pause silently.
+December already shows $8.31 of spend from the old schedule.
+
+**December check (14 Dec).** The cap runs per UTC calendar month (`spend.py` sums ledger lines by their `at` month).
+Spent so far: $8.32 (2 applies $3.48, monthly $3.13, 5 health runs $1.68, digest and snapshot uploads $0.04). Still to
+come before the 30 Dec article run, at each run's `--max-budget-usd` ceiling: the 19 Dec apply $4, the 26 Dec apply
+$4 unless it is retired as section 9 plans, a discovery run $2, the brief $0.30, two verification runs $0.50, and
+digests and uploads about $0.05.
+
+| Case | Spend by 30 Dec | Article run |
+|---|---|---|
+| Typical (apply at its $1.74 average, desks at estimate) | about $12 to $14 | runs |
+| Worst case, 26 Dec apply retired | about $15.20 | runs |
+| Worst case, 26 Dec apply still running | about $19.20 | 80% pause (alert), and $19.20 + $3 is over the cap (alert) |
+
+So the 26 Dec apply has to be retired, or its budget cut, before the article desk goes live. Until the 80% rule is
+built, `spend.py` refuses a run only when spend plus its budget would pass $20, and `autopilot.sh` sends a Telegram
+message when it does.
 
 ### 5.4 Kill switches
 
@@ -282,13 +322,21 @@ Only the wrapper pushes.
 
 ## 6. Friday digest
 
-Friday at 18:00 (`singletenant-autopilot@digest.timer`). The digest is a scripted Telegram message, plus the existing
+Friday at 18:00 (`singletenant-autopilot@digest.timer`). **Built 14 Dec** (vpc-config `scripts/singletenant/digest.py`,
+first run Fri 18 Dec), so the metrics are reported before the Saturday apply stops. The digest is a scripted Telegram
+message (every number computed from its authority, none written by a model), plus the existing
 digest Doc append. It includes:
 
 - **What shipped:** PRs merged by each desk, with links. Then rejected and parked items.
-- **Metrics (Content Plan section 8):**
-  - Search Console clicks, impressions, indexed pages and coverage errors (weekly snapshot)
-  - Cloudflare page views (`cf-traffic.sh`)
+- **Metrics (Content Plan section 8)**, each shown as this week, the 14 Dec baseline in
+  `docs/baseline-2026-12-14.md`, and the change between them:
+  - Search Console clicks, impressions, CTR and average position (impression-weighted), indexed pages and coverage
+    errors (weekly snapshot; indexed pages by URL Inspection of every sitemap URL, because the sitemap report's
+    `indexed` count is always 0 through the API). Flag a single-day impression burst with no clicks (12 Dec: 933
+    impressions, all US desktop, anonymised queries) and show CTR with and without it.
+  - CTR, clicks and position for the pages in `data/search-overrides.yaml`, against their baseline row
+  - Cloudflare page views, and likely-human page views and visitors (`cf-traffic.sh`: browser user agent, IP also
+    loaded the stylesheet, Cloudflare-verified bots and our own checks excluded)
   - vendors and jurisdictions covered
   - percentage of fields within 60 days
   - articles, briefs and new vendors shipped against the limits
@@ -296,7 +344,8 @@ digest Doc append. It includes:
   - spend against the cap
   - urgent messages sent
 
-  Referring domains come from DataForSEO backlinks in the first digest of each month only.
+  - referring domains (DataForSEO Backlinks, referring main domains; $0.024 a run, about $0.10 a month), every week
+    since Simon added the authority track on 14 Dec (`docs/AUTHORITY.md`)
 - **Waiting on Simon:** open items from `docs/OWNER_ASKS.md`.
 - **The digest queue:** the week's non-urgent items, grouped and deduplicated.
 
@@ -361,9 +410,9 @@ The order puts the changes that cut interruptions first, then the ones that prot
 
 | Week of | Work |
 |---|---|
-| 14 Dec | Escalation and digest queue; no more daily "all pass" messages; verification desk; volume limiter; 80% rule; desk kill switches. First 3 vendor profiles (Exoscale, Infercom, Nscale) through the existing 48h route. |
+| 14 Dec | **Friday digest desk (built and scheduled 14 Dec; moved up by Simon so metrics never go unreported).** Authority track: dataset copies on Hugging Face and Zenodo, two list submissions, vendor-reply note (#63; accounts in OWNER_ASKS). Escalation and digest queue; no more daily "all pass" messages; verification desk; volume limiter; 80% rule; desk kill switches. First 3 vendor profiles (Exoscale, Infercom, Nscale) through the existing 48h route. |
 | 21 Dec | Discovery desk; `/brief/` collection and RSS (48h); first brief on 25 Dec, or 24 Dec if the holiday makes that cleaner. Saturday `apply` and `monthly` retired. |
-| 28 Dec | Substance gate and article desk; first guide (UK public sector). The second guide (FCA-regulated firms) follows the week after, inside the one-a-week limit. |
+| 28 Dec | Substance gate and article desk. The UK public sector and FCA-regulated firms guides were written in an interactive session on 14 Dec (PR #61, 48h route), so the desk starts with the next item in the queue. |
 
 The Phase 1 gate (going on to Phase 2) needs three things:
 - two clean weeks of every desk

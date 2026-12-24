@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
+import { loadRetired, retiredProblems } from '../src/lib/retired.mjs';
 import { changelogSchema } from '../src/schemas/changelog.mjs';
 import { vendorSchema } from '../src/schemas/vendor.mjs';
 
@@ -39,16 +40,23 @@ for (const file of files) {
 console.log(`\n${files.length - failed}/${files.length} vendor files valid`);
 
 // data/changelog.yaml — schema, newest-first order, and every referenced
-// vendor slug must have a vendor file.
+// vendor slug must have a vendor file or be in data/retired-vendors.yaml.
 const changelogFile = new URL('../data/changelog.yaml', import.meta.url)
   .pathname;
 const changelogResult = changelogSchema.safeParse(
   parse(readFileSync(changelogFile, 'utf8')),
 );
+const retired = loadRetired();
+const retiredSlugs = new Set(retired.map((r) => r.slug));
 if (changelogResult.success) {
   const unknown = changelogResult.data
     .flatMap((e) => e.vendors)
-    .filter((slug) => !slugs.has(slug));
+    .filter((slug) => !slugs.has(slug) && !retiredSlugs.has(slug));
+  const problems = retiredProblems(retired, slugs, changelogResult.data);
+  if (problems.length > 0) {
+    failed++;
+    for (const p of problems) console.error(`✗ retired-vendors.yaml: ${p}`);
+  }
   if (unknown.length > 0) {
     failed++;
     console.error(

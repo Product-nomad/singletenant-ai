@@ -3,11 +3,14 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { corrections } from '../lib/corrections.mjs';
+import { loadRetired } from '../lib/retired.mjs';
 
 const LAST_UPDATED = '2026-11-24';
 const log: ReturnType<typeof loadChangelog> = corrections(loadChangelog());
 const vendors = await getCollection('vendors');
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
+// Removed vendors keep their changelog history but have no profile to link.
+const retiredNames = new Map(loadRetired().map((r) => [r.slug, r.name]));
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', {
@@ -92,7 +95,11 @@ const formatDate = (iso: string) =>
                 {entry.vendors.map((slug, i) => (
                   <>
                     {i > 0 && <span style="color: var(--color-mute);">{' · '}</span>}
-                    <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
+                    {retiredNames.has(slug) ? (
+                      <span>{retiredNames.get(slug)} (removed)</span>
+                    ) : (
+                      <a href={`/vendors/${slug}/`}>{vendorNames.get(slug) ?? slug}</a>
+                    )}
                   </>
                 ))}
               </p>
