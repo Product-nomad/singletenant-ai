@@ -56,6 +56,7 @@ const valid = {
     {
       cert: 'SOC2_TYPE2',
       level: 'contractual',
+      scope: 'company',
       evidence_url: 'https://trust.example.com',
       verified: '2026-07-07',
     },
@@ -317,7 +318,27 @@ test('every vendor YAML in the repo validates against schema v2', () => {
   }
 });
 
-test('last_verified must equal the oldest source date', () => {
+test('last_verified is derived: the oldest check date among the facts', () => {
+  const { last_verified, ...rest } = structuredClone(valid);
+  for (const s of rest.sources) s.verified = '2026-10-17';
+  rest.compliance[0].verified = '2026-10-17';
+  rest.pricing.verified = '2026-10-17';
+  rest.sovereignty.verified = '2026-10-17';
+  rest.sources.find((s) => s.field === 'regions').verified = '2026-09-01';
+  const res = vendorSchema.safeParse(rest);
+  assert.ok(res.success, JSON.stringify(res.error?.issues));
+  assert.equal(res.data.last_verified, '2026-09-01');
+});
+
+test('no vendor YAML hand-keeps last_verified', () => {
+  const dir = 'src/content/vendors';
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.yaml'))) {
+    const raw = parse(readFileSync(join(dir, f), 'utf8'));
+    assert.equal(raw.last_verified, undefined, `${f} sets last_verified`);
+  }
+});
+
+test('a hand-written last_verified must still equal the oldest source date', () => {
   const later = vendorSchema.safeParse(
     withPatch({ last_verified: '2026-07-08' }),
   );
@@ -436,5 +457,40 @@ test('a renamed product needs a source for the rename', () => {
         ],
       }),
     ).success,
+  );
+});
+
+test('every certification records its scope, and an unclear scope quotes why', () => {
+  const cert = {
+    cert: 'SOC2_TYPE2',
+    level: 'contractual',
+    evidence_url: 'https://trust.example.com',
+    verified: '2026-07-07',
+  };
+  for (const scope of ['product', 'service', 'company'])
+    assert.equal(
+      vendorSchema.safeParse(withPatch({ compliance: [{ ...cert, scope }] }))
+        .success,
+      true,
+      scope,
+    );
+  for (const bad of [
+    cert, // no scope
+    { ...cert, scope: 'global' },
+    { ...cert, scope: 'unclear' }, // unclear without a scope note
+  ])
+    assert.equal(
+      vendorSchema.safeParse(withPatch({ compliance: [bad] })).success,
+      false,
+      JSON.stringify(bad),
+    );
+  const unclear = {
+    ...cert,
+    scope: 'unclear',
+    scope_note: 'The services in scope are listed only in the audit report.',
+  };
+  assert.equal(
+    vendorSchema.safeParse(withPatch({ compliance: [unclear] })).success,
+    true,
   );
 });

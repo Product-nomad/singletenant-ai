@@ -84,3 +84,20 @@ test('bookkeeping fields are exempt', () => {
 test('a new vendor needs no diff check (the schema covers it)', () => {
   assert.deepEqual(unsourcedChanges(null, clone(base)), []);
 });
+
+test('a second change on the day its source was re-read passes; an older date still fails', () => {
+  const b = clone(base);
+  b.sources[1].verified = '2026-12-24';
+  const head = clone(b);
+  head.notes = 'Newer note.';
+  assert.deepEqual(unsourcedChanges(b, head, '2026-12-24'), []);
+  assert.deepEqual(unsourcedChanges(b, head, '2026-12-25'), ['notes']);
+  assert.deepEqual(
+    unsourcedChanges(base, { ...clone(base), notes: 'x' }, '2026-10-17'),
+    [],
+  );
+  assert.deepEqual(
+    unsourcedChanges(base, { ...clone(base), notes: 'x' }, '2026-10-18'),
+    ['notes'],
+  );
+});

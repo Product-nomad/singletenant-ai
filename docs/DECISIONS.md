@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-24** · singletenant.ai runs autonomously: Simon doesn't review or approve PRs. Claude's own PRs merge to
+  `main` (a production deploy) once all CI checks pass. A comment no longer stops a merge: resolve it, then merge on
+  green. Simon is contacted only for new spend, DNS, secrets, permissions or loosening a check, as one yes/no question
+  on Telegram; reports never end with PRs for him to review. Replaces the "stop on any comment" rule of 2026-11-24.
+- **2026-12-24** · Approved: the source check counts a source dated today as re-read (PR #91).
 - **2026-12-24** · Every certification records a scope (product, service, company or unclear), separate from its
   evidence level: level is the strength of the evidence, scope is what it covers. A level is never lowered for scope
   alone; an unclear scope quotes the source; the build fails without one. MCP `search_vendors` lists product-scope

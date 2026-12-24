@@ -1,0 +1,116 @@
+---
+import AuditSection from '../components/AuditSection.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadAudits, loadFullAudits } from '../lib/accuracy.mjs';
+import { formatVerified } from '../lib/dates.mjs';
+
+const audits = await loadAudits();
+const full = await loadFullAudits();
+const description =
+  'An AI reader checks facts against their sources, 20 sampled each month plus a full audit of the rest, and marks each supported, unsupported or unreachable. Every result is published, failures included, with the corrections made.';
+---
+
+<BaseLayout
+  title="Accuracy audit"
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Accuracy audit', path: '/accuracy/' },
+  ]}
+>
+  <section>
+    <div class="mx-auto max-w-4xl px-6 py-12 md:py-16">
+      <p class="eyebrow mb-3">Data quality</p>
+      <h1 class="m-0 mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        Accuracy audit
+      </h1>
+
+      <div class="prose">
+        <p>
+          <strong>This audit is done by AI, not by a person.</strong> Once a
+          month a fresh Claude session (an AI model made by Anthropic), with
+          no access to the rest of the database, is given a random sample of
+          20 facts. For each one it sees only the claim, written out in plain
+          English, and the text of its source page or pages, read that day. It
+          marks each claim <em>supported</em> (and must quote the words on the
+          page that show it), <em>unsupported</em>, or <em>unreachable</em>
+          if the page can't be read. A quote that isn't actually on the page
+          doesn't count. Any claim not supported is read again by a second
+          model. So far that second reader has also been Claude (a larger
+          model); once a key for another provider's model (OpenAI or Google)
+          is set up, that model does the second reading instead, so Claude
+          isn't the only one checking Claude's work. Each result names the
+          models used. Every result is published below, failures included.
+        </p>
+        <p>
+          Besides the monthly sample, a <a href="#full">full audit</a> reads
+          every fact the sample didn't cover, by the same method. The two are
+          reported separately: the monthly sample's rate is an estimate, the
+          full audit's is a count.
+        </p>
+        <p>
+          Failures are re-checked against the source and corrected: the fact
+          is fixed or marked Not verified, and the correction is logged in the
+          <a href="/changelog/">changelog</a> and the
+          <a href="/data/changes.json">change log data</a>.
+        </p>
+        <h2 id="limits">What this does and doesn't show</h2>
+        <ul>
+          <li>
+            Twenty facts is a small sample, so a month's rate is a rough
+            measure. The range shown with each rate is a 95% interval for the
+            share of all audited facts that would pass.
+          </li>
+          <li>
+            An AI reader can be wrong in both directions. That is why it must
+            quote the page and why disagreements get a second reading, but it
+            is not a human audit.
+          </li>
+          <li>
+            The sample covers certifications, data residency, parent
+            jurisdiction, regions, deployment options, pricing models,
+            isolation levels, renames and sovereignty claims. Analyst notes,
+            one-line summaries and categories are summaries rather than single
+            claims, so they aren't sampled.
+          </li>
+          <li>
+            The sample is drawn with the month as its seed, so anyone can
+            redraw it from the public repository
+            (<code>node scripts/accuracy-audit.mjs plan YYYY-MM</code>).
+          </li>
+        </ul>
+      </div>
+
+      {audits.length === 0 && <p>No audit has been published yet.</p>}
+
+      {full.length > 0 && <h2 id="full">Full audit</h2>}
+      {full.length > 0 && (
+        <p>
+          Every fact the monthly sample didn't cover, read the same way in one
+          run. It is a census, not a sample, so it carries no seed; the result
+          is the share of those facts whose sources supported them that day.
+        </p>
+      )}
+      {full.map((a) => (
+        <AuditSection
+          a={a}
+          id={`full-${a.run_date}`}
+          heading={`Full audit, ${formatVerified(a.run_date)}`}
+          yaml={`data/accuracy/full/${a.run_date}.yaml`}
+          scope={`every fact not in the ${a.excludes} sample`}
+        />
+      ))}
+
+      <h2 id="monthly">Monthly samples</h2>
+      {audits.map((a) => (
+        <AuditSection
+          a={a}
+          id={a.month}
+          heading={new Date(`${a.month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
+          yaml={`data/accuracy/${a.month}.yaml`}
+          scope={`seed ${a.seed}`}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
