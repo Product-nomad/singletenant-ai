@@ -18,8 +18,6 @@ featured: false
 draft: false
 ---
 
-import ResidencyTable from '../../components/ResidencyTable.astro';
-
 **Data residency** is where your data physically sits and is processed. **Data
 sovereignty** is which country's laws govern that data and the company holding
 it. **Operational sovereignty** is who can run, administer and reach the system

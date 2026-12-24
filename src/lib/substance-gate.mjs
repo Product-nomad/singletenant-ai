@@ -3,6 +3,23 @@
 // runs it in CI on changed articles and guides.
 import { parse } from 'yaml';
 
+/** False for a stub guide or a draft article. */
+export function isPublished(text) {
+  const front = parse(text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
+  return front.status !== 'stub' && front.draft !== true;
+}
+
+/** The files whose page (same name, .md or .mdx) was already published in `before`, a set of paths `read` can open. */
+export function existingPages(files, before, read) {
+  return new Set(
+    files.filter((f) => {
+      const stem = f.replace(/\.mdx?$/, '');
+      const was = [`${stem}.md`, `${stem}.mdx`].find((p) => before.has(p));
+      return was !== undefined && isPublished(read(was));
+    }),
+  );
+}
+
 export const MIN_PRIMARY = 5;
 // An existing page brought up to the rules (retrofit) needs at least 2 (Simon, 20 Dec 2026).
 export const MIN_PRIMARY_RETROFIT = 2;

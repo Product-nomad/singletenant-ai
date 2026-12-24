@@ -9,6 +9,7 @@ import {
   checkArticle,
   claimSentences,
   datedFacts,
+  existingPages,
   isPrimary,
   registrable,
 } from '../src/lib/substance-gate.mjs';
@@ -277,4 +278,19 @@ See also [a trade roundup](https://www.techradar.com/pro/best-llm-hosting).
     'The [ICO](https://ico.org.uk/for-organisations/international-transfers/) covers transfers. See also',
   );
   assert.deepEqual(checkArticle(two, vendors, { retrofit: true }).failures, []);
+});
+
+test('only a page that was already published is held to the bar for existing pages', () => {
+  const d = 'src/content/guides';
+  const base = {
+    [`${d}/old.md`]: '---\nstatus: published\n---\nx',
+    [`${d}/moved.mdx`]: '---\ntitle: x\n---\nx',
+    [`${d}/stub.md`]: '---\nstatus: stub\n---\nx',
+    [`${d}/draft.md`]: '---\ndraft: true\n---\nx',
+  };
+  const files = ['old', 'moved', 'stub', 'draft', 'new'].map(
+    (n) => `${d}/${n}.md`,
+  );
+  const got = existingPages(files, new Set(Object.keys(base)), (p) => base[p]);
+  assert.deepEqual([...got], [`${d}/old.md`, `${d}/moved.md`]);
 });
