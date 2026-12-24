@@ -28,16 +28,16 @@ sources:
     verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.SOC3
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
@@ -75,19 +75,23 @@ compliance:
   - cert: SOC2_TYPE2
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: SOC3
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per GPU-hour (per-second display available); reserved clusters via sales

@@ -25,10 +25,10 @@ sources:
     verified: "2026-12-12"
   - field: compliance.ISO27001
     url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: compliance.SOC2_TYPE2
     url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-12"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.civo.com/pricing
     verified: "2026-12-24"
@@ -86,11 +86,13 @@ compliance:
   - cert: ISO27001
     level: stated
     evidence_url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-12"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per-GPU-hour on demand; 36-month commitment rates published

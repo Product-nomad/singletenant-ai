@@ -4,6 +4,8 @@
 //   unsourced  a populated fact, or a price, with no source URL
 //   future     a check or change date after today
 //   overdue    a fact last checked more than lineDays ago
+//   unscoped   a certification with no scope, or an unclear scope with no quote (/methodology/#cert-scope)
+import { CERT_SCOPES } from '../schemas/enums.mjs';
 
 const DAY_MS = 86_400_000;
 const day = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
@@ -47,7 +49,7 @@ const vendorFacts = (v) => [
 
 /**
  * @param {{ vendors: object[], pricing?: object[], dated?: {where: string, date: string}[], today: string, lineDays?: number }} input
- * @returns {{ kind: 'unsourced'|'future'|'overdue', where: string, detail: string }[]}
+ * @returns {{ kind: 'unsourced'|'future'|'overdue'|'unscoped', where: string, detail: string }[]}
  */
 export function dataGateIssues({
   vendors,
@@ -85,6 +87,21 @@ export function dataGateIssues({
         checkDate(v.slug, f.field, f.verified);
     }
   }
+  for (const v of vendors)
+    for (const c of v.compliance ?? []) {
+      if (!CERT_SCOPES.includes(c.scope))
+        add(
+          'unscoped',
+          v.slug,
+          `compliance.${c.cert} has no scope (${CERT_SCOPES.join(', ')})`,
+        );
+      else if (c.scope === 'unclear' && !c.scope_note)
+        add(
+          'unscoped',
+          v.slug,
+          `compliance.${c.cert} has an unclear scope with no scope_note`,
+        );
+    }
   for (const sheet of pricing) {
     const where = `data/pricing/${sheet.vendor}.yaml`;
     checkDate(where, 'price sheet', sheet.checked);

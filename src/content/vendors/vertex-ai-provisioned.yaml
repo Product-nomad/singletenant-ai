@@ -43,7 +43,7 @@ sources:
     verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://cloud.google.com/terms/data-processing-addendum
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
     verified: "2026-12-24"
@@ -98,24 +98,25 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
+    level: contractual
     evidence_url: https://cloud.google.com/security/compliance/soc-2
     verified: "2026-12-24"
-    condition: generative AI platform listed; Provisioned Throughput not named
+    scope: service
   - cert: SOC3
-    level: stated
+    level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
     verified: "2026-12-24"
-    condition: generative AI platform listed; Provisioned Throughput not named
+    scope: service
   - cert: ISO27001
-    level: stated
+    level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
     verified: "2026-12-24"
-    condition: generative AI platform listed; Provisioned Throughput not named
+    scope: service
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://cloud.google.com/terms/data-processing-addendum
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Fixed-cost, fixed-term subscription sized in GSUs (generative AI scale units); 1-week terms for select models; GSUs can be added mid-term, and further orders placed while one is pending

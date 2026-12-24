@@ -171,7 +171,10 @@ const fmtUnknown = (val: string | boolean) => {
           Each certification shows its
           <a href="/methodology/#evidence-levels">evidence level</a>:
           Contractual (contract terms, or a certificate or audit report) or
-          Stated (the vendor's own pages).
+          Stated (the vendor's own pages), and its
+          <a href="/methodology/#cert-scope">scope</a>: whether the source
+          names this product, its parent service, the whole company, or
+          leaves it unclear.
         </p>
         {
           data.compliance.length === 0 ? (
@@ -190,6 +193,8 @@ const fmtUnknown = (val: string | boolean) => {
                         evidenceUrl={c.evidence_url}
                         verified={c.verified}
                         condition={c.condition}
+                        scope={c.scope}
+                        scopeNote={c.scope_note}
                       />
                     </td>
                   </tr>

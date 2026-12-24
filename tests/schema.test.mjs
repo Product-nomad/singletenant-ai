@@ -56,6 +56,7 @@ const valid = {
     {
       cert: 'SOC2_TYPE2',
       level: 'contractual',
+      scope: 'company',
       evidence_url: 'https://trust.example.com',
       verified: '2026-07-07',
     },
@@ -456,5 +457,40 @@ test('a renamed product needs a source for the rename', () => {
         ],
       }),
     ).success,
+  );
+});
+
+test('every certification records its scope, and an unclear scope quotes why', () => {
+  const cert = {
+    cert: 'SOC2_TYPE2',
+    level: 'contractual',
+    evidence_url: 'https://trust.example.com',
+    verified: '2026-07-07',
+  };
+  for (const scope of ['product', 'service', 'company'])
+    assert.equal(
+      vendorSchema.safeParse(withPatch({ compliance: [{ ...cert, scope }] }))
+        .success,
+      true,
+      scope,
+    );
+  for (const bad of [
+    cert, // no scope
+    { ...cert, scope: 'global' },
+    { ...cert, scope: 'unclear' }, // unclear without a scope note
+  ])
+    assert.equal(
+      vendorSchema.safeParse(withPatch({ compliance: [bad] })).success,
+      false,
+      JSON.stringify(bad),
+    );
+  const unclear = {
+    ...cert,
+    scope: 'unclear',
+    scope_note: 'The services in scope are listed only in the audit report.',
+  };
+  assert.equal(
+    vendorSchema.safeParse(withPatch({ compliance: [unclear] })).success,
+    true,
   );
 });

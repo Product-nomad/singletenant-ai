@@ -22,13 +22,13 @@ sources:
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
     url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
     url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-12-05"
+    verified: "2026-12-24"
   - field: pricing
     url: https://www.together.ai/pricing
     verified: "2026-12-05"
@@ -74,15 +74,18 @@ compliance:
   - cert: SOC2_TYPE2
     level: stated
     evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: HIPAA_BAA
     level: stated
     evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-12-05"
+    verified: "2026-12-24"
+    scope: company
 
 pricing:
   model: Per 1M tokens serverless; per GPU-hour for dedicated endpoints and clusters

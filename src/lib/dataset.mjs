@@ -37,6 +37,8 @@ export const datasetRecords = (vendors, archives = new Map()) =>
         level: c.level,
         evidence_url: c.evidence_url,
         verified: c.verified,
+        scope: c.scope,
+        ...(c.scope_note && { scope_note: c.scope_note }),
         ...(c.condition && { condition: c.condition }),
         ...(archives.has(c.evidence_url) && {
           archive_url: archives.get(c.evidence_url),
@@ -93,6 +95,8 @@ export const CSV_COLUMNS = [
   'last_verified',
   'profile_url',
   'vendor_url',
+  // Added 24 Dec 2026, last so existing column positions don't move.
+  'compliance_scope',
 ];
 
 // RFC 4180 quoting, plus a leading apostrophe on cells a spreadsheet would
@@ -128,6 +132,7 @@ export const toCsv = (records) => {
     r.last_verified,
     r.profile_url,
     r.vendor_url,
+    r.compliance.map((c) => `${c.cert}:${c.scope}`),
   ]);
   return `${[CSV_COLUMNS, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
 };
