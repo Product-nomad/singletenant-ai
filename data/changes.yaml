@@ -1,6 +1,16 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-24-exoscale
+  date: 2026-12-24
+  type: added
+  vendor: exoscale
+  field: null
+  old: null
+  new: null
+  source_url: null
+  reason: "Added Exoscale Dedicated Inference: managed endpoints on GPUs allocated exclusively to one customer, billed per second, in Swiss, Austrian, German and Croatian zones. The DPA bars moving data between countries without the customer's authorisation. The supplier, Akenes SA in Lausanne, is part of the Austrian A1 Telekom Austria Group."
+  commit: null
 - id: 2026-12-24-together-ai-notes
   date: 2026-12-24
   type: corrected
