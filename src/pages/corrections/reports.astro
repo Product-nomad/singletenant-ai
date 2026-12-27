@@ -1,0 +1,94 @@
+---
+// Report status. The Worker (worker/reports.mjs) fills in the two marked places on each request; built on its own, the
+// page is an empty table. Never add anything here that shows what a sender wrote.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Correction reports"
+  noIndex
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Corrections', path: '/corrections/' },
+    { name: 'Reports', path: '/corrections/reports/' },
+  ]}
+  description="The status of every correction report sent to singletenant.ai, with our finding and source."
+>
+  <section>
+    <div class="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <p class="eyebrow mb-3">Editorial</p>
+      <h1 class="m-0 mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        Correction reports
+      </h1>
+      <Fragment set:html="<!--notice-->" />
+      <div class="prose">
+        <p>
+          Every report sent through the <a href="/corrections/#form">correction form</a>,
+          newest first. We don't publish what people write, only our finding
+          and the source we checked. Checks start on 1 January 2027; from then
+          we aim for a result within 7 days.
+        </p>
+        <p>
+          <strong>Received</strong>: waiting to be checked.
+          <strong>Checking</strong>: we're reading the source, or a correction
+          is going through our checks. <strong>Corrected</strong>: the page has
+          changed, and the change is in the <a href="/corrections/#log">corrections log</a>.
+          <strong>Not upheld</strong>: the source supports what we publish.
+          <strong>Needs a source</strong>: we couldn't confirm it. Send a new
+          report with a better link.
+        </p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Correction reports">
+        <table class="reports">
+          <thead>
+            <tr>
+              <th scope="col">Reference</th>
+              <th scope="col">Page</th>
+              <th scope="col">Received</th>
+              <th scope="col">Status</th>
+              <th scope="col">Our finding</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <Fragment set:html="<!--rows-->" />
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .notice {
+    border-left: 3px solid var(--color-accent);
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    max-width: 48rem;
+  }
+  .scroll {
+    overflow-x: auto;
+    margin-top: 2rem;
+  }
+  .reports {
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .reports th,
+  .reports td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .reports tbody th {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .reports tr:target {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+</style>
