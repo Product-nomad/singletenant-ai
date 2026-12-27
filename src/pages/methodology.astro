@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-11-24';
+const LAST_UPDATED = '2026-12-24';
 ---
 
 <BaseLayout
@@ -218,8 +218,8 @@ const LAST_UPDATED = '2026-11-24';
         </p>
         <p id="accuracy-audit">
           Once a month an AI reader checks 20 randomly sampled facts against
-          their sources, seeing only each claim and its source. A full audit
-          reads every other fact the same way. A claim the first reader can't
+          their sources, seeing only each claim and its source. On 24 December 2026 a one-off full audit read every other
+          fact the same way. A claim the first reader can't
           confirm with a quote from the page is read again by a second model.
           For now that second reader is also Claude (a larger model), so Claude
           is checking Claude's work; once a key for another provider's model
@@ -235,26 +235,30 @@ const LAST_UPDATED = '2026-11-24';
           made by Anthropic, working to written rules set by the site's owner,
           Simon Newton, who is accountable for what is published (see
           <a href="/editorial-policy/#how-made">how this site is made</a>).
-          Since November 2026 Claude also runs the site on a schedule. Each week it checks vendors' own documentation, pricing,
-          changelog and trust pages for changes, and every vendor field is
-          re-checked against its source at least every 60 days. It applies the
-          same rules as above: a fact is published only after its primary
+          Nobody reviews or approves individual changes before they go live;
+          automated checks decide. From 1 January 2027 a daily run re-reads
+          the source pages with the oldest check dates, so each fact is
+          re-read about every six weeks. The site can't be updated while any
+          fact is more than 60 days past its last check (see
+          <a href="/editorial-policy/#cadence">how often things are checked</a>).
+          The same rules as above apply: a fact is published only after its primary
           source has been read, with the source link and the date it was
           checked, and anything it can't confirm stays Not verified. Nothing is
           scraped into the database unread.
         </p>
         <p>
           Every addition, update, and correction is a dated entry in the
-          public <a href="/changelog/">changelog</a>, so you can see exactly
-          what changed and when.
+          public <a href="/changelog/">changelog</a>, so you can see exactly what changed and when. A change to this page
+          waits at least 48 hours in public before it goes live, enforced by
+          an automated check (see
+          <a href="/editorial-policy/#hold">how rule changes are held</a>).
         </p>
 
         <h2>Corrections</h2>
         <p>
           If a fact on this site is wrong or has gone stale, email
           <a href="mailto:simon@singletenant.ai">simon@singletenant.ai</a>
-          with the page, the claim, and (if you have it) a link to the
-          primary source that contradicts it. We re-check the claim against
+          with the page, the claim, and a link to the primary source that contradicts it. We re-check the claim against
           the vendor's published material; if it fails, the data is
           corrected, the verified date is updated, and the correction is
           recorded in the <a href="/changelog/">changelog</a>, as set out in

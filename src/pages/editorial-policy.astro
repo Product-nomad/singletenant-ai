@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-01';
+const LAST_UPDATED = '2026-12-24';
 ---
 
 <BaseLayout
@@ -116,12 +116,12 @@ const LAST_UPDATED = '2026-12-01';
 
         <h2 id="cadence">How often things are checked</h2>
         <p>
-          Every week, each vendor's own changelog, pricing, documentation and
-          trust pages are checked for changes, and a change goes on the site
-          only after its primary source has been read. Separately, a few
-          profiles are re-checked in full each week, field by field. Every
-          field on every profile is re-checked at least every 60 days; the
-          target from January 2027 is every six weeks. A profile's "Last
+          From 1 January 2027 an automated run re-reads a few source pages
+          every day, oldest check first, and re-checks every vendor fact that
+          cites them. At that pace each fact is re-read about every six
+          weeks. The limit is 60 days: the site can't be updated while any
+          fact is past it. A vendor's change therefore shows here when its
+          page is next re-read, not on the day it happens. A profile's "Last
           verified" date moves only when every field on it has been
           re-checked, so a partial check never makes a profile look fresher
           than it is.
@@ -133,22 +133,37 @@ const LAST_UPDATED = '2026-12-01';
           guides and analysis, is researched and written by Claude, an AI
           model made by Anthropic. Claude also maintains it: it checks
           vendors for changes, re-verifies the data and publishes updates.
-          Every claim is checked against a dated primary source before it is
-          published, and the same rule covers the parts readers rarely see:
-          page titles, search descriptions, structured data and image alt
-          text. Nothing here comes from hands-on testing of the vendors'
+          Every vendor fact is checked against a primary source before it is
+          published. New guides and analysis must cite at least five primary
+          sources, link their figures and deadlines to them, and mark any
+          judgement as "our reading"; an automated check refuses them
+          otherwise. Some older guides and articles were published before
+          that check existed and still have claims with no link beside them.
+          They are being brought up to the same standard. Nothing here comes from hands-on testing of the vendors'
           services.
         </p>
         <p>
           The site is owned by Simon Newton, who set its direction and the
           written rules Claude works to, and who is accountable for what it
-          publishes. Simon reviews the site's changes in a weekly digest. Routine changes
-          (a re-sourced fact, a broken link, a correction) go live once the
-          automated checks pass and are reviewed in that digest. Larger
-          changes, such as a new vendor, a new page, or a change to this
-          policy or the methodology, are held for 48 hours before
-          publication so that they can be reviewed or stopped first. Every
-          change is kept in version history and can be reversed, and every
+          publishes. He does not review or approve individual changes, and no
+          other person does. A change, including a new vendor or a new page,
+          can go live as soon as the automated checks pass.
+        </p>
+        <p id="hold">
+          Changes to the rules are slower. A change to this policy, the
+          <a href="/methodology/">methodology</a>, or the disclosure,
+          corrections, privacy or terms page waits at least 48 hours in public,
+          as a pull request in the site's
+          <a href="https://github.com/Product-nomad/singletenant-ai/pulls">public repository</a>,
+          before it goes live. An automated check blocks it until then, and
+          editing the change restarts the clock. Nobody has to approve it. The
+          one exception is undoing a change that broke the site. Before
+          24 December 2026 nothing enforced this wait on every change, and
+          some skipped it; the <a href="/changelog/">changelog</a> lists those
+          from that day.
+        </p>
+        <p>
+          Every change is kept in version history and can be reversed, and every
           change to the data is listed in the public
           <a href="/changelog/">changelog</a>.
         </p>
@@ -166,8 +181,10 @@ const LAST_UPDATED = '2026-12-01';
           Anyone can request a correction, vendors included, by emailing
           <a href="mailto:simon@singletenant.ai">simon@singletenant.ai</a>
           with the page, the claim, and a link to the primary source that
-          contradicts it. The claim is re-checked against the vendor's
-          published material. If it fails, the data is corrected, its verified
+          contradicts it. That address is the owner's inbox, which the automated
+          runs can't read, so a request is handled once it has been passed on,
+          and we don't promise a time. The claim is then re-checked against
+          the vendor's published material. If it fails, the data is corrected, its verified
           date is updated, and the correction is logged as a dated entry in the
           <a href="/changelog/">changelog</a> and on the
           <a href="/corrections/">corrections page</a>. Corrections are never made
