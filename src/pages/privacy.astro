@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // never describes processing that is not happening. Turning the flag on must
 // come with a fresh LAST_UPDATED date and, once chosen, the service that
 // sends the emails named as a processor.
-const LAST_UPDATED = '2026-12-24';
+const LAST_UPDATED = '2026-12-27';
 ---
 
 <BaseLayout
@@ -51,12 +51,23 @@ const LAST_UPDATED = '2026-12-24';
           are covered by its data processing terms and standard contractual
           safeguards.
         </p>
-        <p>
+        <p id="mail">
           <strong>Email.</strong> If you email us (corrections, vendor
           news, press), we process your name, email address,
-          and the contents of your message in order to reply. The lawful
+          and the contents of your message in order to handle it. The lawful
           basis is legitimate interests (responding to correspondence you
-          initiated). Correspondence is kept for as long as needed to
+          initiated). Cloudflare receives the message, passes it to our
+          inbox, and holds a private copy for at most 14 days so that a
+          program can sort it. The program looks for a correction with a
+          source link, or a vendor asking to be listed. A correction joins
+          the same <a href="/corrections/">queue as the form</a>, without your
+          email address, and without your name where the program can
+          recognise it. It is then checked in the same way, which includes
+          sending its text to Claude, an AI service from Anthropic in the
+          United States. From a listing request the program keeps only the
+          vendor's web address. It never replies, and the private copy is
+          deleted once it has been sorted.
+          The message in our inbox is kept for as long as needed to
           handle the matter and is not added to any marketing list.
         </p>
 
