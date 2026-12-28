@@ -2,6 +2,20 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2026-12-28"
+  type: updated
+  vendors: []
+  summary: >-
+    On 24 December our editorial policy promised that new pages would be held
+    for 48 hours before publication. Three changes that day skipped the hold:
+    the buyer shortlist, the article on what AI hosting certifications name, and
+    the two buyer guides (NHS and health data, and dedicated hosting costs).
+    Each was merged within two minutes of being proposed.
+  sources:
+    - https://github.com/Product-nomad/singletenant-ai/pull/115
+    - https://github.com/Product-nomad/singletenant-ai/pull/116
+    - https://github.com/Product-nomad/singletenant-ai/pull/117
+
 - date: "2026-12-24"
   type: updated
   vendors: []
@@ -34,18 +48,6 @@
     same tool through the MCP server.
   sources:
     - https://singletenant.ai/shortlist/
-
-- date: "2026-12-24"
-  type: corrected
-  vendors: []
-  summary: >-
-    We recounted December's accuracy audit. Of 34 changes first listed as
-    corrections, 26 were real errors: 21 wrong or incomplete facts and 5 with
-    the wrong source, 17% of 153. The other 8 were certifications changed over
-    scope alone, and read as they did before. The target is now under 5% a
-    month.
-  sources:
-    - https://singletenant.ai/accuracy/#target
 
 - date: "2026-12-24"
   type: corrected
