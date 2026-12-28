@@ -48,6 +48,9 @@ sources:
     url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-24"
   - field: notes
+    url: https://www.runpod.io/enterprise
+    verified: "2026-12-28"
+  - field: notes
     url: https://docs.runpod.io/pods/overview
     verified: "2026-12-12"
   - field: notes

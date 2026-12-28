@@ -45,6 +45,9 @@ sources:
     url: https://modal.com/legal/terms
     verified: "2026-12-05"
   - field: notes
+    url: https://modal.com/resources/best-llm-inference-platforms-enterprise-ai-search
+    verified: "2026-12-28"
+  - field: notes
     url: https://modal.com/legal/terms
     verified: "2026-12-05"
   - field: notes

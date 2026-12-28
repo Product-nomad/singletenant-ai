@@ -45,6 +45,9 @@ sources:
     url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
     verified: "2026-12-12"
   - field: notes
+    url: https://trust.coreweave.com/documentation
+    verified: "2026-12-28"
+  - field: notes
     url: https://www.coreweave.com/security
     verified: "2026-12-12"
   - field: notes

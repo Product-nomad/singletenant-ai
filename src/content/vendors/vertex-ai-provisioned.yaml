@@ -69,6 +69,9 @@ sources:
     url: https://policies.google.com/terms
     verified: "2026-12-05"
   - field: notes
+    url: https://cloud.google.com/model-garden/pricing
+    verified: "2026-12-28"
+  - field: notes
     url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput
     verified: "2026-12-05"
   - field: notes

@@ -41,7 +41,7 @@
   field: notes
   old: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS. The security page only says CoreWeave "aligns" its programmes with ISO 27001, so ISO 27001 is not listed. Terms name CoreWeave, Inc. under New York law.
   new: Security page states every CKS node is single-tenant; CKS runs Kubernetes directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS. The trust centre lists an ISO/IEC 27001 certificate on request without naming the services it covers. Terms name CoreWeave, Inc. under New York law.
-  source_url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
+  source_url: https://trust.coreweave.com/documentation
   reason: Note reworded to match what we found on the vendor's own site on 28 December.
   cause: record
   commit: null
@@ -96,7 +96,7 @@
   field: notes
   old: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); no BAA wording was found. Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
   new: Terms commit to processing customer data only in customer-specified regions. Modal says HIPAA workloads are supported on Enterprise plans through a BAA (Volumes v2 in scope, some features out). Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
-  source_url: https://trust.modal.com/
+  source_url: https://modal.com/resources/best-llm-inference-platforms-enterprise-ai-search
   reason: Note reworded to match what we found on the vendor's own site on 28 December.
   cause: record
   commit: null
@@ -140,7 +140,7 @@
   field: notes
   old: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. A HIPAA programme is stated, but no BAA was found. The site's owner holds a RunPod referral account; no referral link is used.
   new: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. BAAs can be requested from sales; the text is not public. The site's owner holds a RunPod referral account; no referral link is used.
-  source_url: https://trust.runpod.io
+  source_url: https://www.runpod.io/enterprise
   reason: Note reworded to match what we found on the vendor's own site on 28 December.
   cause: record
   commit: null
@@ -173,7 +173,7 @@
   field: notes
   old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, including 1-week options for select models. Google now brands the platform Gemini Enterprise Agent Platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Public GSU price list not verified.
   new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select models. Google now brands the platform Gemini Enterprise Agent Platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Prices per GSU are published.
-  source_url: https://cloud.google.com/terms/service-terms
+  source_url: https://cloud.google.com/model-garden/pricing
   reason: Note reworded to match what we found on the vendor's own site on 28 December.
   cause: record
   commit: null
