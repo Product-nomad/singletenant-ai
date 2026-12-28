@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Source rules and a claim checker that skips nothing (branch `fix/evidence-strength`)
+
+- 2026-12-28: A page that says its content is AI-generated can't be a source, and a blog, article, press or sales page can't be the evidence for a certificate or contract (`src/lib/source-kind.mjs`; vendor, pair, guide, brief and pricing schemas; `source-check.mjs` reads every new address; `render-text.mjs` refuses such a page).
+- 2026-12-28: `/check-claim/` recognises common wording on data location and training, answers each place named, and lists every part it didn't check.
+
 ## Open questions, claim checker and shortlist links that remember (branch `feat/open-questions`)
 
 - 2026-12-28: `/open-questions/`: every fact with no public evidence found, with the days since we first recorded that. Questions close when the data gains a sourced answer.

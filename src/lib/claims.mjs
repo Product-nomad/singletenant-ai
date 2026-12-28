@@ -5,10 +5,191 @@
 // never says a vendor is wrong.
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 import { questionId } from './open-questions.mjs';
-import { buildShortlist, readRequirements } from './shortlist.mjs';
+import { buildShortlist, placesIn } from './shortlist.mjs';
 
 const AICPA =
   'https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services';
+
+// ---------- common wording about data ----------
+const DATA = String.raw`(?:data(?!\s+(?:team|scien|engineer|analyst|cent))|prompts?|outputs?|inputs?|payloads?|content|requests?|completions?|responses?|conversations?|information(?!\s+about)|inference|workloads?)`;
+const GEO =
+  '(?:uk|eu|eea|us|usa|gb|europe|european union|united kingdom|great britain|britain|england|united states|france|germany|(?:the )?netherlands|switzerland|ireland|sweden|norway|finland|spain|italy|poland|austria|luxembourg|belgium|denmark|canada|australia|japan|singapore|india|london|frankfurt|paris|amsterdam|dublin|stockholm|zurich|european|british|german|french|swiss|dutch)';
+const REGION =
+  '(?:regions?|countr(?:y|ies)|jurisdictions?|geograph(?:y|ies)|locations?|borders?|boundar(?:y|ies)|zones?|data ?cent(?:er|re)s?)';
+const PLACE = String.raw`(?:${GEO}\b(?:(?:,|\s+(?:or|and))\s+(?:the\s+)?${GEO}\b){0,4}(?:\s+${REGION}(?:\s+(?:that\s+)?you\s+(?:choose|pick|select|specify|want))?)?|(?:same|chosen|selected|specific|specified|customer-(?:chosen|selected|specified)|preferred|designated|single|home|local|own|your|that)\s+(?:\w+\s+)?${REGION}\b|${REGION}\s+(?:that\s+|which\s+)?(?:(?:you|customers?)(?:\s+(?:choose|pick|select|specify|want|prefer|set))?|of your)\b)`;
+const HOLD =
+  '(?:stay(?:s|ing)?|keep(?:s|ing)?|kept|remain(?:s|ing)?|stor(?:e|es|ed|ing)|resid(?:e|es|ing|ent)|host(?:s|ed|ing)?|process(?:es|ed|ing)?|h[eo]lds?|locat(?:e|es|ed)|liv(?:e|es)|pin(?:s|ned|ning)?|restrict(?:s|ed)?|confin(?:e|es|ed)|handled|runs?|sits?)';
+const IN = String.raw`\b(?:in|within|inside|to)\s+(?:the\s+|an?\s+|our\s+)?(?:\w+\s+)?`;
+const NOT = String.raw`(?:not|never|no|without|zero|nor|cannot|\w+n['’]t)`;
+const LEAVE = '(?:leav(?:e|es|ing)|exit(?:s|ing)?|cross(?:es|ing)?)';
+const TRAIN =
+  '(?:train(?:s|ed|ing)?|fine-?tun(?:e|es|ed|ing)|improv(?:e|es|ing))';
+const any = (...parts) =>
+  new RegExp(parts.map((p) => `(?:${p})`).join('|'), 'gi');
+const words = (...parts) => new RegExp(`^(?:${parts.join('|')})$`, 'i');
+
+const RESIDENCY = any(
+  String.raw`\b${DATA}\b.{0,50}\b${HOLD}\b.{0,30}${IN}${PLACE}`,
+  String.raw`\b${HOLD}\b.{0,30}\b${DATA}\b.{0,40}${IN}${PLACE}`,
+  String.raw`\b${DATA}\b.{0,40}\b${NOT}\b.{0,20}\b${LEAVE}\b.{0,20}\b${PLACE}`,
+  String.raw`\b${NOT}\b.{0,30}\b${DATA}\b.{0,15}\b${LEAVE}\b.{0,20}\b${PLACE}`,
+  String.raw`\b${NOT}\b.{0,30}\b(?:${HOLD}|transfer(?:red)?|sen[dt]|moved?)\b.{0,40}\b(?:outside|beyond)\s+(?:of\s+)?(?:the\s+|an?\s+|our\s+)?${PLACE}`,
+  String.raw`\b(?:hosted|stored|processed|kept)\b.{0,15}${IN}${GEO}\b`,
+  String.raw`\b(?:choose|select|pick|pin|control|decide|specify)\b.{0,30}\b(?:where|${REGION})\b.{0,30}\b(?:${DATA}|${HOLD})\b`,
+  String.raw`\bdata[- ](?:residency|locali[sz]ation|locality)\b`,
+  String.raw`\bin-(?:region|country)\b|\bregion(?:al)?[- ](?:pinning|pinned|locked)\b`,
+  String.raw`\b${GEO}[- ](?:only|hosted|resident)\b|\b${GEO} data (?:storage|processing|hosting|boundary)\b`,
+);
+const TRAINING = any(
+  String.raw`\b${DATA}\b.{0,40}\b${NOT}\b.{0,20}\bused?\b.{0,40}\b${TRAIN}\b(?:\s+(?:our |any |the |other )?(?:\w+ )?models?)?`,
+  String.raw`\b${NOT}\b.{0,15}\bus(?:e|es|ed|ing)\b.{0,40}\b${DATA}\b.{0,30}\b${TRAIN}\b(?:\s+(?:our |any |the |other )?(?:\w+ )?models?)?`,
+  String.raw`\b${NOT}\s+(?:\w+\s+){0,2}?train(?:s|ed|ing)?\s+(?:\w+\s+){0,4}?(?:on|with|using)\s+(?:(?:\w+['’]?s?\s+){0,2}?${DATA}|it|them|yours)\b`,
+  String.raw`\b(?:opt(?:ed)?[- ]?out|excluded|exempt|kept out)\b.{0,25}\b(?:model )?training\b`,
+  String.raw`\b${DATA}\b.{0,30}\bused (?:to|for)\b.{0,20}\b${TRAIN}\b(?:\s+(?:our |any |the |other )?(?:\w+ )?models?)?`,
+  String.raw`\buses?\s+(?:your|customer|user)\s+(?:\w+\s+)?${DATA}\s+(?:to|for)\s+${TRAIN}\b(?:\s+(?:our |any |the |other )?(?:\w+ )?models?)?`,
+);
+// The words of a wide pattern that its answer covers. Anything else caught in between is listed as not checked.
+const COVERS = {
+  residency: words(
+    DATA,
+    GEO,
+    'within',
+    'inside',
+    HOLD,
+    LEAVE,
+    REGION,
+    NOT,
+    'where',
+    'in-region',
+    'in-country',
+    'choos(?:e|es|en|ing)',
+    'chosen',
+    'select(?:s|ed)?',
+    'picks?',
+    'controls?',
+    'decides?',
+    'specif(?:y|ies|ied|ic)',
+    'same',
+    'single',
+    'home',
+    'local',
+    'own',
+    'preferred',
+    'designated',
+    'customer-(?:chosen|selected|specified)',
+    'outside',
+    'beyond',
+    'only',
+    'transfer(?:red)?',
+    'sen[dt]',
+    'moved?',
+    'pinning',
+    'pinned',
+    'locked',
+    'boundary',
+    'storage',
+    'residency',
+    'data-residency',
+    'locality',
+    'locali[sz]ation',
+    `${GEO}-(?:only|hosted|resident)`,
+  ),
+  training: words(
+    DATA,
+    TRAIN,
+    NOT,
+    'us(?:e|es|ed|ing)',
+    'models?',
+    'ai',
+    'opt(?:ed)?-?out',
+    'opt(?:ed)?',
+    'out',
+    'excluded',
+    'exempt',
+    'kept',
+    'foundation',
+    'yours',
+  ),
+  retention: words(
+    DATA,
+    NOT,
+    'tokens?',
+    'zero[- ]?data',
+    '(?:stor|retain|log|sav|keep)\\w*',
+    'kept',
+    'retention',
+    'logging',
+    '(?:zero|no)-\\w+',
+  ),
+  dedicated: words(
+    'dedicated',
+    'reserved',
+    'isolated',
+    'private',
+    'exclusive',
+    'own',
+    'single-?tenan(?:t|cy)',
+    'single',
+    'tenan(?:t|cy)',
+    'bare',
+    'metal',
+    'bare-metal',
+    'gpus?',
+    'hardware',
+    'servers?',
+    'nodes?',
+    'instances?',
+    'capacity',
+    'compute',
+    'infrastructure',
+    'clusters?',
+    'endpoints?',
+    'deployments?',
+    'environments?',
+    'clouds?',
+    'machines?',
+    'vpcs?',
+    'networks?',
+    'networking',
+    'inside',
+    'account',
+    'cent(?:er|re)s?',
+    'on-?prem(?:ises)?',
+  ),
+  uptime: words(
+    '9\\d(?:\\.\\d+)?%?',
+    'uptime',
+    'availability',
+    'slas?',
+    'guarantee[ds]?',
+    'contractual',
+  ),
+  hedge: words(
+    'align(?:s|ed)?',
+    'designed',
+    'meet',
+    'comply',
+    'working',
+    'towards?',
+    'progress',
+    'roadmap',
+    'underway',
+    'undergoing',
+    'currently',
+    '[\\w-]+-(?:ready|eligible|friendly)',
+    'ready',
+    'eligible',
+    'friendly',
+    'assessment',
+    'qualification',
+  ),
+};
+// Words that claim nothing by themselves. Left out of the "not checked" list so that it stays readable.
+const FILLER = words(
+  "a|an|the|and|or|but|our|your|their|its|it|we|you|they|us|i|i'm|we're|we've|it's|this|that|these|those|is|are|was|were|am|be|been|being|has|have|had|do|does|will|can|may|with|for|of|in|on|at|to|by|from|as|via|into|all|any|each|every|both|also|so|when|which|who|while|than|then|more|most|very|ever|officially|inference",
+  'certifi(?:ed|cates?|cations?)|complian(?:t|ce)|compl(?:y|ies)|audit(?:s|ed|ors?)?|attest(?:ed|ations?)|reports?|reporting|accredited|qualified|standards?|completed?|achieved|holds?|held|maintains?|passed|obtained|offers?|provides?|supports?|supported|features?|includes?|available|latest|new|current|types?|iec',
+  "customers?|customer's|users?|services?|platforms?|company|products?|solutions?|vendor|data|cloud|models?|ai|workloads?|terms",
+);
 
 export const UNKNOWN = "We don't recognise this claim.";
 
@@ -16,7 +197,7 @@ export const TOPICS = [
   {
     id: 'soc2',
     title: 'SOC 2',
-    re: /\bsoc\s*-?\s*2\b(?!\s*,?\s*type\s*(?!\s|1\b|2\b|i{1,2}\b))/i,
+    re: /\bsoc\s*-?\s*2\b(?!\s*,?\s*type\s*(?!\s|1\b|2\b|i{1,2}\b))(?:[\s,(]*type\s*(?:1|2|i{1,2})\b)?/i,
     cert: 'SOC2_TYPE2',
     proves:
       "If there is a report, an independent accountant examined the company's controls. Type II covers how they worked over a period. Type I covers one date.",
@@ -119,7 +300,7 @@ export const TOPICS = [
   {
     id: 'residency',
     title: 'Where data stays',
-    re: /\bdata[- ]residency\b|\bin-region\b|\b(data|prompts?|outputs?|inference|payloads?|customer content)\b.{0,50}\b(stays?|kept|remains?|stored?|resides?|hosted|process(ed|ing)?|never leaves?|leaves?|within|only in|resident)\b.{0,40}\b(uk|eu|eea|us|usa|europe|european union|united kingdom|britain|united states|france|germany|the netherlands|netherlands|switzerland|same region|region (you|of your)|specific regions?|chosen region|customer-specified regions?|selected region|(uk|eu|us|european|national) borders?)\b|\b(hosted|stored|processed)\b.{0,20}\b(in|within)\b.{0,12}\b(uk|eu|eea|us|usa|europe|european union|united kingdom|britain|united states|france|germany|the netherlands|netherlands|switzerland|same region|region (you|of your)|specific regions?|chosen region|customer-specified regions?|selected region|(uk|eu|us|european|national) borders?)\b|\b(eu|uk|us)[- ]only\b|\b(eu|uk|us|european)[- ]hosted\b/i,
+    re: RESIDENCY,
     residency: true,
     proves:
       'That some data is stored or processed in that place. A promise in the contract is stronger than a line on a web page.',
@@ -140,16 +321,17 @@ export const TOPICS = [
   {
     id: 'retention',
     title: 'No data kept',
-    re: /\b(zero|no)[- ](data[- ])?(retention|logging|logs)\b|\b(not|never|don['’]t|doesn['’]t)\s+(?:\w+\s+)?(stor(e|ed|ing)|retain(ed)?|keep|kept|log(ged)?|sav(e|ed))\b.{0,40}\b(data|prompts?|outputs?|inputs?|requests?|responses?|payloads?|tokens?)\b|\b(data|prompts?|outputs?|inputs?|requests?|payloads?)\b.{0,40}\b(not|never|isn['’]t|aren['’]t)\s+(stored|retained|kept|logged|saved)\b/i,
+    re: /(?:\b(zero|no)[- ](data[- ])?(retention|logging|logs)\b|\b(not|never|don['’]t|doesn['’]t)\s+(?:\w+\s+)?(stor(e|ed|ing)|retain(ed)?|keep|kept|log(ged)?|sav(e|ed))\b.{0,40}\b(data|prompts?|outputs?|inputs?|requests?|responses?|payloads?|tokens?)\b|\b(data|prompts?|outputs?|inputs?|requests?|payloads?)\b.{0,40}\b(not|never|isn['’]t|aren['’]t)\s+(stored|retained|kept|logged|saved)\b)(?!.{0,40}\b(outside|beyond)\b)/i,
     proves: 'That the vendor says it doesn’t keep your prompts and outputs.',
     not: 'Whether that is the default or a setting, and whether it covers logs, abuse checks, caches and backups.',
     ask: 'Ask for the contract term, the exceptions and the endpoints it covers.',
   },
   {
     id: 'training',
-    title: 'No training on your data',
-    re: /\b(not|never|don['’]t|doesn['’]t|won['’]t|without)\b.{0,50}\btrain(ed|ing)?\b.{0,40}|\bno training on (your|customer)\b/i,
-    proves: 'What the vendor says it won’t use your data for.',
+    title: 'Training on your data',
+    re: TRAINING,
+    proves:
+      'What the vendor says about using your data to train or improve models.',
     not: 'That your data isn’t kept, or read by staff. Those are separate promises.',
     ask: 'Ask whether it is in the contract, and whether it covers feedback and fine-tuning data.',
   },
@@ -212,12 +394,10 @@ export const vendorsNamed = (text, vendors) =>
       new RegExp(`\\b${escaped(v.name)}(?!\\w)`, 'i').test(text),
   );
 
-// Standards and laws we have no rule for. Naming one means part of the line isn't explained, so we say which.
-const OTHER =
-  /\bhitrust\b|\bpci([- ]dss)?\b|\bcsa star\b|\btisax\b|\bcyber essentials( plus)?\b|\bhds\b|\bnis ?2\b|\bccpa\b|\bferpa\b|\bitar\b|\birap\b|\bdora\b|\bfips( ?140(-\d)?)?\b|\bsoc\s*-?\s*(?![23]\b)\w+\b|\biso\s*(\/?\s*iec)?\s*-?\s*(?!27001\b)\d+\b/gi;
-
 const NEGATIVE =
   /\b(not|no longer|isn['’]t|aren['’]t|don['’]t|doesn['’]t|without|yet to|cannot|can['’]t)\b/i;
+const LIMIT = 4000;
+const NOTWORD = words(NOT);
 const PROMISES = new Set(['retention', 'training']); // claims that are negative by nature
 
 const sentences = (text) =>
@@ -227,7 +407,7 @@ const sentences = (text) =>
     .filter((s) => /\p{L}{2}/u.test(s));
 
 /** What our data shows for one vendor and one topic, or null when we don't record it. */
-function record(dataset, v, topic, sentence, today, open) {
+function record(dataset, v, topic, place, today, open) {
   const ask = (requirements) =>
     buildShortlist(dataset, requirements, today).vendors.find(
       (x) => x.slug === v.slug,
@@ -248,7 +428,6 @@ function record(dataset, v, topic, sentence, today, open) {
     );
   if (topic.requirement) return from(ask(topic.requirement), 'isolation');
   if (topic.residency) {
-    const place = readRequirements(sentence).requirements.data_region;
     const field = 'sovereignty.data_residency_guarantee';
     if (place) return from(ask({ data_region: place }), field);
     const d = v.data_residency;
@@ -288,19 +467,71 @@ function record(dataset, v, topic, sentence, today, open) {
   return null;
 }
 
+// Lower-case "us" is a word, not a country. Same length, so positions still fit the pasted text.
+const plain = (s) => s.replace(/\bus\b/g, '__');
+const spans = (re, s) =>
+  [
+    ...plain(s).matchAll(
+      new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`),
+    ),
+  ].map((m) => [m.index, m.index + m[0].length]);
+const matches = (re, s) => spans(re, s).length > 0;
+
+/** The parts of a sentence that no answer covers, in the reader's own words. */
+function unchecked(sentence, vendors) {
+  const covered = vendors
+    .flatMap((v) => [
+      ...(ALIASES[v.slug] ? spans(ALIASES[v.slug], sentence) : []),
+      ...spans(new RegExp(escaped(v.name), 'gi'), sentence),
+    ])
+    .map(([a, b]) => ({ a, b }));
+  for (const t of TOPICS)
+    for (const [a, b] of spans(t.re, sentence))
+      covered.push({ a, b, only: COVERS[t.id], places: t.residency });
+  const out = [];
+  let run = null;
+  let not = null; // where a "not" starts, so that "not X" is never listed as "X"
+  const end = () => {
+    if (run) out.push(sentence.slice(run[0], run[1]));
+    run = null;
+    not = null;
+  };
+  let last = 0;
+  for (const m of sentence.matchAll(
+    /[\p{L}\p{N}](?:[\p{L}\p{N}’'./%+:&-]*[\p{L}\p{N}%+])?/gu,
+  )) {
+    const [a, b] = [m.index, m.index + m[0].length];
+    if (/[,;()–\u2014]| - /.test(sentence.slice(last, a))) end();
+    last = b;
+    const word = m[0].replace(/’/g, "'");
+    const known = covered.some(
+      (c) =>
+        a < c.b &&
+        b > c.a &&
+        (!c.only || c.only.test(word) || (c.places && placesIn(m[0]).length)),
+    );
+    if (known) end();
+    else if (!run && NOTWORD.test(word)) not ??= a;
+    else if (!FILLER.test(word)) run = [run ? run[0] : (not ?? a), b];
+  }
+  end();
+  return out;
+}
+
 /**
  * @param {string} text the pasted claim
  * @param {{ dataset: any, open: string[], today: string, vendor?: string }} context open: ids of today's open questions
  */
 export function checkClaim(text, { dataset, open, today, vendor }) {
-  const parts = sentences(String(text ?? '').slice(0, 4000));
+  const pasted = String(text ?? '');
+  const parts = sentences(pasted.slice(0, LIMIT));
   const vendors = vendor
     ? dataset.vendors.filter((v) => v.slug === vendor)
     : vendorsNamed(parts.join(' '), dataset.vendors);
   const read = new Set();
   const findings = [];
   for (const t of TOPICS) {
-    const hits = parts.filter((s) => t.re.test(s));
+    const hits = parts.filter((s) => matches(t.re, s));
     if (!hits.length) continue;
     for (const h of hits) read.add(h);
     const notes = [];
@@ -313,21 +544,48 @@ export function checkClaim(text, { dataset, open, today, vendor }) {
       notes.push(
         'This part contains a “not” or similar. Read exactly what it rules out.',
       );
+    if (t.residency && vendors.length) {
+      const noCode = [
+        ...new Set(
+          hits.flatMap((h) =>
+            [...plain(h).matchAll(new RegExp(`\\b${GEO}\\b`, 'gi'))].map(
+              (m) => m[0],
+            ),
+          ),
+        ),
+      ].filter((x) => !placesIn(x).length);
+      if (noCode.length)
+        notes.push(
+          `Our data doesn’t record ${noCode.join(', ')} separately, so this part isn’t checked for ${noCode.length > 1 ? 'those places' : 'that place'}.`,
+        );
+    }
+    // A line can name several places: each gets its own answer.
+    const places = t.residency
+      ? [
+          ...new Set(
+            hits.flatMap((h) =>
+              spans(t.re, h).flatMap(([a, b]) => placesIn(h.slice(a, b))),
+            ),
+          ),
+        ]
+      : [];
     findings.push({
       id: t.id,
       title: t.title,
-      quotes: hits.slice(0, 2),
+      quotes: hits,
       proves: t.proves,
       not: t.not,
       ask: t.ask,
       source: t.source ?? null,
       notes,
       records: vendors
-        .map((v) => ({
-          name: v.name,
-          profile_url: v.profile_url,
-          ...record(dataset, v, t, hits[0], today, open),
-        }))
+        .flatMap((v) =>
+          (places.length ? places : [undefined]).map((place) => ({
+            name: v.name,
+            profile_url: v.profile_url,
+            ...record(dataset, v, t, place, today, open),
+          })),
+        )
         .filter((x) => x.status),
       recorded: !!(t.cert || t.requirement || t.residency || t.parent),
     });
@@ -335,12 +593,14 @@ export function checkClaim(text, { dataset, open, today, vendor }) {
   return {
     vendors: vendors.map((v) => v.name),
     findings,
-    // What no rule fits, in the reader's own words. Better unanswered than guessed.
-    unknown: [
-      ...parts.filter((s) => !read.has(s)),
-      ...new Set(
-        [...read].flatMap((s) => [...s.matchAll(OTHER)].map((m) => m[0])),
-      ),
+    // Whole lines no rule fits, then the parts of the other lines that no answer above covers. Nothing is skipped
+    // without saying so.
+    unknown: parts.filter((s) => !read.has(s)),
+    unchecked: [
+      ...parts.filter((s) => read.has(s)).flatMap((s) => unchecked(s, vendors)),
+      ...(pasted.length > LIMIT
+        ? [`Everything after the first ${LIMIT} characters`]
+        : []),
     ],
   };
 }

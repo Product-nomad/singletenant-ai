@@ -111,7 +111,7 @@ const names = (vendors as { slug: string; name: string }[])
         const r = checkClaim(text.value, { dataset: await load(), open, today, vendor: vendor.value || undefined });
         const parts: Node[] = [];
         if (r.findings.length) {
-          parts.push(el('h2', '', 'What it shows'), el('p', 'cc-small', 'We explain only the topics named below. Anything else in the line is not checked.'));
+          parts.push(el('h2', '', 'What it shows'), el('p', 'cc-small', r.unchecked.length ? 'We checked only the topics named below. The parts we did not check are listed at the end.' : 'We checked only the topics named below.'));
           if (!r.vendors.length) parts.push(el('p', 'cc-small', 'No vendor from our data named, so this covers the wording only. Choose one above to see what we have on it.'));
         }
         for (const f of r.findings) {
@@ -129,6 +129,8 @@ const names = (vendors as { slug: string; name: string }[])
           if (r.vendors.length && !f.recorded) card.append(el('p', 'cc-small', "We don't record this for any vendor."));
           parts.push(card);
         }
+        if (r.unchecked.length)
+          parts.push(el('article', 'cc-card cc-unchecked', el('h3', '', "Parts we didn't check"), el('p', '', 'Nothing above covers these words. Ask the vendor what they mean.'), el('ul', '', ...r.unchecked.map((x: string) => el('li', '', x)))));
         if (r.unknown.length)
           parts.push(el('article', 'cc-card cc-unknown', el('h3', '', UNKNOWN), el('p', '', 'No rule of ours fits this, so we say nothing about it. That is not a sign it is wrong.'), ...r.unknown.map((x: string) => el('blockquote', '', x))));
         if (!parts.length) parts.push(el('p', '', UNKNOWN));
@@ -162,6 +164,7 @@ const names = (vendors as { slug: string; name: string }[])
   .cc-card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
   .cc-card p { margin: 0 0 0.5rem; }
   .cc-card blockquote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 3px solid var(--color-rule); color: var(--color-ink-soft); }
+  .cc-card ul { margin: 0; padding-left: 1.2rem; }
   .cc-record { margin-top: 0.6rem; padding: 0.7rem 0.8rem; background: var(--color-paper-deep); }
   .cc-small { font-size: 0.85rem; color: var(--color-ink-soft); }
 </style>

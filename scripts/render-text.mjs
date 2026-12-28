@@ -11,7 +11,8 @@
 // retry in the installed headless Firefox (scripts/firefox-bidi.mjs). Nothing is
 // downloaded. The first output line names the browser that read the page, and
 // every read is appended to $RENDER_LOG (default
-// ~/.local/state/singletenant/render-log.jsonl). Exit code 3 means unreadable.
+// ~/.local/state/singletenant/render-log.jsonl). Exit code 3 means unreadable, or a page
+// that says it is AI-generated, which can't be a source (src/lib/source-kind.mjs).
 import { execFileSync } from 'node:child_process';
 import {
   appendFileSync,
@@ -23,6 +24,7 @@ import {
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright';
+import { aiGeneratedNotice } from '../src/lib/source-kind.mjs';
 import { readWithFirefox } from './firefox-bidi.mjs';
 import { blockedReason, desktopUserAgent, readRecord } from './render-lib.mjs';
 
@@ -181,6 +183,14 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
     text = read?.text ?? '';
     logRead({ reader: 'none', status: read?.status ?? null, chars: 0, tried });
   }
+}
+
+// A page that says it is AI-generated can't be a source, so none of it is passed on.
+const notice = unreadable ? null : aiGeneratedNotice(text);
+if (notice) {
+  unreadable = true;
+  header = `UNREADABLE ${url} (AI-generated, so it can't be a source. The page says: "${notice}")`;
+  text = '';
 }
 
 if (terms.length) {

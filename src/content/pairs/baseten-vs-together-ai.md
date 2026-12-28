@@ -41,7 +41,7 @@ facts:
       - GDPR_DPA stated
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 Both are US companies that run your model on dedicated GPUs. They differ in price, hosting options

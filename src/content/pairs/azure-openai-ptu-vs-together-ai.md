@@ -40,7 +40,7 @@ facts:
       - GDPR_DPA stated
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 Both vendors sell something called a PTU, and the units aren't the same. [Azure OpenAI Provisioned

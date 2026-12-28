@@ -25,13 +25,10 @@ sources:
     verified: "2026-12-24"
   - field: compliance.ISO27001
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-24"
+    verified: "2026-12-28"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
     verified: "2026-12-24"
-  - field: compliance.HIPAA_BAA
-    url: https://perspectives.nvidia.com/nemotron-speech/task/faq/which-self-hosted-speech-ai-platforms-offer-a-business-associate-agreement-for-h/
-    verified: "2026-12-28"
   - field: pricing
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
@@ -72,7 +69,7 @@ compliance:
   - cert: ISO27001
     level: stated
     evidence_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-24"
+    verified: "2026-12-28"
     scope: company
   - cert: GDPR_DPA
     level: contractual
@@ -81,12 +78,6 @@ compliance:
     condition: on DGX Cloud or NVIDIA Brev
     scope: unclear
     scope_note: The Cloud Services DPA lists Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev; NIM is not named.
-  - cert: HIPAA_BAA
-    level: stated
-    evidence_url: https://perspectives.nvidia.com/nemotron-speech/task/faq/which-self-hosted-speech-ai-platforms-offer-a-business-associate-agreement-for-h/
-    verified: "2026-12-28"
-    condition: with NVIDIA AI Enterprise
-    scope: service
 
 pricing:
   model: NVIDIA AI Enterprise per GPU ($4,500/GPU/year self-managed; $1/GPU/hour in cloud marketplaces plus CSP instance costs)

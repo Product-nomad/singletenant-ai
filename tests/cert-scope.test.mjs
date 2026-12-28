@@ -75,7 +75,7 @@ test('a removed certification or an added contract stops the build', () => {
       : v,
   );
   assert.ok(
-    certFigureIssues(text, more).some((i) => i.includes('31 contracts')),
+    certFigureIssues(text, more).some((i) => i.includes('28 contracts')),
   );
 });
 

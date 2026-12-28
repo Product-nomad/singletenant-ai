@@ -38,7 +38,7 @@ facts:
     certifications:
       - GDPR_DPA contractual
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 These sit at different layers. [Baseten](/vendors/baseten/) runs your model for you.

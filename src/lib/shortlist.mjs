@@ -326,6 +326,13 @@ const PLACE_WORDS = [
   [/\b(luxembourg)\b/, 'LU'],
   [/\b(apac|asia)\b/, 'APAC'],
 ];
+/** Every place a text names that our data has a code for. @param {string} text @returns {string[]} */
+export function placesIn(text) {
+  const p = text.toLowerCase();
+  const found = PLACE_WORDS.filter(([re]) => re.test(p)).map(([, c]) => c);
+  if (/\bUS\b/.test(text) && !found.includes('US')) found.push('US');
+  return found;
+}
 const NEGATIVE = /\b(no|not|non|without|avoid|outside|never|except)\b/;
 const PARENT =
   /\b(parent|owned|owner|ownership|company|companies|vendor|provider|headquartered|jurisdiction)\b/;

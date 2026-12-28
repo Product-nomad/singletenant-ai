@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-28** · No answer rests on weak evidence. A page that says its content is AI-generated can't be a source; a blog,
+  article, press or sales page can't be the evidence for a certificate or contract (`src/lib/source-kind.mjs`, enforced by
+  the vendor schema, `source-check.mjs` and `render-text.mjs`). The claim checker lists every part it didn't check.
+- **2026-12-28** · Simon keeps signing in to Claude monthly; no one-year token. Next sign-in by 26 January 2027.
 - **2026-12-28** · The site shows what AI hosts haven't publicly proved. Three on-page tools: open questions
   (`/open-questions/`, `src/lib/open-questions.mjs`), shortlist links that show what has changed, and a claim checker
   (`/check-claim/`, `src/lib/claims.mjs`). No downloads, sign-up, tracking, stored user data, ranking, paid runs or new

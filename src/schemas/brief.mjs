@@ -2,6 +2,7 @@
 // src/content/briefs/<yyyy-ww>.md, shared by the collection and node --test.
 import { z } from 'astro/zod';
 import { isWeek, weekRange } from '../lib/brief.mjs';
+import { sourceUrl } from './vendor.mjs';
 
 export const briefSchema = z
   .object({
@@ -10,7 +11,7 @@ export const briefSchema = z
     week: z.string().refine(isWeek, 'an ISO week written "yyyy-ww"'),
     pub_date: z.coerce.date(),
     sources: z
-      .array(z.string().url())
+      .array(sourceUrl)
       .default([])
       .describe(
         'Primary sources beyond the changelog, such as a regulator notice',

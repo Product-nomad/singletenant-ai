@@ -25,7 +25,7 @@ facts:
     certifications:
       - GDPR_DPA contractual
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
   fireworks-ai:
     data_residency: unknown
     parent_jurisdiction: US

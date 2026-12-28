@@ -8,10 +8,13 @@
 - { vendor: huggingface-inference-endpoints, cert: ISO27001, looked: "2026-12-28", where: ["https://huggingface.co/docs/hub/security", "https://huggingface.co/blog/jeffboudier/soc2-iso27001-ai-compliance-guide"] }
 - { vendor: infercom, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://infercom.ai/trust/"] }
 - { vendor: infercom, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://infercom.ai/trust/"] }
+- { vendor: modal, cert: HIPAA_BAA, looked: "2026-10-17", where: ["https://modal.com/docs/guide/security", "https://modal.com/legal/terms", "https://modal.com/pricing"] }
 - { vendor: modal, cert: ISO27001, looked: "2026-12-28", where: ["https://trust.modal.com/", "https://modal.com/docs/guide/security"] }
 - { vendor: nscale, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.nscale.com/security"] }
 - { vendor: nscale, cert: GDPR_DPA, looked: "2026-12-28", where: ["https://www.nscale.com/security", "https://www.nscale.com/policies/terms-conditions"] }
+- { vendor: nvidia-nim, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/", "https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/", "https://docs.nvidia.com/ai-enterprise/index.html"] }
 - { vendor: nvidia-nim, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://www.nvidia.com/en-us/ai-trust-center/security-compliance/"] }
 - { vendor: ovhcloud, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.ovhcloud.com/en/compliance/hipaa-hitech/"] }
+- { vendor: runpod, cert: HIPAA_BAA, looked: "2026-10-17", where: ["https://www.runpod.io/legal/terms-of-service", "https://docs.runpod.io/references/security-and-compliance", "https://trust.runpod.io/"] }
 - { vendor: scaleway, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }
 - { vendor: scaleway, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }
