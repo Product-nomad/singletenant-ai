@@ -2,8 +2,11 @@
 # the pull request's, and sets the "policy-hold" check that branch protection requires.
 name: policy hold
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited]
+  # After every ci run, so a pull request gets its check within a minute or so. GitHub has blocked pull_request_target on
+  # public repositories since 2 December 2026. Like it, this always runs main's copy.
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
