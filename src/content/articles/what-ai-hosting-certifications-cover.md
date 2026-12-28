@@ -69,7 +69,7 @@ inside the service is covered.
   The [FedRAMP scope list](https://aws.amazon.com/compliance/services-in-scope/FedRAMP/)
   marks Bedrock with a footnote about "Amazon Bedrock serverless models". It
   doesn't mention provisioned capacity.
-- **[CoreWeave](/vendors/coreweave/).** Its [trust
+- **CoreWeave.** Its [trust
   centre](https://trust.coreweave.com/documentation) lists an "ISO/IEC 27001 and
   27701 Certificate" on request, without saying which services it covers.
 - **[Databricks Model Serving](/vendors/databricks-model-serving/).** Its

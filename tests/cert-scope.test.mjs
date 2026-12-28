@@ -91,3 +91,14 @@ test('a wrong figure anywhere in the text is caught', () => {
     assert.ok(certFigureIssues(text.replace(a, b), vendors).length > 0, b);
   }
 });
+
+test('a vendor in both lists is linked once and in bold the other time; leaving it out is caught', () => {
+  assert.deepEqual(certFigureIssues(text, vendors), []);
+  assert.ok(text.includes('- **CoreWeave.** '));
+  for (const wrong of ['- ', '- **Civo.** ', '- **Nobody.** '])
+    assert.ok(
+      certFigureIssues(text.replace('- **CoreWeave.** ', wrong), vendors)
+        .length > 0,
+      wrong,
+    );
+});
