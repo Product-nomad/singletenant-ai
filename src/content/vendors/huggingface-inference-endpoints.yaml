@@ -33,6 +33,9 @@ sources:
   - field: compliance.GDPR_DPA
     url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-24"
+  - field: compliance.HIPAA_BAA
+    url: https://huggingface.co/docs/hub/security
+    verified: "2026-12-28"
   - field: pricing
     url: https://huggingface.co/pricing
     verified: "2026-12-05"
@@ -77,6 +80,12 @@ compliance:
     verified: "2026-12-24"
     condition: with an Enterprise Hub subscription
     scope: company
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://huggingface.co/docs/hub/security
+    verified: "2026-12-28"
+    scope: company
+    condition: through an Enterprise plan
 
 pricing:
   model: Per instance-hour (CPU, GPU, and accelerator instances); dedicated inference from $0.033/hour

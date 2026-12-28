@@ -1,0 +1,151 @@
+---
+// The open questions (Simon, 28 Dec 2026): facts with no public evidence found, worked out from the vendor data at each
+// build (src/lib/open-questions.mjs). A sourced answer in the data removes its question; nothing here is typed in.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  loadArchives,
+  loadChanges,
+  loadNoEvidence,
+} from '../lib/change-log.mjs';
+import { datasetRecords } from '../lib/dataset.mjs';
+import {
+  answeredQuestions,
+  daysOpen,
+  openQuestions,
+  SECTIONS,
+} from '../lib/open-questions.mjs';
+
+const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
+const changes = loadChanges();
+const today = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/London',
+}).format(new Date());
+const from = new Date(Date.parse(today) - 60 * 86_400_000)
+  .toISOString()
+  .slice(0, 10);
+const open = openQuestions(vendors, changes, loadNoEvidence());
+const answered = answeredQuestions(vendors, changes, from);
+const day = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const days = (n: number) => (n === 1 ? '1 day' : `${n} days`);
+const CAUSE: Record<string, string> = {
+  vendor: "The vendor's evidence changed.",
+  record: 'We found it or corrected our record.',
+};
+---
+
+<BaseLayout
+  title="Open questions about dedicated LLM hosts"
+  description="Questions about AI hosts where we found no public evidence, and how long since we first recorded each one. Know a public source? Send it and the question closes."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Open questions', path: '/open-questions/' },
+  ]}
+>
+  <section>
+    <div class="oq mx-auto max-w-4xl px-6 py-12 md:py-16">
+      <p class="eyebrow mb-3">For buyers and vendors</p>
+      <h1 class="m-0 mb-4" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        Open questions
+      </h1>
+      <p class="m-0 mb-3 max-w-3xl" style="color: var(--color-ink-soft);">
+        {open.length} questions a buyer might ask, where we found no public
+        evidence for the answer. It may exist and be shared privately, so ask
+        the vendor. An open question is never a no.
+      </p>
+      <p class="m-0 mb-3 max-w-3xl" data-clock>
+        <strong>What the days mean:</strong> the time since we first recorded
+        finding no public evidence. They say how long our record has had the
+        gap, not how long a vendor has taken to answer.
+      </p>
+      <p class="m-0 mb-6 max-w-3xl">
+        Know a public source? <a href="/corrections/#form">Send it to us</a>.
+        When we add it, the question closes by itself.
+      </p>
+      <ul class="oq-jump">
+        {SECTIONS.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+        {answered.length > 0 && <li><a href="#answered">Recently answered</a></li>}
+      </ul>
+
+      {SECTIONS.map((s) => {
+        const rows = open.filter((q) => q.section === s.id);
+        return (
+          <section>
+            <h2 id={s.id}>{s.title}</h2>
+            {rows.length === 0 && <p>No open questions.</p>}
+            <ul class="oq-list">
+              {rows.map((q) => (
+                <li id={q.id}>
+                  <h3>{q.question}</h3>
+                  <p>{q.note}</p>
+                  <p class="oq-meta">
+                    First recorded <time datetime={q.since}>{day(q.since)}</time>,{' '}
+                    <span data-since={q.since}>{days(daysOpen(q.since, today))}</span> ago ·{' '}
+                    <a href={`/vendors/${q.vendor}/`}>{q.name} profile</a> ·{' '}
+                    <a href="/corrections/#form" aria-label={`Send a source: ${q.question}`}>Send a source</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+
+      {answered.length > 0 && (
+        <section>
+          <h2 id="answered">Recently answered</h2>
+          <p>Closed in the 60 days before this page was last built.</p>
+          <ul class="oq-list">
+            {answered.map((a) => (
+              <li>
+                <h3>{a.question}</h3>
+                <p class="oq-meta">
+                  Answered {day(a.answered)}.{a.cause && ` ${CAUSE[a.cause]}`}{' '}
+                  <a href={`/vendors/${a.vendor}/`}>See the answer</a>
+                  {a.source_url && <> · <a href={a.source_url} target="_blank" rel="noopener noreferrer">Source</a></>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <h2 id="how">How this list is made</h2>
+      <p>
+        Vendors are in alphabetical order. This is not a ranking. We ask every
+        vendor about four documents: a SOC 2 Type II report, an ISO 27001
+        certificate, a HIPAA agreement and a GDPR data processing agreement.
+        Others, such as FedRAMP, suit one country, so we don't count a missing
+        one as a question. Software you run yourself has no vendor region to
+        ask about. The rules for evidence are in our
+        <a href="/methodology/">methodology</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // The page is built when the data changes, so the browser brings the day counts up to date.
+  import { daysOpen } from '../lib/open-questions.mjs';
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  for (const n of document.querySelectorAll<HTMLElement>('[data-since]')) {
+    const d = daysOpen(n.dataset.since ?? today, today);
+    n.textContent = d === 1 ? '1 day' : `${d} days`;
+  }
+</script>
+
+<style>
+  .oq-jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .oq-list { margin: 0; padding: 0; list-style: none; }
+  .oq-list li { padding: 0.9rem 0; border-top: 1px solid var(--color-rule); scroll-margin-top: 1rem; }
+  .oq-list li:target { border-left: 3px solid var(--color-accent); padding-left: 0.8rem; }
+  .oq-list h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .oq-list p { margin: 0; font-size: 0.95rem; }
+  .oq-list .oq-meta { margin-top: 0.3rem; font-size: 0.85rem; color: var(--color-ink-soft); }
+</style>

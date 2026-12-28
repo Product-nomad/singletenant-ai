@@ -2,7 +2,7 @@
 //   node scripts/changes.mjs backfill        rebuild every row from git history (first-parent main, from schema v2)
 //   node scripts/changes.mjs sync [base]     add rows for this branch's field changes against base (default origin/main)
 //   node scripts/changes.mjs check [base]    exit 1 if a field changed against base without a row (CI, on PRs)
-// sync keeps a pending row's hand-written reason and type; rows from earlier commits are never touched.
+// sync keeps a pending row's hand-written reason, cause and type; rows from earlier commits are never touched.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -12,6 +12,7 @@ import {
   changeId,
   changesSchema,
   diffVendor,
+  keepHandWritten,
   missingRows,
   splitForSync,
 } from '../src/lib/changes.mjs';
@@ -79,7 +80,7 @@ const write = (rows) => {
     throw new Error(JSON.stringify(res.error.issues.slice(0, 3)));
   writeFileSync(
     LOG,
-    `# Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML\n# (node scripts/changes.mjs); edit only reason, or type to "corrected". Drives /changelog/, /data/changes.json\n# and /data/changes.xml. null means the value couldn't be recovered.\n${rows.length ? stringify(rows, { lineWidth: 0 }) : '[]\n'}`,
+    `# Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML\n# (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json\n# and /data/changes.xml. null means the value couldn't be recovered.\n${rows.length ? stringify(rows, { lineWidth: 0 }) : '[]\n'}`,
   );
 };
 
@@ -134,12 +135,13 @@ function backfill() {
           new: d.new,
           source_url: d.source_url,
           reason: oneLine(entry?.summary) ?? c.subject,
+          cause: null,
           commit: c.sha.slice(0, 7),
         });
       }
     }
   }
-  write(withIds(order(rows.reverse())));
+  write(withIds(order(keepHandWritten(rows.reverse(), readLog()))));
   console.log(`backfilled ${rows.length} rows from ${commits.length} commits`);
 }
 
@@ -193,6 +195,7 @@ function sync(base) {
       new: d.new,
       source_url: d.source_url,
       reason: prior?.reason ?? oneLine(entryFor(date, d.vendor)?.summary),
+      cause: prior?.cause ?? null, // written by hand: vendor, record, or null for not known
       commit: null,
     };
   });

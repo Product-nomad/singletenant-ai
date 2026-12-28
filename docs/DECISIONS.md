@@ -9,6 +9,18 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-28** · The site shows what AI hosts haven't publicly proved. Three on-page tools: open questions
+  (`/open-questions/`, `src/lib/open-questions.mjs`), shortlist links that show what has changed, and a claim checker
+  (`/check-claim/`, `src/lib/claims.mjs`). No downloads, sign-up, tracking, stored user data, ranking, paid runs or new
+  comparison pages. Say "no public evidence found", never that a vendor failed or refused. Lifts the 24 December feature
+  pause for these three only.
+- **2026-12-28** · "The vendor's evidence changed" and "we corrected our own record" are kept apart: every change row has
+  a `cause` (`vendor`, `record` or null for not known). Never guess it. An open question's clock starts the day we first
+  recorded no public evidence, and the page says so; a certificate we looked for goes in `data/no-evidence.yaml`.
+- **2026-12-28** · Documents that don't name the product make one question per vendor, and data location leads the page.
+  The claim checker says "We don't recognise this claim" when unsure and never guesses.
+- **2026-12-28** · Alerts are three short lines: what's wrong, whether the site is affected, what Simon does. One per
+  problem, one when it's fixed; anything needing nothing from Simon waits for the Friday digest (vpc-config `alerts.py`).
 - **2026-12-24** · Comparisons: improve the pages that already get views and add no new ones (Simon). Each written
   comparison records the vendor facts it was based on (`facts`, `src/lib/pair-facts.mjs`); when the data moves, the page
   hides the text and the retrofit desk rewrites it. Few clicks count as noise: under 10 clicks, pages are ordered by views.

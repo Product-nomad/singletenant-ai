@@ -1,0 +1,17 @@
+# Certificates and agreements we looked for on a vendor's own site and didn't find. The clock on /open-questions/ starts at
+# `looked`: the day we first recorded finding no public evidence, not the day the vendor was added. A row does nothing once
+# the vendor's profile lists the document, so nobody has to remove it. `where`: the pages read.
+- { vendor: civo, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.civo.com/legal"] }
+- { vendor: coreweave, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://trust.coreweave.com/documentation", "https://trust.coreweave.com/faq"] }
+- { vendor: exoscale, cert: SOC2_TYPE2, looked: "2026-12-19", where: ["https://www.exoscale.com/compliance/"] }
+- { vendor: exoscale, cert: HIPAA_BAA, looked: "2026-12-19", where: ["https://www.exoscale.com/compliance/"] }
+- { vendor: huggingface-inference-endpoints, cert: ISO27001, looked: "2026-12-28", where: ["https://huggingface.co/docs/hub/security", "https://huggingface.co/blog/jeffboudier/soc2-iso27001-ai-compliance-guide"] }
+- { vendor: infercom, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://infercom.ai/trust/"] }
+- { vendor: infercom, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://infercom.ai/trust/"] }
+- { vendor: modal, cert: ISO27001, looked: "2026-12-28", where: ["https://trust.modal.com/", "https://modal.com/docs/guide/security"] }
+- { vendor: nscale, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.nscale.com/security"] }
+- { vendor: nscale, cert: GDPR_DPA, looked: "2026-12-28", where: ["https://www.nscale.com/security", "https://www.nscale.com/policies/terms-conditions"] }
+- { vendor: nvidia-nim, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://www.nvidia.com/en-us/ai-trust-center/security-compliance/"] }
+- { vendor: ovhcloud, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.ovhcloud.com/en/compliance/hipaa-hitech/"] }
+- { vendor: scaleway, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }
+- { vendor: scaleway, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }

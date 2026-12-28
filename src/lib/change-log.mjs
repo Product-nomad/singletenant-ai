@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { changesSchema } from './changes.mjs';
+import { changesSchema, settledCause } from './changes.mjs';
 
 const read = (name) => {
   const file = join(process.cwd(), name);
@@ -11,7 +11,12 @@ const read = (name) => {
 };
 
 export const loadChanges = () =>
-  changesSchema.parse(read('data/changes.yaml') ?? []);
+  changesSchema
+    .parse(read('data/changes.yaml') ?? [])
+    .map((r) => ({ ...r, cause: settledCause(r) }));
+
+/** Certificates looked for on a vendor's site and not found (data/no-evidence.yaml). */
+export const loadNoEvidence = () => read('data/no-evidence.yaml') ?? [];
 
 /** url -> Internet Archive snapshot URL */
 export const loadArchives = () =>

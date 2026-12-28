@@ -28,6 +28,7 @@ facts:
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
+      - SOC2_TYPE2 contractual
       - SOC3 contractual
   coreweave:
     data_residency: unknown
@@ -36,6 +37,7 @@ facts:
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - ISO27001 contractual
       - SOC2_TYPE2 stated
 ---
 

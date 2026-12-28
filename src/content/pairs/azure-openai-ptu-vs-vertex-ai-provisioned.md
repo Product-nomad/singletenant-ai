@@ -33,9 +33,10 @@ facts:
     data_residency: contractual
     parent_jurisdiction: US
     isolation: reserved-throughput
-    prices_public: unknown
+    prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -54,7 +55,10 @@ hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum
 [Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) is sold in generative AI scale
 units on fixed-cost terms, including [one-week
 terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai)
-for some models. We found no public price per unit.
+for some models. On 28 December 2026 [the pricing
+page](https://cloud.google.com/model-garden/pricing) had one unit at $7.14 per hour on a one-week term
+and about $2.74 on a one-year term, on the global endpoint. A PTU and a scale unit hold different
+amounts of work, so compare them on your own traffic.
 
 On location, Google's [service terms](https://cloud.google.com/terms/service-terms) commit to
 storing data and running machine learning processing only in the multi-region you choose, for the

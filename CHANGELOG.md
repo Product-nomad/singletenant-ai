@@ -2,6 +2,13 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Open questions, claim checker and shortlist links that remember (branch `feat/open-questions`)
+
+- 2026-12-28: `/open-questions/`: every fact with no public evidence found, with the days since we first recorded that. Questions close when the data gains a sourced answer.
+- 2026-12-28: `/check-claim/`: fixed rules, in the browser, on what a pasted claim proves. Unknown wording gets "We don't recognise this claim".
+- 2026-12-28: Shortlist links keep the day and a short code of that day's answers after the `#`. Opened later, they list vendor changes and our own corrections separately.
+- 2026-12-28: `changes.json` rows gain `cause` (additive): `vendor`, `record` or null.
+
 ## MCP server 1.2.0: discovery, structured results, clear errors (branch `mcp/reliable-discovery`)
 
 - 2026-12-24: All four tools publish an `outputSchema` and return `structuredContent`; the text output is the same JSON as before. All four carry read-only annotations (`readOnlyHint`, not destructive, idempotent, closed world) and a title. Schemas in `worker/mcp-schemas.mjs`.

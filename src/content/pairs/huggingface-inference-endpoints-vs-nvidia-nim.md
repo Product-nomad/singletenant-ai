@@ -24,6 +24,7 @@ facts:
     prices_public: "true"
     certifications:
       - GDPR_DPA stated
+      - HIPAA_BAA stated
       - SOC2_TYPE2 stated
   nvidia-nim:
     data_residency: unknown
@@ -32,6 +33,7 @@ facts:
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - HIPAA_BAA stated
       - ISO27001 stated
 ---
 

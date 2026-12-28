@@ -30,6 +30,7 @@ facts:
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
+      - SOC2_TYPE2 contractual
       - SOC3 contractual
   modal:
     data_residency: contractual
@@ -37,6 +38,8 @@ facts:
     isolation: dedicated-gpus
     prices_public: "true"
     certifications:
+      - GDPR_DPA contractual
+      - HIPAA_BAA stated
       - SOC2_TYPE2 contractual
 ---
 

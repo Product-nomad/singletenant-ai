@@ -38,12 +38,18 @@ sources:
   - field: compliance.GDPR_DPA
     url: https://trust.runpod.io
     verified: "2026-12-24"
+  - field: compliance.HIPAA_BAA
+    url: https://www.runpod.io/enterprise
+    verified: "2026-12-28"
   - field: pricing
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
   - field: sovereignty.parent_jurisdiction
     url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-24"
+  - field: notes
+    url: https://www.runpod.io/enterprise
+    verified: "2026-12-28"
   - field: notes
     url: https://docs.runpod.io/pods/overview
     verified: "2026-12-12"
@@ -92,6 +98,11 @@ compliance:
     evidence_url: https://trust.runpod.io
     verified: "2026-12-24"
     scope: company
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://www.runpod.io/enterprise
+    verified: "2026-12-28"
+    scope: company
 
 pricing:
   model: Per GPU-hour (per-second display available); reserved clusters via sales
@@ -115,7 +126,7 @@ notes: >-
   Secure Cloud runs in T3/T4 data centres for enterprise and production
   workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no
   residency commitment; the trust centre states workloads can be placed by
-  jurisdiction. A HIPAA programme is stated, but no BAA was found. The site's
+  jurisdiction. BAAs can be requested from sales; the text is not public. The site's
   owner holds a RunPod referral account; no referral link is used.
 
 featured: true

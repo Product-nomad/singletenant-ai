@@ -425,3 +425,174 @@ export function fromHash(hash) {
   for (const [k, f] of Object.entries(FLAGS)) if (p.get(k) === '1') r[f] = true;
   return r;
 }
+
+// ---------- what has changed since a link was made ----------
+// The link carries the day it was made and a short code for each vendor's answers that day, so nothing is stored
+// anywhere else. The codes are made from the facts, not our wording, so rewording a page never looks like a change.
+/** The change-log fields behind each requirement, in the order of requirementLabels. @param {Requirements} r */
+const requirementFields = (r) => [
+  ...(r.data_region
+    ? [['sovereignty.data_residency_guarantee', 'regions']]
+    : []),
+  ...(r.dedicated_hardware ? [['isolation']] : []),
+  ...(r.certifications ?? []).map((c) => [`compliance.${c}`]),
+  ...(r.parent_jurisdiction ? [['sovereignty.parent_jurisdiction']] : []),
+  ...(r.avoid_parent_jurisdiction ? [['sovereignty.parent_jurisdiction']] : []),
+  ...(r.published_prices ? [['pricing']] : []),
+];
+const factBehind = (v, fields, r) => {
+  const f = fields[0];
+  if (f === 'isolation') return v.isolation.level;
+  if (f === 'pricing') return [v.pricing.public, v.pricing.model];
+  if (f === 'sovereignty.parent_jurisdiction') return v.parent_jurisdiction;
+  if (f.startsWith('compliance.')) {
+    const c = v.compliance.find((x) => x.cert === f.slice(11));
+    return c ? [c.level, c.scope, c.condition ?? ''] : null;
+  }
+  return [
+    v.data_residency.level,
+    v.regions.some((x) => covers(r.data_region, x)),
+  ];
+};
+// FNV-1a, cut to three characters: short enough for a link, long enough to show a difference.
+const code = (value) => {
+  let h = 0x811c9dc5;
+  for (const ch of JSON.stringify(value))
+    h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0;
+  return (h % 46656).toString(36).padStart(3, '0');
+};
+const LETTER = { met: 'm', unconfirmed: 'u', not_met: 'x' };
+const STATUS_OF = { m: 'met', u: 'unconfirmed', x: 'not_met' };
+
+/** The part of a link that remembers today's answers. @param {any} dataset @param {Requirements} r @param {string} today */
+export function toSnapshot(dataset, r, today) {
+  const fields = requirementFields(r);
+  const was = buildShortlist(dataset, r, today)
+    .vendors.map((x) => {
+      const v = dataset.vendors.find((d) => d.slug === x.slug);
+      return (
+        code(x.slug) +
+        x.findings
+          .map((f, i) => LETTER[f.status] + code(factBehind(v, fields[i], r)))
+          .join('')
+      );
+    })
+    .join('');
+  return `made=${today}&was=${was}`;
+}
+
+/**
+ * The day a link was made and its answers that day. `vendors` is null when the link has only a date (or its answers are
+ * damaged); then the change log alone says what moved. No valid date: null.
+ * @param {string} hash @returns {{ made: string, vendors: Map<string, string[]> | null } | null}
+ */
+export function readSnapshot(hash) {
+  const p = new URLSearchParams(String(hash).replace(/^#/, ''));
+  const made = p.get('made') ?? '';
+  const was = p.get('was') ?? '';
+  const n = requirementFields(fromHash(hash)).length;
+  if (!n || !/^20\d\d-\d\d-\d\d$/.test(made) || Number.isNaN(Date.parse(made)))
+    return null;
+  if (
+    was.length > 20_000 ||
+    !new RegExp(`^([a-z0-9]{3}([mux][a-z0-9]{3}){${n}})+$`).test(was)
+  )
+    return { made, vendors: null };
+  const size = 3 + 4 * n;
+  const vendors = new Map();
+  for (let i = 0; i < was.length; i += size)
+    vendors.set(
+      was.slice(i, i + 3),
+      was.slice(i + 3, i + size).match(/.{4}/g) ?? [],
+    );
+  return { made, vendors };
+}
+
+// Kept apart, so our own corrections never read as a vendor changing its story (Simon, 28 Dec 2026).
+export const CAUSE_GROUPS = [
+  {
+    cause: 'vendor',
+    title: "The vendor's evidence changed",
+    text: "The vendor's own pages or terms now say something different.",
+  },
+  {
+    cause: 'record',
+    title: 'We corrected our own record',
+    text: 'We checked again, graded differently or added something we had missed. The vendor may not have changed anything.',
+  },
+  {
+    cause: null,
+    title: 'Changed, cause not known',
+    text: "Our log doesn't say whether the vendor changed or we did.",
+  },
+];
+
+/**
+ * What differs today from the answers a link remembers, each with who changed.
+ * @param {any} dataset @param {any[]} changes rows of changes.json, newest first
+ * @param {Requirements} r @param {{ made: string, vendors: Map<string, string[]> | null }} then @param {string} today
+ */
+export function changedSince(dataset, changes, r, then, today) {
+  const fields = requirementFields(r);
+  const now = readSnapshot(
+    `#${toHash(r)}&${toSnapshot(dataset, r, today)}`,
+  )?.vendors;
+  const changed = [];
+  const added = [];
+  for (const v of buildShortlist(dataset, r, today).vendors) {
+    const name = { name: v.name, profile_url: v.profile_url };
+    const before = then.vendors?.get(code(v.slug));
+    const isNew = then.vendors
+      ? !before
+      : changes.some(
+          (c) =>
+            c.vendor === v.slug && c.type === 'added' && c.date > then.made,
+        );
+    if (isNew) {
+      added.push(name);
+      continue;
+    }
+    v.findings.forEach((f, i) => {
+      const logged = changes.filter(
+        (c) => c.vendor === v.slug && fields[i].includes(c.field),
+      );
+      // A link's own day is included only when its answers prove something moved.
+      const rows = logged.filter((c) =>
+        before ? c.date >= then.made : c.date > then.made,
+      );
+      if (before ? before[i] === now?.get(code(v.slug))?.[i] : !rows.length)
+        return;
+      const about = rows.length ? rows : logged.slice(0, 1);
+      const causes = about.map((c) => c.cause ?? null);
+      const cause = causes.includes('vendor')
+        ? 'vendor'
+        : !causes.length || causes.includes(null)
+          ? null
+          : 'record';
+      const row = about.find((c) => (c.cause ?? null) === cause);
+      changed.push({
+        ...name,
+        requirement: f.requirement,
+        cause,
+        before: before ? STATUS_OF[before[i][0]] : null,
+        now: f.status,
+        finding: f.finding,
+        date: row?.date ?? null,
+        source_url: row?.source_url ?? null,
+      });
+    });
+  }
+  const gone = changes.filter(
+    (c) =>
+      c.type === 'removed' &&
+      c.field === null &&
+      !dataset.vendors.some((v) => v.slug === c.vendor) &&
+      (then.vendors ? then.vendors.has(code(c.vendor)) : c.date > then.made),
+  );
+  return {
+    made: then.made,
+    changed,
+    added,
+    removed: gone.map((c) => ({ slug: c.vendor, date: c.date })),
+  };
+}

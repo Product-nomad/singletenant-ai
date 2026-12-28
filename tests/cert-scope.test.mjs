@@ -50,7 +50,7 @@ test('a scope that changes in the data stops the build and says what to write', 
     issues.some((i) => i.includes('3 name the product')),
     issues.join('\n'),
   );
-  assert.ok(issues.some((i) => i.includes('| SOC 2 Type II | 13 | 3 |')));
+  assert.ok(issues.some((i) => i.includes('| SOC 2 Type II | 15 | 3 |')));
   assert.ok(
     issues.some((i) =>
       i.includes('coreweave, huggingface-inference-endpoints, modal'),
@@ -75,19 +75,30 @@ test('a removed certification or an added contract stops the build', () => {
       : v,
   );
   assert.ok(
-    certFigureIssues(text, more).some((i) => i.includes('22 contracts')),
+    certFigureIssues(text, more).some((i) => i.includes('31 contracts')),
   );
 });
 
 test('a wrong figure anywhere in the text is caught', () => {
   for (const [a, b] of [
-    ['24 cover the company', '25 cover the company'],
-    ['| Unclear | 7 |', '| Unclear | 8 |'],
+    ['25 cover the company', '26 cover the company'],
+    ['| Unclear | 8 |', '| Unclear | 9 |'],
     ['| FedRAMP | 3 | 0 | 1 | 0 | 2 |', '| FedRAMP | 3 | 1 | 0 | 0 | 2 |'],
-    ['Of 41 certifications', 'Of 62 certifications'],
+    ['Of 44 certifications', 'Of 62 certifications'],
     ['## How we counted', 'Only 3 of 62 name it.\n\n## How we counted'],
   ]) {
     assert.ok(text.includes(a), a);
     assert.ok(certFigureIssues(text.replace(a, b), vendors).length > 0, b);
   }
+});
+
+test('a vendor in both lists is linked once and in bold the other time; leaving it out is caught', () => {
+  assert.deepEqual(certFigureIssues(text, vendors), []);
+  assert.ok(text.includes('- **CoreWeave.** '));
+  for (const wrong of ['- ', '- **Civo.** ', '- **Nobody.** '])
+    assert.ok(
+      certFigureIssues(text.replace('- **CoreWeave.** ', wrong), vendors)
+        .length > 0,
+      wrong,
+    );
 });

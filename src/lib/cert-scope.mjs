@@ -97,12 +97,23 @@ export function certFigureIssues(text, vendors) {
     if (!c.certs[cert] && rows.has(label))
       issues.push(`table row to remove: ${label}`);
   // The vendors the article discusses by name are the ones the data has.
+  // Each profile is linked once per article, so a vendor in both lists is linked in one and in bold in the other.
+  const linkedAs = new Map(
+    [...text.matchAll(/\[([^\]]+)\]\(\/vendors\/([a-z0-9-]+)\/\)/g)].map(
+      (m) => [m[1], m[2]],
+    ),
+  );
   const listed = (heading) => {
     const part = text.split(/^## /m).find((p) => p.startsWith(heading)) ?? '';
     return [
-      ...new Set(
-        [...part.matchAll(/\(\/vendors\/([a-z0-9-]+)\/\)/g)].map((m) => m[1]),
-      ),
+      ...new Set([
+        ...[...part.matchAll(/\(\/vendors\/([a-z0-9-]+)\/\)/g)].map(
+          (m) => m[1],
+        ),
+        ...[...part.matchAll(/^- \*\*([^*[\]]+)\.\*\*/gm)].map(
+          (m) => linkedAs.get(m[1]) ?? `unlinked ${m[1]}`,
+        ),
+      ]),
     ].sort();
   };
   for (const [heading, want] of [
@@ -111,7 +122,7 @@ export function certFigureIssues(text, vendors) {
   ])
     if (listed(heading).join() !== want.join())
       issues.push(
-        `"${heading}" should link these profiles and no others: ${want.join(', ') || 'none'}`,
+        `"${heading}" should name these vendors (each linked once in the article) and no others: ${want.join(', ') || 'none'}`,
       );
   const allowed = new Set(Object.values(s).map((n) => `${n} of ${c.total}`));
   const front = text.match(/^description: "(.*)"$/m)?.[1] ?? '';

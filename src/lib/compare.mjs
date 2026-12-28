@@ -180,9 +180,13 @@ export const INDEX_MIN_SCORE = 40;
 // 2026-12-24: seven that search was already showing, which fell below 40 as
 // residency ratings were corrected (Databricks, RunPod and Fireworks AI to
 // unknown); each now has a verdict and sourced analysis.
+// 2026-12-28: Bedrock against CoreWeave and Fireworks AI, which search shows and which have written analysis; adding
+// certificates we had missed made the vendors more alike and took them below 40.
 export const INDEX_OVERRIDES = {
   index: [
     'aws-bedrock-provisioned-vs-azure-openai-ptu',
+    'aws-bedrock-provisioned-vs-coreweave',
+    'aws-bedrock-provisioned-vs-fireworks-ai',
     'aws-bedrock-provisioned-vs-databricks-model-serving',
     'aws-bedrock-provisioned-vs-modal',
     'aws-bedrock-provisioned-vs-vertex-ai-provisioned',

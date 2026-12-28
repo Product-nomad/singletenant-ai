@@ -1,0 +1,167 @@
+---
+// The claim checker (Simon, 28 Dec 2026). The rules are in src/lib/claims.mjs. It runs in the reader's browser: the pasted
+// text is never sent, saved or put in the address. The only request is for our own /data/vendors.json.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  loadArchives,
+  loadChanges,
+  loadNoEvidence,
+} from '../lib/change-log.mjs';
+import { datasetRecords } from '../lib/dataset.mjs';
+import { openQuestions } from '../lib/open-questions.mjs';
+
+const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
+const open = openQuestions(vendors, loadChanges(), loadNoEvidence()).map(
+  (q) => q.id,
+);
+const names = (vendors as { slug: string; name: string }[])
+  .map((v) => ({ slug: v.slug, name: v.name }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+
+<BaseLayout
+  title="Check an AI hosting vendor's claim"
+  description="Paste a vendor's sales line about SOC 2, GDPR, dedicated GPUs or data residency and see what it proves, what it doesn't and what to ask for. Text stays in your browser."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Check a claim', path: '/check-claim/' },
+  ]}
+>
+  <section>
+    <div class="cc mx-auto max-w-4xl px-6 py-12 md:py-16" data-claims data-open={JSON.stringify(open)}>
+      <p class="eyebrow mb-3">For buyers</p>
+      <h1 class="m-0 mb-4" style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em;">
+        Check a vendor's claim
+      </h1>
+      <p class="m-0 mb-3 max-w-3xl" style="color: var(--color-ink-soft);">
+        Paste a line from a sales page or email. We explain what it proves, what
+        it doesn't and what to ask for.
+      </p>
+      <p class="m-0 mb-8 max-w-3xl text-sm" style="color: var(--color-mute);">
+        Your text stays in your browser. We never see or keep it. Fixed rules, no
+        AI: if we don't recognise a claim, we say so.
+      </p>
+      <noscript><p>The checker needs JavaScript. The <a href="/methodology/">methodology</a> explains what counts as evidence.</p></noscript>
+      <div class="cc-form" data-panel hidden>
+        <label for="cc-text">The claim</label>
+        <textarea id="cc-text" rows="4" maxlength="4000" autocomplete="off" data-text placeholder="We are SOC 2 certified and your data never leaves the EU."></textarea>
+        <label for="cc-vendor">Vendor (optional)</label>
+        <select id="cc-vendor" data-vendor>
+          <option value="">Find it in the text</option>
+          {names.map((v) => <option value={v.slug}>{v.name}</option>)}
+        </select>
+        <p class="cc-row"><button type="button" class="cc-go" data-go>Check it</button> <button type="button" data-clear>Clear</button></p>
+        <p role="alert" data-error></p>
+      </div>
+      <div data-result tabindex="-1" aria-label="What the claim shows" hidden></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { checkClaim, UNKNOWN } from '../lib/claims.mjs';
+
+  const root = document.querySelector<HTMLElement>('[data-claims]');
+  const q = <T extends HTMLElement>(s: string) => root?.querySelector<T>(s) as T;
+  if (root) {
+    const [panel, text, vendor, error, result] = [
+      q<HTMLElement>('[data-panel]'),
+      q<HTMLTextAreaElement>('[data-text]'),
+      q<HTMLSelectElement>('[data-vendor]'),
+      q<HTMLElement>('[data-error]'),
+      q<HTMLElement>('[data-result]'),
+    ];
+    const open: string[] = JSON.parse(root.dataset.open ?? '[]');
+    // Text only: the pasted words are never parsed as HTML.
+    const el = (tag: string, cls = '', ...kids: (Node | string)[]) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      n.append(...kids);
+      return n;
+    };
+    const link = (url: string, label: string) => {
+      const a = el('a', '', label) as HTMLAnchorElement;
+      if (/^(https:\/\/|\/)/.test(url)) a.href = url;
+      return a;
+    };
+    const day = (iso: string) =>
+      new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const line = (label: string, words: string) => el('p', '', el('strong', '', `${label} `), words);
+
+    let data: Promise<{ vendors: unknown[] }> | undefined;
+    const load = () => {
+      data ??= fetch('/data/vendors.json').then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      });
+      data.catch(() => { data = undefined; });
+      return data;
+    };
+
+    const check = async () => {
+      error.textContent = '';
+      if (!text.value.trim()) {
+        result.hidden = true;
+        error.textContent = 'Paste a claim first.';
+        return;
+      }
+      try {
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+        const r = checkClaim(text.value, { dataset: await load(), open, today, vendor: vendor.value || undefined });
+        const parts: Node[] = [];
+        if (r.findings.length) {
+          parts.push(el('h2', '', 'What it shows'), el('p', 'cc-small', 'We explain only the topics named below. Anything else in the line is not checked.'));
+          if (!r.vendors.length) parts.push(el('p', 'cc-small', 'No vendor from our data named, so this covers the wording only. Choose one above to see what we have on it.'));
+        }
+        for (const f of r.findings) {
+          const card = el('article', 'cc-card', el('h3', '', f.title), ...f.quotes.map((x: string) => el('blockquote', '', x)));
+          for (const n of f.notes) card.append(el('p', '', n));
+          card.append(line('What it proves:', f.proves), line("What it doesn't:", f.not), line('What to do:', f.ask));
+          if (f.source) card.append(el('p', 'cc-small', link(f.source, 'Where this comes from')));
+          for (const v of f.records) {
+            const box = el('div', 'cc-record', el('p', '', el('strong', '', 'Our data on ', link(v.profile_url, v.name), ': '), v.finding));
+            for (const e of v.evidence as { source_url: string; checked: string | null }[])
+              box.append(el('p', 'cc-small', 'Source: ', link(e.source_url, e.source_url), e.checked ? `, checked ${day(e.checked)}` : ''));
+            if (v.question) box.append(el('p', 'cc-small', 'No public evidence found. ', link(`/open-questions/#${v.question}`, 'See the open question')));
+            card.append(box);
+          }
+          if (r.vendors.length && !f.recorded) card.append(el('p', 'cc-small', "We don't record this for any vendor."));
+          parts.push(card);
+        }
+        if (r.unknown.length)
+          parts.push(el('article', 'cc-card cc-unknown', el('h3', '', UNKNOWN), el('p', '', 'No rule of ours fits this, so we say nothing about it. That is not a sign it is wrong.'), ...r.unknown.map((x: string) => el('blockquote', '', x))));
+        if (!parts.length) parts.push(el('p', '', UNKNOWN));
+        result.replaceChildren(...parts);
+        result.hidden = false;
+        result.focus();
+      } catch {
+        result.hidden = true;
+        error.textContent = "The vendor data didn't load. Check your connection and try again.";
+      }
+    };
+    q('[data-go]').addEventListener('click', () => void check());
+    q('[data-clear]').addEventListener('click', () => {
+      text.value = vendor.value = error.textContent = '';
+      result.replaceChildren();
+      result.hidden = true;
+      text.focus();
+    });
+    panel.hidden = false;
+  }
+</script>
+
+<style is:global>
+  .cc-form label { display: block; margin: 0 0 0.35rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-mute); }
+  .cc-form textarea, .cc-form select { display: block; width: 100%; margin: 0 0 1rem; padding: 0.6rem 0.7rem; font: inherit; font-size: 1rem; border: 1px solid var(--color-rule); border-radius: 2px; background: var(--color-paper); color: var(--color-ink); }
+  .cc-form button { min-height: 44px; font-family: var(--font-mono); font-size: 0.8rem; padding: 0.6rem 1rem; border: 1px solid var(--color-ink); border-radius: 2px; background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
+  .cc-form .cc-go { background: var(--color-ink); color: var(--color-paper); }
+  .cc-form :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .cc [data-result]:focus { outline: none; }
+  .cc-card { padding: 1rem 0; border-top: 1px solid var(--color-rule); overflow-wrap: anywhere; }
+  .cc-card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  .cc-card p { margin: 0 0 0.5rem; }
+  .cc-card blockquote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 3px solid var(--color-rule); color: var(--color-ink-soft); }
+  .cc-record { margin-top: 0.6rem; padding: 0.7rem 0.8rem; background: var(--color-paper-deep); }
+  .cc-small { font-size: 0.85rem; color: var(--color-ink-soft); }
+</style>

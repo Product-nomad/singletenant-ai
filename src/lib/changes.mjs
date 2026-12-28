@@ -6,6 +6,14 @@
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'astro/zod';
 
+// Who moved (Simon, 28 Dec 2026): `vendor` = the vendor's own evidence changed; `record` = we corrected, regraded or
+// added to our own record; null = we can't tell. Never guessed.
+export const CAUSES = ['vendor', 'record'];
+export const CAUSE_LABELS = {
+  vendor: "vendor's evidence changed",
+  record: 'our own record',
+};
+export const causeLabel = (cause) => CAUSE_LABELS[cause] ?? 'cause not known';
 export const CHANGE_TYPES = ['added', 'updated', 'corrected', 'removed'];
 
 const sorted = (a) => [...(a ?? [])].sort();
@@ -114,6 +122,36 @@ export const changeId = ({ date, vendor, field }) =>
     .filter(Boolean)
     .join('-');
 
+/**
+ * A log rebuilt from history keeps what was written by hand (cause, reason, type) on the same change in the current log,
+ * same day first. Each current row is used once, so a value that went back and forth keeps its own marks.
+ */
+export function keepHandWritten(rebuilt, current) {
+  const left = [...current];
+  return rebuilt.map((r) => {
+    const same = (c) =>
+      c.vendor === r.vendor &&
+      c.field === r.field &&
+      isDeepStrictEqual(c.new, r.new) &&
+      isDeepStrictEqual(c.old, r.old);
+    let i = left.findIndex((c) => same(c) && c.date === r.date);
+    if (i < 0) i = left.findIndex(same);
+    if (i < 0) return r;
+    const [was] = left.splice(i, 1);
+    return {
+      ...r,
+      date: was.date,
+      type: was.type,
+      reason: was.reason,
+      cause: was.cause ?? null,
+    };
+  });
+}
+
+/** Who moved, where the kind of change settles it: a correction or an added vendor is ours. */
+export const settledCause = (r) =>
+  r.cause ?? (['corrected', 'added'].includes(r.type) ? 'record' : null);
+
 /** Diffs (vendor, field, new) that have no row in the log. */
 export const missingRows = (diffs, rows) =>
   diffs.filter(
@@ -138,6 +176,7 @@ export const changeRowSchema = z
     new: z.unknown().nullable(),
     source_url: z.string().url().nullable(),
     reason: z.string().min(1).nullable(),
+    cause: z.enum(CAUSES).nullable().optional(),
     commit: z
       .string()
       .regex(/^[0-9a-f]{7,40}$/)
@@ -176,7 +215,7 @@ export const changesJson = (rows) => ({
   documentation: `${SITE}/changelog/`,
   dataset: `${SITE}/data/vendors.json`,
   notes:
-    'One row per changed vendor field, newest first. A re-check that only moves a date is not a change. null means the value could not be recovered from the history. Rows start at schema v2 (7 July 2026); earlier data carried no sources.',
+    'One row per changed vendor field, newest first. A re-check that only moves a date is not a change. cause says who moved: vendor (evidence published by the vendor changed), record (we corrected, regraded or added to our own record) or null (cause not known). Elsewhere null means the value could not be recovered from the history. Rows start at schema v2 (7 July 2026); earlier data carried no sources.',
   count: rows.length,
   changes: rows,
 });

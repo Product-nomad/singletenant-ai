@@ -2,7 +2,7 @@
 // Field-level rows from the structured change log (data/changes.yaml) under a
 // changelog entry: field, old value, new value, source. Long text values fold.
 import { getCollection } from 'astro:content';
-import { formatChangeValue } from '../lib/changes.mjs';
+import { causeLabel, formatChangeValue } from '../lib/changes.mjs';
 import { sourceFieldLabel } from '../lib/labels.mjs';
 import { loadRetired } from '../lib/retired.mjs';
 
@@ -15,6 +15,7 @@ interface Props {
     old: unknown;
     new: unknown;
     source_url: string | null;
+    cause?: string | null;
   }[];
 }
 const { rows } = Astro.props;
@@ -43,7 +44,7 @@ const label = (field: string | null, type: string) =>
 
 <table class="change-rows">
   <thead>
-    <tr><th scope="col">Vendor</th><th scope="col">Field</th><th scope="col">Was</th><th scope="col">Now</th><th scope="col">Source</th></tr>
+    <tr><th scope="col">Vendor</th><th scope="col">Field</th><th scope="col">Was</th><th scope="col">Now</th><th scope="col">Source</th><th scope="col">Who changed</th></tr>
   </thead>
   <tbody>
     {rows.map((r) => {
@@ -64,6 +65,7 @@ const label = (field: string | null, type: string) =>
             </>
           )}
           <td>{r.source_url ? <a href={r.source_url} target="_blank" rel="noopener noreferrer">{new URL(r.source_url).hostname.replace(/^www\./, '')}</a> : <span style="color: var(--color-mute);">not recorded</span>}</td>
+          <td>{causeLabel(r.cause)}</td>
         </tr>
       );
     })}
