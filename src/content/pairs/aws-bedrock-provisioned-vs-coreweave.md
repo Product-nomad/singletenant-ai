@@ -38,7 +38,7 @@ facts:
     certifications:
       - GDPR_DPA contractual
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) is a hosted model with

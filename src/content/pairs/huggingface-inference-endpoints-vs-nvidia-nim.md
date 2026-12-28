@@ -33,7 +33,6 @@ facts:
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
-      - HIPAA_BAA stated
       - ISO27001 stated
 ---
 

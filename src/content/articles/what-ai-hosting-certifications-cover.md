@@ -32,15 +32,15 @@ you are buying. It means the public page doesn't say so, and you have to ask.
 | The company or platform | 25 | [Baseten's trust centre](https://trust.baseten.co) offers a "Baseten Labs, Inc. SOC 2 Type 2 Report" |
 | Unclear | 8 | [Microsoft's SOC 2 page](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2) sends you to the report for the list of services |
 
-We left out 30 contracts (HIPAA business associate agreements and GDPR data
+We left out 27 contracts (HIPAA business associate agreements and GDPR data
 processing agreements) [in the same data](/data/vendors.json). They are promises
 between two parties, not audits.
 
 ## The ones that name the product
 
-- [CoreWeave](/vendors/coreweave/) says it "has achieved SOC 2 Type II
-  certification for Bare Metal and CoreWeave Kubernetes Service (CKS)", in
-  [a post on its security design](https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai).
+- [CoreWeave](/vendors/coreweave/) lists a "SOC 2 Type II Report (CKS
+  and Inference)" and another for bare metal in [its trust
+  centre](https://trust.coreweave.com/documentation), on request.
 - [Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/)
   is named on [its own security page](https://huggingface.co/docs/inference-endpoints/security),
   quoted above.

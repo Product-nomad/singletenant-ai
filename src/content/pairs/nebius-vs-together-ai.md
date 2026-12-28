@@ -43,7 +43,7 @@ facts:
       - GDPR_DPA stated
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 [Nebius](/vendors/nebius/) is the one with a European parent. Under its [services

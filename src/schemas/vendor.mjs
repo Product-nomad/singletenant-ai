@@ -16,12 +16,22 @@ import {
 
 export { CATEGORIES, CERT_SCOPES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS };
 
+import { isAiGeneratedHost, isMarketingPage } from '../lib/source-kind.mjs';
 import {
   covers,
   isCountry,
   isJurisdiction,
   isRegionCode,
 } from './jurisdictions.mjs';
+
+// Any page cited as a source. A page that says it is AI-generated can't be one (Simon, 28 Dec 2026).
+export const sourceUrl = z
+  .string()
+  .url()
+  .refine((u) => !isAiGeneratedHost(u), {
+    message: "a page whose content is AI-generated can't be a source",
+  });
+const evidenceUrl = sourceUrl;
 
 // Category is functional only: how the single-tenant service is delivered.
 // Geography lives in sovereignty.parent_jurisdiction, sovereign_for and
@@ -66,15 +76,13 @@ export const datedFactsSchema = z
           .string()
           .regex(/^\d{4}-\d{2}(?:-\d{2})?$/, 'YYYY-MM-DD, or YYYY-MM'),
         as_of: isoDate,
-        source: z.string().url(),
+        source: sourceUrl,
         quote: z.string().min(1).describe('Verbatim from the source'),
       })
       .strict(),
   )
   .default([])
   .describe('Dated facts the verification desk re-checks near their date');
-
-const evidenceUrl = z.string().url();
 
 export const maxWords = (limit, label) =>
   z
@@ -111,6 +119,11 @@ export const complianceEntrySchema = z
   .refine((c) => c.scope !== 'unclear' || c.scope_note, {
     message: 'an unclear scope needs a scope_note quoting the source',
     path: ['scope_note'],
+  })
+  .refine((c) => !isMarketingPage(c.evidence_url), {
+    message:
+      "a blog, article, press or sales page can't be the evidence for a certificate or contract: use terms, documentation or the trust centre",
+    path: ['evidence_url'],
   });
 
 // A fact block is either fully unknown (no evidence allowed) or populated
@@ -176,6 +189,16 @@ export const sovereigntySchema = z
         v.data_residency_guarantee !== 'unknown' ||
         v.parent_jurisdiction !== 'unknown',
     ),
+  )
+  .refine(
+    (v) =>
+      v.data_residency_guarantee !== 'contractual' ||
+      !isMarketingPage(v.evidence_url),
+    {
+      message:
+        "a blog, article, press or sales page can't prove a contract term",
+      path: ['evidence_url'],
+    },
   );
 
 export const isolationSchema = z

@@ -5,7 +5,7 @@
 // derives the comparable per-GPU-hour figure. A sheet is dated as a whole:
 // `checked` is the day every offer on it was read at its source.
 import { z } from 'astro/zod';
-import { isoDate } from './vendor.mjs';
+import { isoDate, sourceUrl } from './vendor.mjs';
 
 export const DEPLOYMENTS = /** @type {const} */ ([
   'dedicated',
@@ -23,7 +23,7 @@ const offerSchema = z
     gpus: z.number().int().positive().default(1),
     price: z.number().positive(),
     per: z.enum(UNITS),
-    source: z.string().url(),
+    source: sourceUrl,
     note: z.string().max(160).optional(),
   })
   .strict();
@@ -34,9 +34,7 @@ export const pricingSheetSchema = z
     checked: isoDate,
     currency: z.literal('USD'),
     sources: z
-      .array(
-        z.object({ url: z.string().url(), covers: z.string().min(1) }).strict(),
-      )
+      .array(z.object({ url: sourceUrl, covers: z.string().min(1) }).strict())
       .min(1),
     notes: z.array(z.string().max(300)).default([]),
     offers: z.array(offerSchema).min(1),

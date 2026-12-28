@@ -4,6 +4,21 @@
 
 - date: "2026-12-28"
   type: corrected
+  vendors: [coreweave, modal, nvidia-nim, runpod, together-ai]
+  summary: >-
+    Three of the 13 answers added earlier today are open questions again: a HIPAA
+    agreement for NVIDIA NIM (its page says it is AI-generated), Modal (a
+    marketing article) and RunPod (a sales page). Their terms and documentation
+    mention none. AI-generated pages can no longer be sources, and blogs or
+    sales pages can't prove a certificate or contract.
+  sources:
+    - https://modal.com/docs/guide/security
+    - https://trust.runpod.io/
+    - https://docs.together.ai/docs/dedicated-endpoints/manage
+    - https://trust.coreweave.com/documentation
+
+- date: "2026-12-28"
+  type: corrected
   vendors: [aws-bedrock-provisioned, civo, coreweave, fireworks-ai, huggingface-inference-endpoints, modal, nvidia-nim, ovhcloud, runpod, together-ai, vertex-ai-provisioned]
   summary: >-
     We looked again for certificates, agreements and prices we had listed as

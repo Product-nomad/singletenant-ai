@@ -21,14 +21,14 @@ sources:
     url: https://docs.together.ai/docs/dedicated-endpoints/overview
     verified: "2026-12-05"
   - field: compliance.SOC2_TYPE2
-    url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-24"
+    url: https://trust.together.ai/
+    verified: "2026-12-28"
   - field: compliance.HIPAA_BAA
-    url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-24"
+    url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    verified: "2026-12-28"
   - field: compliance.ISO27001
-    url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-12-24"
+    url: https://trust.together.ai/
+    verified: "2026-12-28"
   - field: compliance.GDPR_DPA
     url: https://trust.together.ai/
     verified: "2026-12-28"
@@ -75,19 +75,20 @@ regions: []
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
-    evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-24"
+    level: contractual
+    evidence_url: https://trust.together.ai/
+    verified: "2026-12-28"
     scope: company
   - cert: HIPAA_BAA
     level: stated
-    evidence_url: https://www.together.ai/blog/soc-2-compliance
-    verified: "2026-12-24"
-    scope: company
+    evidence_url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    verified: "2026-12-28"
+    scope: product
+    condition: for HIPAA-eligible deployments, once Together has enabled them
   - cert: ISO27001
     level: contractual
-    evidence_url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-12-24"
+    evidence_url: https://trust.together.ai/
+    verified: "2026-12-28"
     scope: company
   - cert: GDPR_DPA
     level: stated

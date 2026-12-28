@@ -19,7 +19,7 @@ const context = {
 const check = (text, over = {}) => checkClaim(text, { ...context, ...over });
 const topics = (r) => r.findings.map((f) => f.id).sort();
 
-// Copied word for word from the vendors' own pages on 28 December 2026: [line, topics, words not recognised].
+// Copied word for word from the vendors' own pages on 28 December 2026: [line, topics, parts not checked ('all': the whole line isn't recognised)].
 const REAL = [
   ['Modal has completed a SOC 2 Type II audit.', ['soc2']],
   [
@@ -102,11 +102,106 @@ const NONSENSE = [
 
 test('20 real vendor lines get the right topics, and nothing is guessed', () => {
   assert.equal(REAL.length, 20);
-  for (const [line, want, unknown = []] of REAL) {
+  for (const [line, want, rest = []] of REAL) {
     const r = check(line);
     assert.deepEqual(topics(r), want, line);
-    assert.deepEqual(r.unknown, unknown === 'all' ? [line] : unknown, line);
+    assert.deepEqual(r.unknown, rest === 'all' ? [line] : [], line);
+    if (rest !== 'all')
+      for (const part of rest) assert.ok(r.unchecked.includes(part), line);
   }
+});
+
+test('a claim with two parts gets an answer on both', () => {
+  const line =
+    'CoreWeave keeps your data in the EU region you choose and is ISO 27001 certified';
+  const field = 'sovereignty.data_residency_guarantee';
+  const r = check(line, { open: [questionId('coreweave', field)] });
+  assert.deepEqual(topics(r), ['iso27001', 'residency']);
+  assert.deepEqual([r.unknown, r.unchecked], [[], []]);
+  const rec = (id) => r.findings.find((f) => f.id === id).records;
+  // An ISO 27001 certificate is listed; what it covers isn't named.
+  assert.match(rec('iso27001')[0].finding, /^contractual/i);
+  assert.match(rec('iso27001')[0].evidence[0].source_url, /trust\.coreweave/);
+  assert.equal(rec('residency').length, 1);
+  assert.equal(rec('residency')[0].status, 'unconfirmed');
+  assert.equal(rec('residency')[0].question, questionId('coreweave', field));
+});
+
+test('common wording for where data stays and for training is recognised', () => {
+  for (const line of [
+    'Your data never leaves the EU.',
+    'All prompts and outputs are stored and processed in the UK.',
+    'We store customer data only within Germany.',
+    'Choose the region where your data is processed.',
+    'We never store data outside the EU.',
+    'EU-hosted inference.',
+    'Supports region pinning.',
+    'Data residency in the US.',
+    'Your data stays in the region you select.',
+    'Data stays in Germany or the UK.',
+  ]) {
+    const r = check(line);
+    assert.deepEqual([topics(r), r.unchecked], [['residency'], []], line);
+  }
+  for (const line of [
+    'We do not train on your data.',
+    'We never use your prompts or outputs to train our models.',
+    'Your data is not used to train or improve our models.',
+    'No training on customer data, ever.',
+    "We won't train AI models on your inputs.",
+    'You can opt out of model training.',
+    'We may use your data to improve our models.',
+  ]) {
+    const r = check(line);
+    assert.deepEqual([topics(r), r.unchecked], [['training'], []], line);
+  }
+  for (const line of [
+    "We don't train staff in the UK.",
+    'Train and deploy models on your own data.',
+    'We have data centres in the EU.',
+    'Data you send to us is processed in seconds.',
+    'Information about our office located in London.',
+    'Keeps us safe in the data centre.',
+  ])
+    assert.deepEqual(topics(check(line)), [], line);
+});
+
+test('every place a line names is answered, or said to be missing from our data', () => {
+  const r = check('Data stays in the EU or the US.', { vendor: 'coreweave' });
+  assert.equal(r.findings[0].records.length, 2);
+  const g = check('Data stays in Germany.', { vendor: 'coreweave' });
+  assert.match(g.findings[0].notes.join(' '), /Germany.*isn’t checked/);
+});
+
+test('no part of a claim is skipped without saying so', () => {
+  // An invented claim added anywhere to a real line must come back, word for word.
+  for (const [line, want] of REAL.filter(([, , rest]) => rest !== 'all'))
+    for (const [text, part] of [
+      [
+        `${line.replace(/[.!]+$/, '')}, plus wombat shielding`,
+        'wombat shielding',
+      ],
+      [`Zorbium cooling, and ${line}`, 'Zorbium cooling'],
+      [`${line} PCI DSS is included.`, 'PCI DSS is included'],
+    ]) {
+      const r = check(text);
+      assert.ok(
+        want.every((t) => topics(r).includes(t)),
+        text,
+      );
+      assert.ok(
+        [...r.unchecked, ...r.unknown].some((x) => x.includes(part)),
+        `${text} => ${JSON.stringify([r.unchecked, r.unknown])}`,
+      );
+    }
+  assert.deepEqual(check('SOC 2 certified but not quantum-safe').unchecked, [
+    'not quantum-safe',
+  ]);
+  const long = check(`SOC 2 certified. ${'x'.repeat(5000)}`);
+  assert.match(long.unchecked.join(' '), /after the first 4000/);
+  const page = readFileSync('src/pages/check-claim.astro', 'utf8');
+  assert.match(page, /Parts we didn't check/);
+  assert.match(page, /r\.unchecked\.map/);
 });
 
 test('5 nonsense lines are not recognised', () => {
@@ -188,6 +283,9 @@ test('long pasted text is quick, and no explanation accuses a vendor', () => {
     'not '.repeat(2500),
     'dedicated a-'.repeat(900),
     'iso '.repeat(2500),
+    'data stored in the region '.repeat(200),
+    "we don't use your data to train ".repeat(150),
+    'eu or uk or '.repeat(400),
   ]) {
     const start = performance.now();
     check(s);

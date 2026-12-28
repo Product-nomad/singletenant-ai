@@ -1,6 +1,94 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2026-12-28-coreweave-compliance-soc2-type2
+  date: 2026-12-28
+  type: corrected
+  vendor: coreweave
+  field: compliance.SOC2_TYPE2
+  old: "stated (for Bare Metal and CoreWeave Kubernetes Service), scope: product"
+  new: "contractual (for CKS, Inference and bare metal), scope: product"
+  source_url: https://trust.coreweave.com/documentation
+  reason: Re-checked on 28 December. The source was a blog post; the trust centre lists the reports by product, on request.
+  cause: record
+  commit: null
+- id: 2026-12-28-modal-compliance-hipaa-baa-b
+  date: 2026-12-28
+  type: corrected
+  vendor: modal
+  field: compliance.HIPAA_BAA
+  old: "stated (on Enterprise plans), scope: company"
+  new: null
+  source_url: null
+  reason: The source was a marketing article, which can't be the only evidence for a contract. Modal's documentation offers HIPAA on Enterprise plans but mentions no business associate agreement.
+  cause: record
+  commit: null
+- id: 2026-12-28-modal-notes-b
+  date: 2026-12-28
+  type: corrected
+  vendor: modal
+  field: notes
+  old: Terms commit to processing customer data only in customer-specified regions. Modal says HIPAA workloads are supported on Enterprise plans through a BAA (Volumes v2 in scope, some features out). Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  new: Terms commit to processing customer data only in customer-specified regions. HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features out); its docs don't mention a BAA. Dedicated Endpoints run models on isolated, autoscaling containers at standard compute rates; the pricing page lists no separate dedicated tier.
+  source_url: https://modal.com/docs/guide/security
+  reason: Note corrected to say only what Modal's documentation says about HIPAA.
+  cause: record
+  commit: null
+- id: 2026-12-28-nvidia-nim-compliance-hipaa-baa-b
+  date: 2026-12-28
+  type: corrected
+  vendor: nvidia-nim
+  field: compliance.HIPAA_BAA
+  old: "stated (with NVIDIA AI Enterprise), scope: service"
+  new: null
+  source_url: null
+  reason: The source was a page that says its content is AI-generated. We found no business associate agreement in NVIDIA's own terms or documentation.
+  cause: record
+  commit: null
+- id: 2026-12-28-runpod-compliance-hipaa-baa-b
+  date: 2026-12-28
+  type: corrected
+  vendor: runpod
+  field: compliance.HIPAA_BAA
+  old: "stated, scope: company"
+  new: null
+  source_url: null
+  reason: The source was a sales page, which can't be the only evidence for a contract. RunPod's terms, documentation and trust centre mention no business associate agreement.
+  cause: record
+  commit: null
+- id: 2026-12-28-runpod-notes-b
+  date: 2026-12-28
+  type: corrected
+  vendor: runpod
+  field: notes
+  old: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. BAAs can be requested from sales; the text is not public. The site's owner holds a RunPod referral account; no referral link is used.
+  new: Secure Cloud runs in T3/T4 data centres for enterprise and production workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no residency commitment; the trust centre states workloads can be placed by jurisdiction. A HIPAA programme is stated; its terms, docs and trust centre mention no BAA. The site's owner holds a RunPod referral account; no referral link is used.
+  source_url: https://trust.runpod.io
+  reason: Note corrected to say only what RunPod's trust centre, terms and documentation say about HIPAA.
+  cause: record
+  commit: null
+- id: 2026-12-28-together-ai-compliance-hipaa-baa
+  date: 2026-12-28
+  type: corrected
+  vendor: together-ai
+  field: compliance.HIPAA_BAA
+  old: "stated, scope: company"
+  new: "stated (for HIPAA-eligible deployments, once Together has enabled them), scope: product"
+  source_url: https://docs.together.ai/docs/dedicated-endpoints/manage
+  reason: Re-checked on 28 December. The source was a blog post; the documentation says a business associate agreement is needed before a HIPAA-eligible deployment.
+  cause: record
+  commit: null
+- id: 2026-12-28-together-ai-compliance-soc2-type2
+  date: 2026-12-28
+  type: corrected
+  vendor: together-ai
+  field: compliance.SOC2_TYPE2
+  old: "stated, scope: company"
+  new: "contractual, scope: company"
+  source_url: https://trust.together.ai/
+  reason: Re-checked on 28 December. The source was a blog post; the trust centre lists the report.
+  cause: record
+  commit: null
 - id: 2026-12-28-aws-bedrock-provisioned-compliance-soc2-type2
   date: 2026-12-28
   type: corrected

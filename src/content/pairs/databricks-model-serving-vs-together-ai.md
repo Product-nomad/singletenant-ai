@@ -43,7 +43,7 @@ facts:
       - GDPR_DPA stated
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 [Databricks Model Serving](/vendors/databricks-model-serving/) is a serving layer inside a data

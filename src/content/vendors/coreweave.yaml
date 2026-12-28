@@ -30,8 +30,8 @@ sources:
     url: https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
     verified: "2026-12-12"
   - field: compliance.SOC2_TYPE2
-    url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-24"
+    url: https://trust.coreweave.com/documentation
+    verified: "2026-12-28"
   - field: compliance.GDPR_DPA
     url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
     verified: "2026-12-24"
@@ -82,11 +82,11 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
-    evidence_url: https://www.coreweave.com/blog/how-coreweave-builds-security-into-the-architecture-that-powers-modern-ai
-    verified: "2026-12-24"
-    condition: for Bare Metal and CoreWeave Kubernetes Service
+    level: contractual
+    evidence_url: https://trust.coreweave.com/documentation
+    verified: "2026-12-28"
     scope: product
+    condition: "for CKS, Inference and bare metal"
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
