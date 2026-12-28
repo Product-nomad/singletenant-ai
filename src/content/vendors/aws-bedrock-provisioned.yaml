@@ -45,6 +45,12 @@ sources:
   - field: compliance.GDPR_DPA
     url: https://aws.amazon.com/service-terms/
     verified: "2026-12-24"
+  - field: compliance.SOC2_TYPE2
+    url: https://aws.amazon.com/compliance/services-in-scope/SOC/
+    verified: "2026-12-28"
+  - field: compliance.SOC2_TYPE2
+    url: https://aws.amazon.com/compliance/soc-faqs/
+    verified: "2026-12-28"
   - field: pricing
     url: https://aws.amazon.com/bedrock/pricing/
     verified: "2026-12-24"
@@ -87,6 +93,8 @@ regions:
   - EU
   - APAC
 
+# SOC 2, 2026-12-28: the SOC FAQ gives the SOC 2 report a 12-month period (a report over a period is Type II; a Type I
+# is at a date) and the services-in-scope page ticks "SOC 1,2,3" for Amazon Bedrock, excluding Bedrock Marketplace.
 compliance:
   - cert: SOC3
     level: contractual
@@ -120,6 +128,11 @@ compliance:
     evidence_url: https://aws.amazon.com/service-terms/
     verified: "2026-12-24"
     scope: company
+  - cert: SOC2_TYPE2
+    level: contractual
+    evidence_url: https://aws.amazon.com/compliance/soc-faqs/
+    verified: "2026-12-28"
+    scope: service
 
 pricing:
   model: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms

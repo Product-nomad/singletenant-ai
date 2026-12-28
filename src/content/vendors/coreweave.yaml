@@ -35,6 +35,9 @@ sources:
   - field: compliance.GDPR_DPA
     url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
     verified: "2026-12-24"
+  - field: compliance.ISO27001
+    url: https://trust.coreweave.com/documentation
+    verified: "2026-12-28"
   - field: pricing
     url: https://www.coreweave.com/pricing
     verified: "2026-12-24"
@@ -86,6 +89,12 @@ compliance:
     evidence_url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
     verified: "2026-12-24"
     scope: company
+  - cert: ISO27001
+    level: contractual
+    evidence_url: https://trust.coreweave.com/documentation
+    verified: "2026-12-28"
+    scope: unclear
+    scope_note: The trust centre lists an "ISO/IEC 27001 and 27701 Certificate" on request, beside one marked "(WandB)", without saying which services it covers.
 
 pricing:
   model: Per instance-hour on-demand and spot; reserved capacity at up to 60% discount
@@ -110,7 +119,7 @@ isolation:
 notes: >-
   Security page states every CKS node is single-tenant; CKS runs Kubernetes
   directly on bare-metal nodes. SOC 2 Type II scope covers Bare Metal and CKS.
-  The security page only says CoreWeave "aligns" its programmes with ISO 27001,
-  so ISO 27001 is not listed. Terms name CoreWeave, Inc. under New York law.
+  The trust centre lists an ISO/IEC 27001 certificate on request without naming
+  the services it covers. Terms name CoreWeave, Inc. under New York law.
 
 featured: false

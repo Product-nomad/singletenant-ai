@@ -41,9 +41,15 @@ sources:
   - field: compliance.ISO27001
     url: https://cloud.google.com/security/compliance/services-in-scope
     verified: "2026-12-24"
+  - field: compliance.HIPAA_BAA
+    url: https://cloud.google.com/security/compliance/hipaa-compliance
+    verified: "2026-12-28"
   - field: compliance.GDPR_DPA
     url: https://cloud.google.com/terms/data-processing-addendum
     verified: "2026-12-24"
+  - field: pricing
+    url: https://cloud.google.com/model-garden/pricing
+    verified: "2026-12-28"
   - field: pricing
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
     verified: "2026-12-24"
@@ -117,12 +123,18 @@ compliance:
     evidence_url: https://cloud.google.com/terms/data-processing-addendum
     verified: "2026-12-24"
     scope: company
+  - cert: HIPAA_BAA
+    level: contractual
+    evidence_url: https://cloud.google.com/security/compliance/hipaa-compliance
+    verified: "2026-12-28"
+    scope: unclear
+    scope_note: Google says its BAA covers its "entire infrastructure" and "the services listed below". We could not confirm that the list names this service.
 
 pricing:
   model: Fixed-cost, fixed-term subscription sized in GSUs (generative AI scale units); 1-week terms for select models; GSUs can be added mid-term, and further orders placed while one is pending
-  public: unknown
-  evidence_url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-  verified: "2026-12-24"
+  public: true
+  evidence_url: https://cloud.google.com/model-garden/pricing
+  verified: "2026-12-28"
 
 # Service Specific Terms read 2026-12-12 (section text is in the page HTML; the
 # collapsed sections don't render): 16, AI/ML Data Location: Customer may
@@ -144,10 +156,10 @@ isolation:
 
 notes: >-
   Provisioned Throughput reserves Gemini and partner-model capacity in
-  generative AI scale units (GSUs) on fixed-cost terms, including 1-week
-  options for select models. Google now brands the platform Gemini Enterprise
+  generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select
+  models. Google now brands the platform Gemini Enterprise
   Agent Platform. Its Service Specific Terms commit to storing data and
-  running ML processing in a customer-chosen multi-region. Public GSU price
-  list not verified.
+  running ML processing in a customer-chosen multi-region. Prices per GSU
+  are published.
 
 featured: false

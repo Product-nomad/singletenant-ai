@@ -35,6 +35,9 @@ sources:
   - field: compliance.GDPR_DPA
     url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
     verified: "2026-12-24"
+  - field: compliance.SOC2_TYPE2
+    url: https://www.ovhcloud.com/en/compliance/soc-1-2-3/
+    verified: "2026-12-28"
   - field: pricing
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
     verified: "2026-12-05"
@@ -95,6 +98,11 @@ compliance:
     level: stated
     evidence_url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
     verified: "2026-12-24"
+    scope: company
+  - cert: SOC2_TYPE2
+    level: stated
+    evidence_url: https://www.ovhcloud.com/en/compliance/soc-1-2-3/
+    verified: "2026-12-28"
     scope: company
 
 pricing:

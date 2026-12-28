@@ -9,6 +9,8 @@ Single source of truth for the site's vocabulary. Site copy, vendor YAML, spec w
 | **singletenant.ai** | The site: an evidence-linked reference database of dedicated/single-tenant LLM hosting vendors. Lower-case, one word, with the TLD. | "SingleTenant", "the directory blog", "the Buyer's Brief" (killed v1 framing). |
 | **Vendor matrix** | The filterable comparison table that is the site's hero. | "listings", "catalogue". |
 | **Vendor profile** | One vendor's page: facts table, evidence links, compliance certs, pricing model, per-section verified dates. | "review" (we don't score), "listing". |
+| **Open question** | A fact with no public evidence found, shown on `/open-questions/`. Its clock starts when we first recorded that. | "failed", "refused", "missing", "hidden". |
+| **Cause** | Who moved in a change row: the vendor's evidence, or our own record. | "update" for a correction of ours. |
 | **Data changelog** | The public `/changelog/` of dated data changes. Distinct from the repo's `CHANGELOG.md`. | "news", "updates blog". |
 
 ## Deployment vocabulary

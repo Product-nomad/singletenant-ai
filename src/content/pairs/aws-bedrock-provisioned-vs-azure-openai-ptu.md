@@ -30,6 +30,7 @@ facts:
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
+      - SOC2_TYPE2 contractual
       - SOC3 contractual
   azure-openai-ptu:
     data_residency: stated

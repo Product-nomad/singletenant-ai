@@ -29,6 +29,9 @@ sources:
   - field: compliance.ISO27001
     url: https://www.together.ai/blog/iso-27001-2022-certification
     verified: "2026-12-24"
+  - field: compliance.GDPR_DPA
+    url: https://trust.together.ai/
+    verified: "2026-12-28"
   - field: pricing
     url: https://www.together.ai/pricing
     verified: "2026-12-05"
@@ -85,6 +88,11 @@ compliance:
     level: contractual
     evidence_url: https://www.together.ai/blog/iso-27001-2022-certification
     verified: "2026-12-24"
+    scope: company
+  - cert: GDPR_DPA
+    level: stated
+    evidence_url: https://trust.together.ai/
+    verified: "2026-12-28"
     scope: company
 
 pricing:

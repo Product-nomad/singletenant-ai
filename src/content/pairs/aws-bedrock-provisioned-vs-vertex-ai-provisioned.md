@@ -28,14 +28,16 @@ facts:
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
+      - SOC2_TYPE2 contractual
       - SOC3 contractual
   vertex-ai-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
     isolation: reserved-throughput
-    prices_public: unknown
+    prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -56,8 +58,10 @@ terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-th
 for some models, meant for events such as a product launch.
 
 AWS's [pricing page](https://aws.amazon.com/bedrock/pricing/) includes worked examples, such as
-Titan Text Express at $18.40 per unit per hour on a one-month term. We found no public price per
-unit for Vertex AI, so ask for a quote.
+Titan Text Express at $18.40 per unit per hour on a one-month term. On 28 December 2026 Google's
+[pricing page](https://cloud.google.com/model-garden/pricing) had one scale unit at $7.14 per hour on a
+one-week term and about $2.74 on a one-year term, on the global endpoint. The two units hold
+different amounts of work, so compare them on your own traffic.
 
 The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
 your content is stored, and AWS says it won't move content from them except as the law requires.

@@ -29,6 +29,9 @@ sources:
   - field: compliance.SOC2_TYPE2
     url: https://www.civo.com/ai/cloud-gpu
     verified: "2026-12-24"
+  - field: compliance.GDPR_DPA
+    url: https://www.civo.com/legal/data-processing-agreement
+    verified: "2026-12-28"
   - field: pricing
     url: https://www.civo.com/pricing
     verified: "2026-12-24"
@@ -92,6 +95,11 @@ compliance:
     level: stated
     evidence_url: https://www.civo.com/ai/cloud-gpu
     verified: "2026-12-24"
+    scope: company
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://www.civo.com/legal/data-processing-agreement
+    verified: "2026-12-28"
     scope: company
 
 pricing:

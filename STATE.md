@@ -1,5 +1,11 @@
 # singletenant.ai — STATE
 
+**Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
+computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,
+record the search in `data/no-evidence.yaml` (a test insists). After `changes.mjs sync`, set each new row's `cause`: `vendor`
+if the vendor's evidence changed, `record` if we corrected ourselves, null if not known. The pause below still holds for
+everything else.
+
 **Feature pause (Simon, 24 Dec 2026):** no new features after the buyer shortlist until people use what exists. The proof
 ladder (how each isolation claim can be checked: vendor says so, contract, independent audit, hardware proof), its "still
 shared?" fields and the five-vendor pilot start in **February 2027**, not January. Fact checks, corrections, articles, page

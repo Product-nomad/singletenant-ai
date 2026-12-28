@@ -207,6 +207,11 @@ export const changesOutput = published(
         new: z.unknown().describe('Value after; null if it could not be recovered'),
         source_url: z.string().nullable(),
         reason: z.string().nullable(),
+        cause: z
+          .string()
+          .nullable()
+          .optional()
+          .describe("vendor: the vendor's own evidence changed; record: we corrected or added to our own record; null: not known"),
         profile_url: z.string().nullable(),
       }),
     ),

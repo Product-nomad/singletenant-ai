@@ -9,6 +9,7 @@ import {
   changelogTimeline,
   changesSchema,
   diffVendor,
+  keepHandWritten,
   missingRows,
   splitForSync,
 } from '../src/lib/changes.mjs';
@@ -248,4 +249,43 @@ test('the changelog timeline attaches each row to its entry and keeps the rest',
     ['b'],
   );
   assert.deepEqual(t[1].entries[0].rows, []);
+});
+
+test('a rebuilt log keeps who changed, the reason and the type written by hand', () => {
+  const r = (date, old, now, over = {}) => ({
+    date,
+    vendor: 'a',
+    field: 'regions',
+    old,
+    new: now,
+    type: 'updated',
+    reason: 'commit subject',
+    cause: null,
+    ...over,
+  });
+  const hand = [
+    r('2026-12-28', ['EU'], ['EU', 'GB'], {
+      cause: 'record',
+      reason: 'We missed it.',
+      type: 'corrected',
+    }),
+    r('2026-12-05', ['US'], ['EU'], { cause: 'vendor' }),
+    r('2026-12-01', ['US'], ['EU']),
+  ];
+  const out = keepHandWritten(
+    [
+      r('2026-12-29', ['EU'], ['EU', 'GB']),
+      r('2026-12-05', ['US'], ['EU']),
+      r('2026-12-01', ['US'], ['EU']),
+      r('2027-01-02', ['EU'], []),
+    ],
+    hand,
+  );
+  assert.deepEqual(
+    out.map((x) => x.cause),
+    ['record', 'vendor', null, null],
+  );
+  assert.equal(out[0].reason, 'We missed it.');
+  assert.equal(out[0].date, '2026-12-28');
+  assert.equal(out[3].reason, 'commit subject');
 });

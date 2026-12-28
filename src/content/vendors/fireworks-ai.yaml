@@ -32,6 +32,9 @@ sources:
   - field: compliance.HIPAA_BAA
     url: https://fireworks.ai/security
     verified: "2026-12-24"
+  - field: compliance.GDPR_DPA
+    url: https://fireworks.ai/dpa
+    verified: "2026-12-28"
   - field: pricing
     url: https://fireworks.ai/pricing
     verified: "2026-12-24"
@@ -88,6 +91,11 @@ compliance:
     level: stated
     evidence_url: https://fireworks.ai/security
     verified: "2026-12-24"
+    scope: company
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://fireworks.ai/dpa
+    verified: "2026-12-28"
     scope: company
 
 pricing:

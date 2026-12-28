@@ -29,6 +29,12 @@ sources:
   - field: compliance.SOC2_TYPE2
     url: https://trust.modal.com/
     verified: "2026-12-24"
+  - field: compliance.GDPR_DPA
+    url: https://modal.com/legal/dpa
+    verified: "2026-12-28"
+  - field: compliance.HIPAA_BAA
+    url: https://modal.com/resources/best-llm-inference-platforms-enterprise-ai-search
+    verified: "2026-12-28"
   - field: pricing
     url: https://modal.com/pricing
     verified: "2026-12-05"
@@ -78,6 +84,17 @@ compliance:
     evidence_url: https://trust.modal.com/
     verified: "2026-12-24"
     scope: company
+  - cert: GDPR_DPA
+    level: contractual
+    evidence_url: https://modal.com/legal/dpa
+    verified: "2026-12-28"
+    scope: company
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://modal.com/resources/best-llm-inference-platforms-enterprise-ai-search
+    verified: "2026-12-28"
+    scope: company
+    condition: on Enterprise plans
 
 pricing:
   model: Per-second GPU, CPU core, and memory billing
@@ -100,8 +117,8 @@ isolation:
 
 notes: >-
   Terms commit to processing customer data only in customer-specified regions.
-  HIPAA is offered on the Enterprise plan (Volumes v2 in scope, some features
-  out); no BAA wording was found. Dedicated Endpoints run models on isolated,
+  Modal says HIPAA workloads are supported on Enterprise plans through a BAA
+  (Volumes v2 in scope, some features out). Dedicated Endpoints run models on isolated,
   autoscaling containers at standard compute rates; the pricing page lists no
   separate dedicated tier.
 

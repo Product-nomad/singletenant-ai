@@ -29,7 +29,7 @@ const byName = (a: string, b: string) =>
         <p class="m-0 mb-3 max-w-3xl" style="color: var(--color-ink-soft);">
           Say what you need. You get a dated list to print: what each vendor has
           evidence for, what we couldn't confirm, where each fact comes from and
-          what to ask.
+          what to ask. Keep its link: open it later and it shows what has changed.
         </p>
         <p class="m-0 mb-8 max-w-3xl text-sm" style="color: var(--color-mute);">
           No ranking, no sign-up, no tracking. Your choices stay in your
@@ -105,10 +105,14 @@ const byName = (a: string, b: string) =>
 <script>
   import {
     buildShortlist,
+    CAUSE_GROUPS,
+    changedSince,
     fromHash,
     GROUPS,
     readRequirements,
+    readSnapshot,
     toHash,
+    toSnapshot,
   } from '../lib/shortlist.mjs';
 
   type R = ReturnType<typeof fromHash>;
@@ -168,6 +172,47 @@ const byName = (a: string, b: string) =>
       return data;
     };
 
+    let log: Promise<{ changes: unknown[] }> | undefined;
+    const loadLog = () => {
+      log ??= fetch('/data/changes.json').then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      });
+      log.catch(() => { log = undefined; });
+      return log;
+    };
+
+    type Diff = ReturnType<typeof changedSince>;
+    // Our own corrections and the vendors' changes are always two separate lists.
+    const changesBlock = (d: Diff) => {
+      const box = el('section', 'sl-changes', el('h3', '', `What has changed since ${day(d.made)}`));
+      for (const g of CAUSE_GROUPS) {
+        const rows = d.changed.filter((c) => c.cause === g.cause);
+        if (g.cause === null && !rows.length) continue;
+        box.append(el('h4', '', `${g.title} (${rows.length})`), el('p', 'sl-meta', g.text));
+        if (!rows.length) {
+          box.append(el('p', '', 'Nothing.'));
+          continue;
+        }
+        const ul = el('ul', 'sl-findings');
+        ul.dataset.cause = g.cause ?? 'unknown';
+        for (const c of rows) {
+          const li = el('li', '', el('p', 'sl-req', link(c.profile_url, c.name), ` · ${c.requirement}`));
+          if (c.before && c.before !== c.now) li.append(el('p', '', `Was: ${STATUS[c.before]}. Now: ${STATUS[c.now]}.`));
+          li.append(el('p', '', `Today: ${c.finding}`));
+          if (c.date) li.append(el('p', 'sl-src', `Recorded ${day(c.date)}`, ...(c.source_url ? [' from ', link(c.source_url, c.source_url)] : [])));
+          ul.append(li);
+        }
+        box.append(ul);
+      }
+      if (d.added.length) box.append(el('p', '', 'Added to our data since: ', d.added.map((a) => a.name).join(', '), '.'));
+      if (d.removed.length) box.append(el('p', '', 'No longer in our data: ', d.removed.map((a) => a.slug).join(', '), '.'));
+      const all = el('a', '', 'Every change, with sources') as HTMLAnchorElement;
+      all.href = '/changelog/';
+      box.append(el('p', 'sl-src', all));
+      return box;
+    };
+
     type List = ReturnType<typeof buildShortlist>;
     const vendorCard = (v: List['vendors'][number]) => {
       const card = el('article', 'sl-vendor', el('h4', '', link(v.profile_url, v.name)));
@@ -186,17 +231,38 @@ const byName = (a: string, b: string) =>
     const missCard = (v: List['vendors'][number]) =>
       el('li', '', link(v.profile_url, v.name), `: ${v.findings.filter((f) => f.status === 'not_met').map((f) => `${f.requirement}: ${f.finding}`).join(' ')}`);
 
-    const show = (s: List, focus: boolean) => {
+    const show = (s: List, focus: boolean, diff: Diff | null) => {
       const print = el('button', 'sl-go', 'Print or save as PDF') as HTMLButtonElement;
       print.type = 'button';
       print.addEventListener('click', () => window.print());
+      const copy = el('button', 'sl-go', 'Copy link') as HTMLButtonElement;
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          copy.textContent = 'Link copied';
+        } catch {
+          copy.textContent = 'Copy it from the address bar';
+        }
+      });
+      const tools = el('p', 'sl-tools', copy, ' ', print);
+      if (diff) {
+        const again = el('button', 'sl-go', 'Start again from today') as HTMLButtonElement;
+        again.type = 'button';
+        again.addEventListener('click', () => void make(true));
+        tools.append(' ', again);
+      }
       const parts: Node[] = [
         el('h2', 'sl-title', 'Shortlist: dedicated LLM hosting'),
         el('p', 'sl-meta', `Made ${day(s.created)} from singletenant.ai data of ${day(s.data_version)}. ${s.order}`),
         el('p', 'sl-meta', 'Requirements: ', el('strong', '', s.requirements.join('; '))),
         el('p', 'sl-meta', s.unknown_note),
-        el('p', 'sl-tools', print),
+        el('p', 'sl-meta sl-keep', diff
+          ? `This link remembers ${day(diff.made)}. Open it again any time to see what has moved since.`
+          : "This link remembers today's answers. Open it later to see what has changed since."),
+        tools,
       ];
+      if (diff) parts.push(changesBlock(diff));
       for (const g of GROUPS) {
         const vs = s.vendors.filter((v) => v.group === g.id);
         parts.push(el('h3', 'sl-group', `${g.title} (${vs.length} of ${s.vendors.length})`), el('p', 'sl-meta', g.text));
@@ -213,7 +279,8 @@ const byName = (a: string, b: string) =>
       if (focus) result.focus();
     };
 
-    const make = async (focus: boolean) => {
+    // `then`: the answers an opened link remembers. Without it, the link remembers today's.
+    const make = async (focus: boolean, then: ReturnType<typeof readSnapshot> = null) => {
       error.textContent = '';
       const r = read();
       const hash = toHash(r);
@@ -225,8 +292,10 @@ const byName = (a: string, b: string) =>
       try {
         const d = await load();
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
-        show(buildShortlist(d, r, today), focus);
-        history.replaceState(null, '', `#${hash}`);
+        const old = then && then.made <= today ? then : null;
+        const diff = old ? changedSince(d, (await loadLog()).changes, r, old, today) : null;
+        if (!old) history.replaceState(null, '', `#${hash}&${toSnapshot(d, r, today)}`);
+        show(buildShortlist(d, r, today), focus, diff);
       } catch {
         result.hidden = true;
         error.textContent = "The vendor data didn't load. Check your connection and try again.";
@@ -262,7 +331,7 @@ const byName = (a: string, b: string) =>
       const r = fromHash(location.hash);
       if (!toHash(r)) return;
       fill(r);
-      void make(false);
+      void make(false, readSnapshot(location.hash));
     };
     window.addEventListener('hashchange', open);
     form.hidden = false;
@@ -290,7 +359,10 @@ const byName = (a: string, b: string) =>
   [data-result]:focus { outline: none; }
   .sl-title { margin: 2rem 0 0.5rem; padding: 0; border: 0; }
   .sl-meta { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--color-ink-soft); }
-  .sl-tools { margin: 1rem 0; }
+  .sl-tools { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .sl-changes { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--color-ink); }
+  .sl-changes h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+  .sl-changes h4 { margin: 1rem 0 0.25rem; font-size: 1rem; }
   .sl-group { margin: 2rem 0 0.35rem; padding-top: 1rem; border-top: 2px solid var(--color-ink); font-size: 1.15rem; }
   .sl-vendor { padding: 1rem 0; border-bottom: 1px solid var(--color-rule); }
   .sl-vendor h4 { margin: 0 0 0.5rem; font-size: 1.05rem; }

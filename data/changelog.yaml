@@ -3,6 +3,32 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-28"
+  type: corrected
+  vendors: [aws-bedrock-provisioned, civo, coreweave, fireworks-ai, huggingface-inference-endpoints, modal, nvidia-nim, ovhcloud, runpod, together-ai, vertex-ai-provisioned]
+  summary: >-
+    We looked again for certificates, agreements and prices we had listed as
+    not found, and found 13 on the vendors' own sites. The gaps were in our
+    record; we have no sign that the vendors changed anything. Google's price
+    per unit is also public, so two comparisons that said otherwise are
+    corrected.
+  sources:
+    - https://www.civo.com/legal/data-processing-agreement
+    - https://fireworks.ai/dpa
+    - https://modal.com/legal/dpa
+    - https://cloud.google.com/model-garden/pricing
+
+- date: "2026-12-28"
+  type: updated
+  vendors: []
+  summary: >-
+    New: a list of open questions where we found no public evidence, a checker
+    for vendor claims, and shortlist links that show what has changed since they
+    were made. The change log now says who changed: the vendor's evidence, or our
+    own record. Most of the 24 December changes were our own.
+  sources:
+    - https://singletenant.ai/open-questions/
+
+- date: "2026-12-28"
   type: updated
   vendors: []
   summary: >-

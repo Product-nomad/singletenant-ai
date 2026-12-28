@@ -1,12 +1,18 @@
 // The buyer shortlist (src/lib/shortlist.mjs), used by /shortlist/ and the MCP tool build_shortlist.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { parse } from 'yaml';
+import { changesSchema } from '../src/lib/changes.mjs';
 import { datasetRecords } from '../src/lib/dataset.mjs';
 import {
   buildShortlist,
+  changedSince,
   fromHash,
   readRequirements,
+  readSnapshot,
   toHash,
+  toSnapshot,
 } from '../src/lib/shortlist.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
 
@@ -213,11 +219,101 @@ test('on the real data: alphabetical, dated, every vendor once, every known fact
     }
   }
   assert.doesNotMatch(
-    JSON.stringify(s).replaceAll(s.order, ''),
+    JSON.stringify(s)
+      .replaceAll(s.order, '')
+      .replace(/https:[^"]+/g, ''), // our words, not a vendor's addresses
     /\b(best|recommend|score|rank)/i,
   );
   assert.throws(
     () => buildShortlist({ version: 'v', vendors }, {}, 'x'),
     /at least one/,
   );
+});
+
+// ---------- a link that shows what has changed since it was made ----------
+const vendors = datasetRecords(
+  readVendors('src/content/vendors').map((data) => ({ data })),
+);
+const LOG = changesSchema.parse(
+  parse(readFileSync('data/changes.yaml', 'utf8')),
+);
+const NEED = {
+  data_region: 'EU',
+  dedicated_hardware: true,
+  certifications: ['ISO27001', 'HIPAA_BAA'],
+};
+const NOW = { version: 'v', vendors };
+const link = (r, day) => `#${toHash(r)}&${toSnapshot(NOW, r, day)}`;
+
+test('a link made today shows no change, and still opens as the same requirements', () => {
+  for (const r of [
+    NEED,
+    { published_prices: true },
+    { parent_jurisdiction: 'GB', avoid_parent_jurisdiction: 'US' },
+  ]) {
+    const hash = link(r, '2026-12-28');
+    assert.deepEqual(toHash(fromHash(hash)), toHash(r));
+    const d = changedSince(NOW, LOG, r, readSnapshot(hash), '2026-12-28');
+    assert.deepEqual([d.changed, d.added, d.removed], [[], [], []]);
+    assert.ok(hash.length < 1500);
+  }
+});
+
+test('a link dated 20 December shows our corrections apart from vendor changes', () => {
+  const then = readSnapshot(`#${toHash(NEED)}&made=2026-12-20`);
+  const d = changedSince(NOW, LOG, NEED, then, '2026-12-28');
+  const of = (cause) => d.changed.filter((c) => c.cause === cause);
+  assert.deepEqual(
+    of('vendor').map((c) => [c.name, c.date]),
+    [['Together AI', '2026-12-24']],
+  );
+  assert.ok(of('record').length > 20);
+  assert.equal(of(null).length, 0);
+  for (const c of d.changed) assert.ok(c.date > '2026-12-20', c.name);
+});
+
+test('a changed fact, a new vendor and a removed vendor show; a re-check does not', () => {
+  const hash = link(NEED, '2026-12-20');
+  const [first, ...rest] = vendors;
+  const recheck = { version: 'v', vendors: structuredClone(vendors) };
+  for (const v of recheck.vendors)
+    for (const c of v.compliance) c.verified = '2026-12-27';
+  assert.deepEqual(
+    changedSince(recheck, [], NEED, readSnapshot(hash), '2026-12-28').changed,
+    [],
+  );
+  const moved = structuredClone(rest);
+  const v = moved.find((x) => x.compliance.some((c) => c.cert === 'ISO27001'));
+  v.compliance = v.compliance.filter((c) => c.cert !== 'ISO27001');
+  const row = (over) => ({
+    date: '2026-12-26',
+    type: 'updated',
+    vendor: v.slug,
+    field: 'compliance.ISO27001',
+    old: 'stated',
+    new: null,
+    source_url: 'https://a.example/x',
+    cause: 'vendor',
+    ...over,
+  });
+  const d = changedSince(
+    { version: 'v', vendors: [...moved, { ...first, slug: 'brand-new' }] },
+    [row(), row({ type: 'removed', vendor: first.slug, field: null })],
+    NEED,
+    readSnapshot(hash),
+    '2026-12-28',
+  );
+  assert.equal(d.changed.length, 1);
+  assert.equal(d.changed[0].cause, 'vendor');
+  assert.equal(d.changed[0].now, 'unconfirmed');
+  assert.equal(d.added.length, 1);
+  assert.deepEqual(d.removed, [{ slug: first.slug, date: '2026-12-26' }]);
+});
+
+test('a damaged or old link still opens', () => {
+  assert.equal(readSnapshot(`#${toHash(NEED)}`), null);
+  assert.equal(readSnapshot(`#${toHash(NEED)}&made=2026-99-99&was=x`), null);
+  assert.equal(readSnapshot('#made=2026-12-20'), null);
+  const cut = readSnapshot(link(NEED, '2026-12-20').slice(0, -2));
+  assert.deepEqual(cut, { made: '2026-12-20', vendors: null });
 });
