@@ -20,6 +20,12 @@ https://aws.amazon.com/service-terms/:
 https://docs.api.nvidia.com/nim/docs/product:
   snapshot: https://web.archive.org/web/20261209230317/https://docs.api.nvidia.com/nim/docs/product
   archived: 2026-12-09
+https://docs.baseten.co/deployment/regional-deployments:
+  snapshot: https://web.archive.org/web/20261215124054/https://docs.baseten.co/deployment/regional-deployments
+  archived: 2026-12-15
+https://docs.coreweave.com/policies/terms-of-service/terms-of-use:
+  snapshot: https://web.archive.org/web/20261213111129/https://docs.coreweave.com/policies/terms-of-service/terms-of-use
+  archived: 2026-12-13
 https://docs.databricks.com/aws/en/machine-learning/model-serving/:
   snapshot: https://web.archive.org/web/20261209234359/https://docs.databricks.com/aws/en/machine-learning/model-serving/
   archived: 2026-12-09
@@ -32,6 +38,9 @@ https://docs.databricks.com/aws/en/resources/product-name-changes:
 https://docs.nebius.com/legal/dpa:
   snapshot: https://web.archive.org/web/20261206010251/https://docs.nebius.com/legal/dpa
   archived: 2026-12-06
+https://docs.runpod.io/pods/networking:
+  snapshot: https://web.archive.org/web/20261215124055/https://docs.runpod.io/pods/networking
+  archived: 2026-12-15
 https://fireworks.ai/pricing:
   snapshot: https://web.archive.org/web/20261205154659/https://fireworks.ai/pricing
   archived: 2026-12-05
@@ -41,6 +50,21 @@ https://fireworks.ai/privacy-policy:
 https://huggingface.co/pricing:
   snapshot: https://web.archive.org/web/20261206104616/https://huggingface.co/pricing
   archived: 2026-12-06
+https://huggingface.co/privacy:
+  snapshot: https://web.archive.org/web/20261206035855/https://huggingface.co/privacy
+  archived: 2026-12-06
 https://modal.com/legal/terms:
   snapshot: https://web.archive.org/web/20261209010658/https://modal.com/legal/terms
   archived: 2026-12-09
+https://www.ovhcloud.com/en/public-cloud/ai-endpoints/:
+  snapshot: https://web.archive.org/web/20261207181802/https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+  archived: 2026-12-07
+https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/:
+  snapshot: https://web.archive.org/web/20261207181758/https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+  archived: 2026-12-07
+https://www.together.ai/dedicated-model-inference:
+  snapshot: https://web.archive.org/web/20261212115637/https://www.together.ai/dedicated-model-inference
+  archived: 2026-12-12
+https://www.together.ai/pricing:
+  snapshot: https://web.archive.org/web/20261205115518/https://www.together.ai/pricing
+  archived: 2026-12-05
