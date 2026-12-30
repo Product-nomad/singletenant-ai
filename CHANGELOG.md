@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## MCP server 1.4.0: every tool change has a version (branch `mcp/version-lock`)
+
+- 2026-12-30: Version 1.4.0. `get_changes` gained the optional output field `cause` on 28 December (#122) while the server still said 1.3.0; SealKeeper reported it. No other tool definition has changed without a version.
+- 2026-12-30: `data/mcp-versions.json` holds a fingerprint of every tool for each version. `tests/mcp-versions.test.mjs` fails if a definition changes without a new version, or if a version already on `main` is rewritten. `/mcp/` lists the versions and what changed.
+
 ## Source rules and a claim checker that skips nothing (branch `fix/evidence-strength`)
 
 - 2026-12-28: A page that says its content is AI-generated can't be a source, and a blog, article, press or sales page can't be the evidence for a certificate or contract (`src/lib/source-kind.mjs`; vendor, pair, guide, brief and pricing schemas; `source-check.mjs` reads every new address; `render-text.mjs` refuses such a page).

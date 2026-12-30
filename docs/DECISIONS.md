@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Any change to our MCP tools must be visible to the people and AI tools using them: a changed tool
+  definition always gets a new version number (`data/mcp-versions.json`, `tests/mcp-versions.test.mjs`, listed on
+  `/mcp/`). We don't sign up to or claim anything on SealKeeper.
 - **2026-12-28** · No answer rests on weak evidence. A page that says its content is AI-generated can't be a source; a blog,
   article, press or sales page can't be the evidence for a certificate or contract (`src/lib/source-kind.mjs`, enforced by
   the vendor schema, `source-check.mjs` and `render-text.mjs`). The claim checker lists every part it didn't check.

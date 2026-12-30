@@ -1,0 +1,59 @@
+[
+  {
+    "version": "1.4.0",
+    "date": "2026-12-30",
+    "summary": "get_changes: each row can carry cause, which says whether the vendor's evidence changed or we corrected our own record. Nothing was removed. This field went live on 28 December 2026 while the server still said 1.3.0; it now has its own version.",
+    "tools": {
+      "build_shortlist": "67057e8f78180a9f2d8017f804ed0d83f80071d6cde6eb758d1173dbc72e9b09",
+      "compare_vendors": "0f21e1215b9471d23817056e5228aae8df7b213f0b285bcdcd6bb3b0b02e2868",
+      "get_changes": "9414f79b10850beaed7aca12c54e557b4f87c22d5c8b32dfdeb96b9ca2e5c38f",
+      "get_vendor": "1d1af1256ad31ad9647db4ec3caf78c8ff7f0e32b19d96a17f11daf30bafeb64",
+      "search_vendors": "23f6211a6d68ae22eadc7ac135e66722834badd7b51fbbbc4e30a4712f3281ff"
+    }
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-12-24",
+    "summary": "New tool: build_shortlist.",
+    "tools": {
+      "build_shortlist": "67057e8f78180a9f2d8017f804ed0d83f80071d6cde6eb758d1173dbc72e9b09",
+      "compare_vendors": "0f21e1215b9471d23817056e5228aae8df7b213f0b285bcdcd6bb3b0b02e2868",
+      "get_changes": "32df038f1c14586ecc6bc05d77a3e2fe7f9a63e33a4e26eb1a7e59e18ae9133e",
+      "get_vendor": "1d1af1256ad31ad9647db4ec3caf78c8ff7f0e32b19d96a17f11daf30bafeb64",
+      "search_vendors": "23f6211a6d68ae22eadc7ac135e66722834badd7b51fbbbc4e30a4712f3281ff"
+    }
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-12-24",
+    "summary": "All tools: titles, read-only marks and output schemas. Inputs list the valid options and refuse unknown arguments.",
+    "tools": {
+      "compare_vendors": "0f21e1215b9471d23817056e5228aae8df7b213f0b285bcdcd6bb3b0b02e2868",
+      "get_changes": "32df038f1c14586ecc6bc05d77a3e2fe7f9a63e33a4e26eb1a7e59e18ae9133e",
+      "get_vendor": "1d1af1256ad31ad9647db4ec3caf78c8ff7f0e32b19d96a17f11daf30bafeb64",
+      "search_vendors": "23f6211a6d68ae22eadc7ac135e66722834badd7b51fbbbc4e30a4712f3281ff"
+    }
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-24",
+    "summary": "search_vendors: with a certification filter, only vendors whose source names the product are matches; the rest are listed separately.",
+    "tools": {
+      "compare_vendors": "79aea36752fcedf7ce55b5f4fddabcdfedd0eb07744cc8791a322cc04a19b8a2",
+      "get_changes": "ef6f88f2be4359b9e7c65e48420b2dae7b506faeb7d3b6c6b1b580d7ad655262",
+      "get_vendor": "5d54c95383f5d780b73f31990a274dbe9b98778d6a6f080971a87edf86e73b42",
+      "search_vendors": "9ed7943ab1fb70740425d233314099bd082856b3e084553f99d15045a046fe93"
+    }
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-24",
+    "summary": "First version: search_vendors, get_vendor, compare_vendors and get_changes.",
+    "tools": {
+      "compare_vendors": "79aea36752fcedf7ce55b5f4fddabcdfedd0eb07744cc8791a322cc04a19b8a2",
+      "get_changes": "ef6f88f2be4359b9e7c65e48420b2dae7b506faeb7d3b6c6b1b580d7ad655262",
+      "get_vendor": "5d54c95383f5d780b73f31990a274dbe9b98778d6a6f080971a87edf86e73b42",
+      "search_vendors": "07bb21d1c48555c5a0bf090b9d22e82ede82ff3a56437682e7879f29be1d52b6"
+    }
+  }
+]

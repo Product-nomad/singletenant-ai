@@ -1,4 +1,5 @@
 ---
+import versions from '../../data/mcp-versions.json';
 import { PROTOCOL_VERSIONS } from '../../worker/mcp-discovery.mjs';
 import { searchInput } from '../../worker/mcp-schemas.mjs';
 // /mcp/: how to connect an AI assistant or agent to the read-only MCP server at /mcp (worker/mcp.mjs).
@@ -113,6 +114,20 @@ const example = searchInput.safeParse({ region: 'UK' }).error?.issues[0]
             questions to ask each vendor. The same tool as a page:
             <a href="/shortlist/">buyer shortlist</a>.
           </li>
+        </ul>
+
+        <h2 id="versions">Versions</h2>
+        <p>
+          The current version is {versions[0].version}. Any change to a tool's
+          definition gets a new version number and a line here. The server and
+          its Server Card both report the version.
+        </p>
+        <ul>
+          {versions.map((v) => (
+            <li>
+              <strong>{v.version}</strong> (<time datetime={v.date}>{v.date}</time>): {v.summary}
+            </li>
+          ))}
         </ul>
 
         <h2>Errors</h2>
