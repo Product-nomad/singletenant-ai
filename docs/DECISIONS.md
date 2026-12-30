@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Pilot on CoreWeave only: can public evidence show what is dedicated and what is shared? Eight parts, on its
+  existing profile, labelled a pilot, no paid runs, usual evidence rules (`data/shared-parts/`). Lifts the feature pause
+  for this one pilot; the rest of the proof ladder still waits for February 2027.
 - **2026-12-30** · The MCP registry never falls behind the live server: each release is published to it automatically, with
   the access the box already had, and Simon is alerted only if the two versions differ for more than a day. vpc-config
   `mcp_registry.py`, `st-registry.timer`, `registry_check`.

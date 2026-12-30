@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Pilot: what is dedicated and what is shared, CoreWeave only (branch `pilot/coreweave-shared`)
+
+- 2026-12-30: `/vendors/coreweave/` says, for eight parts of the service, whether each is dedicated, shared, the customer's choice or has no public evidence, with the page's own words, link and check date. Data in `data/shared-parts/coreweave.yaml`; also in the markdown twin. Not in the dataset, the MCP tools or any other profile. The section leaves the page if its sources aren't re-read within 60 days.
+
 ## MCP server 1.4.0: every tool change has a version (branch `mcp/version-lock`)
 
 - 2026-12-30: Version 1.4.0. `get_changes` gained the optional output field `cause` on 28 December (#122) while the server still said 1.3.0; SealKeeper reported it. No other tool definition has changed without a version.

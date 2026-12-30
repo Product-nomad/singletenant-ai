@@ -4,6 +4,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadArchives } from '../../lib/change-log.mjs';
 import { vendorMarkdown } from '../../lib/markdown.mjs';
 import { loadPricingSheets } from '../../lib/pricing.mjs';
+import { loadSharedParts } from '../../lib/shared-parts.mjs';
 
 export const getStaticPaths = (async () =>
   (await getCollection('vendors')).map((v) => ({
@@ -16,6 +17,7 @@ export const GET: APIRoute = ({ props }) =>
     vendorMarkdown(props.data, {
       sheet: loadPricingSheets().get(props.data.slug),
       archives: loadArchives(),
+      sharedParts: loadSharedParts().get(props.data.slug),
     }),
     { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } },
   );

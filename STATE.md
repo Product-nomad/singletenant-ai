@@ -1,5 +1,9 @@
 # singletenant.ai — STATE
 
+**Dedicated-or-shared pilot (2026-12-30, Simon):** CoreWeave only, `data/shared-parts/coreweave.yaml`, 6 of 8 parts answered.
+Waiting for Simon to say continue, change or drop. No desk re-checks it: unless someone re-reads its pages and moves `checked`,
+the section disappears from the profile after 28 February 2027. To drop it, delete the file.
+
 **Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
 computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,
 record the search in `data/no-evidence.yaml` (a test insists). After `changes.mjs sync`, set each new row's `cause`: `vendor`
