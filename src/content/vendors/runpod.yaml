@@ -41,6 +41,15 @@ sources:
   - field: pricing
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
+  - field: compliance.HIPAA_BAA
+    url: https://www.runpod.io
+    verified: "2026-12-30"
+  - field: notes
+    url: https://www.runpod.io
+    verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
+    url: https://trust.runpod.io
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-24"
@@ -82,6 +91,13 @@ compliance:
     evidence_url: https://trust.runpod.io
     verified: "2026-12-28"
     scope: company
+  # Corrected 2026-12-30, in a closed question on the home page: "SOC 2 reports, BAAs, and DPAs available for security review
+  # through the Runpod Trust Center". The terms and docs mention none, so Stated.
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://www.runpod.io
+    verified: "2026-12-30"
+    scope: company
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.runpod.io
@@ -99,11 +115,13 @@ pricing:
   evidence_url: https://www.runpod.io/pricing
   verified: "2026-12-12"
 
+# Residency corrected 2026-12-30: the trust centre says "All of it runs across 31 global regions, so you can place
+# workloads in the jurisdictions your policies require." A product control, so Stated, as for Baseten and Together AI.
 sovereignty:
-  data_residency_guarantee: unknown
+  data_residency_guarantee: stated
   parent_jurisdiction: US
-  evidence_url: https://www.runpod.io/legal/terms-of-service
-  verified: "2026-12-24"
+  evidence_url: https://trust.runpod.io
+  verified: "2026-12-30"
 
 # Isolation checked 2026-12-12: "Pods for dedicated GPU instances".
 isolation:
@@ -112,10 +130,10 @@ isolation:
   verified: "2026-12-12"
 
 notes: >-
-  Secure Cloud runs in T3/T4 data centres for enterprise and production
-  workloads; Community Cloud uses vetted peer-to-peer providers. Terms make no
-  residency commitment; the trust centre states workloads can be placed by
-  jurisdiction. A HIPAA programme is stated; its terms, docs and trust centre mention no BAA. The site's
-  owner holds a RunPod referral account; no referral link is used.
+  Secure Cloud runs in T3/T4 data centres; Community Cloud uses vetted
+  peer-to-peer providers. Terms make no residency commitment; the trust centre
+  says you can place workloads by jurisdiction. The home page offers BAAs; the
+  terms and docs mention none. The site's owner holds a RunPod referral account;
+  no referral link is used.
 
 featured: true

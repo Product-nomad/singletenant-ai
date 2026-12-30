@@ -50,6 +50,9 @@ sources:
   - field: pricing
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-24"
+  - field: sovereignty.data_residency_guarantee
+    url: https://docs.databricks.com/aws/en/resources/databricks-geos
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.databricks.com/legal/privacynotice
     verified: "2026-12-24"
@@ -126,11 +129,14 @@ pricing:
   evidence_url: https://www.databricks.com/product/pricing/model-serving
   verified: "2026-12-24"
 
+# Residency corrected 2026-12-30: "Customer content is only processed in the same Geo as your workspace, except for certain
+# Designated Services", which need an admin's permission. Model serving is listed as available within a Geo. Outside the US
+# and EU, cross-Geo processing is on by default.
 sovereignty:
-  data_residency_guarantee: unknown
+  data_residency_guarantee: stated
   parent_jurisdiction: US
-  evidence_url: https://www.databricks.com/legal/privacynotice
-  verified: "2026-12-24"
+  evidence_url: https://docs.databricks.com/aws/en/resources/databricks-geos
+  verified: "2026-12-30"
 
 # Isolation checked 2026-12-12: "allocate dedicated inference capacity",
 # provisioned in model units; no hardware named.
@@ -140,10 +146,10 @@ isolation:
   verified: "2026-12-12"
 
 notes: >-
-  Model Serving deploys custom MLflow models and fine-tuned
-  foundation models on Databricks-managed serverless compute; provisioned
-  throughput allocates dedicated inference capacity. Trust pages list ISO
-  27001:2022, SOC 2 Type II and FedRAMP Class C and D (formerly Moderate and
-  High). A standard BAA and a DPA with SCCs are published.
+  Model Serving deploys custom MLflow models and fine-tuned foundation models on
+  Databricks-managed serverless compute; provisioned throughput allocates
+  dedicated inference capacity. Trust pages list FedRAMP Class C and D (formerly
+  Moderate and High). Content stays in your workspace's group of regions unless
+  cross-Geo processing is on, as it is by default outside the US and EU.
 
 featured: false

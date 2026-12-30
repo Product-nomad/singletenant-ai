@@ -250,8 +250,9 @@ const CELLS = {
   'default-not-stated': ['Not stated', 'both kinds exist'],
   'no-evidence': ['Not stated'],
 };
+const DOUBT = 'Being re-checked';
 export const cell = (p) => {
-  const [word, more] = inDoubt(p) ? ['Being re-checked'] : CELLS[p.answer];
+  const [word, more] = inDoubt(p) ? [DOUBT] : CELLS[p.answer];
   return { word, more };
 };
 export const CELL_KEY = [
@@ -297,9 +298,11 @@ export const listNames = (xs) =>
     ? xs.join('')
     : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
 
+// The parts the headline is about: what sits around the GPU (Simon, 30 Dec 2026).
+const AROUND = ['network', 'storage', 'control-plane'];
 /**
- * The counts behind the page's headline. The headline claims the GPU is "often the only part", so it shows only while
- * most vendors promise the GPU and, for at least half of those, it is the only part promised as the customer's own.
+ * The headline and the counts under it, from the data at each build. "None of the 11" is only said while every one of
+ * those answers stands: one being re-checked, or withdrawn, could turn out to be the promise the headline denies.
  * @param {any[]} data @param {Map<string, string>} names
  */
 export function overview(data, names) {
@@ -311,15 +314,26 @@ export function overview(data, names) {
     cells: d.parts.map((p) => ({ part: p.part, ...cell(p) })),
   }));
   const own = (r) => r.cells.filter((c) => c.word === 'Dedicated');
+  const around = (r) => r.cells.filter((c) => AROUND.includes(c.part));
   const gpu = rows.filter((r) => own(r).some((c) => c.part === 'gpu'));
   const only = gpu.filter((r) => own(r).length === 1);
+  const promise = rows.filter((r) =>
+    around(r).some((c) => c.word === 'Dedicated'),
+  );
   const all = rows.flatMap((r) => r.cells);
   const silent = all.filter((c) => c.word === 'Not stated').length;
-  const holds = gpu.length * 2 > rows.length && only.length * 2 >= gpu.length;
+  const doubt = rows.some((r) => around(r).some((c) => c.word === DOUBT));
+  const n = rows.length;
+  const k = promise.length;
+  const holds = !doubt && n > 0 && k * 2 < n;
+  const who = k
+    ? `Only ${k} of the ${n} AI hosts we checked publicly ${k === 1 ? 'promises' : 'promise'}`
+    : `None of the ${n} AI hosts we checked publicly promises`;
   return {
     rows,
     counts: {
-      vendors: rows.length,
+      vendors: n,
+      around: k,
       gpu: gpu.length,
       only: only.length,
       answers: all.length,
@@ -327,9 +341,9 @@ export function overview(data, names) {
     },
     holds,
     headline: holds
-      ? 'The GPU is often the only part AI hosts publicly promise is yours alone'
+      ? `${who}, by default, that the network, storage or control plane is yours alone`
       : 'What AI hosts publicly promise is yours alone',
-    basis: `${gpu.length} of the ${rows.length} vendors here promise GPUs, or other AI chips, that only you use. For ${only.length} of those ${gpu.length}, it is the only one of the eight parts they promise is yours alone: ${listNames(only.map((r) => r.name))}.`,
+    basis: `${gpu.length} of the ${n} do promise GPUs, or other AI chips, that only you use.${only.length ? ` For ${only.length} of those ${gpu.length}, it is the only one of the eight parts they promise is yours alone: ${listNames(only.map((r) => r.name))}.` : ''}`,
     gaps: `Across all vendors, ${silent} of the ${all.length} answers are "Not stated".`,
   };
 }

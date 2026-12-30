@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Every way we have seen a page put text behind a click, each with its own marker (tests/open-page.test.mjs). -->
+<html lang="en"><head><meta charset="utf-8"><title>Hidden text</title>
+<style>.shut{display:none}.faint{visibility:hidden}.acc-head{cursor:pointer}.flat{height:0;overflow:hidden}</style></head>
+<body>
+<h1>Dedicated endpoints</h1>
+<p>MARK-VISIBLE. Each deployment runs on GPUs reserved for you. This page is a test of a reader that has to open what is closed.</p>
+<div class="accordion-item"><div class="acc-head accordion-toggle" onclick="this.nextElementSibling.classList.toggle('shut')">HIPAA with a BAA</div>
+<div class="shut"><p>MARK-ACCORDION your model runs on hardware no one else shares.</p></div></div>
+<details><summary>Regions</summary><p>MARK-DETAILS pinned to the region you choose.</p>
+<details><summary>Exceptions</summary><p>MARK-NESTED backups stay in the region too.</p></details></details>
+<div role="tablist"><button role="tab" aria-selected="true" id="t1">Network</button><button role="tab" aria-selected="false" id="t2">Storage</button></div>
+<div id="panel">MARK-TAB-ONE a private network is optional.</div>
+<button aria-expanded="false" id="late">What is logged?</button><div id="late-panel"></div>
+<button id="more">Show more</button><div id="more-panel" hidden>MARK-MORE retention is 30 days.</div>
+<div class="flat">MARK-FLAT text in a box with no height.</div>
+<div class="faint">MARK-FAINT text that is laid out but not painted.</div>
+<div class="shut">MARK-NO-CONTROL nothing on the page opens this.</div>
+<x-panel></x-panel>
+<a href="/gone" class="accordion-link" style="cursor:pointer">MARK-LINK a link that leaves</a>
+<form><button aria-expanded="false" onclick="document.body.textContent='MARK-FORM-CLICKED'">Options</button></form>
+<button class="toggle" style="cursor:pointer" onclick="location.href='/gone'">Sign in</button>
+<iframe src="/frame.html"></iframe>
+<div style="height:3000px"></div><div id="end"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+t2.onclick = () => { t2.setAttribute('aria-selected','true'); t1.setAttribute('aria-selected','false'); $('panel').textContent = 'MARK-TAB-TWO weights sit on ' + 'storage of your own.'; };
+t1.onclick = () => { t1.setAttribute('aria-selected','true'); t2.setAttribute('aria-selected','false'); $('panel').textContent = 'MARK-TAB-ONE a private network is optional.'; };
+$('late').onclick = () => { $('late').setAttribute('aria-expanded','true'); setTimeout(() => { $('late-panel').textContent = 'MARK-LATE ' + 'prompts are not stored.'; }, 300); };
+$('more').onclick = () => { $('more-panel').hidden = false; };
+customElements.define('x-panel', class extends HTMLElement { connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = '<p>MARK-' + 'SHADOW text in a web component.</p>'; } });
+new IntersectionObserver((e) => { if (e[0].isIntersecting) $('end').textContent = 'MARK-' + 'SCROLL text that loads at the end.'; }).observe($('end'));
+</script></body></html>

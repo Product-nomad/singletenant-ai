@@ -12,12 +12,12 @@ sources:
     verified: "2026-12-24"
   - url: https://www.together.ai/pricing
     verified: "2026-12-24"
-  - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-24"
+  - url: https://www.together.ai/dedicated-inference
+    verified: "2026-12-30"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   azure-openai-ptu:
     data_residency: stated
@@ -32,7 +32,7 @@ facts:
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
   together-ai:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
@@ -57,14 +57,14 @@ hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum
 [publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100.
 
 Together says each dedicated deployment runs on [single-tenant, isolated
-GPUs](https://www.together.ai/dedicated-endpoints). Azure reserves throughput for you, which is not
+GPUs](https://www.together.ai/dedicated-inference). Azure reserves throughput for you, which is not
 the same as dedicated hardware.
 
 Azure's [deployment
 types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
 where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
-Azure geography. That is product documentation, so we record it as Stated. Together lets you
-[restrict a deployment to named regions](https://docs.together.ai/docs/dedicated-endpoints/manage).
-We found no promise about where data is kept, so our data says Not verified.
+Azure geography. That is product documentation, so we record it as Stated. Together lets you [choose
+the regions a deployment runs in](https://docs.together.ai/docs/dedicated-endpoints/manage). That is
+a product control too, so we record it as Stated. The regions its documentation names are in the US.
 
 Both are US companies.

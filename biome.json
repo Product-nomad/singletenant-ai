@@ -13,7 +13,8 @@
       "*.json",
       "*.mjs",
       "*.ts",
-      "!**/*.css"
+      "!**/*.css",
+      "!tests/fixtures/hidden"
     ]
   },
   "formatter": {

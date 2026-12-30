@@ -14,24 +14,30 @@ const ENTITIES = {
   apos: "'",
   nbsp: ' ',
 };
-/** A page's text, one block per line, so that a sentence can't run into the next heading. @param {string} html */
-export const pageText = (html) =>
-  html
-    .replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(
-      /<\/?(p|div|li|ul|ol|h[1-6]|t[dhr]|table|section|article|header|footer|nav|br|pre|dt|dd)\b[^>]*>/gi,
-      '\n',
-    )
-    .replace(/<[^>]*>/g, '')
-    .replace(/&#x([0-9a-f]{1,6});/gi, (_, h) =>
-      String.fromCodePoint(Number.parseInt(h, 16)),
-    )
-    .replace(/&#(\d{1,7});/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&([a-z]{2,6});/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
+/** One kind of quote mark, one kind of space, no empty lines. @param {string} text */
+export const tidy = (text) =>
+  text
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/[^\S\n]+/g, ' ')
     .replace(/ ?\n[\n ]*/g, '\n');
+
+/** A page's text, one block per line, so that a sentence can't run into the next heading. @param {string} html */
+export const pageText = (html) =>
+  tidy(
+    html
+      .replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ')
+      .replace(
+        /<\/?(p|div|li|ul|ol|h[1-6]|t[dhr]|table|section|article|header|footer|nav|br|pre|dt|dd)\b[^>]*>/gi,
+        '\n',
+      )
+      .replace(/<[^>]*>/g, '')
+      .replace(/&#x([0-9a-f]{1,6});/gi, (_, h) =>
+        String.fromCodePoint(Number.parseInt(h, 16)),
+      )
+      .replace(/&#(\d{1,7});/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&([a-z]{2,6});/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m),
+  );
 
 export const sentences = (text) =>
   text

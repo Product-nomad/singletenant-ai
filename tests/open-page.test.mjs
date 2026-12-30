@@ -1,0 +1,104 @@
+// The page reader reads everything a visitor could see: closed panels, tabs, late text, frames, and the page a redirect
+// leads to. Real browser, local test page (tests/fixtures/hidden). In CI a missing browser is a failure, not a skip: this is
+// the check that keeps "Not stated" honest.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { after, before, test } from 'node:test';
+import { openChromium, readWithChromium } from '../scripts/chromium.mjs';
+import { HIDDEN, OPENED } from '../scripts/open-page.mjs';
+
+const file = (f) =>
+  readFileSync(new URL(`fixtures/hidden/${f}`, import.meta.url));
+let base;
+let server;
+let browser;
+let read;
+before(async () => {
+  server = createServer((req, res) => {
+    const html = (s, code = 200) =>
+      res.writeHead(code, { 'content-type': 'text/html' }).end(s);
+    if (req.url === '/page.html') html(file('page.html'));
+    else if (req.url === '/frame.html') html(file('frame.html'));
+    else if (req.url === '/hang')
+      html(
+        '<p>MARK-BEFORE</p><button aria-expanded="false" onclick="for(;;);">Open</button><p hidden>MARK-AFTER</p>',
+      );
+    else if (req.url === '/http')
+      res.writeHead(301, { location: '/page.html' }).end();
+    else if (req.url === '/meta')
+      html('<meta http-equiv="refresh" content="1;url=/page.html">Moved');
+    else if (req.url === '/script')
+      html('<script>setTimeout(()=>location.replace("/http"),300)</script>');
+    else html('Not found', 404);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    browser = await openChromium();
+  } catch (e) {
+    if (process.env.CI) throw e;
+    return;
+  }
+  read = await readWithChromium(`${base}/page.html`, browser);
+});
+after(async () => {
+  await browser?.close();
+  server.close();
+});
+const marks = (s) =>
+  new Set([...s.matchAll(/MARK-[A-Z-]+[A-Z]/g)].map((m) => m[0]));
+
+test('all the text on the test page is read', (t) => {
+  if (!browser) return t.skip('no browser here');
+  const all = marks(
+    `${file('page.html')}${file('frame.html')} MARK-SHADOW MARK-SCROLL`,
+  );
+  all.delete('MARK-FORM-CLICKED'); // only there if the reader pressed a button in a form
+  assert.ok(all.size >= 16);
+  assert.deepEqual([...marks(read.text)].sort(), [...all].sort());
+});
+
+test('most of it does not show when the page opens, so the old reader missed it', (t) => {
+  if (!browser) return t.skip('no browser here');
+  const shown = marks(read.visible);
+  for (const m of ['ACCORDION', 'DETAILS', 'NESTED', 'TAB-TWO', 'LATE', 'MORE'])
+    assert.ok(!shown.has(`MARK-${m}`), m);
+});
+
+test('text a click opens says which; text nothing opens is marked', (t) => {
+  if (!browser) return t.skip('no browser here');
+  const [open, shut = ''] = read.text.split(HIDDEN);
+  assert.ok(open.includes(`${OPENED}HIPAA with a BAA]\nMARK-ACCORDION`));
+  assert.ok(open.includes(`${OPENED}Storage]\nMARK-TAB-TWO`));
+  assert.ok(shut.includes('MARK-NO-CONTROL'));
+  assert.ok(!open.includes('MARK-NO-CONTROL'));
+});
+
+test('the reader stays on the page', (t) => {
+  if (!browser) return t.skip('no browser here');
+  assert.equal(read.finalUrl, `${base}/page.html`);
+  assert.ok(!read.text.includes('Not found'));
+});
+
+test('a page that hangs when clicked is still read, and said to be partly read', async (t) => {
+  if (!browser) return t.skip('no browser here');
+  const r = await readWithChromium(`${base}/hang`, browser, 3000);
+  assert.deepEqual([...marks(r.text)], ['MARK-BEFORE', 'MARK-AFTER']);
+  assert.equal(r.partial, true);
+  assert.ok(browser.isConnected());
+});
+
+test('redirects are followed: by the server, by the page and by a script', async (t) => {
+  if (!browser) return t.skip('no browser here');
+  const got = await Promise.all(
+    ['http', 'meta', 'script'].map((p) =>
+      readWithChromium(`${base}/${p}`, browser),
+    ),
+  );
+  for (const r of got) {
+    assert.equal(r.finalUrl, `${base}/page.html`);
+    assert.equal(r.status, 200);
+    assert.ok(marks(r.text).has('MARK-ACCORDION'));
+  }
+});

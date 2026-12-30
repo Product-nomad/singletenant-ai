@@ -81,7 +81,7 @@ if (cmd === 'plan' || cmd === 'plan-full') {
       try {
         text = execFileSync('node', ['scripts/render-text.mjs', url], {
           encoding: 'utf8',
-          timeout: 120_000,
+          timeout: 180_000,
           maxBuffer: 16 << 20,
           stdio: ['ignore', 'pipe', 'ignore'],
         });

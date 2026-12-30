@@ -17,7 +17,7 @@ sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   azure-openai-ptu:
     data_residency: stated
@@ -32,7 +32,7 @@ facts:
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -63,9 +63,10 @@ $7.00 at the listed $0.070 each.
 Azure's [deployment
 types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
 where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
-Azure geography. That is product documentation, so we record it as Stated. Databricks says customer
-content stays in the same [Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as
-your workspace unless an administrator allows processing in another one, with exceptions for some
-services. We found no promise that covers Model Serving by name, so our data says Not verified.
+Azure geography. That is product documentation, so we record it as Stated. Databricks says it
+processes customer content in the same
+[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
+workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated.
 
 Both are US companies.

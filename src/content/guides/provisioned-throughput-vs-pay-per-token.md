@@ -25,7 +25,7 @@ sources:
     verified: "2026-10-22"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-10-22"
-  - url: https://www.together.ai/dedicated-endpoints
+  - url: https://www.together.ai/dedicated-inference
     verified: "2026-10-22"
   - url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
     verified: "2026-10-22"
@@ -70,7 +70,7 @@ volume where per-token billing becomes expensive.
 
 Reserved capacity is not automatically single-tenant hardware. Some vendors
 say their dedicated capacity is single-tenant (Together AI states
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints));
+[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-inference));
 others reserve throughput without describing the hardware. Check the
 deployment and notes on each profile.
 

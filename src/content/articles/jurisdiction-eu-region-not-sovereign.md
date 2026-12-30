@@ -2,7 +2,7 @@
 title: "The jurisdiction problem: why an EU region is not EU sovereign"
 description: "Data residency and data sovereignty are different claims. A US-parented vendor with an EU region is still reachable under US law, and the matrix keeps the two apart."
 pub_date: 2026-07-12
-updated: 2026-10-22
+updated: 2026-12-30
 category: "analysis"
 target_keyword: "eu data sovereignty"
 jurisdiction:
@@ -117,17 +117,15 @@ That distinction is the whole point. A US-parented vendor with an EU region and
 a residency guarantee has answered the residency question well and the
 sovereignty question not at all.
 
-A final pair is US-parented and offers no region a buyer can pin from a primary
-source, for different reasons. [NVIDIA NIM](/vendors/nvidia-nim/) is
+A final pair is US-parented and names no region outside the US that a buyer can
+pin, for different reasons. [NVIDIA NIM](/vendors/nvidia-nim/) is
 run-anywhere software: you deploy the containers on infrastructure you choose,
 so there is no vendor-published region at all, and residency is whatever your
-own hosting is. [Together AI](/vendors/together-ai/) says on its
-[dedicated endpoints page](https://www.together.ai/dedicated-endpoints) that
-customers choose the deployment region for data residency, but names no regions
-and its terms make no residency commitment, so our data records residency as
-Stated and regions as not verified. For both, the database
-records regions as not verified rather than guessing, so a buyer cannot lean on
-an EU-region claim.
+own hosting is. [Together AI](/vendors/together-ai/) lets you
+[choose the regions a dedicated deployment runs in](https://docs.together.ai/docs/dedicated-endpoints/manage),
+but the regions its documentation names are in the US, and its terms make no
+residency commitment. Our data therefore records residency as Stated and the
+region as US, so a buyer cannot lean on an EU-region claim.
 
 ## What a regulated buyer should ask
 

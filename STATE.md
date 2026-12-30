@@ -9,6 +9,10 @@ settles each flagged answer (`scripts/shared-parts-desk.mjs`; vpc-config `autopi
 a changed answer waits 48 hours. Simon gets one Telegram when two tries a week apart couldn't settle it. By hand: re-read the part's
 pages, fix the answer and set the part's own `checked`. To drop the pilot, delete the files and the workflow.
 
+**Pages are read in full (2026-12-30, Simon):** the reader (`scripts/open-page.mjs`, `scripts/chromium.mjs`) clicks open every panel
+and tab, and follows redirects; `tests/open-page.test.mjs` proves it on a page with hidden text. "Not stated" and `unknown` are only
+for pages read that way.
+
 **Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
 computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,
 record the search in `data/no-evidence.yaml` (a test insists). After `changes.mjs sync`, set each new row's `cause`: `vendor`

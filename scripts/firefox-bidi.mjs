@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { readAllSource } from './open-page.mjs';
 import { bidiEndpoint } from './render-lib.mjs';
 
 // The Ubuntu Firefox is a snap, which can only write under ~/snap/firefox/.
@@ -133,15 +134,23 @@ export async function readWithFirefox(url, { settleMs = 3000 } = {}) {
       60000,
     );
     await new Promise((r) => setTimeout(r, settleMs));
-    const res = await session.send('script.evaluate', {
-      expression: 'document.body ? document.body.innerText : ""',
-      target: { context },
-      awaitPromise: false,
-    });
+    const res = await session.send(
+      'script.evaluate',
+      {
+        expression: readAllSource,
+        target: { context },
+        awaitPromise: true,
+      },
+      90_000,
+    );
+    const { visible = '', text = '' } = JSON.parse(res?.result?.value ?? '{}');
+    // Where the visitor ended up, after any redirect made by the page itself.
+    const now = await session.send('browsingContext.getTree', {});
     return {
       status,
-      finalUrl: nav?.url ?? url,
-      text: res?.result?.value ?? '',
+      finalUrl: now.contexts[0]?.url ?? nav?.url ?? url,
+      visible,
+      text,
     };
   } finally {
     try {

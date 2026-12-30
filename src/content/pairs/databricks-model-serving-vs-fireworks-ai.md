@@ -15,14 +15,14 @@ sources:
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
-  - url: https://docs.fireworks.ai/accounts/data-residency
+    verified: "2026-12-30"
+  - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
   - url: https://www.databricks.com/trust/compliance/fedramp
     verified: "2026-12-24"
 facts:
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -60,12 +60,12 @@ sets aside inference capacity for a foundation model, on demand with no term or 
 gives a deployment [dedicated GPUs](https://docs.fireworks.ai/guides/ondemand-deployments), and
 scales it to zero after an hour unused by default.
 
-Neither has a location promise we could confirm. Databricks says customer content stays in the same
-[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as your workspace unless an
-administrator allows processing in another one, with exceptions for some services. We found no
-promise that covers Model Serving by name, so our data says Not verified. Fireworks can [restrict an
-account to US-only inference](https://docs.fireworks.ai/accounts/data-residency), but says the
-setting doesn't cover where data is stored. Our data therefore says Not verified.
+Neither puts a location in its contract terms. Databricks says it processes customer content in the
+same [Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as
+your workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated. Fireworks can [restrict an account to US-only
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
+where data is stored. Our data therefore says Not verified.
 
 Databricks lists [FedRAMP authorisations](https://www.databricks.com/trust/compliance/fedramp) on
 AWS and Azure. The page doesn't say whether Model Serving is included, so ask. Both are US

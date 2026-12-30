@@ -9,16 +9,17 @@ parts:
     answer: dedicated
     summary: The GPUs under your deployment serve only you.
     sources:
-      - url: https://www.together.ai/dedicated-model-inference
+      - url: https://www.together.ai/dedicated-inference
         quote: Each deployment runs on single-tenant, isolated GPUs reserved for you.
   - part: host-server
-    answer: no-evidence
-    summary: The pages promise single-tenant GPUs, not a server of your own.
-    first_looked: "2026-12-30"
+    answer: dedicated
+    summary: No other customer uses the hardware your model runs on.
+    checked: "2026-12-30"
     sources:
-      - url: https://www.together.ai/dedicated-model-inference
-      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://www.together.ai/dedicated-inference
+        quote: Your model runs on hardware no one else shares
       - url: https://docs.together.ai/docs/dedicated-endpoints/concepts
+        quote: running on its own dedicated hardware
   - part: network
     answer: no-evidence
     summary: The pages don't say what is shared inside Together AI's network.

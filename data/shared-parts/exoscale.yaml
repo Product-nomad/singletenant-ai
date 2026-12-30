@@ -22,6 +22,9 @@ parts:
       - text: Exoscale promises isolation between organisations, but doesn't say what is kept apart, or how.
         url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
         quote: All deployments run in European data centers with strong isolation between organizations
+      - text: Exoscale calls the service "fully dedicated" and names logs and GPU memory. It doesn't mention the server.
+        url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+        quote: Fully dedicated down to logs and GPU memory.
   - part: network
     answer: no-evidence
     summary: The pages don't say what is shared inside Exoscale's network.
@@ -33,6 +36,9 @@ parts:
       - text: Exoscale promises isolation between organisations, but doesn't say what is kept apart, or how.
         url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
         quote: All deployments run in European data centers with strong isolation between organizations
+      - text: Exoscale calls the service "fully dedicated" and names logs and GPU memory. It doesn't mention the network.
+        url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+        quote: Fully dedicated down to logs and GPU memory.
   - part: storage
     answer: no-evidence
     summary: The pages don't say whether other customers' models sit on the same storage.
@@ -51,13 +57,17 @@ parts:
     sources:
       - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
       - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
+    notes:
+      - text: Exoscale calls the service "fully dedicated" and names logs and GPU memory. It doesn't mention what manages it.
+        url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+        quote: Fully dedicated down to logs and GPU memory.
   - part: logs
-    answer: no-evidence
-    summary: You can read your deployment's logs. The pages don't say how long they are kept, or whether prompts are in them.
-    first_looked: "2026-12-30"
+    answer: dedicated
+    summary: Your deployment's logs are yours alone. The pages don't say how long they are kept, or whether prompts are in them.
+    checked: "2026-12-30"
     sources:
-      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
-      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/
+      - url: https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+        quote: Fully dedicated down to logs and GPU memory.
   - part: prompt-caching
     answer: no-evidence
     summary: You can turn caching on for a deployment. The page doesn't say whether only you can use that cache.
@@ -65,10 +75,15 @@ parts:
     sources:
       - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/optimize-performance/
       - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+    notes:
+      - text: The cache sits in the memory of your GPUs, which Exoscale says is yours alone.
+        url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/optimize-performance/
+        quote: It lives in VRAM alongside the model weights
   - part: staff-access
-    answer: no-evidence
-    summary: The pages don't say when Exoscale staff can get into your deployment.
-    first_looked: "2026-12-30"
+    answer: staff-limited
+    summary: The contract limits staff to the personal data their work needs. It doesn't mention approval from you.
+    limit: need-to-know basis
+    checked: "2026-12-30"
     sources:
-      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
-      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/
+      - url: https://www.exoscale.com/dpa/
+        quote: access is strictly limited to those individuals who need to know/access the relevant Company Personal Data

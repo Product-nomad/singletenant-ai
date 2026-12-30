@@ -32,6 +32,9 @@ parts:
       - text: Your endpoint is on the public internet unless you arrange a private connection.
         url: https://docs.infercom.ai/en/dedicated/faq
         quote: Your endpoint is reached over HTTPS on the internet.
+      - text: Infercom says nothing is shared, but it is describing the computing. It doesn't mention the network.
+        url: https://infercom.ai/trust/
+        quote: Dedicated infrastructure with full compute isolation - no shared resources.
   - part: storage
     answer: no-evidence
     summary: The pages don't say whether your models sit on storage shared with other customers.
@@ -40,6 +43,10 @@ parts:
       - url: https://docs.infercom.ai/en/dedicated/overview
       - url: https://docs.infercom.ai/en/dedicated/faq
       - url: https://infercom.ai/trust/
+    notes:
+      - text: Infercom says nothing is shared, but it is describing the computing. It doesn't mention storage.
+        url: https://infercom.ai/trust/
+        quote: Dedicated infrastructure with full compute isolation - no shared resources.
   - part: control-plane
     answer: no-evidence
     summary: Infercom and its partner SambaNova run it for you. The pages don't say whether customers share it.
@@ -47,6 +54,10 @@ parts:
     sources:
       - url: https://docs.infercom.ai/en/dedicated/overview
       - url: https://docs.infercom.ai/en/dedicated/faq
+    notes:
+      - text: Infercom says nothing is shared, but it is describing the computing. It doesn't mention what manages it.
+        url: https://infercom.ai/trust/
+        quote: Dedicated infrastructure with full compute isolation - no shared resources.
   - part: logs
     answer: prompts-not-kept
     summary: Prompts and outputs aren't stored. Details such as times and token counts are kept for 90 days, and the pages don't say whether they are held with other customers'.

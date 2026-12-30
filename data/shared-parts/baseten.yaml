@@ -38,13 +38,15 @@ parts:
       - url: https://docs.baseten.co/hosting-options/overview
         quote: Compute and networking dedicated to your organization.
   - part: storage
-    answer: no-evidence
-    summary: By default each copy of your model loads from your own source, such as a storage bucket. The pages don't say who shares the disks it lands on.
-    first_looked: "2026-12-30"
+    answer: shared-kept-apart
+    summary: Baseten says customers' models and data sit on shared infrastructure. By default each copy of your model loads from your own source, such as a storage bucket.
+    kept_apart_by: access controls, customer identifiers, and separate containers and namespaces.
+    checked: "2026-12-30"
     sources:
-      - url: https://docs.baseten.co/security
-      - url: https://docs.baseten.co/hosting-options/cloud
       - url: https://www.baseten.co/security-practices/
+        quote: using shared infrastructure with logical separation of Customer Content
+      - url: https://www.baseten.co/security-practices/
+        quote: each customer's models, data, and workloads are segregated from those of other customers
     notes:
       - text: If you turn on Baseten's faster loading, model files pass through a cache. The page doesn't say whose clusters it serves.
         url: https://docs.baseten.co/concepts/howbasetenworks

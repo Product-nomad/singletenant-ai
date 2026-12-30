@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · "Not stated" is used only after reading everything a visitor could see: closed panels, tabs, other
+  click-to-open text, and the page a redirect leads to. Gaps we got wrong are logged as our corrections. Applied in
+  `scripts/open-page.mjs`, `ops/prompts/_rules.md` and the overview headline.
 - **2026-12-30** · Dedicated-or-shared pilot, fourth round. The verify desk settles a flagged answer by itself: it reads the pages
   again and confirms, corrects or removes the answer, under the existing evidence rules, checks and budget, and Simon hears only
   when it can't decide. No paid runs before 1 January. The pilot covers every vendor we list that sells managed dedicated

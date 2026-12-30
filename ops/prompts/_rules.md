@@ -37,6 +37,11 @@ matching lines. Its first line says which browser read the page, or starts `UNRE
 could. Use it before you call a field unverifiable. If a source still can't be read, record it in `docs/owner-log.md`
 as "unreadable source" with the URL and the reason from that line, and keep the field's old date.
 
+The script also opens every closed panel, tab and "show more", and prints that text under `[Opened by a click: ...]`.
+Record "unknown" or "Not stated" only after reading the whole page that way: run it without terms and read the text,
+because a promise may use words you didn't search for. A page marked "not read in full" can't show that something is missing.
+Text under `[Hidden text our clicks did not open]` can be quoted only if a visitor can open it.
+
 A page that says its content is AI-generated can't be a source for anything (`render-text.mjs` refuses it). A blog,
 article, press or sales page can't be the evidence for a certificate or contract: use the vendor's terms, documentation
 or trust centre, or leave the question open (`src/lib/source-kind.mjs`).

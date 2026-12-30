@@ -44,6 +44,15 @@ test('bot-check interstitials are caught even with HTTP 200', () => {
   }
 });
 
+test("a short real page with a form's reCAPTCHA notice is not a bot check", () => {
+  const text = `Run inference on CKS. ${'Deploy a runtime. '.repeat(20)}\nAsk AI\nprotected by reCAPTCHA`;
+  assert.equal(blockedReason({ status: 200, text }), null);
+  assert.match(
+    blockedReason({ status: 200, text: `${text}\nSolve the captcha` }) ?? '',
+    /bot check/,
+  );
+});
+
 test('an empty or near-empty page is caught', () => {
   assert.match(blockedReason({ status: 200, text: '' }) ?? '', /empty/);
   assert.match(

@@ -3,6 +3,25 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2026-12-30"
+  type: corrected
+  vendors: [baseten, databricks-model-serving, exoscale, nscale, runpod, scaleway, together-ai]
+  summary: >-
+    Our page reader missed text that only shows when you open a panel or tab,
+    and we had not read some pages in full. We read the sources behind every
+    unanswered question again. Eight "Dedicated or shared" answers and seven
+    facts in the vendor records changed. The gaps were ours, not the vendors'.
+  sources:
+    - https://www.together.ai/dedicated-inference
+    - https://docs.together.ai/docs/administration/security
+    - https://docs.nscale.com/docs/dedicated-models/deploy-a-model
+    - https://www.nscale.com/security
+    - https://docs.databricks.com/aws/en/resources/databricks-geos
+    - https://trust.runpod.io/
+    - https://www.baseten.co/security-practices/
+    - https://www.exoscale.com/ai-cloud-infrastructure/inference/dedicated/
+    - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+
+- date: "2026-12-30"
   type: updated
   vendors: [baseten, coreweave, exoscale, fireworks-ai, huggingface-inference-endpoints, infercom, modal, nebius, nscale, scaleway, together-ai]
   summary: >-

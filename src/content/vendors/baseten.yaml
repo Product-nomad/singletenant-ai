@@ -27,8 +27,8 @@ sources:
     url: https://trust.baseten.co
     verified: "2026-12-24"
   - field: compliance.ISO27001
-    url: https://trust.baseten.co
-    verified: "2026-12-24"
+    url: https://www.baseten.co/security-practices/
+    verified: "2026-12-30"
   - field: compliance.HIPAA_BAA
     url: https://www.baseten.co/terms-and-conditions/
     verified: "2026-12-24"
@@ -104,9 +104,9 @@ compliance:
     scope: company
   - cert: ISO27001
     level: contractual
-    evidence_url: https://trust.baseten.co
-    verified: "2026-12-24"
-    scope: company
+    evidence_url: https://www.baseten.co/security-practices/
+    verified: "2026-12-30"
+    scope: product
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://www.baseten.co/terms-and-conditions/
