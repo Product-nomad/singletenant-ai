@@ -78,7 +78,7 @@ compliance:
     level: contractual
     evidence_url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
     verified: "2026-12-30"
-    scope: service
+    scope: product
 
 pricing:
   model: Flat monthly fee for reserved single-tenant capacity; price and lead time on request

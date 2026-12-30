@@ -1,6 +1,6 @@
 ---
 title: "What AI hosting certifications actually name"
-description: "Of 49 certifications and audit reports we track, 11 name the AI hosting product itself. What the other 38 name, and how to check the one you rely on."
+description: "Of 50 certifications and audit reports we track, 11 name the AI hosting product itself. What the other 39 name, and how to check the one you rely on."
 pub_date: 2026-12-24
 updated: 2026-12-30
 last_verified: "2026-12-30"
@@ -19,8 +19,8 @@ A certification badge tells you that an auditor looked at something. It doesn't
 always tell you what. We read the public page behind every certification and
 audit report in our data and noted the narrowest thing it names.
 
-Of the 49 certifications and audit reports [in our data](/data/), 11 name the
-product, 16 name the service it is part of, 19 cover the company and 3 are
+Of the 50 certifications and audit reports [in our data](/data/), 11 name the
+product, 17 name the service it is part of, 19 cover the company and 3 are
 unclear.
 
 **Unnamed doesn't mean uncovered.** A company-wide audit can include the product
@@ -29,11 +29,11 @@ you are buying. It means the public page doesn't say so, and you have to ask.
 | What the public page names | Count | Example |
 |---|---|---|
 | The product | 11 | [Hugging Face security page](https://huggingface.co/docs/inference-endpoints/security): "The Hugging Face Hub, and Inference Endpoints, is SOC2 Type 2 certified" |
-| The service it is part of | 16 | [AWS services in scope for SOC](https://aws.amazon.com/compliance/services-in-scope/SOC/) lists Amazon Bedrock, not Provisioned Throughput |
+| The service it is part of | 17 | [AWS services in scope for SOC](https://aws.amazon.com/compliance/services-in-scope/SOC/) lists Amazon Bedrock, not Provisioned Throughput |
 | The company or platform | 19 | [Baseten's trust centre](https://trust.baseten.co) offers a "Baseten Labs, Inc. SOC 2 Type 2 Report" |
 | Unclear | 3 | [Nscale's security page](https://www.nscale.com/security) sends you to the certificate for the list of activities and sites |
 
-We left out 29 contracts (HIPAA business associate agreements and GDPR data
+We left out 30 contracts (HIPAA business associate agreements and GDPR data
 processing agreements) [in the same data](/data/vendors.json). They are promises
 between two parties, not audits.
 
@@ -106,10 +106,10 @@ Wording like that helps a buyer: it says exactly what the report covers.
 |---|---|---|---|---|---|---|
 | ISO 27001 | 16 | 2 | 5 | 7 | 2 | [All vendors](/vendors/) |
 | SOC 2 Type II | 15 | 4 | 3 | 8 | 0 | [All vendors](/vendors/) |
-| SOC 3 | 7 | 2 | 3 | 2 | 0 | [All vendors](/vendors/) |
+| SOC 3 | 8 | 2 | 4 | 2 | 0 | [All vendors](/vendors/) |
 | BSI C5 | 6 | 1 | 3 | 2 | 0 | [All vendors](/vendors/) |
 | FedRAMP | 5 | 2 | 2 | 0 | 1 | [All vendors](/vendors/) |
-| All | 49 | 11 | 16 | 19 | 3 | [Dataset](/data/) |
+| All | 50 | 11 | 17 | 19 | 3 | [Dataset](/data/) |
 
 ## What to ask for
 

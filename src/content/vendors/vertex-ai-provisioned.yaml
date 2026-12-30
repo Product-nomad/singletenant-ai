@@ -114,8 +114,9 @@ deployment_models:
 # region list rather than a PT-specific one. Source:
 # https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations
 # checked 2026-07-13; re-checked 2026-10-17 after the page moved to the Gemini
-# Enterprise Agent Platform docs.
+# Enterprise Agent Platform docs. GLOBAL: Provisioned Throughput can be bought for the global endpoint.
 regions:
+  - GLOBAL
   - US
   - CA
   - BR

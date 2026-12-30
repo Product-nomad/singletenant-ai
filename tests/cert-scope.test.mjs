@@ -75,7 +75,7 @@ test('a removed certification or an added contract stops the build', () => {
       : v,
   );
   assert.ok(
-    certFigureIssues(text, more).some((i) => i.includes('30 contracts')),
+    certFigureIssues(text, more).some((i) => i.includes('31 contracts')),
   );
 });
 
@@ -84,7 +84,7 @@ test('a wrong figure anywhere in the text is caught', () => {
     ['19 cover the company', '20 cover the company'],
     ['| Unclear | 3 |', '| Unclear | 4 |'],
     ['| FedRAMP | 5 | 2 | 2 | 0 | 1 |', '| FedRAMP | 5 | 1 | 3 | 0 | 1 |'],
-    ['Of 49 certifications', 'Of 62 certifications'],
+    ['Of 50 certifications', 'Of 62 certifications'],
     ['## How we counted', 'Only 3 of 62 name it.\n\n## How we counted'],
   ]) {
     assert.ok(text.includes(a), a);
