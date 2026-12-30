@@ -54,7 +54,14 @@ console.log(`${changed.length} changed vendor file(s), ${failed} failing`);
 
 // Every address this branch adds to the content is read: a page that says it is AI-generated can't be a source.
 const urls = addedUrls(
-  git('diff', '--unified=0', `${baseRef}...HEAD`, '--', 'src/content/'),
+  git(
+    'diff',
+    '--unified=0',
+    `${baseRef}...HEAD`,
+    '--',
+    'src/content/',
+    'data/shared-parts/',
+  ),
 ).filter((u) => !u.startsWith('https://singletenant.ai'));
 const plain = (html) =>
   html

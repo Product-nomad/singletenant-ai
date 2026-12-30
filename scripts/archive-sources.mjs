@@ -12,6 +12,7 @@ import {
   needsArchive,
   snapshotDate,
 } from '../src/lib/archive.mjs';
+import { loadSharedParts } from '../src/lib/shared-parts.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
 
 const FILE = 'data/archive.yaml';
@@ -27,10 +28,14 @@ const archive = existsSync(FILE)
 const pricing = readdirSync('data/pricing')
   .filter((f) => f.endsWith('.yaml'))
   .map((f) => parse(readFileSync(`data/pricing/${f}`, 'utf8')));
-const todo = needsArchive(evidenceUrls(readVendors(), pricing), archive).slice(
-  0,
-  max,
-);
+const pilots = [...loadSharedParts().values()].map((d) => ({
+  checked: d.checked,
+  sources: d.parts.flatMap((p) => p.sources),
+}));
+const todo = needsArchive(
+  evidenceUrls(readVendors(), [...pricing, ...pilots]),
+  archive,
+).slice(0, max);
 
 async function existing(url, date) {
   const ts = date.replaceAll('-', '');

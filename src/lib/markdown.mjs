@@ -16,6 +16,7 @@ import {
   sourceFieldLabel,
 } from './labels.mjs';
 import { perGpuHour, publishedPrice } from './pricing.mjs';
+import { sharedPartsMarkdown } from './shared-parts.mjs';
 
 export const SITE = 'https://singletenant.ai';
 const UNKNOWN_NOTE =
@@ -148,9 +149,12 @@ const factTable = (facts) =>
 
 /**
  * @param {any} d vendor data after the schema (last_verified derived)
- * @param {{ sheet?: any, archives?: Map<string, string> }} [extra]
+ * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any }} [extra]
  */
-export const vendorMarkdown = (d, { sheet, archives = new Map() } = {}) => {
+export const vendorMarkdown = (
+  d,
+  { sheet, archives = new Map(), sharedParts } = {},
+) => {
   const facts = vendorFacts(d);
   const bySection = (name) => facts.filter((f) => f.section === name);
   const out = [
@@ -200,6 +204,7 @@ export const vendorMarkdown = (d, { sheet, archives = new Map() } = {}) => {
     );
   }
   out.push('', '## Isolation', '', factTable(bySection('Isolation')));
+  if (sharedParts) out.push('', sharedPartsMarkdown(sharedParts));
   out.push('', '## Deployment', '', factTable(bySection('Deployment')));
   out.push(
     '',
