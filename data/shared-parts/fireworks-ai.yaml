@@ -58,7 +58,7 @@ parts:
         quote: Kubernetes control planes run on Google Cloud or AWS, isolated per cluster
   - part: logs
     answer: prompts-not-kept
-    summary: 'Nothing is kept once the reply is sent, apart from the prompt cache. One exception: the Responses API stores conversations for up to 30 days unless you turn that off.'
+    summary: 'No prompt or output is kept once the reply is sent, apart from the prompt cache. One exception: the Responses API stores conversations for up to 30 days unless you turn that off.'
     if_you_ask: an admin can block every feature that stores content.
     sources:
       - url: https://fireworks.ai/security
