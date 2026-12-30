@@ -107,9 +107,9 @@ With Microsoft's [published GPT-5.5 rates](https://azure.microsoft.com/en-us/pri
 (estimates, in US dollars): the minimum Global provisioned deployment is 15
 PTUs at $1 per PTU per hour, so $15 an hour. On the same list, Standard Global
 costs $5 per million input tokens and $30 per million output tokens, so $15 buys
-3 million input tokens or 500,000 output tokens. By those rates, provisioned is
-cheaper if your hourly Standard bill for real traffic would exceed $15 and 15
-PTUs can carry that traffic. The throughput per PTU depends on the model, and we
+3 million input tokens or 500,000 output tokens. At the rates on
+the same list, provisioned is cheaper if your hourly Standard bill for real
+traffic would exceed $15 and 15 PTUs can carry that traffic. The throughput per PTU depends on the model, and we
 haven't verified it here. The same list has a monthly reservation ($260 per PTU
 on Global), which moves the line further towards provisioned for steady traffic.
 
