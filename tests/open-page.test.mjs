@@ -20,6 +20,10 @@ before(async () => {
       res.writeHead(code, { 'content-type': 'text/html' }).end(s);
     if (req.url === '/page.html') html(file('page.html'));
     else if (req.url === '/frame.html') html(file('frame.html'));
+    else if (req.url === '/cookies')
+      html(
+        '<p>MARK-PAGE</p><div id="onetrust-consent-sdk"><button aria-expanded="false" onclick="this.nextSibling.hidden=false">More</button><p hidden>MARK-COOKIES</p></div>',
+      );
     else if (req.url === '/hang')
       html(
         '<p>MARK-BEFORE</p><button aria-expanded="false" onclick="for(;;);">Open</button><p hidden>MARK-AFTER</p>',
@@ -79,6 +83,12 @@ test('the reader stays on the page', (t) => {
   if (!browser) return t.skip('no browser here');
   assert.equal(read.finalUrl, `${base}/page.html`);
   assert.ok(!read.text.includes('Not found'));
+});
+
+test('hidden cookie settings are not read as the page', async (t) => {
+  if (!browser) return t.skip('no browser here');
+  const r = await readWithChromium(`${base}/cookies`, browser);
+  assert.deepEqual([...marks(r.text)], ['MARK-PAGE']);
 });
 
 test('a page that hangs when clicked is still read, and said to be partly read', async (t) => {

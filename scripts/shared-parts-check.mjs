@@ -14,7 +14,11 @@ import {
   readSharedParts,
   views,
 } from '../src/lib/shared-parts.mjs';
-import { answersToCheck, checkAnswer } from '../src/lib/shared-parts-check.mjs';
+import {
+  answersToCheck,
+  checkAnswer,
+  newSentences,
+} from '../src/lib/shared-parts-check.mjs';
 import { readPages } from './shared-parts-pages.mjs';
 
 const mode = process.argv[2] ?? 'run';
@@ -64,7 +68,13 @@ if (mode === 'report') {
   for (const [u, p] of pages)
     if (p.state !== 'ok') console.log(`${p.state}: ${u} (${p.why})`);
   for (const [k, a] of Object.entries(answers))
-    if (a.flag) console.log(`FLAG ${k}: ${a.flag.why} ${a.flag.url}`);
+    if (a.flag) {
+      console.log(`FLAG ${k}: ${a.flag.why} ${a.flag.url}`);
+      const text = pages.get(a.flag.url)?.text;
+      if (a.flag.why === 'gap' && text)
+        for (const s of newSentences(a, a.flag.url, text, k.split('/').pop()))
+          console.log(`  new: ${s.slice(0, 300)}`);
+    }
   console.log(report(answers));
 } else {
   console.error(`unknown mode ${mode}`);

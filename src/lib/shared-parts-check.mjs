@@ -81,6 +81,12 @@ export function fingerprint(text, part, quote) {
 export const aboutPart = (text, part) =>
   prose(text).filter((s) => ABOUT[part].test(s) && WHO.test(s));
 
+/** The sentences a page didn't have at the last baseline, for the run's log. @param {any} record @param {string} url */
+export const newSentences = (record, url, text, part) =>
+  [...new Set(aboutPart(text, part))].filter(
+    (s) => !(record.base[url] ?? []).includes(hash(s)),
+  );
+
 /** Every answer in the pilot, with what to re-read for it. @param {any[]} files */
 export const answersToCheck = (files) =>
   files.flatMap((d) =>

@@ -32,6 +32,9 @@ async function readAll([opened, hidden, clicking = true]) {
     return out;
   };
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG']);
+  // Cookie settings are about the website, not the service, and differ by the visitor's country (30 Dec 2026).
+  const COOKIES =
+    '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root';
   const INLINE = /^(inline|contents|ruby)/;
   // All text by block, whether it shows or not.
   const everything = () => {
@@ -44,7 +47,11 @@ async function readAll([opened, hidden, clicking = true]) {
     const walk = (node) => {
       for (const n of node.childNodes) {
         if (n.nodeType === 3) line += n.data;
-        else if (n.nodeType === 1 && !SKIP.has(n.tagName.toUpperCase())) {
+        else if (
+          n.nodeType === 1 &&
+          !SKIP.has(n.tagName.toUpperCase()) &&
+          !n.matches(COOKIES)
+        ) {
           const inline =
             n.tagName !== 'BR' && INLINE.test(getComputedStyle(n).display);
           if (!inline) flush();
@@ -92,7 +99,7 @@ async function readAll([opened, hidden, clicking = true]) {
       return false;
     if (/^(menu|listbox|dialog)$/.test(el.getAttribute('aria-haspopup') ?? ''))
       return false;
-    if (el.closest('#onetrust-consent-sdk')) return false; // the cookie banner's own panels
+    if (el.closest(COOKIES)) return false;
     if (LEAVES.test(el.getAttribute('aria-label') ?? el.title ?? ''))
       return false;
     const words = (el.textContent ?? '').trim();

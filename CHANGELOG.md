@@ -6,6 +6,7 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 - 2026-12-30: The page reader opens accordions, tabs, "show more" and other click-to-open text, reads frames and web components, and follows redirects (`scripts/open-page.mjs`, `scripts/chromium.mjs`). It had missed Together AI's "hardware no one else shares", in a closed panel. A test page with hidden text must be read in full (`tests/open-page.test.mjs`). A page that hangs when something on it is clicked is read without clicks and marked "not read in full".
 - 2026-12-30: The sources behind every unanswered question were read again: eight pilot answers and seven vendor facts corrected, logged in `/changelog/` as our corrections.
+- 2026-12-30: Hidden cookie settings are skipped: US visitors get extra text there, which raised two false flags in the first re-check on GitHub. A flag now prints the new sentence in the run log.
 - 2026-12-30: The `/dedicated-or-shared/` headline is about the network, storage and control plane, and counts itself.
 
 ## Pilot, fourth round: flags settle themselves, eleven vendors, one overview (branch `pilot/close-the-loop`)
