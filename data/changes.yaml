@@ -19,7 +19,7 @@
   field: notes
   old: Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list ISO 27001:2022, SOC 2 Type II and FedRAMP Class C and D (formerly Moderate and High). A standard BAA and a DPA with SCCs are published.
   new: Model Serving deploys custom MLflow models and fine-tuned foundation models on Databricks-managed serverless compute; provisioned throughput allocates dedicated inference capacity. Trust pages list FedRAMP Class C and D (formerly Moderate and High). Content stays in your workspace's group of regions unless cross-Geo processing is on, as it is by default outside the US and EU.
-  source_url: https://www.databricks.com/legal/dpa
+  source_url: https://docs.databricks.com/aws/en/resources/databricks-geos
   reason: Note updated with where Databricks says it processes content.
   cause: record
   commit: null

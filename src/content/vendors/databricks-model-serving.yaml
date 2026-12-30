@@ -57,22 +57,13 @@ sources:
     url: https://www.databricks.com/legal/privacynotice
     verified: "2026-12-24"
   - field: notes
+    url: https://docs.databricks.com/aws/en/resources/databricks-geos
+    verified: "2026-12-30"
+  - field: notes
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-05"
   - field: notes
-    url: https://www.databricks.com/trust/compliance/iso-27001
-    verified: "2026-12-05"
-  - field: notes
-    url: https://www.databricks.com/trust/compliance/soc
-    verified: "2026-12-05"
-  - field: notes
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-05"
-  - field: notes
-    url: https://www.databricks.com/legal/baa
-    verified: "2026-12-05"
-  - field: notes
-    url: https://www.databricks.com/legal/dpa
     verified: "2026-12-05"
   - field: isolation
     url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis

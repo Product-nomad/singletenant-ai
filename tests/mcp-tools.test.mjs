@@ -106,8 +106,10 @@ test('a vendor documenting only GLOBAL capacity is unknown for a country, not a 
 });
 
 test('get_vendor lists unknown facts; an unknown slug is an error naming the known ones', () => {
+  assert.ok(
+    getVendor(dataset, 'fireworks-ai').unknown_facts.includes('data_residency'),
+  );
   const t = getVendor(dataset, 'together-ai');
-  assert.ok(t.unknown_facts.includes('data_residency'));
   assert.equal(
     t.markdown_url,
     'https://singletenant.ai/vendors/together-ai.md',

@@ -68,8 +68,8 @@ deployment_models:
   - dedicated-endpoint
   - gpu-clusters
 
-# Regions read 2026-12-30 on https://docs.together.ai/docs/dedicated-endpoints/manage: "Each inline region is either an
-# exact region name, such as us-east-1, or a prefix pattern"; "this deployment runs only in regions that match us-*". No
+# Regions read 2026-12-30 on https://docs.together.ai/docs/dedicated-endpoints/manage (quote: "Each inline region is either an
+# exact region name, such as us-east-1, or a prefix pattern"; "this deployment runs only in regions that match us-*"). No
 # page names an EU region for dedicated inference: the EU is offered only as a private-network deployment through sales.
 regions: [US]
 
