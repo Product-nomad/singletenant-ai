@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Tools first (branch `feat/tools-first`)
+
+- 2026-12-30: The shortlist, claim checker and dedicated-or-shared pages lead the homepage and `/llms.txt`, and vendor profiles, comparisons and guides link to them (`src/lib/tools.mjs`, `src/components/ToolLinks.astro`).
+- 2026-12-30: Those three pages have structured data. The organisation links to the GitHub repo and the MCP registry listing (`SAME_AS` in `src/lib/schema.mjs`).
+- 2026-12-30: 45 comparison pages with no views in Google in 90 days are kept out of search; 78 stay in. Which pages are in is now a fixed list (`src/lib/compare-search.mjs`), so a corrected fact no longer moves pages in or out. All 171 stay on the site.
+
 ## Read like a careful buyer (branch `fix/careful-buyer`)
 
 - 2026-12-30: Every answer (343: 13 facts for 19 vendors, plus the 96 pilot answers) was read a second time by readers who couldn't see ours. They agreed on about 270. The rest were settled from the source and read again by readers who could not see our answers.

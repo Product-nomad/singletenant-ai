@@ -13,6 +13,11 @@ pages, fix the answer and set the part's own `checked`. To drop the pilot, delet
 and tab, and follows redirects; `tests/open-page.test.mjs` proves it on a page with hidden text. "Not stated" and `unknown` are only
 for pages read that way.
 
+**Tools first (2026-12-30, Simon):** the three buyer tools lead the homepage and `/llms.txt`. Which comparison pages Google may list
+is a fixed list in `src/lib/compare-search.mjs`, from Search Console views 1 Oct to 30 Dec; only pairs with a vendor added later go by
+the score. 44 of the 45 pages taken out belong to Exoscale, Infercom and Nscale, live since 24 Dec, so they had had no time to earn
+views. Google's AI answers clicks are in the box's monthly AI report.
+
 **Read like a careful buyer (2026-12-30, Simon):** all 343 answers read twice, the second time blind. Rules that change answers
 most: residency needs words about data, not about where a workload runs; a home page is a sales page; "dedicated" counts only for the
 part it clearly covers; an agreement is Contractual only if its text is public or public terms bind the vendor. Gaps carry the exact

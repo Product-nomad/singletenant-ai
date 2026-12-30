@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · The shortlist, claim checker and dedicated-or-shared pages come first on the homepage and are linked where they help.
+  The organisation's `sameAs` is the GitHub repo and MCP registry listing only: no LinkedIn or personal profiles. Comparison pages
+  with no Google views in 90 days leave search but stay on the site; the rest are left alone. `src/lib/compare-search.mjs`.
 - **2026-12-30** · Read like a careful buyer, and the same words get the same answer for every vendor: choosing where a
   workload runs is not a promise that data stays there; a home page is a sales page; "dedicated" needs words that clearly cover
   that part. If a page can't be read, say so instead of "Not stated". Each gap gives the exact question to ask the vendor. A

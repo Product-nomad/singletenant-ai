@@ -8,9 +8,11 @@ import type { GetStaticPaths } from 'astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Byline from '../../components/Byline.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { articleSchema } from '../../lib/schema.mjs';
+import { loadSharedParts } from '../../lib/shared-parts.mjs';
 import { withBrand } from '../../lib/titles.mjs';
 
 export const getStaticPaths = (async () => {
@@ -25,6 +27,10 @@ const { guide } = Astro.props;
 const { data } = guide;
 const { Content } = await render(guide);
 const isStub = data.status === 'stub';
+// The dedicated-or-shared page helps where the guide is about dedicated hosting, or covers a vendor in it.
+const aboutDedicated =
+  /dedicated/.test(guide.id) ||
+  data.vendors.some((v) => loadSharedParts().has(v));
 
 const section = { name: 'Guides', path: '/guides/' };
 const schema =
@@ -89,6 +95,15 @@ const schema =
       <div class="prose">
         <Content />
       </div>
+      {!isStub && (
+        <div class="guide-tools">
+          <h2>Put this to use</h2>
+          <ToolLinks
+            claim="paste a line from a vendor's sales page and see what it proves."
+            both={aboutDedicated}
+          />
+        </div>
+      )}
       {data.sources.length > 0 && (
         <details class="guide-sources">
           <summary>Sources ({data.sources.length}), each checked on the date shown</summary>
@@ -106,6 +121,15 @@ const schema =
 </BaseLayout>
 
 <style>
+  .guide-tools {
+    margin: 2.5rem 0 0;
+  }
+
+  .guide-tools h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
   .guide-sources {
     margin: 2rem 0;
     font-size: 0.8rem;

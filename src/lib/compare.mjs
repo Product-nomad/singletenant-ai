@@ -1,6 +1,7 @@
 // Compare-page helpers: canonical pair routing and the data-derived
 // differences summary (thin-page mitigation, SPEC §9): every sentence is
 // computed from the two vendor YAML records. No invented prose.
+import { KEPT_OUT, REVIEWED } from './compare-search.mjs';
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
@@ -163,7 +164,7 @@ export const PAIR_DIMENSIONS = [
   'pricing',
 ];
 
-// Pairs scoring below this are rendered noindex,follow: still reachable from
+// For pairs not yet reviewed in compare-search.mjs. Those scoring below this are rendered noindex,follow: still reachable from
 // both vendor profiles and the /compare/ picker, but kept out of the index.
 // Calibrated against the 16-vendor set in AUDIT.md (2026-10-17).
 export const INDEX_MIN_SCORE = 40;
@@ -274,5 +275,6 @@ export const pairIsIndexable = (a, b, overrides = INDEX_OVERRIDES) => {
   const key = comparePath(a.slug, b.slug).slice('/compare/'.length, -1);
   if (overrides.index.includes(key)) return true;
   if (overrides.noindex.includes(key)) return false;
+  if (REVIEWED.has(a.slug) && REVIEWED.has(b.slug)) return !KEPT_OUT.has(key);
   return pairDistinctiveness(a, b).score >= INDEX_MIN_SCORE;
 };

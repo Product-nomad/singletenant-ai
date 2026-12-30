@@ -10,6 +10,7 @@ import {
 } from '../lib/change-log.mjs';
 import { datasetRecords } from '../lib/dataset.mjs';
 import { openQuestions } from '../lib/open-questions.mjs';
+import { toolSchema } from '../lib/schema.mjs';
 
 const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
 const open = openQuestions(vendors, loadChanges(), loadNoEvidence()).map(
@@ -18,11 +19,17 @@ const open = openQuestions(vendors, loadChanges(), loadNoEvidence()).map(
 const names = (vendors as { slug: string; name: string }[])
   .map((v) => ({ slug: v.slug, name: v.name }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+const title = "Check an AI hosting vendor's claim";
+const description =
+  "Paste a vendor's sales line about SOC 2, GDPR, dedicated GPUs or data residency and see what it proves, what it doesn't and what to ask for. Text stays in your browser.";
+const schema = toolSchema({ path: '/check-claim/', name: title, description });
 ---
 
 <BaseLayout
-  title="Check an AI hosting vendor's claim"
-  description="Paste a vendor's sales line about SOC 2, GDPR, dedicated GPUs or data residency and see what it proves, what it doesn't and what to ask for. Text stays in your browser."
+  title={title}
+  description={description}
+  schema={schema}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Check a claim', path: '/check-claim/' },
