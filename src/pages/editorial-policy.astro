@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-24';
+const LAST_UPDATED = '2026-12-30';
 ---
 
 <BaseLayout
@@ -52,7 +52,8 @@ const LAST_UPDATED = '2026-12-24';
           <li>
             <strong>Isolated network.</strong> Your deployment sits in its own
             network segment, with traffic to and from it controlled, for
-            example by private endpoints or egress allow-lists.
+            example by private endpoints or egress allow-lists. A private
+            connection to a service other customers also use doesn't count.
           </li>
           <li>
             <strong>Customer VPC.</strong> The service runs inside a cloud

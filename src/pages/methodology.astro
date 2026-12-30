@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-24';
+const LAST_UPDATED = '2026-12-30';
 ---
 
 <BaseLayout
@@ -73,13 +73,71 @@ const LAST_UPDATED = '2026-12-24';
         <p>
           For data residency, Contractual means the agreement lets the customer
           choose where data is stored or processed and commits the vendor to
-          it. Stated means the vendor's pages say data stays in a region, or
-          document a product control that keeps it there. A HIPAA BAA or GDPR
+          it. Stated means the vendor's pages say the data itself is stored,
+          processed or kept in a region. Being able to choose where a workload
+          runs is not enough (<a href="#wording">why</a>). A HIPAA BAA or GDPR
           DPA counts only when a BAA or DPA is named: "HIPAA compliant" or a
           HIPAA programme alone does not. A certification held only for an
           unrelated product line is not listed. Equivalent wording always gets
           the same level, whichever vendor uses it.
         </p>
+
+        <h2 id="wording">How we read a vendor's wording</h2>
+        <p>
+          The same words get the same answer, whichever vendor uses them.
+          These are the rules that change an answer most often, each with a
+          real case.
+        </p>
+        <ul>
+          <li>
+            <strong>Choosing where a workload runs is not a promise about
+            data.</strong> We need words about the data. RunPod lets customers
+            pick a region, but its
+            <a href="https://www.runpod.io/legal/data-processing-agreement" rel="noopener">data processing agreement</a>
+            says its deployment restrictions "do not, by themselves, specify the
+            locations of backups, logs, support access or other Processing". So
+            its data residency is "Not verified". Databricks says "Customer
+            content is only processed in the same Geo as your workspace", with
+            named exceptions
+            (<a href="https://docs.databricks.com/aws/en/resources/databricks-geos" rel="noopener">source</a>).
+            That is about the data, so it is Stated.
+          </li>
+          <li>
+            <strong>A home page is a sales page.</strong> Home pages, blogs,
+            press releases and sales pages can't be the evidence for a
+            certificate, a contract or where data is kept. RunPod's home page
+            offers HIPAA agreements, but its terms, docs and trust centre don't
+            mention one, so we don't list it. We give buyers the question to
+            ask instead.
+          </li>
+          <li>
+            <strong>"Dedicated" counts only for the part it clearly
+            covers.</strong> Scaleway says "the hardware is dedicated to your
+            usage"
+            (<a href="https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx" rel="noopener">source</a>),
+            and sells the service by the GPU. That covers the GPUs. The service
+            runs on virtual machines, and nothing says other customers' machines
+            aren't on the same physical server, so the server is "Not stated".
+          </li>
+          <li>
+            <strong>"We offer an agreement" is not the agreement.</strong> A
+            HIPAA or GDPR agreement is Contractual only if we can read its
+            text, or public terms commit the vendor to it. If the vendor only
+            says it will sign one, it is Stated.
+          </li>
+          <li>
+            <strong>Not found is different from not read.</strong> We read pages
+            in full in a real browser, with panels and menus opened. "Not stated"
+            and "Not verified" mean we read the pages and they don't say. If a
+            page wouldn't load for us, we say we couldn't read it. We don't sign
+            in, fill in forms or get round blocks.
+          </li>
+          <li>
+            <strong>Two readings.</strong> When we re-read a vendor in full, a
+            second reader who can't see our answers reads the same sources. Where
+            the two differ, we go back to the source to settle it.
+          </li>
+        </ul>
 
         <h2 id="cert-scope">Certification scope</h2>
         <p>
