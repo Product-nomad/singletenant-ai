@@ -1,8 +1,10 @@
 # singletenant.ai — STATE
 
-**Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`: CoreWeave (CKS) 5 of 8, Nscale Dedicated Inference 2 of 8.
-Waiting for Simon to say continue, change or drop. Gaps show on `/open-questions/`. No desk re-checks it: unless someone re-reads
-a file's pages and moves `checked` (never `first_looked`), its section and questions disappear after 28 February 2027. To drop it, delete the files.
+**Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`, five vendors on managed dedicated inference, plus
+CoreWeave's Kubernetes service as a second view. Scores are for our own use: `node scripts/shared-parts-check.mjs score`.
+`.github/workflows/shared-parts-check.yml` re-reads every source on the 2nd (catch-up 9th and 16th), free; the box's daily
+data sync turns the result (`data/shared-parts-checks.yaml`) into a PR and the Friday digest names flagged answers. To clear a flag,
+re-read the part's pages, fix the answer and set the part's own `checked`. To drop the pilot, delete the files and the workflow.
 
 **Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
 computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,

@@ -3,33 +3,42 @@
 // (data/shared-parts/<slug>.yaml). Stacks on a phone, two columns from 40rem.
 import { formatVerified } from '../lib/dates.mjs';
 import {
-  ANSWER_LABELS,
+  answerLabel,
+  FLAG_TEXT,
   PART_LABELS,
+  partLists,
   partQuestionId,
-  sharedPartsIntro,
+  SHARED_INTRO,
+  views,
 } from '../lib/shared-parts.mjs';
-import type { ANSWERS, PARTS } from '../schemas/shared-parts.mjs';
+import type { PARTS } from '../schemas/shared-parts.mjs';
 import EvidenceLink from './EvidenceLink.astro';
 import LastVerified from './LastVerified.astro';
 
+interface Part {
+  part: (typeof PARTS)[number];
+  answer: string;
+  read: string;
+  flag?: { why: 'missing' | 'quote' | 'context' | 'gap'; since: string };
+  summary?: string;
+  kept_apart_by?: string;
+  if_you_ask?: string;
+  sources: { url: string; quote?: string }[];
+  notes: { text: string; url: string; quote: string }[];
+}
+interface View {
+  id: string | null;
+  vendor: string;
+  product: string;
+  why?: string;
+  product_note?: { text: string; url: string; quote: string };
+  parts: Part[];
+}
 interface Props {
-  data: {
-    vendor: string;
-    product: string;
-    checked: string;
-    parts: {
-      part: (typeof PARTS)[number];
-      answer: (typeof ANSWERS)[number];
-      summary: string;
-      kept_apart_by?: string | undefined;
-      if_you_ask?: string | undefined;
-      sources: { url: string; quote?: string | undefined }[];
-      notes: { text: string; url: string; quote: string }[];
-    }[];
-  };
+  data: Parameters<typeof views>[0];
 }
 
-const { data } = Astro.props;
+const all = views(Astro.props.data) as View[];
 ---
 
 <div id="shared-parts">
@@ -37,41 +46,58 @@ const { data } = Astro.props;
     <h2 class="m-0">What is dedicated and what is shared</h2>
     <span class="tag pilot">Pilot</span>
   </div>
-  <p class="intro">{sharedPartsIntro(data)}</p>
-  <dl>
-    {data.parts.map((p) => (
-      <div class="part" data-answer={p.answer}>
-        <dt>
-          {PART_LABELS[p.part]}
-          <strong>{ANSWER_LABELS[p.answer]}</strong>
-        </dt>
-        <dd>
-          <p>{p.summary}</p>
-          {p.kept_apart_by && <p><b>Kept apart by:</b> {p.kept_apart_by}</p>}
-          {p.if_you_ask && <p><b>If you ask:</b> {p.if_you_ask}</p>}
-          <ul>
-            {p.sources.map((s) => (
-              <li>
-                {s.quote ? <q>{s.quote}</q> : <span>Read, doesn't say: {new URL(s.url).pathname.split('/').pop()}</span>}{' '}
-                <EvidenceLink url={s.url} />
-              </li>
-            ))}
-            {p.notes.map((n) => (
-              <li>
-                <b>Not counted:</b> {n.text} <q>{n.quote}</q>{' '}
-                <EvidenceLink url={n.url} />
-              </li>
-            ))}
-          </ul>
-          {p.answer === 'no-evidence' ? (
-            <span class="scope">Looked on <time datetime={data.checked}>{formatVerified(data.checked)}</time> · <a href={`/open-questions/#${partQuestionId(data, p.part)}`}>Open question</a></span>
-          ) : (
-            <LastVerified date={data.checked} />
-          )}
-        </dd>
-      </div>
-    ))}
-  </dl>
+  <p class="intro">{SHARED_INTRO}</p>
+  {all.map((v) => (
+    <div data-view={v.id ?? 'main'}>
+      <h3>{v.id ? `Second view: ${v.product}` : v.product}</h3>
+      {v.why && <p class="note">{v.why}</p>}
+      {v.product_note && (
+        <p class="note">{v.product_note.text} <q>{v.product_note.quote}</q>{' '}<EvidenceLink url={v.product_note.url} /></p>
+      )}
+      <ul class="lists">
+        {partLists(v).map(([h, ps]) => <li><b>{h}:</b> {ps}</li>)}
+      </ul>
+      <dl>
+        {v.parts.map((p) => (
+          <div class="part" data-answer={p.answer} data-flag={p.flag?.why}>
+            <dt>
+              {PART_LABELS[p.part]}
+              <strong>{answerLabel(p)}</strong>
+            </dt>
+            <dd>
+              {p.flag && (
+                <p><b>Being re-checked:</b> {FLAG_TEXT[p.flag.why]} (seen <time datetime={p.flag.since}>{formatVerified(p.flag.since)}</time>).</p>
+              )}
+              {p.summary && <p>{p.summary}</p>}
+              {p.kept_apart_by && <p><b>Kept apart by:</b> {p.kept_apart_by}</p>}
+              {p.if_you_ask && <p><b>If you ask:</b> {p.if_you_ask}</p>}
+              <ul>
+                {p.sources.map((s) => (
+                  <li>
+                    {s.quote ? <q>{s.quote}</q> : <span>Read, doesn't say: {new URL(s.url).pathname.split('/').filter(Boolean).pop()}</span>}{' '}
+                    <EvidenceLink url={s.url} />
+                  </li>
+                ))}
+                {p.notes.map((n) => (
+                  <li>
+                    <b>Not an answer:</b> {n.text} <q>{n.quote}</q>{' '}
+                    <EvidenceLink url={n.url} />
+                  </li>
+                ))}
+              </ul>
+              {p.flag || p.answer === 'withdrawn' ? (
+                <span class="scope">Last confirmed <time datetime={p.read}>{formatVerified(p.read)}</time></span>
+              ) : p.answer === 'no-evidence' ? (
+                <span class="scope">Looked on <time datetime={p.read}>{formatVerified(p.read)}</time> · <a href={`/open-questions/#${partQuestionId(v, p.part)}`}>Open question</a></span>
+              ) : (
+                <LastVerified date={p.read} />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ))}
 </div>
 
 <style>
@@ -100,6 +126,21 @@ const { data } = Astro.props;
     max-width: 48rem;
     font-size: 0.875rem;
     color: var(--color-mute);
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .note,
+  .lists {
+    margin: 0 0 0.5rem;
+    max-width: 48rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
   }
 
   dl {

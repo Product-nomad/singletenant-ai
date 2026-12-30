@@ -1,9 +1,12 @@
 # Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
-# against the live page on the `checked` date. To re-check: read every page again, then move `checked`, never `first_looked`.
-# Dedicated Inference runs on what the docs call an environment cluster. Statements about Nscale's Kubernetes and
-# serverless services, or the whole company, are notes only.
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
 vendor: nscale
 product: Nscale Dedicated Inference
+product_note:
+  text: This is a beta for private cloud customers, with a waitlist.
+  url: https://docs.nscale.com/docs/platform-services/environments
+  quote: Environments is in beta for private cloud organizations.
 checked: "2026-12-30"
 parts:
   - part: gpu
@@ -16,11 +19,15 @@ parts:
       - url: https://docs.nscale.com/docs/platform-services/environments
         quote: Environments on the same cluster share its GPUs, so their compute isn't isolated.
   - part: host-server
-    answer: dedicated
-    summary: Nscale calls the cluster dedicated hardware. You can also pick virtual machines for it, and no page says who else uses the server under one.
-    if_you_ask: choose a bare-metal type, taken from capacity reserved for you.
+    answer: no-evidence
+    summary: Not stated for virtual machines, which you can pick for your cluster. No page says who else uses the server under one.
+    first_looked: "2026-12-30"
     sources:
+      - url: https://docs.nscale.com/docs/platform-services/environments
       - url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
+    notes:
+      - text: Nscale calls the whole cluster dedicated hardware, without separating the two kinds. The other kind is bare metal, taken from capacity reserved for you.
+        url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
         quote: No other customer shares it.
   - part: network
     answer: no-evidence

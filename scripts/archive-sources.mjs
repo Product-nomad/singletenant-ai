@@ -12,7 +12,7 @@ import {
   needsArchive,
   snapshotDate,
 } from '../src/lib/archive.mjs';
-import { loadSharedParts } from '../src/lib/shared-parts.mjs';
+import { loadSharedParts, views } from '../src/lib/shared-parts.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
 
 const FILE = 'data/archive.yaml';
@@ -30,7 +30,7 @@ const pricing = readdirSync('data/pricing')
   .map((f) => parse(readFileSync(`data/pricing/${f}`, 'utf8')));
 const pilots = [...loadSharedParts().values()].map((d) => ({
   checked: d.checked,
-  sources: d.parts.flatMap((p) => p.sources),
+  sources: views(d).flatMap((v) => v.parts.flatMap((p) => p.sources)),
 }));
 const todo = needsArchive(
   evidenceUrls(readVendors(), [...pricing, ...pilots]),

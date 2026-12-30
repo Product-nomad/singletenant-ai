@@ -5,12 +5,20 @@ import { test } from 'node:test';
 import { parse } from 'yaml';
 import { vendorMarkdown } from '../src/lib/markdown.mjs';
 import {
+  answerLabel,
   evidenceCount,
   loadSharedParts,
+  partLists,
   partQuestionId,
   sharedPartQuestions,
   sharedPartsMarkdown,
+  views,
 } from '../src/lib/shared-parts.mjs';
+import {
+  answersToCheck,
+  checkAnswer,
+  pageText,
+} from '../src/lib/shared-parts-check.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
 import { PARTS, sharedPartsSchema } from '../src/schemas/shared-parts.mjs';
 
@@ -59,12 +67,16 @@ test('an answer needs a quote; "no evidence" needs pages read, a first date and 
   });
 });
 
-test('shared says what keeps customers apart, and an unstated default says what can be asked for', () => {
-  refuses((_, part) => {
-    part('network').kept_apart_by = undefined;
+test('shared says what keeps customers apart, an unstated default says what to ask for, limited access says the limit', () => {
+  const cks = (d, name) => d.second_view.parts.find((p) => p.part === name);
+  refuses((d) => {
+    cks(d, 'network').kept_apart_by = undefined;
+  });
+  refuses((d) => {
+    cks(d, 'storage').if_you_ask = undefined;
   });
   refuses((_, part) => {
-    part('storage').if_you_ask = undefined;
+    part('staff-access').limit = undefined;
   });
   refuses((_, part) => {
     part('gpu').answer = 'customer-choice';
@@ -78,70 +90,182 @@ test('a missing part and a marketing page are refused', () => {
   });
 });
 
-test('evidence about another product is a note and never counts', () => {
-  const d = sharedPartsSchema.parse(raw());
-  const caching = d.parts.find((p) => p.part === 'prompt-caching');
-  assert.equal(caching.answer, 'no-evidence');
-  assert.match(caching.notes[0].url, /serverless/);
+test('evidence about another product is a note and never an answer', () => {
   for (const v of files)
-    for (const p of sharedPartsSchema.parse(raw(v)).parts)
-      if (p.answer !== 'no-evidence')
-        for (const s of p.sources) assert.doesNotMatch(s.url, /serverless/);
+    for (const view of views(sharedPartsSchema.parse(raw(v))))
+      for (const p of view.parts)
+        if (p.answer !== 'no-evidence')
+          for (const s of p.sources) assert.doesNotMatch(s.url, /serverless/);
+});
+
+test('vendors are compared on managed dedicated inference; the Kubernetes findings are a labelled second view', () => {
+  assert.equal(raw('coreweave').product, 'CoreWeave Dedicated Inference');
+  assert.match(raw('coreweave').second_view.product, /Kubernetes/);
+  assert.match(raw('nscale').product_note.text, /beta for private cloud/);
+  const host = raw('nscale').parts.find((p) => p.part === 'host-server');
+  assert.equal(answerLabel(host), 'Not stated');
 });
 
 test('every gap is an open question for that vendor, dated from when we first looked', () => {
+  const ids = [];
   for (const v of files) {
     const d = sharedPartsSchema.parse(raw(v));
-    const name = vendors.find((x) => x.slug === v).name;
-    const qs = sharedPartQuestions(d, name);
-    assert.equal(qs.length, 8 - evidenceCount(d));
+    const qs = sharedPartQuestions(d, vendors.find((x) => x.slug === v).name);
+    assert.equal(
+      qs.length,
+      views(d).reduce((n, x) => n + 8 - evidenceCount(x), 0),
+    );
     for (const q of qs) {
-      assert.ok(q.question.includes(d.product) && q.question.endsWith('?'));
+      ids.push(q.id);
+      assert.ok(q.question.endsWith('?'));
+      assert.ok(views(d).some((x) => q.question.includes(x.product)));
       assert.doesNotMatch(q.question, /(\b\w+) \1\b/);
       assert.equal(q.vendor, v);
       assert.match(q.since, /^\d{4}-\d\d-\d\d$/);
     }
   }
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('the section leaves the page once its check is more than 60 days old', () => {
   const { checked } = raw();
   const plus = (n) =>
     new Date(Date.parse(checked) + n * 86_400_000).toISOString().slice(0, 10);
-  assert.ok(loadSharedParts(plus(60)).has('coreweave'));
-  assert.equal(loadSharedParts(plus(61)).has('coreweave'), false);
-  assert.throws(() => loadSharedParts(plus(-1)), /future/);
+  assert.ok(loadSharedParts(plus(60), {}).has('coreweave'));
+  assert.equal(loadSharedParts(plus(61), {}).has('coreweave'), false);
+  assert.throws(() => loadSharedParts(plus(-1), {}), /future/);
+});
+
+// ---------- the monthly re-check ----------
+const [gpu] = answersToCheck([sharedPartsSchema.parse(raw('fireworks-ai'))]);
+const logs = answersToCheck([sharedPartsSchema.parse(raw('coreweave'))]).find(
+  (a) => a.key === 'coreweave/main/logs',
+);
+const says = (html) => () => ({ state: 'ok', text: pageText(html) });
+const GPU =
+  '<p>Each cluster is private and dedicated deployments use <b>single-tenant</b> GPUs.</p>';
+const first = checkAnswer(gpu, undefined, says(GPU), '2027-01-02');
+
+test('an unchanged page confirms the answer and moves its date', () => {
+  assert.equal(first.flag, undefined);
+  const next = checkAnswer(
+    gpu,
+    first,
+    says(`<h1>New design</h1>${GPU}<p>Other news.</p>`),
+    '2027-02-02',
+  );
+  assert.equal(next.flag, undefined);
+  assert.equal(next.read, '2027-02-02');
+});
+
+test('a source that stops saying it, qualifies it, or goes away flags the answer', () => {
+  const flag = (page) => {
+    const r = checkAnswer(gpu, first, page, '2027-02-02');
+    assert.equal(r.read, '2027-01-02');
+    return r.flag?.why;
+  };
+  assert.equal(flag(says('<p>Deployments use fast GPUs.</p>')), 'quote');
+  assert.equal(
+    flag(says(GPU.replace('GPUs.', 'GPUs on the Enterprise plan only.'))),
+    'context',
+  );
+  assert.equal(
+    flag(() => ({ state: 'missing' })),
+    'missing',
+  );
+});
+
+test('new wording on a page that did not say flags the open part, unrelated edits do not', () => {
+  const was = checkAnswer(
+    logs,
+    undefined,
+    says('<p>View logs.</p>'),
+    '2027-01-02',
+  );
+  const now = (html) =>
+    checkAnswer(logs, was, says(html), '2027-02-02').flag?.why;
+  assert.equal(now('<p>View logs.</p><p>Billing is monthly.</p>'), undefined);
+  assert.equal(
+    now('<p>View logs.</p><p>Logs are stored apart for each customer.</p>'),
+    'gap',
+  );
+});
+
+test('a page that could not be read confirms nothing and clears nothing', () => {
+  const unread = () => ({ state: 'unread' });
+  const r = checkAnswer(gpu, first, unread, '2027-02-02');
+  assert.deepEqual([r.read, r.unread, r.flag], ['2027-01-02', true, undefined]);
+  const flagged = checkAnswer(gpu, first, says('<p>x</p>'), '2027-02-02');
+  assert.equal(
+    checkAnswer(gpu, flagged, unread, '2027-02-09').flag.since,
+    '2027-02-02',
+  );
+  assert.equal(
+    checkAnswer(gpu, flagged, says(GPU), '2027-03-02').flag,
+    undefined,
+  );
+});
+
+test('a flag shows on the page, takes the part off the answered list, and clears when the part is re-read', () => {
+  const file = sharedPartsSchema.parse(raw('fireworks-ai'));
+  const rec = checkAnswer(gpu, first, says('<p>x</p>'), '2027-01-20');
+  const load = (f, day) =>
+    loadSharedParts(day, { [gpu.key]: rec }, [f]).get('fireworks-ai');
+  const d = load(file, '2027-01-20');
+  assert.match(
+    sharedPartsMarkdown(d),
+    /\*\*Being re-checked:\*\* A source no longer says this/,
+  );
+  assert.deepEqual(partLists(d).at(-1), ['Being re-checked', 'GPU']);
+  const reread = structuredClone(file);
+  reread.parts[0].checked = '2027-01-21';
+  assert.equal(load(reread, '2027-01-21').parts[0].flag, undefined);
+  // Nobody re-reads it: past the 60-day line the answer itself goes.
+  const kept = Object.fromEntries(
+    answersToCheck([file])
+      .slice(1)
+      .map((a) => [a.key, { checked: a.checked, read: '2027-03-02' }]),
+  );
+  const late = loadSharedParts('2027-03-10', { ...kept, [gpu.key]: rec }, [
+    file,
+  ]).get('fireworks-ai');
+  assert.equal(late.parts[0].answer, 'withdrawn');
+  assert.equal(late.parts[0].summary, undefined);
+  assert.equal(late.parts[7].answer, 'staff-limited');
 });
 
 test('the markdown twin carries every answer, note, source and date, and says pilot', () => {
   for (const v of files) {
-    const d = sharedPartsSchema.parse(raw(v));
+    const d = loadSharedParts(raw(v).checked, {}).get(v);
     const vendor = vendors.find((x) => x.slug === v);
     const md = vendorMarkdown(vendor, { sharedParts: d });
     assert.ok(md.includes(sharedPartsMarkdown(d)));
     assert.match(md, /## What is dedicated and what is shared \(pilot\)/);
-    for (const p of d.parts) {
+    for (const p of views(d).flatMap((x) => x.parts)) {
       for (const s of [...p.sources, ...p.notes]) assert.ok(md.includes(s.url));
-      for (const x of [p.summary, p.kept_apart_by, p.if_you_ask])
+      for (const x of [p.summary, p.limit, p.kept_apart_by, p.if_you_ask])
         if (x) assert.ok(md.includes(x));
     }
-    assert.doesNotMatch(vendorMarkdown(vendor), /pilot/i);
+    assert.doesNotMatch(md, /\d of 8|\d of \d parts/);
+    assert.doesNotMatch(vendorMarkdown(vendor), /\(pilot\)/i);
   }
 });
 
 test('the built pages show the eight answers and link each gap to its question', (t) => {
   const page = (p) => readFileSync(`dist/${p}/index.html`, 'utf8');
   if (!existsSync('dist/vendors/nscale/index.html')) return t.skip();
-  if (!page('vendors/nscale').includes('id="shared-parts"'))
+  if (!page('vendors/nscale').includes('data-view="main"'))
     return t.skip('dist is older');
   const questions = page('open-questions');
   for (const [v, d] of loadSharedParts()) {
     const html = page(`vendors/${v}`);
-    assert.equal(html.match(/data-answer="/g).length, 8);
-    for (const p of d.parts.filter((x) => x.answer === 'no-evidence')) {
-      const id = partQuestionId(d, p.part);
-      assert.ok(html.includes(`/open-questions/#${id}"`), id);
-      assert.ok(questions.includes(`id="${id}"`), id);
-    }
+    assert.equal(html.match(/data-answer="/g).length, 8 * views(d).length);
+    assert.doesNotMatch(html, /\d of 8|\d of \d parts/);
+    for (const view of views(d))
+      for (const p of view.parts.filter((x) => x.answer === 'no-evidence')) {
+        const id = partQuestionId(view, p.part);
+        if (!p.flag) assert.ok(html.includes(`/open-questions/#${id}"`), id);
+        assert.ok(questions.includes(`id="${id}"`), id);
+      }
   }
 });

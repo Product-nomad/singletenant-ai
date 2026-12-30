@@ -1,10 +1,13 @@
-// The dedicated-or-shared pilot (data/shared-parts/*.yaml): loading, labels and the markdown section.
+// The dedicated-or-shared pilot (data/shared-parts/*.yaml): loading, labels, the monthly re-check's results and the
+// markdown section.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { sharedPartsSchema } from '../schemas/shared-parts.mjs';
+import { answerKey } from './shared-parts-check.mjs';
 
 const LINE_DAYS = 60; // the site's re-check line (/methodology/#last-verified)
+export const CHECKS_FILE = 'data/shared-parts-checks.yaml';
 
 export const PART_LABELS = {
   gpu: 'GPU',
@@ -16,20 +19,55 @@ export const PART_LABELS = {
   'prompt-caching': 'Prompt caching',
   'staff-access': 'Staff access',
 };
-export const ANSWER_LABELS = {
+const ANSWER_LABELS = {
   dedicated: 'Dedicated',
   shared: 'Shared',
   'shared-kept-apart': 'Shared, but kept apart',
   'default-not-stated': 'Default not stated',
-  'staff-can-enter': 'Vendor staff can get in',
-  'no-evidence': 'No public evidence found',
+  'staff-limited': 'Limited',
+  'prompts-not-kept': 'Prompts and outputs not kept by default',
+  'no-evidence': 'Not stated',
+  withdrawn: 'Not re-checked in time',
+};
+export const answerLabel = (p) =>
+  p.limit ? `${ANSWER_LABELS[p.answer]}: ${p.limit}` : ANSWER_LABELS[p.answer];
+
+const isOpen = (p) => p.answer === 'no-evidence';
+const inDoubt = (p) => !!p.flag || p.answer === 'withdrawn';
+/** Parts answered, for our own use: never shown on a public page. */
+export const evidenceCount = (d) =>
+  d.parts.filter((p) => !isOpen(p) && !inDoubt(p)).length;
+
+export const FLAG_TEXT = {
+  missing: 'A source page is gone',
+  quote: 'A source no longer says this',
+  context: 'The words around a quote changed',
+  gap: 'A page we read has new wording on this',
 };
 
-export const evidenceCount = (d) =>
-  d.parts.filter((p) => p.answer !== 'no-evidence').length;
+const list = (ps) =>
+  ps
+    .map((p) => PART_LABELS[p.part].toLowerCase())
+    .join(', ')
+    .replace(/^gpu/, 'GPU');
+/** The three lists a reader sees in place of a score: [heading, parts]. */
+export const partLists = (d) =>
+  [
+    ['Answered', d.parts.filter((p) => !isOpen(p) && !inDoubt(p))],
+    ['Open', d.parts.filter((p) => isOpen(p) && !inDoubt(p))],
+    ['Being re-checked', d.parts.filter(inDoubt)],
+  ]
+    .filter(([, ps]) => ps.length)
+    .map(([h, ps]) => [h, list(ps)]);
 
-export const sharedPartsIntro = (d) =>
-  `Pilot, on a few vendors only. Product checked: ${d.product}. Public evidence about it answers ${evidenceCount(d)} of ${d.parts.length} parts. Each answer is what you get by default, taken from the vendor's own pages; none is an independent check. "No public evidence found" means the pages listed don't say; it doesn't mean the part is shared.`;
+export const SHARED_INTRO =
+  'Pilot, on a few vendors only. Each answer is what you get by default, taken from the vendor\'s own pages; none is an independent check. "Not stated" means we found no public evidence on the pages listed; it doesn\'t mean the part is shared.';
+
+/** The main product, then the second view when there is one. */
+export const views = (d) => [
+  { ...d, id: null },
+  ...(d.second_view ? [{ ...d.second_view, vendor: d.vendor }] : []),
+];
 
 // A gap as a question for the vendor, listed on /open-questions/.
 const QUESTIONS = {
@@ -49,75 +87,152 @@ const QUESTIONS = {
 };
 const productName = (d, vendorName) =>
   d.product.startsWith(vendorName) ? d.product : `${vendorName} ${d.product}`;
-export const partQuestionId = (d, part) => `${d.vendor}-shared-${part}`;
+export const partQuestionId = (view, part) =>
+  `${view.vendor}${view.id ? `-${view.id}` : ''}-shared-${part}`;
 
 /** Same shape as openQuestions(). @param {any} d @param {string} vendorName */
 export const sharedPartQuestions = (d, vendorName) =>
-  d.parts
-    .filter((p) => p.answer === 'no-evidence')
-    .map((p) => ({
-      id: partQuestionId(d, p.part),
+  views(d).flatMap((view) =>
+    view.parts.filter(isOpen).map((p) => ({
+      id: partQuestionId(view, p.part),
       vendor: d.vendor,
       name: vendorName,
       field: `shared-parts.${p.part}`,
       section: 'shared',
-      question: QUESTIONS[p.part](productName(d, vendorName)),
+      question: QUESTIONS[p.part](productName(view, vendorName)),
       note: 'No public evidence found.',
       since: p.first_looked,
-    }));
+    })),
+  );
 
 const londonToday = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(
     new Date(),
   );
+const readChecks = () =>
+  existsSync(CHECKS_FILE)
+    ? (parse(readFileSync(CHECKS_FILE, 'utf8'))?.answers ?? {})
+    : {};
+
+/** Every file as written, before the re-check's results. */
+export function readSharedParts(
+  dir = join(process.cwd(), 'data/shared-parts'),
+) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((n) => n.endsWith('.yaml'))
+    .map((f) => {
+      const d = sharedPartsSchema.parse(
+        parse(readFileSync(join(dir, f), 'utf8')),
+      );
+      if (`${d.vendor}.yaml` !== f)
+        throw new Error(`${f}: vendor is ${d.vendor}`);
+      return d;
+    });
+}
 
 /**
- * Files checked within the re-check line. An older one drops off the page instead of going stale or stopping the build.
- * @returns {Map<string, import('zod').infer<typeof sharedPartsSchema>>}
+ * Each vendor with the monthly re-check applied: `read` is the last day every source of a part was read and still held,
+ * `flag` says a source changed or went away. A part not re-read within the re-check line loses its answer; a view with
+ * none left drops off the page.
+ * @returns {Map<string, any>}
  */
-export function loadSharedParts(today = londonToday()) {
-  const dir = join(process.cwd(), 'data/shared-parts');
+export function loadSharedParts(
+  today = londonToday(),
+  checks = readChecks(),
+  files = readSharedParts(),
+) {
   const out = new Map();
-  if (!existsSync(dir)) return out;
-  for (const f of readdirSync(dir).filter((n) => n.endsWith('.yaml'))) {
-    const d = sharedPartsSchema.parse(
-      parse(readFileSync(join(dir, f), 'utf8')),
-    );
-    if (`${d.vendor}.yaml` !== f)
-      throw new Error(`${f}: vendor is ${d.vendor}`);
-    const age = (Date.parse(today) - Date.parse(d.checked)) / 86_400_000;
-    if (age < 0) throw new Error(`${f}: checked is in the future`);
-    if (age <= LINE_DAYS) out.set(d.vendor, d);
+  for (const d of files) {
+    const apply = (viewId, ps) =>
+      ps.map((p) => {
+        const written = p.checked ?? d.checked;
+        if (written > today)
+          throw new Error(`${d.vendor}: checked is in the future`);
+        const c = checks[answerKey(d.vendor, viewId, p.part)];
+        const own = c?.checked === written ? c : null; // a result for an older reading of the page says nothing
+        const read = own && own.read > written ? own.read : written;
+        const age = (Date.parse(today) - Date.parse(read)) / 86_400_000;
+        const part = { ...p, read, flag: own?.flag };
+        return age <= LINE_DAYS
+          ? part
+          : { part: p.part, answer: 'withdrawn', read, sources: [], notes: [] };
+      });
+    const live = (ps) => ps.some((p) => p.answer !== 'withdrawn');
+    const parts = apply(null, d.parts);
+    const second = d.second_view && {
+      ...d.second_view,
+      parts: apply(d.second_view.id, d.second_view.parts),
+    };
+    if (live(parts))
+      out.set(d.vendor, {
+        ...d,
+        parts,
+        second_view: second && live(second.parts) ? second : undefined,
+      });
   }
   return out;
 }
 
-export const sharedPartsMarkdown = (d) =>
-  [
+const partMarkdown = (view, level) => (p) => [
+  '',
+  `${level} ${PART_LABELS[p.part]}: ${answerLabel(p)}`,
+  '',
+  ...(p.flag
+    ? [
+        `**Being re-checked:** ${FLAG_TEXT[p.flag.why]} (seen ${p.flag.since}). Last confirmed ${p.read}.`,
+        '',
+      ]
+    : []),
+  p.summary ?? `Last confirmed ${p.read}.`,
+  ...(p.kept_apart_by ? ['', `Kept apart by: ${p.kept_apart_by}`] : []),
+  ...(p.if_you_ask ? ['', `If you ask: ${p.if_you_ask}`] : []),
+  '',
+  ...p.sources.map((s) =>
+    s.quote
+      ? `- "${s.quote}" ${s.url} (checked ${p.read})`
+      : `- Read, doesn't say: ${s.url} (checked ${p.read})`,
+  ),
+  ...p.notes.map(
+    (n) =>
+      `- Not an answer: ${n.text} "${n.quote}" ${n.url} (checked ${p.read})`,
+  ),
+  ...(isOpen(p)
+    ? [
+        `- Open question: https://singletenant.ai/open-questions/#${partQuestionId(view, p.part)}`,
+      ]
+    : []),
+];
+const listsMarkdown = (view) =>
+  partLists(view).map(([h, ps]) => `- ${h}: ${ps}`);
+
+export const sharedPartsMarkdown = (d) => {
+  const [main, second] = views(d);
+  return [
     '## What is dedicated and what is shared (pilot)',
     '',
-    sharedPartsIntro(d),
-    ...d.parts.flatMap((p) => [
-      '',
-      `### ${PART_LABELS[p.part]}: ${ANSWER_LABELS[p.answer]}`,
-      '',
-      p.summary,
-      ...(p.kept_apart_by ? ['', `Kept apart by: ${p.kept_apart_by}`] : []),
-      ...(p.if_you_ask ? ['', `If you ask: ${p.if_you_ask}`] : []),
-      '',
-      ...p.sources.map((s) =>
-        s.quote
-          ? `- "${s.quote}" ${s.url} (checked ${d.checked})`
-          : `- Read, doesn't say: ${s.url} (checked ${d.checked})`,
-      ),
-      ...p.notes.map(
-        (n) =>
-          `- Not counted: ${n.text} "${n.quote}" ${n.url} (checked ${d.checked})`,
-      ),
-      ...(p.answer === 'no-evidence'
-        ? [
-            `- Open question: https://singletenant.ai/open-questions/#${partQuestionId(d, p.part)}`,
-          ]
-        : []),
-    ]),
+    SHARED_INTRO,
+    '',
+    `Product: ${main.product}`,
+    ...(d.product_note
+      ? [
+          '',
+          `${d.product_note.text} "${d.product_note.quote}" ${d.product_note.url}`,
+        ]
+      : []),
+    '',
+    ...listsMarkdown(main),
+    ...main.parts.flatMap(partMarkdown(main, '###')),
+    ...(second
+      ? [
+          '',
+          `### Second view: ${second.product}`,
+          '',
+          second.why,
+          '',
+          ...listsMarkdown(second),
+          ...second.parts.flatMap(partMarkdown(second, '####')),
+        ]
+      : []),
   ].join('\n');
+};

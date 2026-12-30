@@ -1,0 +1,81 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: fireworks-ai
+product: Fireworks AI dedicated deployments
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: The GPUs under your deployment serve only you.
+    sources:
+      - url: https://fireworks.ai/security
+        quote: dedicated deployments use single-tenant GPUs
+  - part: host-server
+    answer: no-evidence
+    summary: The pages promise single-tenant GPUs, not a server of your own.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.fireworks.ai/guides/ondemand-deployments
+      - url: https://docs.fireworks.ai/guides/security_compliance/data_security
+      - url: https://fireworks.ai/security
+    notes:
+      - text: Fireworks says dedicated workloads are kept apart by software. It doesn't say what they share.
+        url: https://docs.fireworks.ai/guides/security_compliance/data_security
+        quote: Dedicated workloads run in logically isolated environments
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say whether other customers use the same private network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.fireworks.ai/guides/ondemand-deployments
+      - url: https://docs.fireworks.ai/guides/security_compliance/data_security
+    notes:
+      - text: Each cluster has its own network, but no page says whether a cluster serves one customer.
+        url: https://fireworks.ai/security
+        quote: Each cluster runs on its own private network
+  - part: storage
+    answer: no-evidence
+    summary: The pages don't say whether your model sits on storage shared with other customers.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.fireworks.ai/guides/ondemand-deployments
+      - url: https://docs.fireworks.ai/guides/security_compliance/data_security
+    notes:
+      - text: Fireworks does say each customer's stored data is encrypted with separate keys.
+        url: https://fireworks.ai/security
+        quote: Stored data uses AES-256 with per-account keys
+  - part: control-plane
+    answer: no-evidence
+    summary: The pages don't say whether customers share what manages their deployments.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.fireworks.ai/guides/ondemand-deployments
+      - url: https://docs.fireworks.ai/getting-started/concepts
+    notes:
+      - text: Each cluster has its own, but no page says whether a cluster serves one customer.
+        url: https://fireworks.ai/security
+        quote: Kubernetes control planes run on Google Cloud or AWS, isolated per cluster
+  - part: logs
+    answer: prompts-not-kept
+    summary: 'Nothing is kept once the reply is sent, apart from the prompt cache. One exception: the Responses API stores conversations for up to 30 days unless you turn that off.'
+    if_you_ask: an admin can block every feature that stores content.
+    sources:
+      - url: https://fireworks.ai/security
+        quote: dedicated deployments, and Fireworks Nexus keep no prompts or outputs once the response is returned
+  - part: prompt-caching
+    answer: dedicated
+    summary: Only your account uses the cache. Inside your deployment, all requests share it, so one of your own customers could learn from response times that a prompt was already used.
+    if_you_ask: send an isolation key with each request to keep your own customers' caches apart.
+    sources:
+      - url: https://docs.fireworks.ai/guides/prompt-caching
+        quote: Dedicated deployments by default share a single cache across all requests.
+      - url: https://fireworks.ai/security
+        quote: a prompt cache that serves only your account
+  - part: staff-access
+    answer: staff-limited
+    summary: No engineer has standing access, and making changes needs approval. The page doesn't mention approval from you.
+    limit: time-limited, for a specific task
+    sources:
+      - url: https://fireworks.ai/security
+        quote: engineers request time-limited access for a specific task

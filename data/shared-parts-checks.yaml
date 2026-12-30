@@ -1,0 +1,540 @@
+# Monthly re-check of data/shared-parts (scripts/shared-parts-check.mjs). Generated; don't edit.
+run: 2026-12-30T09:51:59.823Z
+answers:
+  baseten/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/hosting-options/cloud "55ba035aae":
+        - 1e5bb2fb68
+      https://docs.baseten.co/hosting-options/cloud "05ed9a9d13":
+        - 05ed9a9d13
+        - 55efd66947
+  baseten/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/hosting-options/cloud "4ea788ea84":
+        - 1e5bb2fb68
+      https://docs.baseten.co/hosting-options/single-tenant "5898882118":
+        - 3df8315cab
+        - d92a70d829
+  baseten/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/hosting-options/overview "9b94d43a34":
+        - 2ca059b515
+        - 9b94d43a34
+      https://docs.baseten.co/observability/security "5c2e94997e":
+        - 1a475908c7
+        - d17d6c1dc2
+      https://docs.baseten.co/hosting-options/overview "b684903111":
+        - 2ca059b515
+        - b684903111
+  baseten/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/security:
+        - 0d9ac14bdc
+        - 3bc055737b
+        - 7e65e9a90e
+        - 9615f79a56
+        - e157285c07
+      https://docs.baseten.co/hosting-options/cloud:
+        - 6176c1f16e
+        - 9615f79a56
+      https://www.baseten.co/security-practices/:
+        - 017d419cd1
+        - 3b31b31769
+        - 3bcebb98f7
+        - 42bf690e35
+        - e8961b7bc9
+      https://docs.baseten.co/concepts/howbasetenworks "ee325655ce":
+        - b3b76434ff
+  baseten/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/hosting-options/single-tenant "bc3e553bca":
+        - 3df8315cab
+        - d92a70d829
+      https://docs.baseten.co/hosting-options/overview "1d343213e1":
+        - 1d343213e1
+        - d5397ae9c7
+  baseten/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/security "ec63c3b875":
+        - 3a3559ec57
+        - aff8e64793
+  baseten/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.baseten.co/security:
+        - 0d9ac14bdc
+      https://docs.baseten.co/observability/security:
+        - 75a7a684b9
+      https://docs.baseten.co/security "77e1858be6":
+        - 7b4ce2b1e8
+        - de8df167fc
+  baseten/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://www.baseten.co/security-practices/ "3f47bd6a07":
+        - 3f47bd6a07
+  coreweave/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/dedicated "91ac85bbf9":
+        - 1c7cc8d7ef
+        - 54b23bc5da
+  coreweave/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/dedicated:
+        - c4a2d3d874
+        - d8b2c7e986
+      https://docs.coreweave.com/products/inference/models:
+        - c4a2d3d874
+      https://docs.coreweave.com/products/inference/scaling:
+        - 9456dccd74
+        - c4a2d3d874
+        - dd10eaf2b8
+  coreweave/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/gateways:
+        - 5953fddb5f
+        - d0c36bfe63
+        - d5b7377da6
+        - e23c536669
+      https://docs.coreweave.com/products/inference/dedicated:
+        - 220209958f
+        - 3fb279c3d7
+        - 5307f27c0e
+        - b4dda6e095
+      https://docs.coreweave.com/policies/terms-of-service/security-and-compliance "7da5023c6d":
+        - c124c5657a
+        - e65c836c4f
+  coreweave/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/models:
+        - 0b8e621550
+        - 2d23b3d32a
+        - 3188c514a4
+        - 3e58eb1d9f
+        - 4b6e670040
+        - 5826a7ba62
+        - 75a893bb30
+        - 9bd19ad0e7
+        - aa32c5808b
+        - c4a2d3d874
+        - f331a2de8a
+      https://docs.coreweave.com/products/inference/getting-started:
+        - 031ce872dc
+        - 060120d41c
+        - 09007bd3e2
+        - 48be12fd88
+        - 6a858f4484
+        - 7a3beaa15a
+        - 8c1dbe1e46
+        - 929830001c
+        - a70adf22ca
+        - b15353dfe6
+        - bdb4c3f223
+        - be622016ea
+        - bed47d400a
+        - c4a2d3d874
+        - ca10fd9a39
+        - db2761c278
+        - f1f0fadf9d
+        - fd62c7be05
+      https://docs.coreweave.com/products/inference/getting-started "28f4059d0f":
+        - "1895551155"
+        - 7a3beaa15a
+  coreweave/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/dedicated: []
+      https://docs.coreweave.com/products/inference: []
+  coreweave/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/getting-started:
+        - 031ce872dc
+        - c4a2d3d874
+        - f1f0fadf9d
+        - f9cbd80210
+      https://docs.coreweave.com/observability/managed-grafana/dedicated-inference/inference-model-overview:
+        - 637698c00c
+        - c4a2d3d874
+        - caa94f43a6
+        - db244f7074
+  coreweave/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/models: []
+      https://docs.coreweave.com/products/inference/scaling:
+        - 4543be137f
+        - 4f4c0759a3
+        - db3acbc658
+      https://docs.coreweave.com/products/inference/serverless/response-settings/prefix-caching "8447b81fa1":
+        - 1120a5b707
+        - 94c70d7565
+  coreweave/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/policies/terms-of-service/security-and-compliance "02d986dbce":
+        - 097283b5fe
+        - 5dd542325e
+  coreweave/cks/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/platform/instances/about-instances "f299dc7e47":
+        - ccebe30935
+        - f299dc7e47
+  coreweave/cks/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://www.coreweave.com/security "bcf63e1adc":
+        - 16cb78ac54
+  coreweave/cks/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/platform/regions/about-regions-and-azs "c438938845":
+        - d0dcb81b33
+        - f07d43b1b3
+      https://docs.coreweave.com/platform/regions/about-regions-and-azs "d359812607":
+        - f37d9ae165
+  coreweave/cks/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/storage/distributed-file-storage/about "c759af514b":
+        - 65517b1463
+        - a7b6cf6088
+      https://docs.coreweave.com/products/storage/distributed-file-storage/about "99c033b920":
+        - bfac0a592e
+        - f956cb4a27
+      https://docs.coreweave.com/products/storage/dedicated-vast/security "f4817490a9":
+        - 0a9e9b584e
+        - a444ef1750
+  coreweave/cks/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/cks/clusters/introduction:
+        - "4503519898"
+        - 47e65fa450
+        - bbba400a81
+        - cf76fe047b
+        - d5beca641e
+      https://docs.coreweave.com/products/cks/reference/cluster-components:
+        - 034412eb6a
+        - 4b41d5f071
+        - 542c547342
+      https://docs.coreweave.com/support/what-coreweave-manages:
+        - 09207e1f25
+        - 7cb47a4c45
+        - 9f68563bfc
+        - e21040bb5d
+      https://docs.coreweave.com/security/architecture:
+        - 24f7cf505d
+  coreweave/cks/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/observability/logs-metrics/data-sources:
+        - 07e8e16afb
+        - 11921c6d5f
+        - 136e77d2b9
+        - 8b9aa21dae
+        - c4a2d3d874
+      https://docs.coreweave.com/observability/service-levels-and-limits:
+        - 23953a2d97
+        - 6571581c75
+        - c4a2d3d874
+      https://docs.coreweave.com/security/architecture:
+        - 754b4a4608
+        - c4a2d3d874
+  coreweave/cks/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/products/inference/cks: []
+      https://docs.coreweave.com/products/inference/serverless/response-settings/prefix-caching "8447b81fa1":
+        - 1120a5b707
+        - 94c70d7565
+  coreweave/cks/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.coreweave.com/policies/terms-of-service/security-and-compliance "02d986dbce":
+        - 097283b5fe
+        - 5dd542325e
+      https://docs.coreweave.com/security/support-access-management "2b42a10dd7":
+        - 2b42a10dd7
+        - 4fc4921a5b
+  fireworks-ai/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://fireworks.ai/security "87b2617729":
+        - 0871299f64
+  fireworks-ai/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.fireworks.ai/guides/ondemand-deployments:
+        - "0776235313"
+        - 264f0a1f46
+        - 3ce390582d
+        - ea7f93d537
+      https://docs.fireworks.ai/guides/security_compliance/data_security:
+        - 3ce390582d
+        - 7b8623796a
+        - ffb9f07856
+      https://fireworks.ai/security:
+        - 9f43a7995e
+      https://docs.fireworks.ai/guides/security_compliance/data_security "32af636627":
+        - 4e92d708f2
+        - d223b7db00
+  fireworks-ai/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.fireworks.ai/guides/ondemand-deployments: []
+      https://docs.fireworks.ai/guides/security_compliance/data_security:
+        - 7b8623796a
+        - ff16caea45
+      https://fireworks.ai/security "5fc5c01fb6":
+        - 0871299f64
+  fireworks-ai/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.fireworks.ai/guides/ondemand-deployments:
+        - a6c1f0e8f9
+        - aeb446ef13
+        - cffad6fa96
+        - e307a94ebb
+        - e4b5fe65a6
+      https://docs.fireworks.ai/guides/security_compliance/data_security:
+        - 7b8623796a
+        - 7d8d451262
+        - abfe2cc4ee
+        - bdb040b21f
+        - cdd3659cd5
+        - db2a16401f
+        - f45360d700
+      https://fireworks.ai/security "b0681e0b07":
+        - db345f99c5
+  fireworks-ai/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.fireworks.ai/guides/ondemand-deployments: []
+      https://docs.fireworks.ai/getting-started/concepts:
+        - 788e48fa32
+      https://fireworks.ai/security "007f61c7e4":
+        - efa49ad8ca
+  fireworks-ai/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://fireworks.ai/security "a2438232a7":
+        - 488189bbf1
+  fireworks-ai/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.fireworks.ai/guides/prompt-caching "7af9bc6481":
+        - 7af9bc6481
+        - aae8f3359e
+      https://fireworks.ai/security "5f99987199":
+        - 82d6ee5a78
+  fireworks-ai/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://fireworks.ai/security "a75788d4eb":
+        - 611c7bd5ac
+  huggingface-inference-endpoints/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+      https://huggingface.co/docs/inference-endpoints/en/faq "5b6945a4f4":
+        - 498721ec7c
+  huggingface-inference-endpoints/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+      https://huggingface.co/docs/inference-endpoints/en/faq "5b6945a4f4":
+        - 498721ec7c
+  huggingface-inference-endpoints/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+      https://huggingface.co/docs/inference-endpoints/en/guides/private_link "3ddf8b8596":
+        - 1ac9c98e90
+  huggingface-inference-endpoints/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security:
+        - 680a3ee77c
+  huggingface-inference-endpoints/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+  huggingface-inference-endpoints/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/security "b3614c8ee2":
+        - 680a3ee77c
+      https://huggingface.co/docs/inference-endpoints/security "4704fa522a":
+        - 4704fa522a
+  huggingface-inference-endpoints/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+  huggingface-inference-endpoints/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://huggingface.co/docs/inference-endpoints/en/about: []
+      https://huggingface.co/docs/inference-endpoints/security: []
+  nscale/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments "42e4bda29d":
+        - 42e4bda29d
+        - 9e428fd873
+      https://docs.nscale.com/docs/platform-services/environments "db63eaa251":
+        - db63eaa251
+      https://docs.nscale.com/docs/platform-services/environments "455f075667":
+        - c71321b3aa
+  nscale/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments:
+        - 531cbda4f6
+        - 6a54e80e50
+        - 9e428fd873
+        - c444e78c0c
+        - d5d2308596
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model:
+        - 05a9e2fa7c
+        - 66ebc9fcdc
+        - 6a54e80e50
+        - e5bc60ba3a
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model "d3b416b7ec":
+        - 195e1cbce6
+        - d3b416b7ec
+  nscale/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments:
+        - 25828bc5f8
+        - "3115674155"
+        - 65bbffad4b
+        - 6a54e80e50
+        - 6c96bb48f7
+        - 81b1e0973f
+        - 9e428fd873
+        - c444e78c0c
+        - f02740a968
+        - f88434b928
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model:
+        - 05a9e2fa7c
+        - 6a54e80e50
+      https://docs.nscale.com/docs/network/vpc-networks "463e26d359":
+        - 80af98f660
+  nscale/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments:
+        - 6a54e80e50
+        - c444e78c0c
+        - c83e61027a
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model:
+        - 05a9e2fa7c
+        - 6a54e80e50
+        - bfa33c074f
+      https://docs.nscale.com/docs/storage/file-storage:
+        - 226fc99b0e
+        - 475c1bc1b9
+        - "6800934e28"
+        - 6a54e80e50
+        - 6c25f2c2e2
+        - 7cac3ee53a
+        - 969df6d913
+        - cce56ac32d
+        - f91030738f
+  nscale/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments: []
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model: []
+      https://docs.nscale.com/docs/platform-services/managed-kubernetes "3cc5021651":
+        - 444546b4a2
+        - cfeba769c5
+  nscale/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments: []
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model: []
+      https://www.nscale.com/security:
+        - 6dabddd9bf
+  nscale/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments: []
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model: []
+      https://docs.nscale.com/docs/ai-services/models "d1915be742":
+        - 94a44ab2a7
+        - d1915be742
+  nscale/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nscale.com/docs/platform-services/environments: []
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model: []
+      https://www.nscale.com/security "64b21d60d7":
+        - 3b834d7a2b

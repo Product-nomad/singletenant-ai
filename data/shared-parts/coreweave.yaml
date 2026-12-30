@@ -1,75 +1,150 @@
 # Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
-# against the live page on the `checked` date. To re-check: read every page again, then move `checked`, never `first_looked`.
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
 vendor: coreweave
-product: CoreWeave Kubernetes Service (CKS)
+product: CoreWeave Dedicated Inference
 checked: "2026-12-30"
 parts:
   - part: gpu
     answer: dedicated
-    summary: Your cluster runs on whole physical machines, and their GPUs come with them.
+    summary: CoreWeave says your model runs on dedicated GPUs. It doesn't say more about who else could use them.
     sources:
-      - url: https://docs.coreweave.com/platform/instances/about-instances
-        quote: GPU instances also provide dedicated GPUs.
+      - url: https://docs.coreweave.com/products/inference/dedicated
+        quote: deploys the weights you provide on dedicated GPU resources
   - part: host-server
-    answer: dedicated
-    summary: No other customer runs on your servers.
+    answer: no-evidence
+    summary: The pages say "dedicated GPU infrastructure", but not whether another customer can use the same server.
+    first_looked: "2026-12-30"
     sources:
-      - url: https://www.coreweave.com/security
-        quote: every node is single-tenant
+      - url: https://docs.coreweave.com/products/inference/dedicated
+      - url: https://docs.coreweave.com/products/inference/models
+      - url: https://docs.coreweave.com/products/inference/scaling
   - part: network
-    answer: shared-kept-apart
-    summary: The zones open to every customer (General Access) carry several customers' traffic.
-    kept_apart_by: a private network for each customer, enforced by a separate processor on each server.
-    if_you_ask: Dedicated Access zones have one customer and no shared network. CoreWeave reserves them for select customers.
+    answer: no-evidence
+    summary: You get your own entry point, called a gateway. The pages don't say whether the network behind it is shared.
+    first_looked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/platform/regions/about-regions-and-azs
-        quote: General Access AZs are available to all CoreWeave customers
-      - url: https://docs.coreweave.com/platform/regions/about-regions-and-azs
-        quote: no other tenant shares the underlying network fabric
+      - url: https://docs.coreweave.com/products/inference/gateways
+      - url: https://docs.coreweave.com/products/inference/dedicated
+    notes:
+      - text: CoreWeave says this of all its customers. It names no product, and doesn't say what is shared.
+        url: https://docs.coreweave.com/policies/terms-of-service/security-and-compliance
+        quote: comprehensive logical separation of all its customers in storage, network and execution layers
   - part: storage
-    answer: default-not-stated
-    summary: You choose a storage product, and no page names a default. The standard file storage is shared with other customers, but a volume opens only from its own cluster.
-    if_you_ask: Dedicated VAST Storage runs on hardware only you use. It is arranged through CoreWeave's sales team.
+    answer: no-evidence
+    summary: Your model stays in your own CoreWeave storage bucket. The pages don't say whether the storage under it is shared.
+    first_looked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/products/storage/distributed-file-storage/about
-        quote: a shared, multi-tenant filesystem
-      - url: https://docs.coreweave.com/products/storage/distributed-file-storage/about
-        quote: from within the cluster where it's deployed
-      - url: https://docs.coreweave.com/products/storage/dedicated-vast/security
-        quote: on hardware exclusive to a single tenant
+      - url: https://docs.coreweave.com/products/inference/models
+      - url: https://docs.coreweave.com/products/inference/getting-started
+    notes:
+      - text: You let CoreWeave's service read your bucket. It uses one service account for every customer.
+        url: https://docs.coreweave.com/products/inference/getting-started
+        quote: is the same for all customers
   - part: control-plane
     answer: no-evidence
-    summary: CoreWeave runs it for you, outside your own servers. The pages don't say whether customers share the machines it runs on.
+    summary: CoreWeave runs the clusters for you. The pages don't say whether customers share what manages them.
     first_looked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/products/cks/clusters/introduction
-      - url: https://docs.coreweave.com/products/cks/reference/cluster-components
-      - url: https://docs.coreweave.com/support/what-coreweave-manages
-      - url: https://docs.coreweave.com/security/architecture
+      - url: https://docs.coreweave.com/products/inference/dedicated
+      - url: https://docs.coreweave.com/products/inference
   - part: logs
     answer: no-evidence
-    summary: The pages give the region and how long logs are kept, not whether customers' logs share a store.
+    summary: You see only your own deployments' logs. The pages don't say where logs are kept, or whether they hold prompts.
     first_looked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/observability/logs-metrics/data-sources
-      - url: https://docs.coreweave.com/observability/service-levels-and-limits
-      - url: https://docs.coreweave.com/security/architecture
+      - url: https://docs.coreweave.com/products/inference/getting-started
+      - url: https://docs.coreweave.com/observability/managed-grafana/dedicated-inference/inference-model-overview
   - part: prompt-caching
     answer: no-evidence
-    summary: You run the model server yourself on CKS. The page on doing so doesn't mention prompt caching.
+    summary: Each running copy of your model keeps its own cache figures. The pages don't say who can use a cached prompt.
     first_looked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/products/inference/cks
+      - url: https://docs.coreweave.com/products/inference/models
+      - url: https://docs.coreweave.com/products/inference/scaling
     notes:
       - text: Serverless Inference, a different product, may share a cache between requests unless you set cache_salt.
         url: https://docs.coreweave.com/products/inference/serverless/response-settings/prefix-caching
         quote: may reuse cache on shared infrastructure when the backend allows it
   - part: staff-access
-    answer: staff-can-enter
-    summary: CoreWeave says its staff can reach customer data only as needed for critical operations. The page mentions no approval from you.
-    if_you_ask: with Support Access Management turned on, you approve each entry to your cluster or servers, for 8 hours at a time.
+    answer: staff-limited
+    summary: CoreWeave says this of all its staff and customer data. The page mentions no approval from you.
+    limit: only as needed for critical operations
     sources:
       - url: https://docs.coreweave.com/policies/terms-of-service/security-and-compliance
         quote: can only access customer data as needed for critical operations
-      - url: https://docs.coreweave.com/security/support-access-management
-        quote: Support Access Management is an opt-in feature.
+second_view:
+  id: cks
+  product: CoreWeave Kubernetes Service (CKS)
+  why: 'A different product: you rent whole servers and run the model software yourself. Don''t compare it with other vendors'' managed inference.'
+  parts:
+    - part: gpu
+      answer: dedicated
+      summary: Your cluster runs on whole physical machines, and their GPUs come with them.
+      sources:
+        - url: https://docs.coreweave.com/platform/instances/about-instances
+          quote: GPU instances also provide dedicated GPUs.
+    - part: host-server
+      answer: dedicated
+      summary: No other customer runs on your servers.
+      sources:
+        - url: https://www.coreweave.com/security
+          quote: every node is single-tenant
+    - part: network
+      answer: shared-kept-apart
+      summary: The zones open to every customer (General Access) carry several customers' traffic.
+      kept_apart_by: a private network for each customer, enforced by a separate processor on each server.
+      if_you_ask: Dedicated Access zones have one customer and no shared network. CoreWeave reserves them for select customers.
+      sources:
+        - url: https://docs.coreweave.com/platform/regions/about-regions-and-azs
+          quote: General Access AZs are available to all CoreWeave customers
+        - url: https://docs.coreweave.com/platform/regions/about-regions-and-azs
+          quote: no other tenant shares the underlying network fabric
+    - part: storage
+      answer: default-not-stated
+      summary: You choose a storage product, and no page names a default. The standard file storage is shared with other customers, but a volume opens only from its own cluster.
+      if_you_ask: Dedicated VAST Storage runs on hardware only you use. It is arranged through CoreWeave's sales team.
+      sources:
+        - url: https://docs.coreweave.com/products/storage/distributed-file-storage/about
+          quote: a shared, multi-tenant filesystem
+        - url: https://docs.coreweave.com/products/storage/distributed-file-storage/about
+          quote: from within the cluster where it's deployed
+        - url: https://docs.coreweave.com/products/storage/dedicated-vast/security
+          quote: on hardware exclusive to a single tenant
+    - part: control-plane
+      answer: no-evidence
+      summary: CoreWeave runs it for you, outside your own servers. The pages don't say whether customers share the machines it runs on.
+      first_looked: "2026-12-30"
+      sources:
+        - url: https://docs.coreweave.com/products/cks/clusters/introduction
+        - url: https://docs.coreweave.com/products/cks/reference/cluster-components
+        - url: https://docs.coreweave.com/support/what-coreweave-manages
+        - url: https://docs.coreweave.com/security/architecture
+    - part: logs
+      answer: no-evidence
+      summary: The pages give the region and how long logs are kept, not whether customers' logs share a store.
+      first_looked: "2026-12-30"
+      sources:
+        - url: https://docs.coreweave.com/observability/logs-metrics/data-sources
+        - url: https://docs.coreweave.com/observability/service-levels-and-limits
+        - url: https://docs.coreweave.com/security/architecture
+    - part: prompt-caching
+      answer: no-evidence
+      summary: You run the model server yourself on CKS. The page on doing so doesn't mention prompt caching.
+      first_looked: "2026-12-30"
+      sources:
+        - url: https://docs.coreweave.com/products/inference/cks
+      notes:
+        - text: Serverless Inference, a different product, may share a cache between requests unless you set cache_salt.
+          url: https://docs.coreweave.com/products/inference/serverless/response-settings/prefix-caching
+          quote: may reuse cache on shared infrastructure when the backend allows it
+    - part: staff-access
+      answer: staff-limited
+      summary: CoreWeave says its staff can reach customer data only for that. The page mentions no approval from you.
+      limit: only as needed for critical operations
+      if_you_ask: with Support Access Management turned on, you approve each entry to your cluster or servers, for 8 hours at a time.
+      sources:
+        - url: https://docs.coreweave.com/policies/terms-of-service/security-and-compliance
+          quote: can only access customer data as needed for critical operations
+        - url: https://docs.coreweave.com/security/support-access-management
+          quote: Support Access Management is an opt-in feature.
