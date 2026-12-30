@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · The MCP registry never falls behind the live server: each release is published to it automatically, with
+  the access the box already had, and Simon is alerted only if the two versions differ for more than a day. vpc-config
+  `mcp_registry.py`, `st-registry.timer`, `registry_check`.
 - **2026-12-30** · Any change to our MCP tools must be visible to the people and AI tools using them: a changed tool
   definition always gets a new version number (`data/mcp-versions.json`, `tests/mcp-versions.test.mjs`, listed on
   `/mcp/`). We don't sign up to or claim anything on SealKeeper.
