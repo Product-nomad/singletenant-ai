@@ -22,6 +22,7 @@ import {
 import {
   answersToCheck,
   checkAnswer,
+  fingerprint,
   pageText,
 } from '../src/lib/shared-parts-check.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
@@ -357,6 +358,26 @@ test('the headline follows the data: it goes when the counts stop supporting it,
   assert.equal(doubt.counts.gpu, 0);
   assert.equal(doubt.rows[0].cells[0].word, 'Being re-checked');
   assert.equal(doubt.holds, false);
+});
+
+test('code in a page is not its words: a rebuild is no change, a new sentence is', () => {
+  const page = (build, extra = '') =>
+    `Customers can use virtual networks to isolate traffic.${extra}\n{"buildId":"${build}","nav":[{"title":"Network"},{"title":"Shared storage"}]}\n_jsx(p,{children:\`Our network is shared by customers ${build}\`})`;
+  const print = (text) => fingerprint(text, 'network');
+  assert.equal(print(page('a1')).length, 1);
+  assert.deepEqual(print(page('a1')), print(page('b2')));
+  assert.notDeepEqual(
+    print(page('a1')),
+    print(page('a1', ' Every customer shares one network.')),
+  );
+  const quote = 'virtual networks to isolate traffic';
+  assert.deepEqual(
+    fingerprint(page('a1'), 'network', quote),
+    fingerprint(page('b2'), 'network', quote),
+  );
+  assert.ok(
+    fingerprint('{"text":"only in code here"}', 'network', 'only in code here'),
+  );
 });
 
 test('a PDF contract is read as sentences, not lines', () => {
