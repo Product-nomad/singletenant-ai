@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Dedicated-or-shared pilot, second round: change it and test Nscale Dedicated Inference. Only evidence about
+  the dedicated product counts; other services are notes. "Customer's choice" becomes what you get by default and what
+  changes if you ask; an unstated default is said; shared but kept apart says both; each gap is an open question. A low
+  score alone doesn't end the idea; telling a buyer nothing new does. No new pages. `data/shared-parts/`.
 - **2026-12-30** · Pilot on CoreWeave only: can public evidence show what is dedicated and what is shared? Eight parts, on its
   existing profile, labelled a pilot, no paid runs, usual evidence rules (`data/shared-parts/`). Lifts the feature pause
   for this one pilot; the rest of the proof ladder still waits for February 2027.

@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Pilot, second round: default answers, and Nscale (branch `pilot/nscale-shared`)
+
+- 2026-12-30: The section now says what a buyer gets by default and what changes on request, and names what keeps customers apart where something is shared. Only evidence about the dedicated product counts, so CoreWeave is 5 of 8 (its caching evidence is for Serverless Inference). Nscale Dedicated Inference added: 2 of 8.
+- 2026-12-30: Each gap is a question on `/open-questions/`, in its own section, dated from the day we first looked.
+
 ## MCP server 1.4.1: icon (branch `mcp/icon`)
 
 - 2026-12-30: `server.json` and the Server Card list the site's icon: `favicon.svg`, and `icon-256.png`, a PNG copy of it, because MCP clients only have to support PNG and JPEG. If `favicon.svg` changes, make the PNG again. No tool changed.

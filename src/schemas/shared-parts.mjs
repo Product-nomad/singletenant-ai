@@ -1,6 +1,8 @@
-// Pilot (Simon, 30 Dec 2026): which parts of a "single tenant" service only the customer uses, and which are shared.
-// One file per vendor in data/shared-parts/, CoreWeave only for now. Kept out of the vendor schema, the dataset and the
-// MCP tools until the pilot is judged. `checked` is the day every source in the file was read.
+// Pilot (Simon, 30 Dec 2026): which parts of a "single tenant" product only the customer uses, and which are shared.
+// One file per vendor in data/shared-parts/. Kept out of the vendor schema, the dataset and the MCP tools until the pilot
+// is judged. `checked` is the day every source in the file was read.
+// Only evidence about `product` counts as an answer. What a vendor says about another of its services, or about the whole
+// company without naming the product, goes in `notes` and leaves the part an open question.
 import { z } from 'astro/zod';
 import { isMarketingPage } from '../lib/source-kind.mjs';
 import { isoDate, sourceUrl } from './vendor.mjs';
@@ -15,32 +17,37 @@ export const PARTS = /** @type {const} */ ([
   'prompt-caching',
   'staff-access',
 ]);
+// What a buyer gets without asking for anything special.
 export const ANSWERS = /** @type {const} */ ([
   'dedicated',
   'shared',
-  'customer-choice',
+  'shared-kept-apart', // shared, with controls that separate customers: `kept_apart_by` names them
+  'default-not-stated', // both kinds are documented, and no page says which one you get
+  'staff-can-enter', // staff access only
   'no-evidence',
 ]);
+
+const evidenceUrl = sourceUrl.refine((u) => !isMarketingPage(u), {
+  message: "a blog, news or sales page can't be the evidence",
+});
+const quote = z.string().min(1).max(160);
+const text = z.string().min(1).max(260);
 
 const partSchema = z
   .object({
     part: z.enum(PARTS),
     answer: z.enum(ANSWERS),
-    applies_to: z.string().min(1).max(60), // the product the sources name
-    summary: z.string().min(1).max(260),
-    // `quote`: the page's own words. For no-evidence, the pages read that don't say.
+    summary: text,
+    kept_apart_by: text.optional(),
+    if_you_ask: text.optional(), // what changes, and how
+    // The page's own words. For no-evidence, the pages read that don't say.
     sources: z
-      .array(
-        z
-          .object({
-            url: sourceUrl.refine((u) => !isMarketingPage(u), {
-              message: "a blog, news or sales page can't be the evidence",
-            }),
-            quote: z.string().min(1).max(160).optional(),
-          })
-          .strict(),
-      )
+      .array(z.object({ url: evidenceUrl, quote: quote.optional() }).strict())
       .min(1),
+    notes: z
+      .array(z.object({ text, url: evidenceUrl, quote }).strict())
+      .default([]),
+    first_looked: isoDate.optional(), // no-evidence: the day we first recorded the gap; never moves
   })
   .strict()
   .refine(
@@ -49,11 +56,28 @@ const partSchema = z
         p.answer === 'no-evidence' ? !s.quote : !!s.quote,
       ),
     'an answer needs a quote from every source; no-evidence takes none',
+  )
+  .refine(
+    (p) => (p.answer === 'no-evidence') === !!p.first_looked,
+    'no-evidence, and only no-evidence, needs first_looked',
+  )
+  .refine(
+    (p) => p.answer !== 'shared-kept-apart' || !!p.kept_apart_by,
+    'shared-kept-apart must say by what',
+  )
+  .refine(
+    (p) => p.answer !== 'default-not-stated' || !!p.if_you_ask,
+    'default-not-stated must say what can be asked for',
+  )
+  .refine(
+    (p) => p.answer !== 'staff-can-enter' || p.part === 'staff-access',
+    'staff-can-enter is for staff access',
   );
 
 export const sharedPartsSchema = z
   .object({
     vendor: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    product: z.string().min(1).max(60), // the dedicated product a buyer would choose
     checked: isoDate,
     parts: z.array(partSchema),
   })
@@ -61,4 +85,8 @@ export const sharedPartsSchema = z
   .refine(
     (d) => d.parts.map((p) => p.part).join() === PARTS.join(),
     'every part once, in the order of PARTS',
+  )
+  .refine(
+    (d) => d.parts.every((p) => !p.first_looked || p.first_looked <= d.checked),
+    "first_looked can't be after checked",
   );

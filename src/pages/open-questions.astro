@@ -12,9 +12,10 @@ import { datasetRecords } from '../lib/dataset.mjs';
 import {
   answeredQuestions,
   daysOpen,
+  SECTIONS as FACT_SECTIONS,
   openQuestions,
-  SECTIONS,
 } from '../lib/open-questions.mjs';
+import { loadSharedParts, sharedPartQuestions } from '../lib/shared-parts.mjs';
 
 const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
 const changes = loadChanges();
@@ -24,7 +25,21 @@ const today = new Intl.DateTimeFormat('en-CA', {
 const from = new Date(Date.parse(today) - 60 * 86_400_000)
   .toISOString()
   .slice(0, 10);
-const open = openQuestions(vendors, changes, loadNoEvidence());
+// Gaps in the dedicated-or-shared pilot (data/shared-parts), for the vendors in it.
+const shared = [...loadSharedParts().values()].flatMap((d) =>
+  sharedPartQuestions(
+    d,
+    vendors.find((v: { slug: string }) => v.slug === d.vendor)?.name ??
+      d.vendor,
+  ),
+);
+const open = [...openQuestions(vendors, changes, loadNoEvidence()), ...shared];
+const SECTIONS = shared.length
+  ? [
+      ...FACT_SECTIONS,
+      { id: 'shared', title: 'What is shared with other customers (pilot)' },
+    ]
+  : FACT_SECTIONS;
 const answered = answeredQuestions(vendors, changes, from);
 const day = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -123,7 +138,8 @@ const CAUSE: Record<string, string> = {
         certificate, a HIPAA agreement and a GDPR data processing agreement.
         Others, such as FedRAMP, suit one country, so we don't count a missing
         one as a question. Software you run yourself has no vendor region to
-        ask about. The rules for evidence are in our
+        ask about. Questions on what is shared come from a pilot on a few
+        vendors, so other vendors having none means nothing yet. The rules for evidence are in our
         <a href="/methodology/">methodology</a>.
       </p>
     </div>
