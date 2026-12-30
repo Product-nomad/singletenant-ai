@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Pilot, third round: five vendors and a monthly re-check (branch `pilot/five-vendors`)
+
+- 2026-12-30: Fireworks AI, Hugging Face Inference Endpoints and Baseten added. CoreWeave's main answer is now Dedicated Inference; its Kubernetes findings are a second view. Nscale's section says it is a beta for private cloud customers, and its host server is "Not stated" because nothing covers virtual machines.
+- 2026-12-30: Pages list what is answered and what is open instead of a score. Staff access shows the limit the vendor states.
+- 2026-12-30: `scripts/shared-parts-check.mjs` re-reads every source monthly. A changed or missing source shows "Being re-checked" on that answer; after 60 days without a good reading the answer comes off.
+
 ## Pilot, second round: default answers, and Nscale (branch `pilot/nscale-shared`)
 
 - 2026-12-30: The section now says what a buyer gets by default and what changes on request, and names what keeps customers apart where something is shared. Only evidence about the dedicated product counts, so CoreWeave is 5 of 8 (its caching evidence is for Serverless Inference). Nscale Dedicated Inference added: 2 of 8.

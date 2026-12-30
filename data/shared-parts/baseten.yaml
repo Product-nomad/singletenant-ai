@@ -1,0 +1,83 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: baseten
+product: Baseten Dedicated Inference
+product_note:
+  text: These answers are for Baseten Cloud, which you get unless you ask for something else.
+  url: https://docs.baseten.co/hosting-options/cloud
+  quote: Baseten Cloud is the default hosting option.
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: No other customer uses your GPUs.
+    sources:
+      - url: https://docs.baseten.co/hosting-options/cloud
+        quote: GPUs are never shared across customers
+  - part: host-server
+    answer: shared-kept-apart
+    summary: Everything around the GPUs is shared infrastructure. Baseten doesn't say how that works out for a single server.
+    kept_apart_by: separate containers and a separate Kubernetes namespace for each customer.
+    if_you_ask: Single-tenant hosting gives you servers no other customer uses. It is on the Enterprise plan, at a custom price.
+    sources:
+      - url: https://docs.baseten.co/hosting-options/cloud
+        quote: Models run on a multi-tenant infrastructure layer
+      - url: https://docs.baseten.co/hosting-options/single-tenant
+        quote: no other customer's workloads run on your infrastructure
+  - part: network
+    answer: shared-kept-apart
+    summary: Network equipment is part of the shared infrastructure.
+    kept_apart_by: network rules between customers, enforced by software (Calico and Cilium).
+    if_you_ask: Single-tenant hosting includes a network of your own.
+    sources:
+      - url: https://docs.baseten.co/hosting-options/overview
+        quote: Multi-tenant infrastructure with isolated workloads and dedicated GPUs.
+      - url: https://docs.baseten.co/observability/security
+        quote: enforce network isolation
+      - url: https://docs.baseten.co/hosting-options/overview
+        quote: Compute and networking dedicated to your organization.
+  - part: storage
+    answer: no-evidence
+    summary: By default each copy of your model loads from your own source, such as a storage bucket. The pages don't say who shares the disks it lands on.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.baseten.co/security
+      - url: https://docs.baseten.co/hosting-options/cloud
+      - url: https://www.baseten.co/security-practices/
+    notes:
+      - text: If you turn on Baseten's faster loading, model files pass through a cache. The page doesn't say whose clusters it serves.
+        url: https://docs.baseten.co/concepts/howbasetenworks
+        quote: through a cache shared by the cluster
+  - part: control-plane
+    answer: shared
+    summary: Customers share the system that manages deployments and checks requests, even on Single-tenant hosting.
+    sources:
+      - url: https://docs.baseten.co/hosting-options/single-tenant
+        quote: Requests still authenticate against the shared control plane
+      - url: https://docs.baseten.co/hosting-options/overview
+        quote: Baseten operates the control plane for every option.
+  - part: logs
+    answer: prompts-not-kept
+    summary: Ordinary (synchronous) requests aren't stored. Requests you queue for later are kept until they run.
+    sources:
+      - url: https://docs.baseten.co/security
+        quote: Synchronous requests run under ZDR by default, so Baseten processes your model inputs and outputs without storing them.
+  - part: prompt-caching
+    answer: no-evidence
+    summary: The pages don't say outright who can use a cached prompt.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.baseten.co/security
+      - url: https://docs.baseten.co/observability/security
+    notes:
+      - text: The cache stays inside the running copy of your model and is deleted when that stops.
+        url: https://docs.baseten.co/security
+        quote: in memory on the serving replica
+  - part: staff-access
+    answer: staff-limited
+    summary: Baseten logs every access by its staff. The page doesn't mention approval from you.
+    limit: on approved request, with the least access needed
+    sources:
+      - url: https://www.baseten.co/security-practices/
+        quote: All access is granted based on approved requests following the principle of least privilege.

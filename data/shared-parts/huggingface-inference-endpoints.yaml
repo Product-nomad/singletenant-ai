@@ -1,0 +1,75 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: huggingface-inference-endpoints
+product: Hugging Face Inference Endpoints
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: no-evidence
+    summary: The pages never say that no other customer uses your GPUs.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+    notes:
+      - &id001
+        text: Hugging Face calls the infrastructure dedicated, but doesn't say which parts, or who else uses them.
+        url: https://huggingface.co/docs/inference-endpoints/en/faq
+        quote: deploy your models on dedicated, fully-managed infrastructure
+  - part: host-server
+    answer: no-evidence
+    summary: The pages never say that no other customer uses your server.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+    notes:
+      - *id001
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say what is shared inside Hugging Face's network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+    notes:
+      - text: On AWS you can keep traffic off the public internet. That covers the route to your model, not what is behind it.
+        url: https://huggingface.co/docs/inference-endpoints/en/guides/private_link
+        quote: privately connect your VPC to your Inference Endpoints
+  - part: storage
+    answer: no-evidence
+    summary: Your model loads from the Hugging Face Hub. The pages don't say what storage it lands on, or who shares it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+  - part: control-plane
+    answer: no-evidence
+    summary: Hugging Face runs it for you. The pages don't say whether customers share it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+  - part: logs
+    answer: prompts-not-kept
+    summary: Hugging Face doesn't store what you send to your model. It does keep logs for 30 days, and doesn't say whether they are held with other customers' logs.
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/security
+        quote: does not store any customer data in terms of payloads or tokens that are passed to the Inference Endpoint.
+      - url: https://huggingface.co/docs/inference-endpoints/security
+        quote: We are storing logs for 30 days.
+  - part: prompt-caching
+    answer: no-evidence
+    summary: It depends on the model software you pick. The pages don't say who can use a cached prompt.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security
+  - part: staff-access
+    answer: no-evidence
+    summary: The pages don't say when Hugging Face staff can get in, or whether you approve it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://huggingface.co/docs/inference-endpoints/en/about
+      - url: https://huggingface.co/docs/inference-endpoints/security

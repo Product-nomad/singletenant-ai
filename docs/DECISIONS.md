@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Dedicated-or-shared pilot, third round: compare managed dedicated inference with managed dedicated
+  inference (CoreWeave's Kubernetes findings are a labelled second view). No "X of 8" on public pages: list what is
+  answered and what is open; the score is for our own use. "Vendor staff can get in" becomes the limit the vendor states.
+  Every source is re-read monthly, free; a changed or missing one flags the answer. Added Fireworks AI, Hugging Face and
+  Baseten, the managed dedicated products with the most search views.
 - **2026-12-30** · Dedicated-or-shared pilot, second round: change it and test Nscale Dedicated Inference. Only evidence about
   the dedicated product counts; other services are notes. "Customer's choice" becomes what you get by default and what
   changes if you ask; an unstated default is said; shared but kept apart says both; each gap is an open question. A low
