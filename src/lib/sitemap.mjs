@@ -8,6 +8,7 @@
 //   article         updated, else pub_date
 //   /, /vendors/, /changelog/   newest public changelog entry
 //   /data/          newest vendor date (the dataset is the vendor data)
+//   /dedicated-or-shared/   newest reading of a vendor's pages
 //   /guides/        newest published guide date
 //   brief, /brief/  pub_date; the hub takes the newest brief's
 // Pages with no data-backed date get no lastmod rather than a build timestamp.
@@ -106,6 +107,19 @@ export const sitemapLastmod = (root) => {
     }
   }
   lastmod.set(`${SITE}/data/`, newest(...vendors.map(vendorDate)));
+  const shared = existsSync(join(root, 'data/shared-parts'))
+    ? yamlDir(join(root, 'data/shared-parts'))
+    : [];
+  if (shared.length)
+    lastmod.set(
+      `${SITE}/dedicated-or-shared/`,
+      newest(
+        ...shared.flatMap((d) => [
+          d.checked,
+          ...d.parts.map((p) => p.checked ?? d.checked),
+        ]),
+      ),
+    );
   const guideDates = [];
   for (const { id, data } of frontmatterDir(join(root, 'src/content/guides'))) {
     if (data.status !== 'published') continue;

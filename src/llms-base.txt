@@ -13,6 +13,7 @@
 - [Check a claim](https://singletenant.ai/check-claim/): what a vendor's sales line proves, what it doesn't and what to ask for; runs in the browser
 - [Open data](https://singletenant.ai/data/): the whole database as CSV and JSON (CC BY 4.0), every fact with its source URL and check date
 - [Compare two vendors](https://singletenant.ai/compare/): side-by-side pages generated from the same data
+- [Dedicated or shared](https://singletenant.ai/dedicated-or-shared/): pilot; which of eight parts each host of dedicated AI models says only the customer uses
 - [Jurisdictions](https://singletenant.ai/jurisdictions/): vendors by parent jurisdiction and where they're sovereign
 - [Changelog](https://singletenant.ai/changelog/): every data change, dated, with sources
 - [vendors.json](https://singletenant.ai/data/vendors.json): the full dataset; contract in [vendors.schema.json](https://singletenant.ai/data/vendors.schema.json) (JSON Schema, additive changes only)

@@ -46,7 +46,7 @@ const all = views(Astro.props.data) as View[];
     <h2 class="m-0">What is dedicated and what is shared</h2>
     <span class="tag pilot">Pilot</span>
   </div>
-  <p class="intro">{SHARED_INTRO}</p>
+  <p class="intro">{SHARED_INTRO} <a href="/dedicated-or-shared/">Compare all vendors in the pilot</a>.</p>
   {all.map((v) => (
     <div data-view={v.id ?? 'main'}>
       <h3>{v.id ? `Second view: ${v.product}` : v.product}</h3>

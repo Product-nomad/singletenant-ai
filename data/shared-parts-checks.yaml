@@ -1,5 +1,5 @@
 # Monthly re-check of data/shared-parts (scripts/shared-parts-check.mjs). Generated; don't edit.
-run: 2026-12-30T09:51:59.823Z
+run: 2026-12-30T10:23:27.552Z
 answers:
   baseten/main/gpu:
     checked: 2026-12-30
@@ -292,6 +292,69 @@ answers:
       https://docs.coreweave.com/security/support-access-management "2b42a10dd7":
         - 2b42a10dd7
         - 4fc4921a5b
+  exoscale/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/ "e1285066dd":
+        - e1285066dd
+  exoscale/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/ "fcee1160c3":
+        - fa577f9f19
+  exoscale/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/ "fcee1160c3":
+        - fa577f9f19
+  exoscale/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/ "943d5eaaac":
+        - 86bb4fd41d
+  exoscale/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/: []
+  exoscale/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/:
+        - 2df8de51f9
+        - cfb1352b0f
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/:
+        - 4c1f0affc6
+        - 9e7052b003
+        - df2506a4fe
+  exoscale/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/optimize-performance/:
+        - 06e6c88895
+        - 2bad385bb0
+        - a95561ef35
+        - f79e0c3003
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+  exoscale/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/: []
+      https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/: []
   fireworks-ai/main/gpu:
     checked: 2026-12-30
     read: 2026-12-30
@@ -433,6 +496,242 @@ answers:
     base:
       https://huggingface.co/docs/inference-endpoints/en/about: []
       https://huggingface.co/docs/inference-endpoints/security: []
+  infercom/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/overview "132264e1f6":
+        - 132264e1f6
+      https://infercom.ai/dedicated/ "a78be9858c":
+        - 7e1155dc46
+  infercom/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/faq "eed75c2382":
+        - eed75c2382
+      https://docs.infercom.ai/en/dedicated/overview "8bf2123e68":
+        - 8bf2123e68
+  infercom/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/overview: []
+      https://docs.infercom.ai/en/dedicated/faq: []
+      https://docs.infercom.ai/en/dedicated/faq "068656ce0a":
+        - 068656ce0a
+  infercom/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/overview: []
+      https://docs.infercom.ai/en/dedicated/faq: []
+      https://infercom.ai/trust/: []
+  infercom/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/overview: []
+      https://docs.infercom.ai/en/dedicated/faq: []
+  infercom/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/faq "9d5c9adc0b":
+        - 9d5c9adc0b
+  infercom/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.infercom.ai/en/dedicated/overview: []
+      https://infercom.ai/trust/: []
+      https://docs.infercom.ai/en/dedicated/overview "90d2d8bc99":
+        - 1f42db5047
+  infercom/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://infercom.ai/Infercom_DPA_v1.4_dl.pdf "58249b15aa":
+        - b347ee2340
+      https://infercom.ai/Infercom_DPA_v1.4_dl.pdf "b825bddf92":
+        - b9aed9551a
+  modal/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/endpoints:
+        - ba7000815a
+      https://modal.com/docs/guide/security:
+        - ba7000815a
+      https://modal.com/docs/guide/endpoints "887b9dc192":
+        - 644bf8c618
+  modal/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/endpoints:
+        - ba7000815a
+      https://modal.com/docs/guide/security:
+        - 551c94a778
+        - ba7000815a
+      https://modal.com/docs/guide/security "8b93e9c703":
+        - 551c94a778
+  modal/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/endpoints:
+        - ba7000815a
+      https://modal.com/docs/guide/security:
+        - 43225241a4
+        - ba7000815a
+        - c435a14322
+  modal/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/legal/dpa "5ce71b116b":
+        - 5ce71b116b
+  modal/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/endpoints: []
+      https://modal.com/docs/guide/security: []
+  modal/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/security "7557d9afee":
+        - 7557d9afee
+      https://modal.com/docs/guide/security "9fa019aa52":
+        - f0821972a1
+  modal/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/endpoints: []
+      https://modal.com/docs/guide/security: []
+      https://modal.com/docs/guide/endpoints "5fc2d9e809":
+        - 0121f87480
+  modal/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://modal.com/docs/guide/security "1e2bacd8d5":
+        - 9b6d44b70f
+  nebius/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits "5ca7bac3fd":
+        - 0e94b85f41
+        - ad59de9017
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview "f7ccefc223":
+        - a9c172924d
+        - f7ccefc223
+  nebius/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview:
+        - 3e318a1aa7
+        - 666b184a22
+      https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits:
+        - 1d7cdd27d8
+        - 3e318a1aa7
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview "b827a8ed54":
+        - 82cb0e0b5e
+        - c323a9ad4a
+  nebius/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview:
+        - 666b184a22
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane:
+        - e0658afe4a
+      https://docs.nebius.com/legal/dpa:
+        - 09693fc16c
+        - 11dc379a7d
+        - 1b9ac2b159
+        - d81f634b35
+        - da53984aa3
+  nebius/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview:
+        - 666b184a22
+        - a9c172924d
+      https://docs.nebius.com/legal/dpa:
+        - 04922a3754
+        - 1afbb1953c
+        - 3d12bcea3c
+        - 77d5f59d96
+        - 8b05aae0ab
+        - 8c5fb35565
+        - 8cd9a2f9c0
+        - cadc508eab
+        - d29f86f6e4
+        - d801679b04
+        - da53984aa3
+        - fcc070953d
+      https://docs.nebius.com/legal/dpa "f429f6f39a":
+        - 17feec3d11
+        - d81f634b35
+  nebius/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane:
+        - 0948354d9b
+        - 3d654a65d9
+        - ea838d7182
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview:
+        - a9c172924d
+      https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane "7e53f44442":
+        - 3d654a65d9
+        - a2d55ed1ca
+  nebius/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/legal/legal-quick-guide:
+        - 01d21605e3
+        - 3cdf7df7c5
+      https://docs.nebius.com/legal/dpa:
+        - 028e6a27a3
+        - 1ca2b1115a
+        - 2f0f6991a8
+        - 5a710bb1e7
+        - 5af5974a49
+        - 78c8a353d9
+        - 81b6f81bbb
+        - 8cd9a2f9c0
+        - 96180aa9bf
+        - bfac49c24a
+        - d29f86f6e4
+        - da53984aa3
+        - ea37151298
+        - f39af37f78
+      https://docs.tokenfactory.nebius.com/legal/legal-quick-guide "72bb4835ed":
+        - 029123eb82
+        - a578e639b6
+  nebius/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.tokenfactory.nebius.com/cached-tokens "4935d1dc16":
+        - 0e630afaca
+        - ca59a91ce7
+  nebius/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.nebius.com/legal/dpa "63b0a90910":
+        - 028e6a27a3
+        - 75a2d7bcf6
   nscale/main/gpu:
     checked: 2026-12-30
     read: 2026-12-30
@@ -538,3 +837,185 @@ answers:
       https://docs.nscale.com/docs/dedicated-models/deploy-a-model: []
       https://www.nscale.com/security "64b21d60d7":
         - 3b834d7a2b
+  scaleway/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "da1251cb3e":
+        - 330e14e026
+  scaleway/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx:
+        - 330e14e026
+        - d68fb629f2
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx: []
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "fa35d7a091":
+        - e1284b2680
+  scaleway/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx:
+        - 199203752e
+        - 45d1694a70
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/deployments/dedicated-deployment-with-private-network.mdx:
+        - 1e86abdf2b
+        - 24d91b97e7
+        - 32537779b6
+        - 5a31163403
+        - 6fa5ba6b4c
+        - 72bc3574e3
+        - 86b58c386a
+        - 912b350f41
+        - 938e4a75fd
+        - d16db3198f
+        - debd306e2a
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "d433243c2c":
+        - 199203752e
+  scaleway/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx:
+        - 528f20c3d1
+        - b8412ddff8
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx:
+        - 12967ccdba
+        - 3aded6c701
+  scaleway/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx: []
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx: []
+  scaleway/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx "feb76265a8":
+        - 3682a125c3
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx "3aded6c701":
+        - 3aded6c701
+  scaleway/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "6bf2ac1971":
+        - 6bf2ac1971
+  scaleway/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx: []
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx: []
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx "00b749fd30":
+        - 989edeb564
+  together-ai/main/gpu:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://www.together.ai/dedicated-model-inference "b5e4a3e85b":
+        - b5e4a3e85b
+  together-ai/main/host-server:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://www.together.ai/dedicated-model-inference:
+        - 50e7bee28a
+        - ad00f60dee
+      https://docs.together.ai/docs/dedicated-endpoints/overview:
+        - 067f3ead11
+        - "1134253642"
+        - 24a0420032
+        - 359385576b
+        - 5db770061d
+        - 6ff981790c
+        - 7e7ae28e9b
+      https://docs.together.ai/docs/dedicated-endpoints/concepts:
+        - 3d4d5326a1
+        - 44631c155b
+        - 4d355e5135
+        - 5d519c04fc
+        - 5db770061d
+        - 65369befd2
+        - 6537e3bd4f
+        - b4fa9c3e9d
+        - c015401a89
+  together-ai/main/network:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/dedicated-endpoints/overview: []
+      https://docs.together.ai/docs/administration/security:
+        - 0cdf2c71f0
+        - cd724f22ea
+        - dfe234077b
+      https://docs.together.ai/docs/administration/security "877dac6ad2":
+        - 97814803a8
+        - dfe234077b
+  together-ai/main/storage:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/dedicated-endpoints/overview:
+        - "1134253642"
+        - 24a0420032
+        - 359385576b
+        - fc61b1f4af
+      https://docs.together.ai/docs/dedicated-endpoints/concepts:
+        - 49585f722b
+        - b4fa9c3e9d
+  together-ai/main/control-plane:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/dedicated-endpoints/overview: []
+      https://docs.together.ai/docs/dedicated-endpoints/concepts: []
+  together-ai/main/logs:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/administration/zero-data-retention "5f418e03f6":
+        - 5f418e03f6
+        - fd0d4217f0
+      https://docs.together.ai/docs/administration/zero-data-retention "57b87f0ce7":
+        - 6c5ac5ad96
+  together-ai/main/prompt-caching:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/inference/chat/prompt-caching:
+        - 05396ce27d
+        - 1e56cc0faf
+        - 20d580f787
+        - 2cd5a341b6
+        - 48457c93e7
+        - 5cd2238894
+        - 5ddddfd3b7
+        - 7c3b957087
+        - 8738c132fe
+        - aa583e925b
+        - ab0b483e6b
+        - e8998c4a73
+        - ee6e0d7de9
+        - f0cabae9d9
+        - f3221569ed
+        - f7ae6fce85
+      https://docs.together.ai/docs/dedicated-endpoints/requests:
+        - 0a9e2ca949
+        - ab5b583390
+        - cbb085cf79
+        - eada2adff3
+        - f02bdf0c54
+      https://docs.together.ai/docs/administration/zero-data-retention "b5c96c06c8":
+        - 3dea0cafbb
+        - 57fa92843a
+  together-ai/main/staff-access:
+    checked: 2026-12-30
+    read: 2026-12-30
+    base:
+      https://docs.together.ai/docs/dedicated-endpoints/overview: []
+      https://docs.together.ai/docs/administration/security: []
+      https://docs.together.ai/docs/administration/zero-data-retention: []

@@ -4,7 +4,11 @@
 export const markdownPath = (pathname) => {
   const m = /^\/(vendors|guides)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/.exec(pathname);
   if (m) return `/${m[1]}/${m[2]}.md`;
-  if (pathname === '/methodology/' || pathname === '/jurisdictions/')
+  if (
+    ['/methodology/', '/jurisdictions/', '/dedicated-or-shared/'].includes(
+      pathname,
+    )
+  )
     return `${pathname.slice(0, -1)}.md`;
   return null;
 };

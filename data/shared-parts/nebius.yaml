@@ -1,0 +1,80 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: nebius
+product: Nebius Token Factory dedicated endpoints
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: You pay for GPUs by the hour, and other customers don't share that capacity.
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits
+        quote: A Dedicated Endpoint's capacity isn't shared with other customers
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+        quote: Capacity reserved for your organization
+  - part: host-server
+    answer: no-evidence
+    summary: The pages reserve capacity for you, but don't say whether other customers use the same server.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits
+    notes:
+      - text: Nebius calls the deployment isolated, but doesn't say from what.
+        url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+        quote: Dedicated endpoints provide isolated, configurable deployments
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say what is shared inside Nebius's network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane
+      - url: https://docs.nebius.com/legal/dpa
+  - part: storage
+    answer: no-evidence
+    summary: The pages don't say whether your model or data sits on storage shared with other customers.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+      - url: https://docs.nebius.com/legal/dpa
+    notes:
+      - text: Nebius says it keeps customers' data apart, but not whether they share the storage.
+        url: https://docs.nebius.com/legal/dpa
+        quote: designed to logically segregate Personal Data from data processed on behalf of other customers
+  - part: control-plane
+    answer: no-evidence
+    summary: The pages don't say whether customers share what manages their endpoints.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane
+      - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+    notes:
+      - text: Every endpoint is managed at the same web address, which says nothing about what is behind it.
+        url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane
+        quote: Use common base URL API for all dedicated endpoint management operations
+  - part: logs
+    answer: no-evidence
+    summary: The pages don't say whether your logs are held with other customers'.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
+      - url: https://docs.nebius.com/legal/dpa
+    notes:
+      - text: Prompts and outputs are kept unless you turn on zero data retention.
+        url: https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
+        quote: Unless you enable Zero Data Retention, we keep your inputs and outputs
+  - part: prompt-caching
+    answer: dedicated
+    summary: The cache is yours alone. On the shared service, it isn't.
+    sources:
+      - url: https://docs.tokenfactory.nebius.com/cached-tokens
+        quote: each customer has an isolated cache that is never shared with other customers
+  - part: staff-access
+    answer: staff-limited
+    summary: The contract limits staff to what their work needs. It doesn't mention approval from you.
+    sources:
+      - url: https://docs.nebius.com/legal/dpa
+        quote: access granted on a need-to-know basis and in accordance with the principles of least privilege
+    limit: need-to-know basis

@@ -19,6 +19,7 @@ export const PART_LABELS = {
   'prompt-caching': 'Prompt caching',
   'staff-access': 'Staff access',
 };
+const PART_COUNT = Object.keys(PART_LABELS).length;
 const ANSWER_LABELS = {
   dedicated: 'Dedicated',
   shared: 'Shared',
@@ -61,7 +62,7 @@ export const partLists = (d) =>
     .map(([h, ps]) => [h, list(ps)]);
 
 export const SHARED_INTRO =
-  'Pilot, on a few vendors only. Each answer is what you get by default, taken from the vendor\'s own pages; none is an independent check. "Not stated" means we found no public evidence on the pages listed; it doesn\'t mean the part is shared.';
+  'Pilot. Each answer is what you get by default, taken from the vendor\'s own pages; none is an independent check. "Not stated" means we found no public evidence on the pages listed; it doesn\'t mean the part is shared.';
 
 /** The main product, then the second view when there is one. */
 export const views = (d) => [
@@ -236,3 +237,143 @@ export const sharedPartsMarkdown = (d) => {
       : []),
   ].join('\n');
 };
+
+// ---------- the overview page (/dedicated-or-shared/; Simon, 30 Dec 2026) ----------
+export const OVERVIEW_PATH = '/dedicated-or-shared/';
+/** One word for the table, and a few more when the word alone would mislead. Never a score. */
+const CELLS = {
+  dedicated: ['Dedicated'],
+  shared: ['Shared'],
+  'shared-kept-apart': ['Shared', 'kept apart'],
+  'staff-limited': ['Limited'],
+  'prompts-not-kept': ['Limited', 'prompts not kept'],
+  'default-not-stated': ['Not stated', 'both kinds exist'],
+  'no-evidence': ['Not stated'],
+};
+export const cell = (p) => {
+  const [word, more] = inDoubt(p) ? ['Being re-checked'] : CELLS[p.answer];
+  return { word, more };
+};
+export const CELL_KEY = [
+  ['Dedicated', 'The vendor says only you use it.'],
+  ['Shared', 'The vendor says other customers use it too.'],
+  [
+    'Limited',
+    "For staff access, the vendor states a limit. For logs, your prompts and outputs aren't kept by default.",
+  ],
+  [
+    'Not stated',
+    "We found no public answer. It doesn't mean shared. Ask the vendor.",
+  ],
+];
+
+/** Vendors we cover elsewhere that sell something else, so a row here would compare unlike things. */
+export const LEFT_OUT = [
+  {
+    why: 'You reserve an amount of model use, not machines.',
+    vendors: [
+      'aws-bedrock-provisioned',
+      'azure-openai-ptu',
+      'databricks-model-serving',
+      'vertex-ai-provisioned',
+    ],
+  },
+  {
+    why: 'You rent GPUs, servers or container hosting, and run the model yourself.',
+    vendors: ['civo', 'ovhcloud', 'runpod'],
+  },
+  {
+    why: 'It is software you run on machines you choose.',
+    vendors: ['nvidia-nim'],
+  },
+];
+
+const sorted = (ds, names) =>
+  [...ds].sort((a, b) =>
+    names.get(a.vendor).localeCompare(names.get(b.vendor), 'en'),
+  );
+export const listNames = (xs) =>
+  xs.length < 2
+    ? xs.join('')
+    : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
+
+/**
+ * The counts behind the page's headline. The headline claims the GPU is "often the only part", so it shows only while
+ * most vendors promise the GPU and, for at least half of those, it is the only part promised as the customer's own.
+ * @param {any[]} data @param {Map<string, string>} names
+ */
+export function overview(data, names) {
+  const rows = sorted(data, names).map((d) => ({
+    vendor: d.vendor,
+    name: names.get(d.vendor),
+    product: d.product,
+    checked: d.parts.map((p) => p.read).sort()[0],
+    cells: d.parts.map((p) => ({ part: p.part, ...cell(p) })),
+  }));
+  const own = (r) => r.cells.filter((c) => c.word === 'Dedicated');
+  const gpu = rows.filter((r) => own(r).some((c) => c.part === 'gpu'));
+  const only = gpu.filter((r) => own(r).length === 1);
+  const all = rows.flatMap((r) => r.cells);
+  const silent = all.filter((c) => c.word === 'Not stated').length;
+  const holds = gpu.length * 2 > rows.length && only.length * 2 >= gpu.length;
+  return {
+    rows,
+    counts: {
+      vendors: rows.length,
+      gpu: gpu.length,
+      only: only.length,
+      answers: all.length,
+      silent,
+    },
+    holds,
+    headline: holds
+      ? 'The GPU is often the only part AI hosts publicly promise is yours alone'
+      : 'What AI hosts publicly promise is yours alone',
+    basis: `${gpu.length} of the ${rows.length} vendors here promise GPUs, or other AI chips, that only you use. For ${only.length} of those ${gpu.length}, it is the only one of the eight parts they promise is yours alone: ${listNames(only.map((r) => r.name))}.`,
+    gaps: `Across all vendors, ${silent} of the ${all.length} answers are "Not stated".`,
+  };
+}
+
+export const OVERVIEW_INTRO =
+  "You rent a dedicated AI model endpoint. Which parts of it does nobody else use? We read each vendor's own pages for eight parts of the service.";
+export const OVERVIEW_NOTES = [
+  "Each answer is what the vendor's pages say you get by default. We didn't test any of it.",
+  "Vendors are in alphabetical order. This is not a ranking, and we give no scores: a vendor that says less isn't necessarily sharing more.",
+  'Infercom runs on SambaNova chips instead of GPUs; its GPU answer is about those chips.',
+];
+
+/** @param {ReturnType<typeof overview>} o @param {Map<string, string>} names */
+export const overviewMarkdown = (o, names) =>
+  [
+    `# ${o.headline}`,
+    '',
+    `Pilot. ${OVERVIEW_INTRO}`,
+    '',
+    o.basis,
+    '',
+    o.gaps,
+    '',
+    '## What the words mean',
+    '',
+    ...CELL_KEY.map(([w, t]) => `- **${w}**: ${t}`),
+    '',
+    '## Vendors',
+    '',
+    `| Vendor | ${Object.values(PART_LABELS).join(' | ')} | Checked |`,
+    `|---|${'---|'.repeat(PART_COUNT + 1)}`,
+    ...o.rows.map(
+      (r) =>
+        `| [${r.name}](https://singletenant.ai/vendors/${r.vendor}.md) | ${r.cells.map((c) => (c.more ? `${c.word} (${c.more})` : c.word)).join(' | ')} | ${r.checked} |`,
+    ),
+    '',
+    ...OVERVIEW_NOTES.map((n) => `- ${n}`),
+    '',
+    '## Vendors left out',
+    '',
+    ...LEFT_OUT.map(
+      (g) => `- ${listNames(g.vendors.map((v) => names.get(v)))}: ${g.why}`,
+    ),
+    '',
+    `The quotes, sources and check dates behind each answer are on the vendor pages. HTML: https://singletenant.ai${OVERVIEW_PATH}`,
+    '',
+  ].join('\n');

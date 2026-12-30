@@ -463,6 +463,7 @@ export const llmsTxt = (base, { vendors, guides }) => {
     '',
     `- [Methodology](${SITE}/methodology.md): how the data is made, evidence levels, what "Last verified" means`,
     `- [Jurisdictions](${SITE}/jurisdictions.md): vendors by parent jurisdiction, sovereignty and capacity`,
+    `- [Dedicated or shared](${SITE}/dedicated-or-shared.md): pilot; what each host of dedicated AI models says only you use`,
     ...[...vendors]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map(

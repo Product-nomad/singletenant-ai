@@ -1,0 +1,74 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: exoscale
+product: Exoscale Dedicated Inference
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: Your deployment has its own physical GPUs. No other customer uses them.
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+        quote: A physical GPU allocated exclusively to a deployment rather than shared with other customers.
+  - part: host-server
+    answer: no-evidence
+    summary: The pages promise a GPU of your own, not a server of your own.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
+    notes:
+      - text: Exoscale promises isolation between organisations, but doesn't say what is kept apart, or how.
+        url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+        quote: All deployments run in European data centers with strong isolation between organizations
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say what is shared inside Exoscale's network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
+    notes:
+      - text: Exoscale promises isolation between organisations, but doesn't say what is kept apart, or how.
+        url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+        quote: All deployments run in European data centers with strong isolation between organizations
+  - part: storage
+    answer: no-evidence
+    summary: The pages don't say whether other customers' models sit on the same storage.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/
+    notes:
+      - text: Your model is copied into Exoscale's Object Storage before it runs.
+        url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+        quote: imported into Exoscale and stored securely in Exoscale Object Storage
+  - part: control-plane
+    answer: no-evidence
+    summary: Exoscale runs it for you. The pages don't say whether customers share it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
+  - part: logs
+    answer: no-evidence
+    summary: You can read your deployment's logs. The pages don't say how long they are kept, or whether prompts are in them.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/cli-commands/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/
+  - part: prompt-caching
+    answer: no-evidence
+    summary: You can turn caching on for a deployment. The page doesn't say whether only you can use that cache.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/optimize-performance/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+  - part: staff-access
+    answer: no-evidence
+    summary: The pages don't say when Exoscale staff can get into your deployment.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
+      - url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/how-to/monitor-troubleshoot/

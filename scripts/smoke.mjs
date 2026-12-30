@@ -20,6 +20,7 @@ const checks = [
   ['/editorial-policy/', {}],
   ['/changelog/', {}],
   ['/open-questions/', {}],
+  ['/dedicated-or-shared/', {}],
   ['/check-claim/', {}],
   ['/shortlist/', {}],
   ['/mcp/server-card', {}],

@@ -1,0 +1,75 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: infercom
+product: Infercom Dedicated Capacity
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: The chips are SambaNova's, not GPUs, and yours serve only you.
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/overview
+        quote: Dedicated Capacity is inference capacity reserved for one customer.
+      - url: https://infercom.ai/dedicated/
+        quote: "the capacity is reserved for you alone: no other tenants"
+  - part: host-server
+    answer: dedicated
+    summary: You reserve whole racks, so the servers in them are yours alone too.
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/faq
+        quote: "A rack is one SambaRack: 16 purpose-built AI chips (RDUs) in 8 servers."
+      - url: https://docs.infercom.ai/en/dedicated/overview
+        quote: Your capacity is one rack or several racks.
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say whether other customers' traffic uses the same network inside the data centre.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/overview
+      - url: https://docs.infercom.ai/en/dedicated/faq
+    notes:
+      - text: Your endpoint is on the public internet unless you arrange a private connection.
+        url: https://docs.infercom.ai/en/dedicated/faq
+        quote: Your endpoint is reached over HTTPS on the internet.
+  - part: storage
+    answer: no-evidence
+    summary: The pages don't say whether your models sit on storage shared with other customers.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/overview
+      - url: https://docs.infercom.ai/en/dedicated/faq
+      - url: https://infercom.ai/trust/
+  - part: control-plane
+    answer: no-evidence
+    summary: Infercom and its partner SambaNova run it for you. The pages don't say whether customers share it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/overview
+      - url: https://docs.infercom.ai/en/dedicated/faq
+  - part: logs
+    answer: prompts-not-kept
+    summary: Prompts and outputs aren't stored. Details such as times and token counts are kept for 90 days, and the pages don't say whether they are held with other customers'.
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/faq
+        quote: We do not store prompts or outputs persistently.
+  - part: prompt-caching
+    answer: no-evidence
+    summary: Caching can be set up on your racks. The pages don't say whether only you can use that cache.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.infercom.ai/en/dedicated/overview
+      - url: https://infercom.ai/trust/
+    notes:
+      - text: Caching is an option you agree with Infercom.
+        url: https://docs.infercom.ai/en/dedicated/overview
+        quote: for more concurrent requests, or with prompt caching.
+  - part: staff-access
+    answer: staff-limited
+    summary: Infercom's staff don't see prompts or outputs in normal running. SambaNova, a US company, has remote access, limited to account identifiers and technical data.
+    sources:
+      - url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+        quote: do not have access to the content of Prompts or outputs in the ordinary course of operating the Service
+      - url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
+        quote: limited to account identifiers and technical metadata
+    limit: no access to prompts or outputs in normal running

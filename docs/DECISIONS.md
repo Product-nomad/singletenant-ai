@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Dedicated-or-shared pilot, fourth round. The verify desk settles a flagged answer by itself: it reads the pages
+  again and confirms, corrects or removes the answer, under the existing evidence rules, checks and budget, and Simon hears only
+  when it can't decide. No paid runs before 1 January. The pilot covers every vendor we list that sells managed dedicated
+  inference; other kinds of product are left out, with the reason. One overview page: alphabetical, eight parts, no scores or
+  ranking, headline only while the data supports it, and "Not stated" must never read as "shared".
 - **2026-12-30** · Dedicated-or-shared pilot, third round: compare managed dedicated inference with managed dedicated
   inference (CoreWeave's Kubernetes findings are a labelled second view). No "X of 8" on public pages: list what is
   answered and what is open; the score is for our own use. "Vendor staff can get in" becomes the limit the vendor states.
