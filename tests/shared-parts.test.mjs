@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'yaml';
+import { joinLines } from '../scripts/shared-parts-pages.mjs';
 import { vendorMarkdown } from '../src/lib/markdown.mjs';
 import {
   answerLabel,
+  CELL_KEY,
   evidenceCount,
+  LEFT_OUT,
   loadSharedParts,
+  overview,
+  overviewMarkdown,
   partLists,
   partQuestionId,
   sharedPartQuestions,
@@ -268,4 +273,110 @@ test('the built pages show the eight answers and link each gap to its question',
         assert.ok(questions.includes(`id="${id}"`), id);
       }
   }
+});
+
+const names = new Map(vendors.map((v) => [v.slug, v.name]));
+const day = '2026-12-31';
+const all = () => [...loadSharedParts(day, {}).values()];
+
+test('the overview lists every vendor once, A to Z, with eight parts and no score', () => {
+  const o = overview(all(), names);
+  assert.deepEqual(o.rows.map((r) => r.vendor).sort(), [...files].sort());
+  const shown = o.rows.map((r) => r.name);
+  assert.deepEqual(
+    shown,
+    [...shown].sort((a, b) => a.localeCompare(b, 'en')),
+  );
+  for (const r of o.rows)
+    assert.deepEqual(
+      r.cells.map((c) => c.part),
+      [...PARTS],
+    );
+  const words = new Set(CELL_KEY.map(([w]) => w));
+  for (const r of o.rows) for (const c of r.cells) assert.ok(words.has(c.word));
+  assert.doesNotMatch(
+    overviewMarkdown(o, names),
+    /\d of (8|eight)|\bbest\b|\btop\b|score:/i,
+  );
+});
+
+test('"Not stated" never reads as shared: only a quoted answer can say Shared', () => {
+  const o = overview(all(), names);
+  for (const d of all()) {
+    const row = o.rows.find((r) => r.vendor === d.vendor);
+    d.parts.forEach((p, i) => {
+      const { word, more } = row.cells[i];
+      if (p.answer === 'no-evidence')
+        assert.deepEqual([word, more], ['Not stated', undefined]);
+      if (word === 'Shared')
+        assert.ok(
+          p.answer.startsWith('shared') && p.sources.every((s) => s.quote),
+        );
+    });
+  }
+  assert.match(
+    overviewMarkdown(o, names),
+    /Not stated\*\*: .*doesn't mean shared/,
+  );
+});
+
+test('every vendor is either in the table or left out with a reason, never both', () => {
+  const left = LEFT_OUT.flatMap((g) => g.vendors);
+  assert.deepEqual(
+    [...left, ...files].sort(),
+    vendors.map((v) => v.slug).sort(),
+  );
+});
+
+test('the headline follows the data: it goes when the counts stop supporting it, and doubt counts for nothing', () => {
+  const data = all();
+  const o = overview(data, names);
+  const gpu = data.filter((d) => d.parts[0].answer === 'dedicated');
+  const only = gpu.filter(
+    (d) => d.parts.filter((p) => p.answer === 'dedicated').length === 1,
+  );
+  assert.deepEqual([o.counts.gpu, o.counts.only], [gpu.length, only.length]);
+  assert.equal(
+    o.holds,
+    gpu.length * 2 > data.length && only.length * 2 >= gpu.length,
+  );
+  assert.equal(o.holds, /often the only part/.test(o.headline));
+  const twist = (f) =>
+    overview(
+      data.map((d) => ({ ...d, parts: d.parts.map(f) })),
+      names,
+    );
+  assert.equal(
+    twist((p) => (p.part === 'network' ? { ...p, answer: 'dedicated' } : p))
+      .holds,
+    false,
+  );
+  const doubt = twist((p) =>
+    p.part === 'gpu' ? { ...p, flag: { why: 'quote', since: day } } : p,
+  );
+  assert.equal(doubt.counts.gpu, 0);
+  assert.equal(doubt.rows[0].cells[0].word, 'Being re-checked');
+  assert.equal(doubt.holds, false);
+});
+
+test('a PDF contract is read as sentences, not lines', () => {
+  const t = joinLines(
+    '   • Remote access: limited to account identifiers and technical\n       metadata and only under safeguards.\n\n2. Next <part>',
+  );
+  assert.ok(
+    t.includes(
+      'limited to account identifiers and technical metadata and only',
+    ),
+  );
+  assert.ok(t.includes('\n2. Next <part>'));
+});
+
+test('the built overview shows the headline, every vendor and every answer', (t) => {
+  if (!existsSync('dist/dedicated-or-shared/index.html')) return t.skip();
+  const html = readFileSync('dist/dedicated-or-shared/index.html', 'utf8');
+  const o = overview([...loadSharedParts().values()], names);
+  assert.ok(html.includes(`>${o.headline}</h1>`));
+  assert.equal(html.match(/<td role="cell"/g).length, o.counts.answers);
+  for (const r of o.rows)
+    assert.ok(html.includes(`/vendors/${r.vendor}/#shared-parts`));
 });

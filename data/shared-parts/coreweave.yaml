@@ -1,5 +1,5 @@
 # Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
-# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag:
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
 # read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
 vendor: coreweave
 product: CoreWeave Dedicated Inference

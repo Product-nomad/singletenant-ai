@@ -1,5 +1,6 @@
 // Plain page reads for the dedicated-or-shared pilot, the same for the monthly re-check and the desk that settles a flag, so
 // a quote one of them accepts is one the other can find.
+import { execFileSync } from 'node:child_process';
 import { pageText } from '../src/lib/shared-parts-check.mjs';
 import { blockedReason } from './render-lib.mjs';
 
@@ -32,7 +33,11 @@ async function readPage(url) {
       });
       if (res.status === 404 || res.status === 410)
         return { state: 'missing', why: `HTTP ${res.status}` };
-      const text = pageText(await res.text());
+      const body = Buffer.from(await res.arrayBuffer());
+      const text =
+        body.subarray(0, 5).toString('latin1') === '%PDF-'
+          ? pdfText(body)
+          : pageText(body.toString('utf8'));
       why =
         blockedReason({ status: res.status, text }) ??
         (res.ok ? '' : `HTTP ${res.status}`);
@@ -46,4 +51,23 @@ async function readPage(url) {
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
+}
+
+// A contract is often a PDF. Its lines are joined into paragraphs, so a sentence over two lines is still one sentence.
+export const joinLines = (t) =>
+  pageText(
+    t
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/\r/g, '')
+      .replace(/([^\n])\n[ \t]*(?=[^\s])/g, '$1 '),
+  );
+function pdfText(body) {
+  return joinLines(
+    execFileSync('pdftotext', ['-layout', '-', '-'], {
+      input: body,
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    }),
+  );
 }

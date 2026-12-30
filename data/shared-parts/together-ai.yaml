@@ -1,0 +1,73 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: together-ai
+product: Together AI dedicated model inference
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: dedicated
+    summary: The GPUs under your deployment serve only you.
+    sources:
+      - url: https://www.together.ai/dedicated-model-inference
+        quote: Each deployment runs on single-tenant, isolated GPUs reserved for you.
+  - part: host-server
+    answer: no-evidence
+    summary: The pages promise single-tenant GPUs, not a server of your own.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://www.together.ai/dedicated-model-inference
+      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://docs.together.ai/docs/dedicated-endpoints/concepts
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say what is shared inside Together AI's network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://docs.together.ai/docs/administration/security
+    notes:
+      - text: A private network is something to ask sales about, not the default.
+        url: https://docs.together.ai/docs/administration/security
+        quote: Together supports private networking and virtual private cloud (VPC) deployments
+  - part: storage
+    answer: no-evidence
+    summary: The pages don't say whether your model sits on storage shared with other customers.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://docs.together.ai/docs/dedicated-endpoints/concepts
+  - part: control-plane
+    answer: no-evidence
+    summary: Together AI runs it for you. The pages don't say whether customers share it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://docs.together.ai/docs/dedicated-endpoints/concepts
+  - part: logs
+    answer: prompts-not-kept
+    summary: New accounts start with prompt storage off, and that covers dedicated deployments. Older accounts should check the setting. Token counts and times are still kept.
+    sources:
+      - url: https://docs.together.ai/docs/administration/zero-data-retention
+        quote: New organizations start with ZDR on.
+      - url: https://docs.together.ai/docs/administration/zero-data-retention
+        quote: ZDR applies to every request your organization sends, including requests to dedicated model inference
+  - part: prompt-caching
+    answer: no-evidence
+    summary: Caching is always on. The pages say the shared service's cache is shared, but not who can use the cache of a dedicated deployment.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.together.ai/docs/inference/chat/prompt-caching
+      - url: https://docs.together.ai/docs/dedicated-endpoints/requests
+    notes:
+      - text: What is cached can be written to disk, for up to a day.
+        url: https://docs.together.ai/docs/administration/zero-data-retention
+        quote: in memory or on disk for up to 24 hours
+  - part: staff-access
+    answer: no-evidence
+    summary: The pages don't say when Together AI staff can get into your deployment.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
+      - url: https://docs.together.ai/docs/administration/security
+      - url: https://docs.together.ai/docs/administration/zero-data-retention

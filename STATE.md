@@ -1,10 +1,13 @@
 # singletenant.ai — STATE
 
-**Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`, five vendors on managed dedicated inference, plus
-CoreWeave's Kubernetes service as a second view. Scores are for our own use: `node scripts/shared-parts-check.mjs score`.
-`.github/workflows/shared-parts-check.yml` re-reads every source on the 2nd (catch-up 9th and 16th), free; the box's daily
-data sync turns the result (`data/shared-parts-checks.yaml`) into a PR and the Friday digest names flagged answers. To clear a flag,
-re-read the part's pages, fix the answer and set the part's own `checked`. To drop the pilot, delete the files and the workflow.
+**Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`, the 11 vendors we list that sell managed dedicated
+inference, plus CoreWeave's Kubernetes service as a second view. Overview: `/dedicated-or-shared/`; vendors left out and why are in
+`LEFT_OUT` (`src/lib/shared-parts.mjs`), and a test fails if a vendor is in neither list. Scores are for our own use:
+`node scripts/shared-parts-check.mjs score`. `.github/workflows/shared-parts-check.yml` re-reads every source on the 2nd (catch-up
+9th and 16th), free; the box's daily data sync turns the result (`data/shared-parts-checks.yaml`) into a PR. The verify desk then
+settles each flagged answer (`scripts/shared-parts-desk.mjs`; vpc-config `autopilot.sh`, `parts_main`): dates only merge on green CI,
+a changed answer waits 48 hours. Simon gets one Telegram when two tries a week apart couldn't settle it. By hand: re-read the part's
+pages, fix the answer and set the part's own `checked`. To drop the pilot, delete the files and the workflow.
 
 **Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
 computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,
@@ -14,7 +17,7 @@ everything else.
 
 **Feature pause (Simon, 24 Dec 2026):** no new features after the buyer shortlist until people use what exists. The proof
 ladder (how each isolation claim can be checked: vendor says so, contract, independent audit, hardware proof), its "still
-shared?" fields and the five-vendor pilot start in **February 2027**, not January. Fact checks, corrections, articles, page
+shared?" fields and the wider pilot start in **February 2027**, not January. Fact checks, corrections, articles, page
 improvements and vendor assessments carry on.
 
 **Agent readiness (2026-12-24, Simon's brief; all live):** Phase 0 robots `ai-train=yes`, AI-agent baseline (`docs/baseline-ai-2026-12-24.md`, #82). Phase 1 derived `last_verified`, build gates, structured change log + `/data/changes.json` + RSS, `vendors.schema.json`, Internet Archive job, monthly AI accuracy audit at `/accuracy/` (Dec: 18/20) (#83). Full audit of the other 133 facts on 24 Dec: 74 supported; of 59 not confirmed, 31 corrected and 28 kept with reasons; 24 had one reading (spend limit) (#89). Phase 2 markdown twins, `Accept` negotiation via `worker/index.mjs`, parity check (#84). Phase 3 read-only MCP server at `/mcp`, in the MCP registry as `ai.singletenant/vendors` (#85). Phase 4 citation tracker (vpc-config `scripts/singletenant/citations/`) paused the same day (Simon) and replaced by the free monthly AI-traffic report (`ai-report`, 4th; `ops/README.md`). Sync fix #86. New monthly timers: audit (3rd), ai-report (4th). Decisions in `docs/DECISIONS.md` (#69).

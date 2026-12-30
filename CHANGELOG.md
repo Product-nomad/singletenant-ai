@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Pilot, fourth round: flags settle themselves, eleven vendors, one overview (branch `pilot/close-the-loop`)
+
+- 2026-12-30: `/dedicated-or-shared/` lists every vendor in the pilot, A to Z, by the eight parts, with a markdown twin. No scores. The headline and its counts are worked out at each build, and the headline goes if the data stops supporting it.
+- 2026-12-30: Exoscale, Infercom, Modal, Nebius, Scaleway and Together AI added. The eight vendors we cover that sell another kind of product are named on the page with the reason.
+- 2026-12-30: `scripts/shared-parts-desk.mjs` settles a flagged answer without a person: by script when the page says the same again or no longer mentions the part, otherwise by two separate readings that must agree, with every quote checked against the page. The re-check can now read PDF contracts.
+
 ## Pilot, third round: five vendors and a monthly re-check (branch `pilot/five-vendors`)
 
 - 2026-12-30: Fireworks AI, Hugging Face Inference Endpoints and Baseten added. CoreWeave's main answer is now Dedicated Inference; its Kubernetes findings are a second view. Nscale's section says it is a beta for private cloud customers, and its host server is "Not stated" because nothing covers virtual machines.

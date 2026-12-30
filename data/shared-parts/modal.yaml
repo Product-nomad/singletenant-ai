@@ -1,0 +1,76 @@
+# Pilot: what is dedicated and what is shared (src/schemas/shared-parts.mjs). Every quote was matched word for word
+# against the live page on the `checked` date. scripts/shared-parts-check.mjs re-reads the pages monthly. To clear a flag by hand:
+# read the part's pages again, fix the answer, and set that part's own `checked`. Never move `first_looked`.
+vendor: modal
+product: Modal Endpoints
+checked: "2026-12-30"
+parts:
+  - part: gpu
+    answer: no-evidence
+    summary: The pages never say that no other customer uses your GPUs.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://modal.com/docs/guide/endpoints
+      - url: https://modal.com/docs/guide/security
+    notes:
+      - text: Modal calls the capacity dedicated, but doesn't say which parts, or who else uses them.
+        url: https://modal.com/docs/guide/endpoints
+        quote: as production-ready inference APIs on dedicated capacity
+  - part: host-server
+    answer: no-evidence
+    summary: The pages don't say whether other customers' containers run on your server.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://modal.com/docs/guide/endpoints
+      - url: https://modal.com/docs/guide/security
+    notes:
+      - text: Modal does say what separates a container from the server under it.
+        url: https://modal.com/docs/guide/security
+        quote: Each container runs in its own sandbox, isolated from the host
+  - part: network
+    answer: no-evidence
+    summary: The pages don't say what is shared inside Modal's network.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://modal.com/docs/guide/endpoints
+      - url: https://modal.com/docs/guide/security
+  - part: storage
+    answer: shared-kept-apart
+    summary: Customer data is stored in one system that serves many customers.
+    sources:
+      - url: https://modal.com/legal/dpa
+        quote: Customer data is stored in a multi-tenant application with logical separation between Customer instances.
+    kept_apart_by: logical separation, which means software, not separate machines.
+  - part: control-plane
+    answer: no-evidence
+    summary: Modal runs it for you. The pages don't say whether customers share it.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://modal.com/docs/guide/endpoints
+      - url: https://modal.com/docs/guide/security
+  - part: logs
+    answer: prompts-not-kept
+    summary: Prompts and outputs are never written to disk. Container logs are kept for 1 day on the Starter plan and 30 days on Team.
+    sources:
+      - url: https://modal.com/docs/guide/security
+        quote: Servers, Endpoints, and Model APIs have zero data retention.
+      - url: https://modal.com/docs/guide/security
+        quote: Request and response payloads are never written to disk
+  - part: prompt-caching
+    answer: no-evidence
+    summary: Prompts are cached in the container that serves them. The pages don't say whether only you can use that cache.
+    first_looked: "2026-12-30"
+    sources:
+      - url: https://modal.com/docs/guide/endpoints
+      - url: https://modal.com/docs/guide/security
+    notes:
+      - text: Requests go to the container that already holds the start of the prompt.
+        url: https://modal.com/docs/guide/endpoints
+        quote: LLM serving engines cache the KV state of a prompt prefix
+  - part: staff-access
+    answer: staff-limited
+    summary: Staff open your logs and account details only with your permission. The page doesn't cover access to the servers themselves.
+    sources:
+      - url: https://modal.com/docs/guide/security
+        quote: we access them only with your permission, to help troubleshoot an issue
+    limit: your logs, only with your permission
