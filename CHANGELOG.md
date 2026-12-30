@@ -4,7 +4,7 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 ## Read like a careful buyer (branch `fix/careful-buyer`)
 
-- 2026-12-30: Every answer (343: 13 facts for 19 vendors, plus the 96 pilot answers) was read a second time by readers who couldn't see ours. They agreed on 270. The other 73 were settled from the source and read again by a third set of readers.
+- 2026-12-30: Every answer (343: 13 facts for 19 vendors, plus the 96 pilot answers) was read a second time by readers who couldn't see ours. They agreed on about 270. The rest were settled from the source and read again by readers who could not see our answers.
 - 2026-12-30: Choosing where a workload runs is not a promise about data. A home page is a sales page. An agreement is Contractual only if its text is public or public terms bind the vendor. `isMarketingPage` and the vendor schema enforce the first two where they can; the methodology text is in its own 48-hour PR.
 - 2026-12-30: Each profile and `/open-questions/` give the exact words to send a vendor for every gap, and list the pages we couldn't read (`data/unread-pages.yaml`).
 - 2026-12-30: The page reader waits for the text instead of the "loaded" signal (Databricks never sends it, Azure takes 20 seconds) and leaves alone a menu that leads to another page.

@@ -24,6 +24,9 @@ sources:
     url: https://docs.runpod.io/pods/overview
     verified: "2026-12-12"
   - field: regions
+    url: https://docs.runpod.io/api-reference-v2/serverless/create-a-serverless-endpoint
+    verified: "2026-12-30"
+  - field: regions
     url: https://docs.runpod.io/pods/networking
     verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
@@ -66,7 +69,9 @@ deployment_models:
 # https://docs.runpod.io/pods/networking, the Global Networking data-centre
 # list: US and Canada, Europe (CZ, FR, NL, RO, SE, IS) and Australia. Coarse
 # buckets; more data centres exist elsewhere.
+# GLOBAL: with no data centre named, "let the scheduler choose".
 regions:
+  - GLOBAL
   - US
   - CA
   - EU

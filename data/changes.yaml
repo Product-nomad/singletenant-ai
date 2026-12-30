@@ -221,7 +221,7 @@
     - GB
     - US
   source_url: https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
-  reason: "CoreWeave's own list of zones shows Ontario, Canada, open to all customers. We had missed it."
+  reason: CoreWeave's own list of zones shows Ontario, Canada, open to all customers. We had missed it.
   cause: record
   commit: null
 - id: 2026-12-30-databricks-model-serving-compliance-c5
@@ -416,7 +416,7 @@
   old: "contractual, scope: company"
   new: "contractual, scope: product"
   source_url: https://infercom.ai/Infercom_DPA_v1.4_dl.pdf
-  reason: "Infercom's questions page for Dedicated Capacity applies the public data processing agreement to the racks it rents out."
+  reason: Infercom's questions page for Dedicated Capacity applies the public data processing agreement to the racks it rents out.
   cause: record
   commit: null
 - id: 2026-12-30-infercom-sovereign-for
@@ -450,7 +450,7 @@
     - MX
     - US
   source_url: https://modal.com/docs/guide/region-selection
-  reason: "Work can run anywhere in the world unless the customer chooses a region. Baseten's docs say the same and were already marked Global, so the same words now get the same answer."
+  reason: Work can run anywhere in the world unless the customer chooses a region. Baseten's docs say the same and were already marked Global, so the same words now get the same answer.
   cause: record
   commit: null
 - id: 2026-12-30-nebius-compliance-gdpr-dpa
@@ -608,7 +608,7 @@
   old: null
   new: "stated (only from OVHcloud US), scope: company"
   source_url: https://us.ovhcloud.com/legal/terms-of-service/
-  reason: "The terms of OVHcloud US say customers can ask for a HIPAA agreement. The text isn't public, so Stated."
+  reason: The terms of OVHcloud US say customers can ask for a HIPAA agreement. The text isn't public, so Stated.
   cause: record
   commit: null
 - id: 2026-12-30-ovhcloud-compliance-iso27001
@@ -641,7 +641,7 @@
   old: null
   new: "contractual (only for the US datacentres), scope: service"
   source_url: https://us.ovhcloud.com/compliance/soc-1-2-3/
-  reason: "OVHcloud US offers a SOC 3 report that covers Public Cloud in its two US datacentres. We had missed it."
+  reason: OVHcloud US offers a SOC 3 report that covers Public Cloud in its two US datacentres. We had missed it.
   cause: record
   commit: null
 - id: 2026-12-30-ovhcloud-regions
@@ -656,7 +656,7 @@
     - EU
     - US
   source_url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-  reason: "OVHcloud's availability table marks AI Deploy as available in Canada and at both US sites."
+  reason: OVHcloud's availability table marks AI Deploy as available in Canada and at both US sites.
   cause: record
   commit: null
 - id: 2026-12-30-runpod-compliance-hipaa-baa-b
@@ -705,9 +705,10 @@
     - APAC
     - CA
     - EU
+    - GLOBAL
     - US
   source_url: https://docs.runpod.io/pods/networking
-  reason: We read the vendor's page in full. The gap or the grade was a mistake in our record; we have no sign that the vendor changed anything.
+  reason: "With no data centre named, RunPod's scheduler chooses one, so work can run anywhere. Baseten's docs say the same and were already marked Global, so the same words now get the same answer. Canada was missing."
   cause: record
   commit: null
 - id: 2026-12-30-runpod-sovereignty-data-residency-guarantee-b
@@ -717,7 +718,7 @@
   field: sovereignty.data_residency_guarantee
   old: stated
   new: unknown
-  source_url: https://www.runpod.io/legal/data-processing-agreement
+  source_url: https://www.runpod.io/legal/terms-of-service
   reason: RunPod's data processing agreement says its deployment restrictions do not, by themselves, fix where backups, logs or support access are. Choosing where a workload runs is not a promise about data, so this is Not verified.
   cause: record
   commit: null
@@ -819,7 +820,7 @@
     - GLOBAL
     - US
   source_url: https://docs.cloud.google.com/gemini/platform/resources/data-residency
-  reason: "Google sells Provisioned Throughput for its global endpoint as well as for regions, and its list also names Canada, Brazil and the UK."
+  reason: Google sells Provisioned Throughput for its global endpoint as well as for regions, and its list also names Canada, Brazil and the UK.
   cause: record
   commit: null
 - id: 2026-12-30-baseten-compliance-iso27001
