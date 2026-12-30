@@ -25,7 +25,7 @@ sources:
     verified: "2026-12-24"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: pricing
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
@@ -43,7 +43,7 @@ sources:
     verified: "2026-12-30"
   - field: notes
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: isolation
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
     verified: "2026-12-12"
@@ -66,7 +66,7 @@ compliance:
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-24"
+    verified: "2026-12-30"
     condition: on DGX Cloud or NVIDIA Brev
     scope: unclear
     scope_note: The Cloud Services DPA lists Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev; NIM is not named.
