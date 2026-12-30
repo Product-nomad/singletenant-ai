@@ -12,7 +12,7 @@ sources:
     verified: "2026-12-24"
   - url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-24"
-  - url: https://docs.fireworks.ai/accounts/data-residency
+  - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
   - url: https://huggingface.co/privacy
     verified: "2026-12-24"
@@ -53,7 +53,7 @@ outputs](https://huggingface.co/docs/inference-endpoints/security) sent to an en
 logs for 30 days. The same page offers private network connections.
 
 Neither has a location promise we could confirm. Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/data-residency), but says the setting doesn't cover
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
 where data is stored. Our data therefore says Not verified. Hugging Face's [privacy
 policy](https://huggingface.co/privacy) says the company is in the United States. Both are US
 companies.

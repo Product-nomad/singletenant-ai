@@ -1,7 +1,8 @@
 ---
 title: "What AI hosting certifications actually name"
-description: "Of 44 certifications and audit reports we track, 2 name the AI hosting product itself. What the other 42 name, and how to check the one you rely on."
+description: "Of 44 certifications and audit reports we track, 3 name the AI hosting product itself. What the other 41 name, and how to check the one you rely on."
 pub_date: 2026-12-24
+updated: 2026-12-30
 last_verified: "2026-12-28"
 category: analysis
 target_keyword: "soc 2 llm hosting"
@@ -18,8 +19,8 @@ A certification badge tells you that an auditor looked at something. It doesn't
 always tell you what. We read the public page behind every certification and
 audit report in our data and noted the narrowest thing it names.
 
-Of the 44 certifications and audit reports [in our data](/data/), 2 name the
-product, 9 name the service it is part of, 25 cover the company and 8 are
+Of the 44 certifications and audit reports [in our data](/data/), 3 name the
+product, 9 name the service it is part of, 24 cover the company and 8 are
 unclear.
 
 **Unnamed doesn't mean uncovered.** A company-wide audit can include the product
@@ -27,17 +28,21 @@ you are buying. It means the public page doesn't say so, and you have to ask.
 
 | What the public page names | Count | Example |
 |---|---|---|
-| The product | 2 | [Hugging Face security page](https://huggingface.co/docs/inference-endpoints/security): "The Hugging Face Hub, and Inference Endpoints, is SOC2 Type 2 certified" |
+| The product | 3 | [Hugging Face security page](https://huggingface.co/docs/inference-endpoints/security): "The Hugging Face Hub, and Inference Endpoints, is SOC2 Type 2 certified" |
 | The service it is part of | 9 | [AWS services in scope for SOC](https://aws.amazon.com/compliance/services-in-scope/SOC/) lists Amazon Bedrock, not Provisioned Throughput |
-| The company or platform | 25 | [Baseten's trust centre](https://trust.baseten.co) offers a "Baseten Labs, Inc. SOC 2 Type 2 Report" |
+| The company or platform | 24 | [Baseten's trust centre](https://trust.baseten.co) offers a "Baseten Labs, Inc. SOC 2 Type 2 Report" |
 | Unclear | 8 | [Microsoft's SOC 2 page](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-soc-2) sends you to the report for the list of services |
 
-We left out 27 contracts (HIPAA business associate agreements and GDPR data
+We left out 28 contracts (HIPAA business associate agreements and GDPR data
 processing agreements) [in the same data](/data/vendors.json). They are promises
 between two parties, not audits.
 
 ## The ones that name the product
 
+- [Baseten](/vendors/baseten/) says on its [security
+  page](https://www.baseten.co/security-practices/) that the management
+  system "supporting Model APIs and Dedicated Inference is certified to ISO/IEC
+  27001:2022".
 - [CoreWeave](/vendors/coreweave/) lists a "SOC 2 Type II Report (CKS
   and Inference)" and another for bare metal in [its trust
   centre](https://trust.coreweave.com/documentation), on request.
@@ -45,8 +50,8 @@ between two parties, not audits.
   is named on [its own security page](https://huggingface.co/docs/inference-endpoints/security),
   quoted above.
 
-Both are the vendor's own statement. Neither page publishes the report, so ask
-for it.
+All three are the vendor's own statement. None of the pages publishes the report
+or certificate, so ask for it.
 
 ## Service lists: close, but check the option
 
@@ -87,12 +92,12 @@ report covers, so you know what to ask.
 
 | Certification or report | Total | Product | Service | Company | Unclear | Data |
 |---|---|---|---|---|---|---|
-| ISO 27001 | 17 | 0 | 3 | 11 | 3 | [All vendors](/vendors/) |
+| ISO 27001 | 17 | 1 | 3 | 10 | 3 | [All vendors](/vendors/) |
 | SOC 2 Type II | 15 | 2 | 2 | 9 | 2 | [All vendors](/vendors/) |
 | SOC 3 | 5 | 0 | 2 | 3 | 0 | [All vendors](/vendors/) |
 | BSI C5 | 4 | 0 | 1 | 2 | 1 | [All vendors](/vendors/) |
 | FedRAMP | 3 | 0 | 1 | 0 | 2 | [All vendors](/vendors/) |
-| All | 44 | 2 | 9 | 25 | 8 | [Dataset](/data/) |
+| All | 44 | 3 | 9 | 24 | 8 | [Dataset](/data/) |
 
 ## What to ask for
 

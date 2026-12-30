@@ -15,7 +15,7 @@ sources:
   - url: https://modal.com/legal/terms
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - url: https://www.databricks.com/trust/compliance/fedramp
     verified: "2026-12-24"
   - url: https://www.databricks.com/legal/baa
@@ -24,7 +24,7 @@ sources:
     verified: "2026-12-24"
 facts:
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -55,10 +55,10 @@ an H100 is about $4.29 an hour, with processor and memory on top. On Databricks,
 
 Location is the clearest difference. Modal's [terms](https://modal.com/legal/terms) say it won't
 process customer data outside the regions you choose without your written consent. That is a
-contract term. Databricks says customer content stays in the same
-[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as your workspace unless an
-administrator allows processing in another one, with exceptions for some services. We found no
-promise that covers Model Serving by name, so our data says Not verified.
+contract term. Databricks says it processes customer content in the same
+[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
+workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated.
 
 Databricks lists [FedRAMP authorisations](https://www.databricks.com/trust/compliance/fedramp) on
 AWS and Azure. The page doesn't say whether Model Serving is included, so ask. For health data, it

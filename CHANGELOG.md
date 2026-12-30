@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Pages are read in full (branch `fix/read-everything`)
+
+- 2026-12-30: The page reader opens accordions, tabs, "show more" and other click-to-open text, reads frames and web components, and follows redirects (`scripts/open-page.mjs`, `scripts/chromium.mjs`). It had missed Together AI's "hardware no one else shares", in a closed panel. A test page with hidden text must be read in full (`tests/open-page.test.mjs`). A page that hangs when something on it is clicked is read without clicks and marked "not read in full".
+- 2026-12-30: The sources behind every unanswered question were read again: eight pilot answers and seven vendor facts corrected, logged in `/changelog/` as our corrections.
+- 2026-12-30: The `/dedicated-or-shared/` headline is about the network, storage and control plane, and counts itself.
+
 ## Pilot, fourth round: flags settle themselves, eleven vendors, one overview (branch `pilot/close-the-loop`)
 
 - 2026-12-30: `/dedicated-or-shared/` lists every vendor in the pilot, A to Z, by the eight parts, with a markdown twin. No scores. The headline and its counts are worked out at each build, and the headline goes if the data stops supporting it.

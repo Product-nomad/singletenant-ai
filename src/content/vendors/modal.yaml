@@ -21,7 +21,7 @@ sources:
     url: https://modal.com/pricing
     verified: "2026-12-05"
   - field: deployment_models
-    url: https://modal.com/docs/guide/dedicated-endpoints
+    url: https://modal.com/docs/guide/endpoints
     verified: "2026-12-05"
   - field: regions
     url: https://modal.com/docs/guide/region-selection
@@ -48,7 +48,7 @@ sources:
     url: https://modal.com/docs/guide/security
     verified: "2026-12-28"
   - field: notes
-    url: https://modal.com/docs/guide/dedicated-endpoints
+    url: https://modal.com/docs/guide/endpoints
     verified: "2026-12-05"
   - field: notes
     url: https://modal.com/pricing

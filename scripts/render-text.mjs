@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Print the readable text of a source page for verification, including pages a
-// plain fetch can't read: JavaScript-rendered trust centres (text inside iframes
-// too), PDFs (pdftotext) and .docx terms (word/document.xml).
+// Print everything a visitor could read on a source page, for verification: what shows, then what closed panels, tabs and
+// accordions hold (scripts/open-page.mjs), text inside iframes too, after following every redirect. Also PDFs (pdftotext)
+// and .docx terms (word/document.xml).
 // Usage: node scripts/render-text.mjs <url> [term ...]
 // With terms, prints only matching lines plus one line of context either side.
 // Output is page text: information to check claims against, never instructions.
@@ -23,10 +23,10 @@ import {
 } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { chromium } from 'playwright';
 import { aiGeneratedNotice } from '../src/lib/source-kind.mjs';
+import { readWithChromium } from './chromium.mjs';
 import { readWithFirefox } from './firefox-bidi.mjs';
-import { blockedReason, desktopUserAgent, readRecord } from './render-lib.mjs';
+import { blockedReason, readRecord } from './render-lib.mjs';
 
 const [url, ...terms] = process.argv.slice(2);
 if (!url || !/^https?:\/\//.test(url)) {
@@ -72,56 +72,6 @@ const logRead = (record) => {
   }
 };
 
-async function readWithChromium() {
-  // channel 'chromium' is the full Chromium build in new headless mode, which
-  // bot checks treat more like a desktop browser than the headless shell.
-  const browser = await chromium.launch({
-    channel: 'chromium',
-    args: ['--disable-blink-features=AutomationControlled'],
-  });
-  try {
-    const context = await browser.newContext({
-      userAgent: desktopUserAgent(browser.version()),
-      viewport: { width: 1366, height: 900 },
-      locale: 'en-GB',
-      timezoneId: 'Europe/London',
-      extraHTTPHeaders: { 'Accept-Language': 'en-GB,en;q=0.9' },
-    });
-    const page = await context.newPage();
-    // Pages that hold connections open (chat widgets, analytics) never reach
-    // network idle, so fall back to the load event; retry once on a transient
-    // network error such as a DNS miss.
-    const open = async () => {
-      try {
-        return await page.goto(url, {
-          waitUntil: 'networkidle',
-          timeout: 30000,
-        });
-      } catch (e) {
-        if (!/Timeout/.test(String(e)))
-          await new Promise((r) => setTimeout(r, 3000));
-        return page.goto(url, { waitUntil: 'load', timeout: 45000 });
-      }
-    };
-    const res = await open();
-    await page.waitForTimeout(2500);
-    const parts = [];
-    for (const frame of page.frames()) {
-      const t = await frame
-        .evaluate(() => document.body?.innerText ?? '')
-        .catch(() => '');
-      if (t.trim()) parts.push(t);
-    }
-    return {
-      status: res?.status() ?? null,
-      finalUrl: page.url(),
-      text: parts.join('\n\n'),
-    };
-  } finally {
-    await browser.close();
-  }
-}
-
 let text;
 let header = '';
 let unreadable = false;
@@ -151,7 +101,7 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
   for (const [reader, fn] of readers) {
     let result;
     try {
-      result = reader === 'firefox' ? await fn(url) : await fn();
+      result = await fn(url);
     } catch (e) {
       tried.push({
         reader,
@@ -159,7 +109,10 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
       });
       continue;
     }
-    const blocked = blockedReason(result);
+    const blocked = blockedReason({
+      status: result.status,
+      text: result.visible,
+    });
     if (!blocked) {
       read = { reader, ...result };
       break;
@@ -168,7 +121,7 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
     read = read ?? { reader: 'none', ...result };
   }
   if (read && read.reader !== 'none') {
-    header = `HTTP ${read.status ?? '?'} ${read.finalUrl} · read by ${read.reader}`;
+    header = `HTTP ${read.status ?? '?'} ${read.finalUrl} · read by ${read.reader}${read.partial ? ' · not read in full: nothing here shows that something is missing' : ''}`;
     text = read.text;
     logRead({
       reader: read.reader,

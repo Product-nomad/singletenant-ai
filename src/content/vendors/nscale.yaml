@@ -24,6 +24,9 @@ sources:
   - field: pricing
     url: https://www.nscale.com/dedicated-inference
     verified: "2026-12-19"
+  - field: sovereignty.data_residency_guarantee
+    url: https://www.nscale.com/security
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.nscale.com/policies/privacy-policy
     verified: "2026-12-19"
@@ -35,7 +38,10 @@ sources:
     verified: "2026-12-19"
   - field: notes
     url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
-    verified: "2026-12-19"
+    verified: "2026-12-30"
+  - field: notes
+    url: https://www.nscale.com/security
+    verified: "2026-12-30"
 
 # AI services page, 2026-12-19: "Start serverless on shared Nscale GPUs, and move to
 # dedicated endpoints on reserved capacity."
@@ -75,11 +81,13 @@ pricing:
 # Parent: the privacy policy names Nscale Limited, company number 16925886 (England
 # and Wales), and Nscale Global Holdings Limited, London. The website terms name
 # Nscale AS; the group's structure isn't set out on the pages read.
+# Residency corrected 2026-12-30: the security page says "Nscale agrees the applicable location with you and uses
+# infrastructure controls to enforce it, including where data sovereignty requirements apply."
 sovereignty:
-  data_residency_guarantee: unknown
+  data_residency_guarantee: stated
   parent_jurisdiction: GB
-  evidence_url: https://www.nscale.com/policies/privacy-policy
-  verified: "2026-12-19"
+  evidence_url: https://www.nscale.com/security
+  verified: "2026-12-30"
 
 # Isolation checked 2026-12-19: "An environment cluster is a set of GPU nodes in one
 # region, dedicated to your workloads"; deploy docs: "No other customer shares it."
@@ -90,9 +98,9 @@ isolation:
 
 notes: >-
   Dedicated Inference serves models on GPU nodes reserved for one customer in
-  one region, with Nscale running the serving layer. Deploying models into
-  these environments is in beta for private cloud organisations. No page read
-  names the regions or commits to keeping data in one, so residency is not
-  verified.
+  one region, with Nscale running the serving layer. Deploying models into these
+  environments is in beta for private cloud organisations. No page read names
+  the regions. The security page says Nscale agrees where data is stored and
+  processed with you, and enforces it.
 
 featured: false

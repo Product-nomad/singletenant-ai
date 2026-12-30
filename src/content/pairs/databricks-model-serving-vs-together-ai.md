@@ -12,19 +12,19 @@ sources:
     verified: "2026-12-24"
   - url: https://www.together.ai/pricing
     verified: "2026-12-24"
-  - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-24"
+  - url: https://www.together.ai/dedicated-inference
+    verified: "2026-12-30"
   - url: https://www.databricks.com/trust/compliance/fedramp
     verified: "2026-12-24"
   - url: https://www.databricks.com/legal/baa
     verified: "2026-12-24"
   - url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -35,7 +35,7 @@ facts:
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
   together-ai:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
@@ -57,18 +57,19 @@ $7.00 at the listed $0.070 each. Together [publishes GPU prices](https://www.tog
 $5.49 an hour for an H100.
 
 Together says each dedicated deployment runs on [single-tenant, isolated
-GPUs](https://www.together.ai/dedicated-endpoints). Databricks reserves throughput for you, which is
+GPUs](https://www.together.ai/dedicated-inference). Databricks reserves throughput for you, which is
 not the same as dedicated hardware.
 
 Databricks lists [FedRAMP authorisations](https://www.databricks.com/trust/compliance/fedramp) on
 AWS and Azure. The page doesn't say whether Model Serving is included, so ask. It also publishes a
 standard [HIPAA business associate agreement](https://www.databricks.com/legal/baa).
 
-Neither has a location promise we could confirm. Together lets you [restrict a deployment to named
-regions](https://docs.together.ai/docs/dedicated-endpoints/manage). We found no promise about where
-data is kept, so our data says Not verified. Databricks says customer content stays in the same
-[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as your workspace unless an
-administrator allows processing in another one, with exceptions for some services. We found no
-promise that covers Model Serving by name, so our data says Not verified.
+Neither puts a location in its contract terms. Together lets you [choose the regions a deployment
+runs in](https://docs.together.ai/docs/dedicated-endpoints/manage). That is a product control, not a
+contract term, so we record it as Stated. The regions its documentation names are in the US.
+Databricks says it processes customer content in the same
+[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
+workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated.
 
 Both are US companies.

@@ -14,7 +14,7 @@ sources:
     verified: "2026-12-24"
   - url: https://fireworks.ai/pricing
     verified: "2026-12-24"
-  - url: https://docs.fireworks.ai/accounts/data-residency
+  - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
 facts:
   coreweave:
@@ -53,7 +53,7 @@ dedicated deployments by the GPU second](https://fireworks.ai/pricing): an H100 
 and keeping it in a chosen region costs 1.5 times as much. It also sells shared access by the token.
 
 Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/data-residency), but says the setting doesn't cover
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
 where data is stored. Our data therefore says Not verified. We found no promise from CoreWeave about
 where data is kept, so our data says Not verified.
 

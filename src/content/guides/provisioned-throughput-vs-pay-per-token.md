@@ -25,7 +25,7 @@ sources:
     verified: "2026-10-22"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-10-22"
-  - url: https://www.together.ai/dedicated-endpoints
+  - url: https://www.together.ai/dedicated-inference
     verified: "2026-10-22"
   - url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
     verified: "2026-10-22"
@@ -70,7 +70,7 @@ volume where per-token billing becomes expensive.
 
 Reserved capacity is not automatically single-tenant hardware. Some vendors
 say their dedicated capacity is single-tenant (Together AI states
-[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-endpoints));
+[every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-inference));
 others reserve throughput without describing the hardware. Check the
 deployment and notes on each profile.
 
@@ -105,14 +105,13 @@ The method is the same everywhere:
 
 With Microsoft's [published GPT-5.5 rates](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) on 22 October 2026
 (estimates, in US dollars): the minimum Global provisioned deployment is 15
-PTUs at $1 per PTU per hour, so $15 an hour. At Standard Global rates of $5 per
-million input tokens and $30 per million output tokens, $15 buys 3 million
-input tokens or 500,000 output tokens. If your hourly Standard bill for real
-traffic would exceed $15, and 15 PTUs can carry that traffic, provisioned is
-cheaper; the throughput per PTU is
-model-specific and not verified here. A
-[monthly reservation](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) ($260 per PTU on Global) moves the line
-further towards provisioned for steady traffic.
+PTUs at $1 per PTU per hour, so $15 an hour. On the same list, Standard Global
+costs $5 per million input tokens and $30 per million output tokens, so $15 buys
+3 million input tokens or 500,000 output tokens. At the rates on
+the same list, provisioned is cheaper if your hourly Standard bill for real
+traffic would exceed $15 and 15 PTUs can carry that traffic. The throughput per PTU depends on the model, and we
+haven't verified it here. The same list has a monthly reservation ($260 per PTU
+on Global), which moves the line further towards provisioned for steady traffic.
 
 Spiky traffic usually favours per-token billing, or a reservation sized for the
 baseline with overflow sent elsewhere; Azure supports this with

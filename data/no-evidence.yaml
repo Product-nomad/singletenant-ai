@@ -16,5 +16,5 @@
 - { vendor: nvidia-nim, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://www.nvidia.com/en-us/ai-trust-center/security-compliance/"] }
 - { vendor: ovhcloud, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://www.ovhcloud.com/en/compliance/hipaa-hitech/"] }
 - { vendor: runpod, cert: HIPAA_BAA, looked: "2026-10-17", where: ["https://www.runpod.io/legal/terms-of-service", "https://docs.runpod.io/references/security-and-compliance", "https://trust.runpod.io/"] }
-- { vendor: scaleway, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }
-- { vendor: scaleway, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-resilience/"] }
+- { vendor: scaleway, cert: SOC2_TYPE2, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-compliance/"] }
+- { vendor: scaleway, cert: HIPAA_BAA, looked: "2026-12-28", where: ["https://security.scaleway.com/", "https://www.scaleway.com/en/security-and-compliance/"] }

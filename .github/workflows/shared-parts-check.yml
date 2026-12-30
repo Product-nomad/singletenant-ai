@@ -1,5 +1,6 @@
 # Monthly re-read of every source in the dedicated-or-shared pilot (data/shared-parts), then two catch-up runs for pages
-# that couldn't be read. Free: no model, no key. The box's daily data sync turns the result into a low-route PR.
+# that couldn't be read. Free: no model, no key. Every page is read in a
+# browser with its closed panels opened. The box's daily data sync turns the result into a low-route PR.
 name: shared-parts-check
 on:
   schedule:
@@ -21,6 +22,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils # some evidence is in PDF contracts
       - run: node scripts/shared-parts-check.mjs ${{ github.event.schedule == '23 5 9,16 * *' && 'catch-up' || 'run' }}
+        env:
+          RENDER_CHANNEL: chrome # the runner's own Chrome; nothing to install
       - uses: actions/upload-artifact@v4
         with:
           name: shared-parts-checks

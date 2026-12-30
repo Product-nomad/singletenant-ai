@@ -15,7 +15,7 @@ sources:
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual
@@ -31,7 +31,7 @@ facts:
       - SOC2_TYPE2 contractual
       - SOC3 contractual
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -59,10 +59,10 @@ hour, which is $7.00 at the listed $0.070 each.
 Location is where the evidence differs. The [AWS Customer
 Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where your content is
 stored, and AWS says it won't move content from them except as the law requires. That is a contract
-term. Databricks says customer content stays in the same
-[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as your workspace unless an
-administrator allows processing in another one, with exceptions for some services. We found no
-promise that covers Model Serving by name, so our data says Not verified.
+term. Databricks says it processes customer content in the same
+[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
+workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated.
 
 Both list FedRAMP, and in both cases the public page leaves the exact product unclear: see [what
 certifications name](/blog/what-ai-hosting-certifications-cover/). Both are US companies.

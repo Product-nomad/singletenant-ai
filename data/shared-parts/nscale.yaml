@@ -19,16 +19,14 @@ parts:
       - url: https://docs.nscale.com/docs/platform-services/environments
         quote: Environments on the same cluster share its GPUs, so their compute isn't isolated.
   - part: host-server
-    answer: no-evidence
-    summary: Not stated for virtual machines, which you can pick for your cluster. No page says who else uses the server under one.
-    first_looked: "2026-12-30"
+    answer: dedicated
+    summary: No other customer uses the hardware your cluster runs on. You can pick virtual machines or whole servers for it.
+    checked: "2026-12-30"
     sources:
-      - url: https://docs.nscale.com/docs/platform-services/environments
       - url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
-    notes:
-      - text: Nscale calls the whole cluster dedicated hardware, without separating the two kinds. The other kind is bare metal, taken from capacity reserved for you.
-        url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
         quote: No other customer shares it.
+      - url: https://www.nscale.com/dedicated-inference
+        quote: on single-tenant GPU nodes
   - part: network
     answer: no-evidence
     summary: The cluster sits in your own private network. The pages don't say whether the equipment under it is shared.
@@ -40,6 +38,9 @@ parts:
       - text: Nscale's general network page describes the separation, not what is shared.
         url: https://docs.nscale.com/docs/network/vpc-networks
         quote: isolated from resources in other VPCs
+      - text: Nscale says this of all its customers. It doesn't say which equipment they share.
+        url: https://www.nscale.com/security
+        quote: High-bandwidth GPU networking is secured as part of the customer environment.
   - part: storage
     answer: no-evidence
     summary: The pages don't say where models and data are stored, or who else uses that storage.
@@ -79,13 +80,10 @@ parts:
         url: https://docs.nscale.com/docs/ai-services/models
         quote: Input tokens served from the prefix cache are billed at the cached input price.
   - part: staff-access
-    answer: no-evidence
-    summary: The pages for Dedicated Inference don't say when Nscale staff can get in, or whether you approve it.
-    first_looked: "2026-12-30"
+    answer: staff-limited
+    summary: Nscale says this of all its production systems. The page mentions approval, but not whose.
+    limit: time-limited, for defined tasks
+    checked: "2026-12-30"
     sources:
-      - url: https://docs.nscale.com/docs/platform-services/environments
-      - url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
-    notes:
-      - text: Nscale's company-wide security page names controls, but not this product or whose approval is needed.
-        url: https://www.nscale.com/security
-        quote: Production access is governed through approval and audit mechanisms
+      - url: https://www.nscale.com/security
+        quote: with least-privilege permissions and time-limited access for defined tasks

@@ -12,7 +12,7 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.nebius.com/legal/dpa
     verified: "2026-12-24"
-  - url: https://docs.fireworks.ai/accounts/data-residency
+  - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
   - url: https://fireworks.ai/pricing
     verified: "2026-12-24"
@@ -57,7 +57,7 @@ Nebius doesn't claim to be sovereign for the EU, and we don't record it as such.
 The Nebius [data processing agreement](https://docs.nebius.com/legal/dpa) says dedicated endpoints
 process your content in the region you select, apart from limited processing needed to run and
 support the service. That is a contract term. Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/data-residency), but says the setting doesn't cover
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
 where data is stored. Our data therefore says Not verified.
 
 Fireworks [bills dedicated deployments by the GPU second](https://fireworks.ai/pricing): an H100 is

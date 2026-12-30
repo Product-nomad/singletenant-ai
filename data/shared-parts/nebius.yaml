@@ -32,6 +32,10 @@ parts:
       - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
       - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane
       - url: https://docs.nebius.com/legal/dpa
+    notes:
+      - text: Nebius says this of its whole cloud. It names no product, and doesn't say what is shared under it.
+        url: https://nebius.com/trust-center
+        quote: isolated software-defined networks
   - part: storage
     answer: no-evidence
     summary: The pages don't say whether your model or data sits on storage shared with other customers.

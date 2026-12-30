@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm test
+        env:
+          RENDER_CHANNEL: chrome # the page reader is tested in the runner's own Chrome
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run validate

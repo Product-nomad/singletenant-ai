@@ -12,12 +12,12 @@ sources:
     verified: "2026-12-24"
   - url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-24"
-  - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-24"
+  - url: https://www.together.ai/dedicated-inference
+    verified: "2026-12-30"
   - url: https://docs.nebius.com/legal/dpa
     verified: "2026-12-24"
   - url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - url: https://www.together.ai/pricing
     verified: "2026-12-24"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
@@ -35,7 +35,7 @@ facts:
       - SOC2_TYPE2 stated
       - SOC3 stated
   together-ai:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
@@ -58,13 +58,13 @@ Nebius doesn't claim to be sovereign for the EU, and we don't record it as such.
 Both sell single-tenant inference. Nebius offers [shared or single-tenant
 endpoints](https://nebius.com/services/token-factory/enterprise-grade-inference). Together says each
 dedicated deployment runs on [single-tenant, isolated
-GPUs](https://www.together.ai/dedicated-endpoints).
+GPUs](https://www.together.ai/dedicated-inference).
 
 The Nebius [data processing agreement](https://docs.nebius.com/legal/dpa) says dedicated endpoints
 process your content in the region you select, apart from limited processing needed to run and
-support the service. That is a contract term. Together lets you [restrict a deployment to named
-regions](https://docs.together.ai/docs/dedicated-endpoints/manage). We found no promise about where
-data is kept, so our data says Not verified.
+support the service. That is a contract term. Together lets you [choose the regions a deployment
+runs in](https://docs.together.ai/docs/dedicated-endpoints/manage). That is a product control, not a
+contract term, so we record it as Stated. The regions its documentation names are in the US.
 
 Together [publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100. Nebius
 bills a dedicated endpoint [while at least one replica is

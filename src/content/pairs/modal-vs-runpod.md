@@ -17,7 +17,7 @@ sources:
   - url: https://modal.com/legal/terms
     verified: "2026-12-24"
   - url: https://trust.runpod.io
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   modal:
     data_residency: contractual
@@ -28,12 +28,13 @@ facts:
       - GDPR_DPA contractual
       - SOC2_TYPE2 contractual
   runpod:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -55,4 +56,4 @@ data.
 Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
 regions you choose without your written consent. That is a contract term. RunPod's [trust
 centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
-require. We found no promise about where data is kept, so our data says Not verified.
+require. That is the vendor's own page, not a contract term, so we record it as Stated.

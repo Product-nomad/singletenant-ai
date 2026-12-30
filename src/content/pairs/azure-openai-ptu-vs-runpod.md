@@ -17,7 +17,7 @@ sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://trust.runpod.io
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   azure-openai-ptu:
     data_residency: stated
@@ -32,12 +32,13 @@ facts:
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
   runpod:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -65,6 +66,6 @@ types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/d
 where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
 Azure geography. That is product documentation, so we record it as Stated. RunPod's [trust
 centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
-require. We found no promise about where data is kept, so our data says Not verified.
+require. That is the vendor's own page, not a contract term, so we record it as Stated.
 
 Both are US companies.

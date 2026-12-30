@@ -109,7 +109,8 @@ test('vendors are compared on managed dedicated inference; the Kubernetes findin
   assert.match(raw('coreweave').second_view.product, /Kubernetes/);
   assert.match(raw('nscale').product_note.text, /beta for private cloud/);
   const host = raw('nscale').parts.find((p) => p.part === 'host-server');
-  assert.equal(answerLabel(host), 'Not stated');
+  assert.equal(answerLabel(host), 'Dedicated'); // corrected 30 Dec 2026: we had missed the sentence
+  assert.equal(host.sources[0].quote, 'No other customer shares it.');
 });
 
 test('every gap is an open question for that vendor, dated from when we first looked', () => {
@@ -329,35 +330,50 @@ test('every vendor is either in the table or left out with a reason, never both'
   );
 });
 
-test('the headline follows the data: it goes when the counts stop supporting it, and doubt counts for nothing', () => {
+test('the headline follows the data: the count moves by itself, and one answer in doubt takes the claim away', () => {
   const data = all();
   const o = overview(data, names);
-  const gpu = data.filter((d) => d.parts[0].answer === 'dedicated');
-  const only = gpu.filter(
-    (d) => d.parts.filter((p) => p.answer === 'dedicated').length === 1,
+  const around = ['network', 'storage', 'control-plane'];
+  const promise = data.filter((d) =>
+    d.parts.some((p) => around.includes(p.part) && p.answer === 'dedicated'),
   );
-  assert.deepEqual([o.counts.gpu, o.counts.only], [gpu.length, only.length]);
+  assert.equal(o.counts.around, promise.length);
+  assert.equal(o.counts.vendors, data.length);
+  const none = data.map((d) => ({
+    ...d,
+    parts: d.parts.map((p) =>
+      around.includes(p.part) ? { ...p, answer: 'no-evidence' } : p,
+    ),
+  }));
+  const tail =
+    ', by default, that the network, storage or control plane is yours alone';
   assert.equal(
-    o.holds,
-    gpu.length * 2 > data.length && only.length * 2 >= gpu.length,
+    overview(none, names).headline,
+    `None of the ${data.length} AI hosts we checked publicly promises${tail}`,
   );
-  assert.equal(o.holds, /often the only part/.test(o.headline));
-  const twist = (f) =>
-    overview(
-      data.map((d) => ({ ...d, parts: d.parts.map(f) })),
-      names,
-    );
+  const set = (rows, howMany, change) =>
+    rows.map((d, i) => ({
+      ...d,
+      parts: d.parts.map((p) =>
+        i < howMany && p.part === 'storage' ? { ...p, ...change } : p,
+      ),
+    }));
+  const own = { answer: 'dedicated' };
   assert.equal(
-    twist((p) => (p.part === 'network' ? { ...p, answer: 'dedicated' } : p))
-      .holds,
-    false,
+    overview(set(none, 1, own), names).headline,
+    `Only 1 of the ${data.length} AI hosts we checked publicly promises${tail}`,
   );
-  const doubt = twist((p) =>
-    p.part === 'gpu' ? { ...p, flag: { why: 'quote', since: day } } : p,
+  assert.equal(
+    overview(set(none, 2, own), names).headline,
+    `Only 2 of the ${data.length} AI hosts we checked publicly promise${tail}`,
   );
-  assert.equal(doubt.counts.gpu, 0);
-  assert.equal(doubt.rows[0].cells[0].word, 'Being re-checked');
-  assert.equal(doubt.holds, false);
+  const neutral = 'What AI hosts publicly promise is yours alone';
+  assert.equal(overview(set(none, data.length, own), names).headline, neutral);
+  for (const change of [
+    { flag: { why: 'gap', since: day } },
+    { answer: 'withdrawn' },
+  ])
+    assert.equal(overview(set(none, 1, change), names).headline, neutral);
 });
 
 test('code in a page is not its words: a rebuild is no change, a new sentence is', () => {

@@ -10,8 +10,8 @@ sources:
     verified: "2026-12-24"
   - url: https://www.together.ai/pricing
     verified: "2026-12-24"
-  - url: https://www.together.ai/dedicated-endpoints
-    verified: "2026-12-24"
+  - url: https://www.together.ai/dedicated-inference
+    verified: "2026-12-30"
   - url: https://docs.baseten.co/hosting-options/single-tenant
     verified: "2026-12-24"
   - url: https://docs.baseten.co/hosting-options/self-hosted
@@ -19,7 +19,7 @@ sources:
   - url: https://docs.baseten.co/deployment/regional-deployments
     verified: "2026-12-24"
   - url: https://docs.together.ai/docs/dedicated-endpoints/manage
-    verified: "2026-12-24"
+    verified: "2026-12-30"
 facts:
   baseten:
     data_residency: stated
@@ -33,7 +33,7 @@ facts:
       - SOC2_TYPE2 contractual
       - SOC3 contractual
   together-ai:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
@@ -53,7 +53,7 @@ prices](https://www.together.ai/pricing): $5.49 an hour for an H100. It also sel
 in throughput units.
 
 Together says each dedicated deployment runs on [single-tenant, isolated
-GPUs](https://www.together.ai/dedicated-endpoints). Baseten goes further on where that can be. It
+GPUs](https://www.together.ai/dedicated-inference). Baseten goes further on where that can be. It
 also offers [single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on
 infrastructure dedicated to you, and a
 [self-hosted](https://docs.baseten.co/hosting-options/self-hosted) option that keeps prompts and
@@ -61,6 +61,6 @@ outputs inside your own cloud account.
 
 Baseten's [regional deployments](https://docs.baseten.co/deployment/regional-deployments) restrict
 every copy of a model to one region. That is a product control, not a contract term, so we record it
-as Stated. Together lets you [restrict a deployment to named
-regions](https://docs.together.ai/docs/dedicated-endpoints/manage). We found no promise about where
-data is kept, so our data says Not verified.
+as Stated. Together lets you [choose the regions a deployment runs
+in](https://docs.together.ai/docs/dedicated-endpoints/manage). That is a product control too, so we
+record it as Stated. The regions its documentation names are in the US.

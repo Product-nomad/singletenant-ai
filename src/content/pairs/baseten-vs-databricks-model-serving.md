@@ -15,7 +15,7 @@ sources:
   - url: https://docs.baseten.co/deployment/regional-deployments
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - url: https://docs.baseten.co/hosting-options/single-tenant
     verified: "2026-12-24"
   - url: https://docs.baseten.co/hosting-options/self-hosted
@@ -35,7 +35,7 @@ facts:
       - SOC2_TYPE2 contractual
       - SOC3 contractual
   databricks-model-serving:
-    data_residency: unknown
+    data_residency: stated
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -60,10 +60,10 @@ on demand with no term or reserved.
 
 Baseten's [regional deployments](https://docs.baseten.co/deployment/regional-deployments) restrict
 every copy of a model to one region. That is a product control, not a contract term, so we record it
-as Stated. Databricks says customer content stays in the same
-[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos) as your workspace unless an
-administrator allows processing in another one, with exceptions for some services. We found no
-promise that covers Model Serving by name, so our data says Not verified.
+as Stated. Databricks says it processes customer content in the same
+[Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
+workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
+product documentation, so we record it as Stated.
 
 Isolation differs too. Baseten offers
 [single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on infrastructure

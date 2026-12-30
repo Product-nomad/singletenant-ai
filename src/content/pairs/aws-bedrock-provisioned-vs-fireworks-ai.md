@@ -14,7 +14,7 @@ sources:
     verified: "2026-12-24"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
-  - url: https://docs.fireworks.ai/accounts/data-residency
+  - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
 facts:
   aws-bedrock-provisioned:
@@ -61,7 +61,7 @@ default. Requests then fail until it is back up, so keep one copy running in pro
 **Location.** The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the
 regions where your content is stored, and AWS says it won't move content from them except as the law
 requires. That is a contract term. Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/data-residency), but says the setting doesn't cover
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
 where data is stored. Our data therefore says Not verified.
 
 Both are US companies. We haven't compared their speed, and this page doesn't rank them.

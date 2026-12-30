@@ -8,6 +8,8 @@ const BLOCKING_STATUSES = new Set([401, 403, 429, 503]);
 // mentions a captcha is long.
 const BOT_CHECK =
   /just a moment\.\.\.|enable javascript and cookies to continue|verify you are (a )?human|attention required!? \| cloudflare|sorry, you have been blocked|access denied|you don't have permission to access|pardon our interruption|press (&|and) hold|incapsula incident|checking (if the site connection is secure|your browser)|captcha/i;
+// A form's small print on an ordinary page, not a challenge (CoreWeave's docs, 30 Dec 2026).
+const SMALL_PRINT = /protected by (google )?recaptcha/gi;
 const SHORT_PAGE = 2000;
 const EMPTY_PAGE = 200;
 
@@ -15,7 +17,7 @@ export function blockedReason({ status, text }) {
   const body = (text ?? '').trim();
   if (BLOCKING_STATUSES.has(status))
     return `bot check or refusal (HTTP ${status})`;
-  if (body.length < SHORT_PAGE && BOT_CHECK.test(body))
+  if (body.length < SHORT_PAGE && BOT_CHECK.test(body.replace(SMALL_PRINT, '')))
     return `bot check (HTTP ${status ?? '?'})`;
   if (body.replace(/\s+/g, ' ').length < EMPTY_PAGE)
     return `empty page (${body.length} characters)`;
