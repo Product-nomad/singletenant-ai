@@ -134,4 +134,4 @@ three, and to know which one a vendor's claim actually covers.
 This piece is analysis, not legal advice. A specific procurement should be
 checked against the current rules and with counsel.
 
-*Correction, 30 December 2026: Civo's residency is contractual after all (its data processing agreement commits to the jurisdiction you select), and Scaleway's is Stated (its agreement promises only notice).*
+*Correction, 30 December 2026: we had the grades for Civo and Scaleway the wrong way round. Civo's data processing agreement ties personal data to the jurisdiction you select, so it is Contractual. Scaleway's promises only notice, so it is Stated.*

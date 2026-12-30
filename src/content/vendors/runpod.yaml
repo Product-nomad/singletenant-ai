@@ -53,6 +53,9 @@ sources:
   - field: notes
     url: https://docs.runpod.io/references/security-and-compliance
     verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
+    url: https://www.runpod.io/legal/data-processing-agreement
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-24"
