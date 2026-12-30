@@ -5,6 +5,7 @@
 //   render                      -> .verify/pages/parts-<n>.txt (the reader, no keys)
 //   settle <today>              -> .verify/parts-todo.json: what is left for a model, with the passages
 //   ingest <1|2> <claude.json>  -> .verify/parts-read<n>.json
+//   pages <file>                -> every page of the pilot as JSON, for a rehearsal without the network
 //   apply <today>               -> edits data/shared-parts, the checks file and the changelog; .verify/parts-report.json
 import {
   existsSync,
@@ -21,6 +22,7 @@ import {
   PART_LABELS,
   readSharedParts,
 } from '../src/lib/shared-parts.mjs';
+import { answersToCheck } from '../src/lib/shared-parts-check.mjs';
 import {
   agree,
   due,
@@ -88,6 +90,16 @@ const commands = {
       writeFileSync(text_file, `${state} ${why}\n${text}`);
       console.log(`${state} ${url} ${why}`);
     }
+  },
+
+  async pages(file) {
+    const { readPages } = await import('./shared-parts-pages.mjs');
+    const urls = new Set(
+      answersToCheck(readSharedParts()).flatMap((a) =>
+        a.sources.map((s) => s.url),
+      ),
+    );
+    save(file, Object.fromEntries(await readPages([...urls])));
   },
 
   settle(today) {
@@ -256,7 +268,9 @@ function logChange(today, item, name, from, to, url) {
 
 const [cmd, ...args] = process.argv.slice(2);
 if (!commands[cmd]) {
-  console.error('usage: shared-parts-desk.mjs plan|render|settle|ingest|apply');
+  console.error(
+    'usage: shared-parts-desk.mjs plan|render|pages|settle|ingest|apply',
+  );
   process.exit(2);
 }
 await commands[cmd](...args);
