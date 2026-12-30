@@ -8,7 +8,7 @@
 import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/server';
 import registry from '../server.json' with { type: 'json' };
 
-const { name, version, title, description, websiteUrl, repository, remotes } = registry;
+const { name, version, title, description, websiteUrl, repository, icons, remotes } = registry;
 
 /** What the live server says about itself (serverInfo). */
 export const SERVER_INFO = { name, version, title, description, websiteUrl };
@@ -28,6 +28,7 @@ const card = {
   description,
   websiteUrl,
   repository,
+  icons,
   remotes: remotes.map((r) => ({ ...r, supportedProtocolVersions: PROTOCOL_VERSIONS })),
 };
 

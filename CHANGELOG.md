@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## MCP server 1.4.1: icon (branch `mcp/icon`)
+
+- 2026-12-30: `server.json` and the Server Card list the site's icon: `favicon.svg`, and `icon-256.png`, a PNG copy of it, because MCP clients only have to support PNG and JPEG. If `favicon.svg` changes, make the PNG again. No tool changed.
+
 ## Pilot: what is dedicated and what is shared, CoreWeave only (branch `pilot/coreweave-shared`)
 
 - 2026-12-30: `/vendors/coreweave/` says, for eight parts of the service, whether each is dedicated, shared, the customer's choice or has no public evidence, with the page's own words, link and check date. Data in `data/shared-parts/coreweave.yaml`; also in the markdown twin. Not in the dataset, the MCP tools or any other profile. The section leaves the page if its sources aren't re-read within 60 days.
