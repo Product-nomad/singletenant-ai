@@ -38,6 +38,10 @@ export const sentences = (text) =>
     .split(/\n|(?<=[.!?]) /)
     .map((s) => s.trim())
     .filter(Boolean);
+// Some pages carry their builder's data and code in the text. It names every product and changes at each rebuild, so it
+// says nothing about the page's own words (Nebius's contract page, 30 Dec 2026).
+const CODE = /"\s*:\s*(["{[\d]|true|false|null)|\\u00[0-9a-f]{2}|_jsxs?\(/i;
+const prose = (text) => sentences(text).filter((s) => !CODE.test(s));
 const hash = (s) =>
   createHash('sha256').update(s.toLowerCase()).digest('hex').slice(0, 10);
 
@@ -59,10 +63,9 @@ const ABOUT = {
  * part. null when the quote is gone.
  */
 export function fingerprint(text, part, quote) {
-  const all = sentences(text);
   if (!quote) return [...new Set(aboutPart(text, part).map(hash))].sort();
   const q = quote.replace(/\s+/g, ' ');
-  const one = all.filter((s) => s.includes(q));
+  const one = prose(text).filter((s) => s.includes(q));
   if (one.length) return [...new Set(one.map(hash))].sort();
   // A quote that runs over two sentences or blocks.
   return text.replace(/\s+/g, ' ').includes(q) ? [hash(q)] : null;
@@ -70,7 +73,7 @@ export function fingerprint(text, part, quote) {
 
 /** The sentences of a page that touch a part and say who uses it. @param {string} text @param {string} part */
 export const aboutPart = (text, part) =>
-  sentences(text).filter((s) => ABOUT[part].test(s) && WHO.test(s));
+  prose(text).filter((s) => ABOUT[part].test(s) && WHO.test(s));
 
 /** Every answer in the pilot, with what to re-read for it. @param {any[]} files */
 export const answersToCheck = (files) =>
