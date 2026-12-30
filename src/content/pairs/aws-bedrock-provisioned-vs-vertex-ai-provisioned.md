@@ -26,7 +26,7 @@ facts:
       - C5 contractual
       - FEDRAMP contractual
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -36,6 +36,8 @@ facts:
     isolation: reserved-throughput
     prices_public: "true"
     certifications:
+      - C5 contractual
+      - FEDRAMP contractual
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
@@ -43,8 +45,8 @@ facts:
       - SOC3 contractual
 ---
 
-Both reserve capacity on models the cloud provider runs, both parents are US companies, and both put
-a location commitment in their terms. So the choice comes down to models, term and price.
+Both reserve capacity on models the cloud provider runs, both parents are US companies, and both
+put a location commitment in their terms. So the choice comes down to models, term and price.
 
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
 tokens for one model. It is sold in model units, [billed
@@ -52,19 +54,19 @@ hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.htm
 commitment, or for one or six months. A committed term can't be deleted early, and a customised
 Bedrock model can only be served this way.
 
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) reserves capacity in generative
-AI scale units on fixed-cost terms. Google offers [one-week
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) reserves capacity in
+generative AI scale units on fixed-cost terms. Google offers [one-week
 terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai)
 for some models, meant for events such as a product launch.
 
 AWS's [pricing page](https://aws.amazon.com/bedrock/pricing/) includes worked examples, such as
 Titan Text Express at $18.40 per unit per hour on a one-month term. On 28 December 2026 Google's
-[pricing page](https://cloud.google.com/model-garden/pricing) had one scale unit at $7.14 per hour on a
-one-week term and about $2.74 on a one-year term, on the global endpoint. The two units hold
+[pricing page](https://cloud.google.com/model-garden/pricing) had one scale unit at $7.14 per hour
+on a one-week term and about $2.74 on a one-year term, on the global endpoint. The two units hold
 different amounts of work, so compare them on your own traffic.
 
 The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
 your content is stored, and AWS says it won't move content from them except as the law requires.
 That is a contract term. Google's [service terms](https://cloud.google.com/terms/service-terms)
-commit to storing data and running machine learning processing only in the multi-region you choose,
-for the services they list.
+commit to storing data and running machine learning processing only in the multi-region you
+choose, for the services they list.

@@ -6,16 +6,12 @@ product: Modal Endpoints
 checked: "2026-12-30"
 parts:
   - part: gpu
-    answer: no-evidence
-    summary: The pages never say that no other customer uses your GPUs.
-    first_looked: "2026-12-30"
+    answer: dedicated
+    summary: Modal sells an Endpoint as GPU capacity dedicated to you. It doesn't say more about who else could use the GPUs.
+    checked: "2026-12-30"
     sources:
-      - url: https://modal.com/docs/guide/endpoints
-      - url: https://modal.com/docs/guide/security
-    notes:
-      - text: Modal calls the capacity dedicated, but doesn't say which parts, or who else uses them.
-        url: https://modal.com/docs/guide/endpoints
-        quote: as production-ready inference APIs on dedicated capacity
+      - url: https://modal.com/docs/examples/llm_endpoint.md
+        quote: You get dedicated GPU capacity
   - part: host-server
     answer: no-evidence
     summary: The pages don't say whether other customers' containers run on your server.

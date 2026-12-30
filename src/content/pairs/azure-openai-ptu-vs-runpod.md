@@ -16,11 +16,13 @@ sources:
     verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
-  - url: https://trust.runpod.io
+  - url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    verified: "2026-12-30"
+  - url: https://www.runpod.io/legal/data-processing-agreement
     verified: "2026-12-30"
 facts:
   azure-openai-ptu:
-    data_residency: stated
+    data_residency: contractual
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -31,41 +33,44 @@ facts:
       - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
+      - SOC3 contractual
   runpod:
-    data_residency: stated
+    data_residency: unknown
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
-      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
 ---
 
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) reserves capacity on OpenAI's
-models. [RunPod](/vendors/runpod/) [rents whole GPUs](https://www.runpod.io/pricing), billed by the
-second: on Secure Cloud an H100 is $2.89 (PCIe) or $4.39 (SXM) an hour. You bring the model and the
-software.
+models. [RunPod](/vendors/runpod/) [rents whole GPUs](https://www.runpod.io/pricing), billed by
+the second: on Secure Cloud an H100 is $2.89 (PCIe) or $4.39 (SXM) an hour. You bring the model
+and the software.
 
-The Azure product has a minimum size. It is sold in provisioned throughput units (PTUs), [billed by
-the hour or through one-month or one-year
+The Azure product has a minimum size. It is sold in provisioned throughput units (PTUs), [billed
+by the hour or through one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
 On 24 December 2026, [the price
-list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
-hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. On the same list,
-that makes $15 an hour the smallest Global deployment.
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
+per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. On the same
+list, that makes $15 an hour the smallest Global deployment.
 
-RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional (T3/T4)
-data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for business
-data.
+RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional
+(T3/T4) data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for
+business data.
 
 Azure's [deployment
-types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
-where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
-Azure geography. That is product documentation, so we record it as Stated. RunPod's [trust
-centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
-require. That is the vendor's own page, not a contract term, so we record it as Stated.
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types)
+set where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside
+one Azure geography. Microsoft's [product
+terms](https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all) commit to
+keeping stored data in the geography you choose. That is a contract term, but it doesn't cover
+where prompts are processed. RunPod lets you pick a region, but its [data processing
+agreement](https://www.runpod.io/legal/data-processing-agreement) says that doesn't by itself fix
+where backups, logs or support access are. Our data therefore says Not verified.
 
 Both are US companies.

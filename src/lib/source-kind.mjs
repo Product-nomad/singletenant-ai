@@ -1,6 +1,6 @@
 // What a page may be used to prove (Simon, 28 Dec 2026). No imports, so the schemas, scripts and tests share it.
 // 1. A page that says its content is AI-generated proves nothing: it can't be a source for anything.
-// 2. A blog post, marketing article, press release or sales page can't be the evidence for a certificate or contract:
+// 2. A home page, blog post, marketing article, press release or sales page can't be the evidence for a certificate or contract:
 //    that has to be the vendor's terms, documentation, trust centre or security and compliance pages.
 
 // Sites that say so on every page. Others are caught by their own notice (aiGeneratedNotice).
@@ -46,16 +46,27 @@ export function aiGeneratedNotice(text) {
 
 const MARKETING =
   /^(blogs?|articles?|resources?|press|press-releases?|news|newsroom|customers?|case-studies|stories|solutions|use-cases?|campaigns?|webinars?|events?|landing|lp|enterprise|perspectives)$/;
-/** Blog posts, articles, press releases and sales pages. @param {string} url */
+// Documentation, trust centres and contracts on their own subdomain are never sales pages, whatever the path says
+// (docs.databricks.com/aws/en/resources/...).
+const REFERENCE =
+  /^(docs?|trust|security|compliance|legal|developers?|support|help|learn|status|api)\./;
+// A vendor's home page is a sales page (Simon, 30 Dec 2026): it sums up, and leaves the conditions to other pages.
+const HOME = /^\/([a-z]{2}([-_][a-z]{2})?\/?)?(index\.html?|home\/?)?$/i;
+// The contract itself, as a PDF, whatever folder it is stored in (Hugging Face keeps its data processing agreement under
+// /landing/assets/). The file's own name must say what it is.
+const CONTRACT_FILE = /(agreement|addendum|terms)[^/]*\.pdf$/i;
+/** Blog posts, articles, press releases, home pages and sales pages. @param {string} url */
 export const isMarketingPage = (url) => {
   const u = parsed(url);
+  if (!u || REFERENCE.test(u.hostname) || CONTRACT_FILE.test(u.pathname))
+    return false;
   return (
-    !!u &&
-    (/^(blog|news|press|perspectives|resources)\./.test(u.hostname) ||
-      u.pathname
-        .toLowerCase()
-        .split('/')
-        .some((s) => MARKETING.test(s)))
+    HOME.test(u.pathname) ||
+    /^(blog|news|press|perspectives|resources)\./.test(u.hostname) ||
+    u.pathname
+      .toLowerCase()
+      .split('/')
+      .some((s) => MARKETING.test(s))
   );
 };
 

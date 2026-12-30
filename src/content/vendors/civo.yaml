@@ -24,11 +24,17 @@ sources:
     url: https://www.civo.com/ai/cloud-gpu
     verified: "2026-12-12"
   - field: compliance.ISO27001
+    url: https://trust.civo.com/compliance
+    verified: "2026-12-30"
+  - field: compliance.ISO27001
     url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-24"
+    verified: "2026-12-30"
+  - field: compliance.SOC2_TYPE2
+    url: https://trust.civo.com/compliance
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: compliance.GDPR_DPA
     url: https://www.civo.com/legal/data-processing-agreement
     verified: "2026-12-28"
@@ -36,8 +42,11 @@ sources:
     url: https://www.civo.com/pricing
     verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
+    url: https://www.civo.com/legal/data-processing-agreement
+    verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
     url: https://www.civo.com/uk-sovereign-cloud
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.civo.com/uk-sovereign-cloud
     verified: "2026-12-12"
@@ -87,14 +96,14 @@ regions:
 
 compliance:
   - cert: ISO27001
-    level: stated
-    evidence_url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-24"
+    level: contractual
+    evidence_url: https://trust.civo.com/compliance
+    verified: "2026-12-30"
     scope: company
   - cert: SOC2_TYPE2
-    level: stated
-    evidence_url: https://www.civo.com/ai/cloud-gpu
-    verified: "2026-12-24"
+    level: contractual
+    evidence_url: https://trust.civo.com/compliance
+    verified: "2026-12-30"
     scope: company
   - cert: GDPR_DPA
     level: contractual
@@ -108,11 +117,13 @@ pricing:
   evidence_url: https://www.civo.com/pricing
   verified: "2026-12-24"
 
+# Residency corrected 2026-12-30. DPA clause 3.1: "The Data Processor will process Personal Data in the selected jurisdiction and only in
+# accordance with the Customer's written instructions." It covers personal data. Regions stay GB: the docs show GPUs in London only.
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: contractual
   parent_jurisdiction: GB
-  evidence_url: https://www.civo.com/uk-sovereign-cloud
-  verified: "2026-12-12"
+  evidence_url: https://www.civo.com/legal/data-processing-agreement
+  verified: "2026-12-30"
 
 # Sovereign for: parent in the jurisdiction, capacity there, a residency
 # commitment, and the vendor's own sovereignty claim (re-checked 2026-11-24).

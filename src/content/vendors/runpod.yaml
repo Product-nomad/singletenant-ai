@@ -25,13 +25,13 @@ sources:
     verified: "2026-12-12"
   - field: regions
     url: https://docs.runpod.io/pods/networking
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://trust.runpod.io
     verified: "2026-12-28"
   - field: compliance.SOC3
     url: https://trust.runpod.io
-    verified: "2026-12-28"
+    verified: "2026-12-30"
   - field: compliance.ISO27001
     url: https://trust.runpod.io
     verified: "2026-12-28"
@@ -41,27 +41,18 @@ sources:
   - field: pricing
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
-  - field: compliance.HIPAA_BAA
-    url: https://www.runpod.io
+  - field: notes
+    url: https://www.runpod.io/legal/data-processing-agreement
     verified: "2026-12-30"
   - field: notes
-    url: https://www.runpod.io
+    url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-30"
-  - field: sovereignty.data_residency_guarantee
-    url: https://trust.runpod.io
+  - field: notes
+    url: https://docs.runpod.io/references/security-and-compliance
     verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www.runpod.io/legal/terms-of-service
     verified: "2026-12-24"
-  - field: notes
-    url: https://docs.runpod.io/pods/overview
-    verified: "2026-12-12"
-  - field: notes
-    url: https://www.runpod.io/legal/terms-of-service
-    verified: "2026-12-28"
-  - field: notes
-    url: https://trust.runpod.io
-    verified: "2026-12-28"
   - field: isolation
     url: https://www.runpod.io/pricing
     verified: "2026-12-12"
@@ -77,6 +68,7 @@ deployment_models:
 # buckets; more data centres exist elsewhere.
 regions:
   - US
+  - CA
   - EU
   - APAC
 
@@ -89,15 +81,8 @@ compliance:
   - cert: SOC3
     level: contractual
     evidence_url: https://trust.runpod.io
-    verified: "2026-12-28"
-    scope: company
-  # Corrected 2026-12-30, in a closed question on the home page: "SOC 2 reports, BAAs, and DPAs available for security review
-  # through the Runpod Trust Center". The terms and docs mention none, so Stated.
-  - cert: HIPAA_BAA
-    level: stated
-    evidence_url: https://www.runpod.io
     verified: "2026-12-30"
-    scope: company
+    scope: product
   - cert: ISO27001
     level: contractual
     evidence_url: https://trust.runpod.io
@@ -115,13 +100,14 @@ pricing:
   evidence_url: https://www.runpod.io/pricing
   verified: "2026-12-12"
 
-# Residency corrected 2026-12-30: the trust centre says "All of it runs across 31 global regions, so you can place
-# workloads in the jurisdictions your policies require." A product control, so Stated, as for Baseten and Together AI.
+# Residency corrected 2026-12-30. The DPA promises only "reasonable efforts to allocate a server in a geographically proximate location",
+# and says deployment restrictions "do not, by themselves, specify the locations of backups, logs, support access or other Processing".
+# Choosing where a workload runs is not a promise about data. HIPAA: a BAA is offered only on the home page and other sales pages.
 sovereignty:
-  data_residency_guarantee: stated
+  data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://trust.runpod.io
-  verified: "2026-12-30"
+  evidence_url: https://www.runpod.io/legal/terms-of-service
+  verified: "2026-12-24"
 
 # Isolation checked 2026-12-12: "Pods for dedicated GPU instances".
 isolation:
@@ -131,9 +117,9 @@ isolation:
 
 notes: >-
   Secure Cloud runs in T3/T4 data centres; Community Cloud uses vetted
-  peer-to-peer providers. Terms make no residency commitment; the trust centre
-  says you can place workloads by jurisdiction. The home page offers BAAs; the
-  terms and docs mention none. The site's owner holds a RunPod referral account;
+  peer-to-peer providers. You can choose where a workload runs, but
+  the data agreement says that doesn't fix where backups, logs or support
+  access are. A HIPAA agreement is offered only on sales pages. The site's owner holds a RunPod referral account;
   no referral link is used.
 
 featured: true

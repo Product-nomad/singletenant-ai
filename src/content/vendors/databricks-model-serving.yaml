@@ -28,7 +28,7 @@ sources:
     verified: "2026-12-05"
   - field: regions
     url: https://docs.databricks.com/aws/en/resources/feature-region-support
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://www.databricks.com/trust/compliance/soc
     verified: "2026-12-24"
@@ -37,13 +37,28 @@ sources:
     verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
     url: https://www.databricks.com/legal/baa
-    verified: "2026-12-24"
+    verified: "2026-12-30"
+  - field: compliance.HIPAA_BAA
+    url: https://docs.databricks.com/aws/en/security/privacy/hipaa
+    verified: "2026-12-30"
+  - field: compliance.FEDRAMP
+    url: https://docs.databricks.com/aws/en/security/privacy/fedramp
+    verified: "2026-12-30"
   - field: compliance.FEDRAMP
     url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: compliance.GDPR_DPA
     url: https://www.databricks.com/legal/dpa
     verified: "2026-12-24"
+  - field: compliance.SOC3
+    url: https://www.databricks.com/trust/compliance/soc
+    verified: "2026-12-30"
+  - field: compliance.C5
+    url: https://www.databricks.com/trust/compliance/c5
+    verified: "2026-12-30"
+  - field: compliance.C5
+    url: https://docs.databricks.com/aws/en/security/privacy/c5
+    verified: "2026-12-30"
   - field: pricing
     url: https://www.databricks.com/product/pricing/model-serving
     verified: "2026-12-24"
@@ -82,6 +97,8 @@ deployment_models:
 # UK location, so uk is recorded alongside europe.
 regions:
   - US
+  - CA
+  - BR
   - GB
   - EU
   - APAC
@@ -100,19 +117,31 @@ compliance:
   - cert: HIPAA_BAA
     level: contractual
     evidence_url: https://www.databricks.com/legal/baa
-    verified: "2026-12-24"
-    scope: company
+    verified: "2026-12-30"
+    scope: product
+    condition: 'needs the compliance security profile'
   - cert: FEDRAMP
     level: contractual
-    evidence_url: https://www.databricks.com/trust/compliance/fedramp
-    verified: "2026-12-24"
-    scope: unclear
-    scope_note: "Databricks: \"Refer to the FedRAMP ATO Package for feature availability and scope.\" The package is not public, so Model Serving can't be confirmed."
+    evidence_url: https://docs.databricks.com/aws/en/security/privacy/fedramp
+    verified: "2026-12-30"
+    scope: product
+    condition: 'in listed US regions, with the compliance security profile'
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.databricks.com/legal/dpa
     verified: "2026-12-24"
     scope: company
+  - cert: SOC3
+    level: contractual
+    evidence_url: https://www.databricks.com/trust/compliance/soc
+    verified: "2026-12-30"
+    scope: company
+  - cert: C5
+    level: stated
+    evidence_url: https://www.databricks.com/trust/compliance/c5
+    verified: "2026-12-30"
+    scope: product
+    condition: 'needs the compliance security profile'
 
 pricing:
   model: Per DBU per hour by GPU instance size (e.g. A10G 20 DBU/hour)

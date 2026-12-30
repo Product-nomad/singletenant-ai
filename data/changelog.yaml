@@ -4,6 +4,24 @@
 
 - date: "2026-12-30"
   type: corrected
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, exoscale, fireworks-ai, huggingface-inference-endpoints, infercom, modal, nebius, nscale, nvidia-nim, ovhcloud, runpod, scaleway, together-ai, vertex-ai-provisioned]
+  summary: >-
+    We checked all 343 answers twice, the second time blind. Choosing where a
+    workload runs no longer counts as a promise about data. RunPod's location is
+    Not verified and its HIPAA agreement is removed. Azure and Civo do have
+    contract terms. Many certificates were public but missing here. Profiles now
+    list questions to send the vendor.
+  sources:
+    - https://www.runpod.io/legal/data-processing-agreement
+    - https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
+    - https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    - https://www.civo.com/legal/data-processing-agreement
+    - https://www.nscale.com/security
+    - https://docs.nscale.com/docs/dedicated-models/deploy-a-model
+    - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
+
+- date: "2026-12-30"
+  type: corrected
   vendors: [baseten, databricks-model-serving, exoscale, nscale, runpod, scaleway, together-ai]
   summary: >-
     Our page reader missed text that only shows when you open a panel or tab,

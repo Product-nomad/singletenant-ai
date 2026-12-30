@@ -13,6 +13,12 @@ pages, fix the answer and set the part's own `checked`. To drop the pilot, delet
 and tab, and follows redirects; `tests/open-page.test.mjs` proves it on a page with hidden text. "Not stated" and `unknown` are only
 for pages read that way.
 
+**Read like a careful buyer (2026-12-30, Simon):** all 343 answers read twice, the second time blind. Rules that change answers
+most: residency needs words about data, not about where a workload runs; a home page is a sales page; "dedicated" counts only for the
+part it clearly covers; an agreement is Contractual only if its text is public or public terms bind the vendor. Gaps carry the exact
+question to send (`send` in `src/lib/open-questions.mjs` and `SEND` in `src/lib/shared-parts.mjs`; shown by
+`src/lib/vendor-questions.mjs`). A page we couldn't read goes in `data/unread-pages.yaml`, never under "Not stated".
+
 **Open questions, claim checker, shortlist links (2026-12-28, Simon's brief; `docs/DECISIONS.md`):** `/open-questions/` is
 computed from the vendor data, so a sourced answer closes its question. When a certificate goes missing or a vendor is added,
 record the search in `data/no-evidence.yaml` (a test insists). After `changes.mjs sync`, set each new row's `cause`: `vendor`
@@ -30,7 +36,7 @@ improvements and vendor assessments carry on.
 
 **Growth desk (2026-12-24):** first run Wednesday 6 January 2027, 12:40 (vpc-config `growth.py`; `ops/README.md`). Check its first picks in the 8 January digest.
 
-**MCP server 1.4.1 (2026-12-30; adds the icon; since 1.4.0 `get_changes` rows carry `cause`):** output schemas, read-only annotations, Server Card, AI Catalog, errors that list options. To release a new version: raise `server.json`, add an entry to `data/mcp-versions.json` (the failing test prints the fingerprints), and merge; the box publishes it to the MCP registry within the hour (vpc-config `mcp_registry.py`). `tests/mcp-versions.test.mjs` fails if a tool definition changes without that. When AI Catalog 1.0 is published, change `specVersion` in `worker/mcp-discovery.mjs`.
+**MCP server 1.4.2 (2026-12-30; five more countries in two tools; 1.4.1 added the icon; since 1.4.0 `get_changes` rows carry `cause`):** output schemas, read-only annotations, Server Card, AI Catalog, errors that list options. To release a new version: raise `server.json`, add an entry to `data/mcp-versions.json` (the failing test prints the fingerprints), and merge; the box publishes it to the MCP registry within the hour (vpc-config `mcp_registry.py`). `tests/mcp-versions.test.mjs` fails if a tool definition changes without that. When AI Catalog 1.0 is published, change `specVersion` in `worker/mcp-discovery.mjs`.
 
 **Resume here (2026-12-19, third handover):** done: brief minimum of 3 items with carry-over (#77); broken links fixed automatically by health (vpc-config `link_fix.py`, 48h PRs; the ICO link is #78); substance gate (#79); article desk and weekly volume limits (#80, vpc-config `autopilot.sh article`). Two end-to-end dry runs passed on the NHS guide ($0.83 and $0.66; vendor claims checked against the data). Weekly timer off; `singletenant-autopilot-article-first.timer` (daily 09:30) makes the one real run once #79 and #80 are on main, then enables the Wednesday timer and sends the "live" Telegram.
 Next: check that first real run (log `/root/logs/singletenant/`, draft at `<date>-article-draft.md`). Deferred: the Lighthouse floor (spec 5.1). Wayback fallback untested (archive.org blocked in the interactive sandbox).

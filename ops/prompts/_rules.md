@@ -46,6 +46,15 @@ A page that says its content is AI-generated can't be a source for anything (`re
 article, press or sales page can't be the evidence for a certificate or contract: use the vendor's terms, documentation
 or trust centre, or leave the question open (`src/lib/source-kind.mjs`).
 
+The same words get the same answer for every vendor:
+- Data residency needs words about the data. Being able to choose where a workload, model or deployment runs is not enough.
+- A home page is a sales page.
+- "Dedicated" counts only for the part it clearly covers. For the server, words must cover the server or all the hardware; if the
+  product runs on virtual machines, something must cover the machine underneath.
+- A HIPAA or GDPR agreement is Contractual only if its text is public or the public terms bind the vendor to it. A certificate or
+  report offered on request is Contractual; a page that only describes the standard is nothing.
+- A page that won't load goes in `data/unread-pages.yaml`. It is never "Not stated".
+
 Shell commands must be plain (`npm test`, `npm run build`, `node scripts/x.mjs`). Pipes, redirects, `&&`, git, gh,
 curl and sudo are blocked. The wrapper commits, pushes, opens the PR and decides how it merges.
 

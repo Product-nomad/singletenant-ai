@@ -22,6 +22,13 @@ const DOCUMENT = {
 };
 const askCert = (cert, name) =>
   `Is there ${DOCUMENT[cert]} that covers ${name}?`;
+// The exact words for a buyer to send. They ask for a document or a contract term, not a yes.
+const sendCert = (cert, name) =>
+  cert === 'HIPAA_BAA'
+    ? `Will you sign a HIPAA business associate agreement that covers ${name}? On which plan, and can we see the text before we buy?`
+    : cert === 'GDPR_DPA'
+      ? `Will you sign a GDPR data processing agreement that covers ${name}? Please send the text and your list of sub-processors.`
+      : `Do you hold ${DOCUMENT[cert]} that covers ${name}? Please send it, with the part that says which services and sites are in scope.`;
 
 // Data location leads: it is what most buyers have to settle first.
 export const SECTIONS = [
@@ -39,28 +46,38 @@ const FACTS = {
     section: 'data',
     open: (v) => none(v.data_residency?.level) && !customerRuns(v),
     ask: (n) => `Will ${n} keep data in the region a customer chooses?`,
+    send: (n) =>
+      `Will you commit in the contract to store and process our prompts, outputs, model files, logs and backups for ${n} only in the region we choose? What, if anything, can leave it?`,
   },
   regions: {
     section: 'data',
     open: (v) => !v.regions?.length && !customerRuns(v),
     logged: (x) => none(x) || (Array.isArray(x) && !x.length),
     ask: (n) => `Which countries or regions does ${n} run in?`,
+    send: (n) =>
+      `In which countries can we run ${n}, and will you name ours in the contract?`,
   },
   'sovereignty.parent_jurisdiction': {
     section: 'data',
     open: (v) => none(v.parent_jurisdiction),
     ask: (n) => `Which country is the parent company of ${n} in?`,
+    send: (n) =>
+      `Which company would sign our contract for ${n}, and in which country is its ultimate parent registered?`,
   },
   isolation: {
     section: 'terms',
     open: (v) => none(v.isolation?.level),
     ask: (n) => `Which hardware does ${n} reserve for one customer?`,
+    send: (n) =>
+      `With ${n}, which of these would no other customer use: the GPUs, the physical servers, the network, the storage?`,
   },
   pricing: {
     section: 'terms',
     open: (v) => none(v.pricing?.public),
     logged: (x) => none(x) || none(x.public),
     ask: (n) => `What does ${n} cost?`,
+    send: (n) =>
+      `What is the full price of ${n} per hour at our size, including any minimum term, storage and network charges?`,
   },
 };
 const scopeUnclear = (x) => /scope: unclear$/.test(String(x));
@@ -108,7 +125,7 @@ export function openQuestions(vendors, changes, looked = []) {
   for (const v of [...vendors].sort((a, b) =>
     a.name.localeCompare(b.name, 'en'),
   )) {
-    const add = (id, field, section, question, note, since) => {
+    const add = (id, field, section, question, note, since, send) => {
       if (!since) throw new Error(`no date for the open question ${id}`);
       out.push({
         id,
@@ -119,6 +136,7 @@ export function openQuestions(vendors, changes, looked = []) {
         question,
         note,
         since,
+        send,
       });
     };
     for (const [field, f] of Object.entries(FACTS))
@@ -130,6 +148,7 @@ export function openQuestions(vendors, changes, looked = []) {
           f.ask(v.name),
           NO_EVIDENCE,
           recordedOn(v.slug, field, f.logged ?? none, changes),
+          f.send(v.name),
         );
     const unnamed = notNamed(v);
     if (unnamed.length) {
@@ -152,6 +171,7 @@ export function openQuestions(vendors, changes, looked = []) {
           .map((c) => `${CERT_LABELS[c.cert]} (${CERT_SCOPE_LABELS[c.scope]})`)
           .join(', ')}. That doesn't mean it is left out.`,
         dates.sort()[0] ?? addedOn(v.slug, changes),
+        `Is ${v.name} in scope of each of these: ${unnamed.map((c) => CERT_LABELS[c.cert]).join(', ')}? Please send the page of each that says so.`,
       );
     }
     for (const cert of ASKED_OF_ALL) {
@@ -168,6 +188,7 @@ export function openQuestions(vendors, changes, looked = []) {
         askCert(cert, v.name),
         NO_EVIDENCE,
         search?.looked ?? dropped?.date ?? addedOn(v.slug, changes),
+        sendCert(cert, v.name),
       );
     }
   }

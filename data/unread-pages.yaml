@@ -1,0 +1,18 @@
+# Pages that would matter to a buyer and that we could not read, so a gap here is ours, not "Not stated". Shown on the vendor's
+# profile and /open-questions/. Remove a row once the page has been read. why: `broken` (it wouldn't load or was empty in a real
+# browser), `sign-in` (needs an account) or `request` (the vendor sends it on request). We don't sign in, fill in forms or get
+# round blocks. `tried`: the last day we tried.
+- { vendor: aws-bedrock-provisioned, what: SOC 2 and C5 reports and the HIPAA agreement, url: "https://aws.amazon.com/artifact/", why: sign-in, tried: "2026-12-30" }
+- { vendor: azure-openai-ptu, what: the text of the HIPAA agreement, url: "https://aka.ms/baa", why: sign-in, tried: "2026-12-30" }
+- { vendor: baseten, what: "SOC 2 report, ISO 27001 certificate, data retention policy and regional deployments paper", url: "https://trust.baseten.co/resources", why: request, tried: "2026-12-30" }
+- { vendor: civo, what: "SOC 2 report, ISO 27001 certificate and data protection policy", url: "https://trust.civo.com/resources", why: request, tried: "2026-12-30" }
+- { vendor: coreweave, what: certification status, url: "https://trust.coreweave.com/certification-status", why: broken, tried: "2026-12-30" }
+- { vendor: coreweave, what: certificates and audit reports, url: "https://trust.coreweave.com/documentation", why: request, tried: "2026-12-30" }
+- { vendor: exoscale, what: "certificates, audit reports and what they cover", url: "https://portal.exoscale.com/organization/legal/compliance", why: sign-in, tried: "2026-12-30" }
+- { vendor: nebius, what: the Token Factory price list, url: "https://tokenfactory.nebius.com/organization/prices", why: sign-in, tried: "2026-12-30" }
+- { vendor: nscale, what: the trust centre, url: "https://trust.nscale.com", why: broken, tried: "2026-12-30" }
+- { vendor: ovhcloud, what: "SOC 2 and C5 reports", url: "https://www.ovhcloud.com/en/compliance/soc-1-2-3/", why: request, tried: "2026-12-30" }
+- { vendor: runpod, what: "SOC 2, HIPAA and GDPR reports", url: "https://trust.runpod.io", why: request, tried: "2026-12-30" }
+- { vendor: scaleway, what: the uptime agreement for dedicated deployments, url: "https://www.scaleway.com/en/inference/sla/", why: broken, tried: "2026-12-30" }
+- { vendor: together-ai, what: the ISO 27001 certificate, url: "https://trust.together.ai/resources", why: broken, tried: "2026-12-30" }
+- { vendor: together-ai, what: SOC 2 report and data processing agreement, url: "https://trust.together.ai/resources", why: request, tried: "2026-12-30" }

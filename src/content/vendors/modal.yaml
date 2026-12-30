@@ -25,7 +25,7 @@ sources:
     verified: "2026-12-05"
   - field: regions
     url: https://modal.com/docs/guide/region-selection
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://trust.modal.com/
     verified: "2026-12-24"
@@ -71,6 +71,8 @@ deployment_models:
 # omitted before the uk bucket existed.
 regions:
   - US
+  - CA
+  - MX
   - GB
   - EU
   - APAC

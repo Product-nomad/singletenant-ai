@@ -22,10 +22,10 @@ sources:
     verified: "2026-12-05"
   - field: regions
     url: https://docs.fireworks.ai/deployments/regions
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
-    url: https://fireworks.ai/security
-    verified: "2026-12-24"
+    url: https://trust.fireworks.ai/documentation
+    verified: "2026-12-30"
   - field: compliance.ISO27001
     url: https://trust.fireworks.ai/
     verified: "2026-12-24"
@@ -57,8 +57,11 @@ sources:
     url: https://trust.fireworks.ai/
     verified: "2026-12-05"
   - field: isolation
+    url: https://docs.fireworks.ai/tools-sdks/firectl/commands/deployment-create
+    verified: "2026-12-30"
+  - field: isolation
     url: https://docs.fireworks.ai/guides/ondemand-deployments
-    verified: "2026-12-12"
+    verified: "2026-12-30"
 
 deployment_models:
   - serverless
@@ -72,14 +75,15 @@ deployment_models:
 regions:
   - GLOBAL
   - US
+  - CA
   - EU
   - APAC
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
-    evidence_url: https://fireworks.ai/security
-    verified: "2026-12-24"
+    level: contractual
+    evidence_url: https://trust.fireworks.ai/documentation
+    verified: "2026-12-30"
     scope: company
   - cert: ISO27001
     level: contractual
@@ -110,12 +114,12 @@ sovereignty:
   evidence_url: https://fireworks.ai/terms-of-service
   verified: "2026-12-24"
 
-# Isolation checked 2026-12-12: "on-demand Fireworks deployments on dedicated
-# GPUs".
+# Isolation corrected 2026-12-30: the deploy command can give a dedicated deployment its own AWS PrivateLink or Google Private Service
+# Connect endpoint "that bypasses our API gateway" (enterprise accounts). The same words get Hugging Face the same level.
 isolation:
-  level: dedicated-gpus
-  evidence_url: https://docs.fireworks.ai/guides/ondemand-deployments
-  verified: "2026-12-12"
+  level: isolated-network
+  evidence_url: https://docs.fireworks.ai/tools-sdks/firectl/commands/deployment-create
+  verified: "2026-12-30"
 
 notes: >-
   On-demand deployments run on dedicated GPUs with region selection (US,

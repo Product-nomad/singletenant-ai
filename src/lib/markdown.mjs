@@ -149,11 +149,17 @@ const factTable = (facts) =>
 
 /**
  * @param {any} d vendor data after the schema (last_verified derived)
- * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any }} [extra]
+ * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any, questions?: { send: string }[], unread?: { what: string, reason: string, tried: string, url: string }[] }} [extra]
  */
 export const vendorMarkdown = (
   d,
-  { sheet, archives = new Map(), sharedParts } = {},
+  {
+    sheet,
+    archives = new Map(),
+    sharedParts,
+    questions = [],
+    unread = [],
+  } = {},
 ) => {
   const facts = vendorFacts(d);
   const bySection = (name) => facts.filter((f) => f.section === name);
@@ -235,6 +241,25 @@ export const vendorMarkdown = (
       ? unknown.map((u) => `- ${u}: ${NOT_VERIFIED}`).join('\n')
       : 'None.',
   );
+  if (questions.length)
+    out.push(
+      '',
+      `## Ask ${d.name}`,
+      '',
+      "We couldn't answer these from the vendor's public pages. The answer may exist and be shared privately, so a question here is never a no.",
+      '',
+      ...questions.map((q, i) => `${i + 1}. ${q.send}`),
+    );
+  if (unread.length)
+    out.push(
+      '',
+      "## What we couldn't read",
+      '',
+      ...unread.map(
+        (u) =>
+          `- We couldn't read ${u.what}: ${u.reason} (tried ${u.tried}). ${u.url}`,
+      ),
+    );
   out.push(
     '',
     '## Sources',

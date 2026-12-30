@@ -17,10 +17,10 @@ sources:
     verified: "2026-12-19"
   - field: compliance.ISO27001
     url: https://www.nscale.com/security
-    verified: "2026-12-24"
-  - field: compliance.SOC2_TYPE2
-    url: https://www.nscale.com/security
-    verified: "2026-12-24"
+    verified: "2026-12-30"
+  - field: compliance.GDPR_DPA
+    url: https://www.nscale.com/policies/sub-processors
+    verified: "2026-12-30"
   - field: pricing
     url: https://www.nscale.com/dedicated-inference
     verified: "2026-12-19"
@@ -32,7 +32,7 @@ sources:
     verified: "2026-12-19"
   - field: isolation
     url: https://docs.nscale.com/docs/platform-services/environments
-    verified: "2026-12-19"
+    verified: "2026-12-30"
   - field: notes
     url: https://docs.nscale.com/docs/platform-services/environments
     verified: "2026-12-19"
@@ -54,21 +54,20 @@ deployment_models:
 # regions, so none are recorded.
 regions: []
 
-# Security page, 2026-12-19: "Nscale holds ISO/IEC 27001:2022 certification" and
-# "SOC 2 Type 2 reporting"; certificates and reports come through the account team.
+# Corrected 2026-12-30: the SOC 2 Type 2 report covers "Nscale's Serverless Inference System", a sibling product, so it isn't
+# listed. The ISO certificate comes through the account team.
 compliance:
   - cert: ISO27001
-    scope: unclear
-    scope_note: 'Nscale: "ISO/IEC 27001:2022 covers the information security management system activities and locations listed in the certificate." The certificate is not public.'
-    level: stated
+    level: contractual
     evidence_url: https://www.nscale.com/security
-    verified: "2026-12-24"
-  - cert: SOC2_TYPE2
+    verified: "2026-12-30"
     scope: unclear
-    scope_note: 'Nscale: "The SOC 2 Type 2 report covers the Security, Availability and Confidentiality controls of Nscale''s Serverless Inference System". The report is not public and does not name Dedicated Inference.'
+    scope_note: 'Nscale says the certificate covers "the information security management system activities and locations listed in the certificate", which is sent on request.'
+  - cert: GDPR_DPA
     level: stated
-    evidence_url: https://www.nscale.com/security
-    verified: "2026-12-24"
+    evidence_url: https://www.nscale.com/policies/sub-processors
+    verified: "2026-12-30"
+    scope: company
 
 # Pricing: "managed serving on capacity you have already reserved". No prices on the
 # dedicated or AI services pages, and /pricing returned 404 on 2026-12-19.
@@ -89,12 +88,13 @@ sovereignty:
   evidence_url: https://www.nscale.com/security
   verified: "2026-12-30"
 
-# Isolation checked 2026-12-19: "An environment cluster is a set of GPU nodes in one
+# Dedicated GPUs, not dedicated nodes, since 2026-12-30: nodes can be virtual machines, and no page says nobody else is on the
+# server underneath. Checked 2026-12-19: "An environment cluster is a set of GPU nodes in one
 # region, dedicated to your workloads"; deploy docs: "No other customer shares it."
 isolation:
-  level: dedicated-nodes
+  level: dedicated-gpus
   evidence_url: https://docs.nscale.com/docs/platform-services/environments
-  verified: "2026-12-19"
+  verified: "2026-12-30"
 
 notes: >-
   Dedicated Inference serves models on GPU nodes reserved for one customer in

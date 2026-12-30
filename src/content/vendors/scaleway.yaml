@@ -21,7 +21,7 @@ sources:
     verified: "2026-12-12"
   - field: tagline
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: renamed
     url: https://github.com/scaleway/docs-content/blob/main/changelog/april2026/2026-04-29-managed-inference-changed-managed-inference-becomes-gen.mdx
     verified: "2026-12-12"
@@ -33,7 +33,7 @@ sources:
     verified: "2026-12-12"
   - field: regions
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: regions
     url: https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
     verified: "2026-12-12"
@@ -53,20 +53,26 @@ sources:
     url: https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products
     verified: "2026-12-12"
   - field: sovereignty.data_residency_guarantee
+    url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+    verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
+    url: https://www.scaleway.com/en/inference/
+    verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: sovereign_for.EU
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: sovereign_for.EU
     url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: notes
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
     verified: "2026-12-12"
@@ -75,7 +81,7 @@ sources:
     verified: "2026-12-12"
   - field: notes
     url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
-    verified: "2026-12-12"
+    verified: "2026-12-30"
   - field: notes
     url: https://github.com/scaleway/docs-content/blob/main/pages/use-cases/benefits-migration/index.mdx
     verified: "2026-12-12"
@@ -108,11 +114,13 @@ pricing:
   evidence_url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
   verified: "2026-12-12"
 
+# Residency corrected 2026-12-30: Stated, not Contractual. The DPA lets the client pick a location, but clause 11.2 promises only notice
+# before personal data is stored outside the EU. The product page says prompts and responses are "stored only in Europe".
 sovereignty:
-  data_residency_guarantee: contractual
+  data_residency_guarantee: stated
   parent_jurisdiction: FR
-  evidence_url: https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf
-  verified: "2026-12-05"
+  evidence_url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
+  verified: "2026-12-30"
 
 # Sovereign for: parent in the jurisdiction, capacity there, a residency
 # commitment, and the vendor's own sovereignty claim (sources dated 2026-12-12).

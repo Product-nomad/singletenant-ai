@@ -2,6 +2,14 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Read like a careful buyer (branch `fix/careful-buyer`)
+
+- 2026-12-30: Every answer (343: 13 facts for 19 vendors, plus the 96 pilot answers) was read a second time by readers who couldn't see ours. They agreed on 270. The other 73 were settled from the source and read again by a third set of readers.
+- 2026-12-30: Choosing where a workload runs is not a promise about data. A home page is a sales page. An agreement is Contractual only if its text is public or public terms bind the vendor. `isMarketingPage` and the vendor schema enforce the first two where they can; the methodology text is in its own 48-hour PR.
+- 2026-12-30: Each profile and `/open-questions/` give the exact words to send a vendor for every gap, and list the pages we couldn't read (`data/unread-pages.yaml`).
+- 2026-12-30: The page reader waits for the text instead of the "loaded" signal (Databricks never sends it, Azure takes 20 seconds) and leaves alone a menu that leads to another page.
+- 2026-12-30: MCP server 1.4.2: two tools accept five more countries.
+
 ## Pages are read in full (branch `fix/read-everything`)
 
 - 2026-12-30: The page reader opens accordions, tabs, "show more" and other click-to-open text, reads frames and web components, and follows redirects (`scripts/open-page.mjs`, `scripts/chromium.mjs`). It had missed Together AI's "hardware no one else shares", in a closed panel. A test page with hidden text must be read in full (`tests/open-page.test.mjs`). A page that hangs when something on it is clicked is read without clicks and marked "not read in full".

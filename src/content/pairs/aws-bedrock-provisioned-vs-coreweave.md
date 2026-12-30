@@ -26,7 +26,7 @@ facts:
       - C5 contractual
       - FEDRAMP contractual
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -54,8 +54,8 @@ list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.0
 eight-GPU server at $64.56, with up to 60% off for committed use.
 
 CoreWeave has the stronger isolation: it says [every node](https://www.coreweave.com/security) in
-its Kubernetes service is single-tenant. Bedrock reserves throughput for you, which is not the same
-as dedicated hardware.
+its Kubernetes service is single-tenant. Bedrock reserves throughput for you, which is not the
+same as dedicated hardware.
 
 The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
 your content is stored, and AWS says it won't move content from them except as the law requires.

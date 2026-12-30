@@ -1,5 +1,5 @@
 # Monthly re-check of data/shared-parts (scripts/shared-parts-check.mjs). Generated; don't edit.
-run: 2026-12-30T11:39:16.079Z
+run: 2026-12-30T14:19:47.468Z
 answers:
   baseten/main/gpu:
     checked: 2026-12-30
@@ -94,19 +94,10 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
-      https://docs.coreweave.com/products/inference/gateways:
-        - 5953fddb5f
-        - d0c36bfe63
-        - d5b7377da6
-        - e23c536669
-      https://docs.coreweave.com/products/inference/dedicated:
-        - 220209958f
-        - 3fb279c3d7
-        - 5307f27c0e
-        - b4dda6e095
-      https://docs.coreweave.com/policies/terms-of-service/security-and-compliance "7da5023c6d":
-        - c124c5657a
-        - e65c836c4f
+      https://docs.coreweave.com/security "01431efd23":
+        - 4bfd2d0f6f
+      https://docs.coreweave.com/security "77f1d27d74":
+        - 478f723a98
   coreweave/main/storage:
     checked: 2026-12-30
     read: 2026-12-30
@@ -452,8 +443,8 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
-      https://huggingface.co/docs/inference-endpoints/en/about: []
-      https://huggingface.co/docs/inference-endpoints/security: []
+      https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf "a520ad84a7":
+        - 790c4c0b6d
   infercom/main/gpu:
     checked: 2026-12-30
     read: 2026-12-30
@@ -523,11 +514,8 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
-      https://modal.com/docs/guide/endpoints:
-        - 88078ae9e3
-      https://modal.com/docs/guide/security: []
-      https://modal.com/docs/guide/endpoints "887b9dc192":
-        - 57cb852289
+      https://modal.com/docs/examples/llm_endpoint.md "fdb0ae5aee":
+        - c999a382a2
   modal/main/host-server:
     checked: 2026-12-30
     read: 2026-12-30
@@ -661,6 +649,11 @@ answers:
         - ea37151298
       https://docs.tokenfactory.nebius.com/legal/legal-quick-guide "72bb4835ed":
         - a578e639b6
+      https://docs.nebius.com/legal/token-factory:
+        - 1cad1144ce
+        - 1fdaaaf864
+      https://docs.nebius.com/legal/token-factory "8eb7e13de0":
+        - 7dccce9302
   nebius/main/prompt-caching:
     checked: 2026-12-30
     read: 2026-12-30
@@ -690,10 +683,12 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
+      https://docs.nscale.com/docs/dedicated-models/deploy-a-model:
+        - 66ebc9fcdc
+      https://www.nscale.com/dedicated-inference:
+        - 59be2ff212
       https://docs.nscale.com/docs/dedicated-models/deploy-a-model "d3b416b7ec":
         - d3b416b7ec
-      https://www.nscale.com/dedicated-inference "89a62cdbf7":
-        - 59be2ff212
   nscale/main/network:
     checked: 2026-12-30
     read: 2026-12-30
@@ -771,10 +766,11 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
+      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx:
+        - 330e14e026
+        - d68fb629f2
       https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "da1251cb3e":
         - 330e14e026
-      https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx "fa35d7a091":
-        - e1284b2680
   scaleway/main/network:
     checked: 2026-12-30
     read: 2026-12-30
@@ -919,6 +915,5 @@ answers:
     checked: 2026-12-30
     read: 2026-12-30
     base:
-      https://docs.together.ai/docs/dedicated-endpoints/overview: []
-      https://docs.together.ai/docs/administration/security: []
-      https://docs.together.ai/docs/administration/zero-data-retention: []
+      https://docs.together.ai/docs/administration/support "e8245258d9":
+        - e8245258d9

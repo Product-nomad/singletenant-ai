@@ -23,7 +23,7 @@ facts:
     isolation: isolated-network
     prices_public: "true"
     certifications:
-      - GDPR_DPA stated
+      - GDPR_DPA contractual
       - HIPAA_BAA stated
       - SOC2_TYPE2 stated
   nvidia-nim:
@@ -33,7 +33,6 @@ facts:
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
-      - ISO27001 stated
 ---
 
 [Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/) is a hosted service.
@@ -47,9 +46,9 @@ costs $4,500 per GPU a year, or $1 per GPU an hour through a cloud marketplace p
 Hugging Face says it [doesn't store the prompts or
 outputs](https://huggingface.co/docs/inference-endpoints/security) sent to an endpoint, keeps logs
 for 30 days, and offers private connections. Its [privacy policy](https://huggingface.co/privacy)
-says the company is in the United States. We found no promise about where data is kept, so our data
-says Not verified.
+says the company is in the United States. We found no promise about where data is kept, so our
+data says Not verified.
 
 With NIM, data stays wherever you run the software, so location is your decision. NVIDIA is a [US
-company](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/) too, but it doesn't need to see
-your prompts when you host the software yourself.
+company](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/) too, but it doesn't need to
+see your prompts when you host the software yourself.

@@ -134,16 +134,29 @@ export async function readWithFirefox(url, { settleMs = 3000 } = {}) {
       60000,
     );
     await new Promise((r) => setTimeout(r, settleMs));
-    const res = await session.send(
-      'script.evaluate',
-      {
-        expression: readAllSource,
-        target: { context },
-        awaitPromise: true,
-      },
-      90_000,
-    );
-    const { visible = '', text = '' } = JSON.parse(res?.result?.value ?? '{}');
+    const read = async (expression) =>
+      JSON.parse(
+        (
+          await session.send(
+            'script.evaluate',
+            { expression, target: { context }, awaitPromise: true },
+            90_000,
+          )
+        )?.result?.value ?? '{}',
+      );
+    let got = await read(readAllSource([]));
+    // Something here takes the visitor elsewhere: open the page again and leave it alone, as in chromium.mjs.
+    for (const skip = []; got.left !== undefined && skip.length < 4; ) {
+      skip.push(got.left);
+      await session.send(
+        'browsingContext.navigate',
+        { context, url, wait: 'complete' },
+        60000,
+      );
+      await new Promise((r) => setTimeout(r, settleMs));
+      got = await read(readAllSource(skip));
+    }
+    const { visible = '', text = '' } = got;
     // Where the visitor ended up, after any redirect made by the page itself.
     const now = await session.send('browsingContext.getTree', {});
     return {

@@ -122,7 +122,7 @@ export const complianceEntrySchema = z
   })
   .refine((c) => !isMarketingPage(c.evidence_url), {
     message:
-      "a blog, article, press or sales page can't be the evidence for a certificate or contract: use terms, documentation or the trust centre",
+      "a home page, blog, article, press or sales page can't be the evidence for a certificate or contract: use terms, documentation or the trust centre",
     path: ['evidence_url'],
   });
 
@@ -192,11 +192,11 @@ export const sovereigntySchema = z
   )
   .refine(
     (v) =>
-      v.data_residency_guarantee !== 'contractual' ||
+      v.data_residency_guarantee === 'unknown' ||
       !isMarketingPage(v.evidence_url),
     {
       message:
-        "a blog, article, press or sales page can't prove a contract term",
+        "a home page, blog, article, press or sales page can't prove where data is kept",
       path: ['evidence_url'],
     },
   );

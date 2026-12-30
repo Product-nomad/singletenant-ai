@@ -67,9 +67,10 @@ parts:
       - url: https://huggingface.co/docs/inference-endpoints/en/about
       - url: https://huggingface.co/docs/inference-endpoints/security
   - part: staff-access
-    answer: no-evidence
-    summary: The pages don't say when Hugging Face staff can get in, or whether you approve it.
-    first_looked: "2026-12-30"
+    answer: staff-limited
+    summary: Staff get access only when their work needs it, with the least access possible. The agreement doesn't say you approve it.
+    limit: only when their work needs it
+    checked: "2026-12-30"
     sources:
-      - url: https://huggingface.co/docs/inference-endpoints/en/about
-      - url: https://huggingface.co/docs/inference-endpoints/security
+      - url: https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf
+        quote: granting access on a need-to-know and least privilege basis

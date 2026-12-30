@@ -12,16 +12,15 @@ parts:
       - url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
         quote: because the hardware is dedicated to your usage
   - part: host-server
-    answer: dedicated
-    summary: The hardware your deployment runs on is yours alone. Scaleway doesn't say more about which parts that covers.
-    checked: "2026-12-30"
+    answer: no-evidence
+    summary: Your deployment runs on virtual machines. No page says whether other customers use the server underneath.
+    first_looked: "2026-12-30"
     sources:
       - url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
-        quote: because the hardware is dedicated to your usage
     notes:
-      - text: It runs on Scaleway's GPU Instances, which are virtual machines.
+      - text: This doesn't say which hardware. We count it for the GPUs, which you choose and pay for.
         url: https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
-        quote: offers different Instance types optimized for various workloads from Scaleway GPU Instances range
+        quote: because the hardware is dedicated to your usage
   - part: network
     answer: no-evidence
     summary: The pages don't say what is shared inside Scaleway's network.

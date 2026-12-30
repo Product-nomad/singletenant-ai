@@ -109,8 +109,9 @@ test('vendors are compared on managed dedicated inference; the Kubernetes findin
   assert.match(raw('coreweave').second_view.product, /Kubernetes/);
   assert.match(raw('nscale').product_note.text, /beta for private cloud/);
   const host = raw('nscale').parts.find((p) => p.part === 'host-server');
-  assert.equal(answerLabel(host), 'Dedicated'); // corrected 30 Dec 2026: we had missed the sentence
-  assert.equal(host.sources[0].quote, 'No other customer shares it.');
+  // Its cluster can be virtual machines, so "No other customer shares it" doesn't cover the server underneath.
+  assert.equal(answerLabel(host), 'Not stated');
+  assert.equal(host.notes[0].quote, 'No other customer shares it.');
 });
 
 test('every gap is an open question for that vendor, dated from when we first looked', () => {

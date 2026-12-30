@@ -16,11 +16,13 @@ sources:
     verified: "2026-12-30"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
-  - url: https://docs.together.ai/docs/dedicated-endpoints/manage
+  - url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    verified: "2026-12-30"
+  - url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
     verified: "2026-12-30"
 facts:
   azure-openai-ptu:
-    data_residency: stated
+    data_residency: contractual
     parent_jurisdiction: US
     isolation: reserved-throughput
     prices_public: "true"
@@ -31,10 +33,11 @@ facts:
       - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
+      - SOC3 contractual
   together-ai:
     data_residency: stated
     parent_jurisdiction: US
-    isolation: dedicated-gpus
+    isolation: dedicated-nodes
     prices_public: "true"
     certifications:
       - GDPR_DPA stated
@@ -52,19 +55,23 @@ The Azure product has a price per unit. It is sold in provisioned throughput uni
 by the hour or through one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
 On 24 December 2026, [the price
-list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU per
-hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Together
+list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
+per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Together
 [publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100.
 
 Together says each dedicated deployment runs on [single-tenant, isolated
-GPUs](https://www.together.ai/dedicated-inference). Azure reserves throughput for you, which is not
-the same as dedicated hardware.
+GPUs](https://www.together.ai/dedicated-inference). Azure reserves throughput for you, which is
+not the same as dedicated hardware.
 
 Azure's [deployment
-types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types) set
-where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside one
-Azure geography. That is product documentation, so we record it as Stated. Together lets you [choose
-the regions a deployment runs in](https://docs.together.ai/docs/dedicated-endpoints/manage). That is
-a product control too, so we record it as Stated. The regions its documentation names are in the US.
+types](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types)
+set where prompts are processed: anywhere, inside a data zone (US, EU or Asia Pacific), or inside
+one Azure geography. Microsoft's [product
+terms](https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all) commit to
+keeping stored data in the geography you choose. That is a contract term, but it doesn't cover
+where prompts are processed. Together's [help
+centre](https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment)
+says inference and storage can stay in the EU, on its larger plans and arranged through sales.
+That isn't in its contract terms, so we record it as Stated.
 
 Both are US companies.

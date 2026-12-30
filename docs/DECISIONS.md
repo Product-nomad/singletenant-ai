@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-30** · Read like a careful buyer, and the same words get the same answer for every vendor: choosing where a
+  workload runs is not a promise that data stays there; a home page is a sales page; "dedicated" needs words that clearly cover
+  that part. If a page can't be read, say so instead of "Not stated". Each gap gives the exact question to ask the vendor. A
+  reader who can't see our answers checks them, and differences are settled from the source.
 - **2026-12-30** · "Not stated" is used only after reading everything a visitor could see: closed panels, tabs, other
   click-to-open text, and the page a redirect leads to. Gaps we got wrong are logged as our corrections. Applied in
   `scripts/open-page.mjs`, `ops/prompts/_rules.md` and the overview headline.

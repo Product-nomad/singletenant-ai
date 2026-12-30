@@ -16,8 +16,8 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.baseten.co/hosting-options/self-hosted
     verified: "2026-12-24"
-  - url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-12-24"
+  - url: https://docs.baseten.co/deployment/regional-environments
+    verified: "2026-12-30"
 facts:
   baseten:
     data_residency: stated
@@ -25,6 +25,7 @@ facts:
     isolation: customer-vpc
     prices_public: "true"
     certifications:
+      - FEDRAMP contractual
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
@@ -46,18 +47,18 @@ These sit at different layers. [Baseten](/vendors/baseten/) runs your model for 
 node](https://www.coreweave.com/security) in its Kubernetes service is single-tenant, and you run
 the serving software.
 
-Baseten [bills GPUs by the minute](https://www.baseten.co/pricing): an H100 is about $6.50 an hour.
-[CoreWeave's price list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.07
-an hour and an eight-GPU server at $64.56, with up to 60% off for committed use.
+Baseten [bills GPUs by the minute](https://www.baseten.co/pricing): an H100 is about $6.50 an
+hour. [CoreWeave's price list](https://www.coreweave.com/pricing) has a single H100 for inference
+at $8.07 an hour and an eight-GPU server at $64.56, with up to 60% off for committed use.
 
 Baseten doesn't only sell shared infrastructure. It also offers
 [single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on infrastructure
 dedicated to you, and a [self-hosted](https://docs.baseten.co/hosting-options/self-hosted) option
 that keeps prompts and outputs inside your own cloud account.
 
-Baseten's [regional deployments](https://docs.baseten.co/deployment/regional-deployments) restrict
-every copy of a model to one region. That is a product control, not a contract term, so we record it
-as Stated. We found no promise from CoreWeave about where data is kept, so our data says Not
-verified.
+Baseten's [regional environments](https://docs.baseten.co/deployment/regional-environments) keep
+every copy of a model, and the requests sent to it, in one region. That is in its documentation,
+not its contract terms, so we record it as Stated. We found no promise from CoreWeave about where
+data is kept, so our data says Not verified.
 
 Both are US companies.

@@ -24,6 +24,14 @@ before(async () => {
       html(
         '<p>MARK-PAGE</p><div id="onetrust-consent-sdk"><button aria-expanded="false" onclick="this.nextSibling.hidden=false">More</button><p hidden>MARK-COOKIES</p></div>',
       );
+    else if (req.url === '/leaves')
+      html(
+        '<p>MARK-PAGE</p><button aria-expanded="false" onclick="location.href=\'/frame.html\'">Plans</button><button aria-expanded="false" onclick="history.pushState({},\'\',\'/other\')">Tour</button><button aria-expanded="false" onclick="this.nextSibling.textContent=\'MARK-\'+\'PANEL\'">Terms</button><p></p>',
+      );
+    else if (req.url === '/menu')
+      html(
+        `<nav>${Array.from({ length: 12 }, (_, i) => `<button aria-expanded="false" onclick="history.pushState({},'','/other${i}')">Topic ${i}</button>`).join('')}</nav><p>MARK-PAGE</p><button aria-expanded="false" onclick="this.nextSibling.textContent='MARK-'+'PANEL'">Terms</button><p></p>`,
+      );
     else if (req.url === '/hang')
       html(
         '<p>MARK-BEFORE</p><button aria-expanded="false" onclick="for(;;);">Open</button><p hidden>MARK-AFTER</p>',
@@ -89,6 +97,21 @@ test('hidden cookie settings are not read as the page', async (t) => {
   if (!browser) return t.skip('no browser here');
   const r = await readWithChromium(`${base}/cookies`, browser);
   assert.deepEqual([...marks(r.text)], ['MARK-PAGE']);
+});
+
+test('buttons that leave the page are skipped, and the rest is still opened', async (t) => {
+  if (!browser) return t.skip('no browser here');
+  const r = await readWithChromium(`${base}/leaves`, browser);
+  assert.deepEqual([...marks(r.text)], ['MARK-PAGE', 'MARK-PANEL']);
+  assert.equal(r.finalUrl, `${base}/leaves`);
+  assert.equal(r.partial, false);
+});
+
+test('a side menu that leads elsewhere is left alone as a whole, however long it is', async (t) => {
+  if (!browser) return t.skip('no browser here');
+  const r = await readWithChromium(`${base}/menu`, browser);
+  assert.deepEqual([...marks(r.text)], ['MARK-PAGE', 'MARK-PANEL']);
+  assert.equal(r.partial, false);
 });
 
 test('a page that hangs when clicked is still read, and said to be partly read', async (t) => {

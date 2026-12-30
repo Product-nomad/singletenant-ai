@@ -86,6 +86,25 @@ const QUESTIONS = {
   'staff-access': (n) =>
     `When can vendor staff get into ${n}, and does the customer approve it?`,
 };
+// The exact words for a buyer to send: each asks about the default, and names what would count as an answer.
+const SEND = {
+  gpu: (n) =>
+    `With ${n}, can another customer's work ever run on the GPUs we pay for, at the same time or between our requests?`,
+  'host-server': (n) =>
+    `With ${n}, can another customer's work run on the same physical servers as ours, including as another virtual machine?`,
+  network: (n) =>
+    `Which network equipment does ${n} share between customers, and what stops one customer's traffic reaching another?`,
+  storage: (n) =>
+    `Are our models and files for ${n} on storage other customers also use? If so, what separates them, and is each customer's data encrypted with its own key?`,
+  'control-plane': (n) =>
+    `Is the system that manages ${n} shared with other customers? If so, what could it read or change in our deployment?`,
+  logs: (n) =>
+    `What do the logs for ${n} contain, how long do you keep them, and are they stored with other customers' logs?`,
+  'prompt-caching': (n) =>
+    `Does ${n} cache prompts? If so, where, for how long, and can another customer's request ever use what ours put there?`,
+  'staff-access': (n) =>
+    `Which of your staff can reach our prompts, outputs or models in ${n}, who approves it, and will you tell us each time?`,
+};
 const productName = (d, vendorName) =>
   d.product.startsWith(vendorName) ? d.product : `${vendorName} ${d.product}`;
 export const partQuestionId = (view, part) =>
@@ -103,6 +122,7 @@ export const sharedPartQuestions = (d, vendorName) =>
       question: QUESTIONS[p.part](productName(view, vendorName)),
       note: 'No public evidence found.',
       since: p.first_looked,
+      send: SEND[p.part](productName(view, vendorName)),
     })),
   );
 

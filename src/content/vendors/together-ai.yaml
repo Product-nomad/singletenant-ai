@@ -38,6 +38,12 @@ sources:
   - field: regions
     url: https://docs.together.ai/docs/dedicated-endpoints/manage
     verified: "2026-12-30"
+  - field: regions
+    url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
+    verified: "2026-12-30"
+  - field: sovereignty.data_residency_guarantee
+    url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
+    verified: "2026-12-30"
   - field: sovereignty.data_residency_guarantee
     url: https://docs.together.ai/docs/administration/security
     verified: "2026-12-30"
@@ -49,15 +55,12 @@ sources:
     verified: "2026-12-30"
   - field: notes
     url: https://www.together.ai/pricing
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: notes
     url: https://www.together.ai/terms-of-service
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: notes
-    url: https://www.together.ai/blog/iso-27001-2022-certification
-    verified: "2026-12-05"
-  - field: notes
-    url: https://docs.together.ai/docs/dedicated-endpoints/manage
+    url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
     verified: "2026-12-30"
   - field: isolation
     url: https://www.together.ai/dedicated-inference
@@ -68,10 +71,11 @@ deployment_models:
   - dedicated-endpoint
   - gpu-clusters
 
-# Regions read 2026-12-30 on https://docs.together.ai/docs/dedicated-endpoints/manage (quote: "Each inline region is either an
-# exact region name, such as us-east-1, or a prefix pattern"; "this deployment runs only in regions that match us-*"). No
-# page names an EU region for dedicated inference: the EU is offered only as a private-network deployment through sales.
-regions: [US]
+# Regions read 2026-12-30: the docs name US regions ("this deployment runs only in regions that match us-*"). The help centre offers
+# EU data centres for dedicated deployments through sales.
+regions:
+  - US
+  - EU
 
 compliance:
   - cert: SOC2_TYPE2
@@ -102,27 +106,28 @@ pricing:
   evidence_url: https://www.together.ai/pricing
   verified: "2026-12-05"
 
-# Residency corrected 2026-12-30. The security docs, under "Data residency": "Dedicated model inference: Choose the regions
-# where a deployment's replicas run." The product page, in a closed panel our reader had missed: "pinned to the region you
-# choose". A product control, so Stated, as for Baseten.
+# Residency re-sourced 2026-12-30: "EU data centers available for customers who need their inference and storage to remain within the
+# European Union", on Scale and Enterprise plans through sales. The docs alone ("Choose the regions where a deployment's replicas run")
+# are about where a workload runs, not data, and would not be enough.
 sovereignty:
   data_residency_guarantee: stated
   parent_jurisdiction: US
-  evidence_url: https://docs.together.ai/docs/administration/security
+  evidence_url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
   verified: "2026-12-30"
 
 # Isolation checked 2026-12-30: "Each deployment runs on single-tenant,
-# isolated GPUs reserved for you."
+# isolated GPUs reserved for you." and "Your model runs on hardware no one
+# else shares", which covers the servers too, so dedicated nodes.
 isolation:
-  level: dedicated-gpus
+  level: dedicated-nodes
   evidence_url: https://www.together.ai/dedicated-inference
   verified: "2026-12-30"
 
 notes: >-
   Dedicated endpoints are explicitly single-tenant GPU instances with public
-  per-hour pricing. You choose the regions a deployment runs in; the docs give
-  US names, and offer EU regions as private-network deployments through sales.
-  The terms don't commit to a region. ISO 27001:2022 certified by A-LIGN.
+  per-hour pricing. The help centre says inference and storage can stay in the
+  EU on Scale and Enterprise plans, arranged through sales. The terms don't
+  commit to a region. ISO 27001:2022 certified by A-LIGN.
   Reserved capacity is also sold in throughput units (PTUs).
 
 featured: true

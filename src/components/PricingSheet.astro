@@ -38,6 +38,7 @@ const LABEL: Record<string, string> = {
     {sheet.sources.map((s) => <EvidenceLink url={s.url} />)}
     <LastVerified date={sheet.checked} />
   </div>
+  <div class="sheet-wrap">
   <table class="data-table pricing-sheet">
     <thead>
       <tr>
@@ -60,6 +61,7 @@ const LABEL: Record<string, string> = {
       ))}
     </tbody>
   </table>
+  </div>
   <ul class="pricing-notes">
     {sheet.notes.map((n) => <li>{n}</li>)}
     <li>
@@ -70,6 +72,9 @@ const LABEL: Record<string, string> = {
 </div>
 
 <style>
+  .sheet-wrap {
+    overflow-x: auto;
+  }
   .pricing-sheet th {
     text-align: left;
     font-family: var(--font-mono);
