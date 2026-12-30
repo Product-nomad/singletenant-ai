@@ -5,6 +5,7 @@ import { formatVerified } from '../lib/dates.mjs';
 import {
   ANSWER_LABELS,
   PART_LABELS,
+  partQuestionId,
   sharedPartsIntro,
 } from '../lib/shared-parts.mjs';
 import type { ANSWERS, PARTS } from '../schemas/shared-parts.mjs';
@@ -13,13 +14,17 @@ import LastVerified from './LastVerified.astro';
 
 interface Props {
   data: {
+    vendor: string;
+    product: string;
     checked: string;
     parts: {
       part: (typeof PARTS)[number];
       answer: (typeof ANSWERS)[number];
-      applies_to: string;
       summary: string;
+      kept_apart_by?: string | undefined;
+      if_you_ask?: string | undefined;
       sources: { url: string; quote?: string | undefined }[];
+      notes: { text: string; url: string; quote: string }[];
     }[];
   };
 }
@@ -42,7 +47,8 @@ const { data } = Astro.props;
         </dt>
         <dd>
           <p>{p.summary}</p>
-          <p class="scope">Applies to: {p.applies_to}</p>
+          {p.kept_apart_by && <p><b>Kept apart by:</b> {p.kept_apart_by}</p>}
+          {p.if_you_ask && <p><b>If you ask:</b> {p.if_you_ask}</p>}
           <ul>
             {p.sources.map((s) => (
               <li>
@@ -50,9 +56,15 @@ const { data } = Astro.props;
                 <EvidenceLink url={s.url} />
               </li>
             ))}
+            {p.notes.map((n) => (
+              <li>
+                <b>Not counted:</b> {n.text} <q>{n.quote}</q>{' '}
+                <EvidenceLink url={n.url} />
+              </li>
+            ))}
           </ul>
           {p.answer === 'no-evidence' ? (
-            <span class="scope">Looked on <time datetime={data.checked}>{formatVerified(data.checked)}</time></span>
+            <span class="scope">Looked on <time datetime={data.checked}>{formatVerified(data.checked)}</time> · <a href={`/open-questions/#${partQuestionId(data, p.part)}`}>Open question</a></span>
           ) : (
             <LastVerified date={data.checked} />
           )}
@@ -122,7 +134,11 @@ const { data } = Astro.props;
   }
 
   dd p {
-    margin: 0;
+    margin: 0 0 0.35rem;
+  }
+
+  b {
+    font-weight: 600;
   }
 
   dd ul {
