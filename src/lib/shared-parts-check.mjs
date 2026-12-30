@@ -33,7 +33,7 @@ export const pageText = (html) =>
     .replace(/[^\S\n]+/g, ' ')
     .replace(/ ?\n[\n ]*/g, '\n');
 
-const sentences = (text) =>
+export const sentences = (text) =>
   text
     .split(/\n|(?<=[.!?]) /)
     .map((s) => s.trim())
@@ -60,18 +60,17 @@ const ABOUT = {
  */
 export function fingerprint(text, part, quote) {
   const all = sentences(text);
-  if (!quote)
-    return [
-      ...new Set(
-        all.filter((s) => ABOUT[part].test(s) && WHO.test(s)).map(hash),
-      ),
-    ].sort();
+  if (!quote) return [...new Set(aboutPart(text, part).map(hash))].sort();
   const q = quote.replace(/\s+/g, ' ');
   const one = all.filter((s) => s.includes(q));
   if (one.length) return [...new Set(one.map(hash))].sort();
   // A quote that runs over two sentences or blocks.
   return text.replace(/\s+/g, ' ').includes(q) ? [hash(q)] : null;
 }
+
+/** The sentences of a page that touch a part and say who uses it. @param {string} text @param {string} part */
+export const aboutPart = (text, part) =>
+  sentences(text).filter((s) => ABOUT[part].test(s) && WHO.test(s));
 
 /** Every answer in the pilot, with what to re-read for it. @param {any[]} files */
 export const answersToCheck = (files) =>
