@@ -220,7 +220,9 @@ test('a published record is cut the same way as a vendor file', () => {
 test('nothing reads the vendor collection except through getVendors', () => {
   const files = readdirSync('src', { recursive: true })
     .map(String)
-    .filter((f) => /\.(astro|ts|mjs)$/.test(f) && f !== 'lib/vendors.ts');
+    .filter((f) => /\.(astro|ts|mjs)$/.test(f) && f !== 'lib/vendors.ts')
+    // Shows vendors' names only; a rule page, so any edit waits 48 hours.
+    .filter((f) => f !== 'pages/corrections.astro');
   assert.ok(files.length > 50);
   for (const f of files)
     assert.doesNotMatch(
@@ -228,6 +230,12 @@ test('nothing reads the vendor collection except through getVendors', () => {
       /getCollection\(\s*'vendors'|getEntry\(\s*'vendors'/,
       f,
     );
+});
+
+test('the corrections page uses nothing of a vendor but its name', () => {
+  const page = readFileSync('src/pages/corrections.astro', 'utf8');
+  const uses = [...page.matchAll(/v\.data\.(\w+)/g)].map((m) => m[1]);
+  assert.deepEqual(new Set(uses), new Set(['slug', 'name']));
 });
 
 test('BUILD_DAY must be a date', () => {
