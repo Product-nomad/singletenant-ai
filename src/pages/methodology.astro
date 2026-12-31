@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-30';
+const LAST_UPDATED = '2026-12-31';
 ---
 
 <BaseLayout
@@ -269,10 +269,12 @@ const LAST_UPDATED = '2026-12-30';
         </p>
         <p>
           The build refuses to publish if a fact has no source, if any check
-          date is in the future, or if any fact is more than 60 days past its
-          last check. An overdue fact is resolved by reading its source again
-          or, if the source no longer supports it, by marking it Not verified.
-          Its date is never moved forward without a fresh check.
+          date is in the future, or if more than a third of all facts were last
+          checked 60 days ago or more. A single fact that old is hidden: it
+          reads "Being re-checked" and is left out of counts, headlines and the
+          shortlist until its source has been read again. That is a gap of
+          ours, not the vendor's. Its date is never moved forward without a
+          fresh check.
         </p>
         <p id="accuracy-audit">
           Once a month an AI reader checks 20 randomly sampled facts against
@@ -296,8 +298,8 @@ const LAST_UPDATED = '2026-12-30';
           Nobody reviews or approves individual changes before they go live;
           automated checks decide. From 1 January 2027 a daily run re-reads
           the source pages with the oldest check dates, so each fact is
-          re-read about every six weeks. The site can't be updated while any
-          fact is more than 60 days past its last check (see
+          re-read about every six weeks. A fact last checked 60 days ago or
+          more reads "Being re-checked" until it has been (see
           <a href="/editorial-policy/#cadence">how often things are checked</a>).
           The same rules as above apply: a fact is published only after its primary
           source has been read, with the source link and the date it was
