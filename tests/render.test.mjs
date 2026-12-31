@@ -3,11 +3,13 @@
 // Pure functions only: CI has no browsers.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { HIDDEN } from '../scripts/open-page.mjs';
 import {
   bidiEndpoint,
   blockedReason,
   desktopUserAgent,
   readRecord,
+  withoutSiteMenu,
 } from '../scripts/render-lib.mjs';
 
 const article = `${'Dedicated GPU endpoints run on capacity reserved for one customer. '.repeat(20)}`;
@@ -99,4 +101,32 @@ test('each read is logged with the browser that read it', () => {
     chars: 5120,
     tried: [{ reader: 'chromium', blocked: 'bot check (HTTP 403)' }],
   });
+});
+
+test('the hidden site menu is left out once the home page has it, and nothing else is', () => {
+  const menu = ['Products', 'GPU Cloud', 'Storage', 'Pricing', 'Contact us'];
+  const page = (hidden) =>
+    ['We hold ISO 27001.', 'Products', '', HIDDEN, ...hidden].join('\n');
+  const home = ['Welcome', ...menu, 'Yes'].join('\n');
+  const out = withoutSiteMenu(
+    page([...menu, 'Data stays in France', 'Yes', 'No']),
+    home,
+  );
+  assert.match(
+    out,
+    /^We hold ISO 27001\.\nProducts\n/,
+    'what a visitor sees stays, menu words too',
+  );
+  assert.match(out, /5 lines of the site's menu/);
+  assert.match(
+    out,
+    /Data stays in France\nYes\nNo$/,
+    'a table cell that also happens to be on the home page stays',
+  );
+  assert.doesNotMatch(out, /GPU Cloud/);
+  assert.equal(
+    withoutSiteMenu(page(menu), ''),
+    page(menu),
+    'no home page: everything stays',
+  );
 });

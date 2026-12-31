@@ -10,7 +10,6 @@ import {
   editFile,
   flaggedItems,
   newPart,
-  passages,
   settleFree,
 } from '../src/lib/shared-parts-desk.mjs';
 import { sharedPartsSchema } from '../src/schemas/shared-parts.mjs';
@@ -64,12 +63,14 @@ test('a page that says the same again is confirmed by script, with no reading', 
   assert.equal(part.summary, item.current.summary);
 });
 
-test('when no page says anything about the part any more, the script removes the answer in its own words', () => {
+test('when no page says anything about the part any more, two readers must say so before the answer goes', () => {
   const { item, page } = flagged('staff-access', (m) => {
     for (const u of m.keys()) m.set(u, 'We host models.');
   });
-  assert.equal(settleFree(item, page, today).how, 'gone');
-  const part = newPart(item, { answer: 'no-evidence' }, page, today);
+  assert.equal(settleFree(item, page, today).how, 'read');
+  const silent = { verdict: 'not_stated' };
+  assert.equal(agree(item, silent, { verdict: 'unsure' }, page), null);
+  const part = newPart(item, agree(item, silent, silent, page), page, today);
   assert.equal(part.answer, 'no-evidence');
   assert.equal(part.first_looked, today);
   assert.ok(!/shared/i.test(part.summary));
@@ -100,8 +101,12 @@ const changed = (over = {}) => ({
 test('two readings that agree, with quotes on the page, change the answer', () => {
   const { item, page } = flagged('gpu', without(GPU_Q, NEW));
   assert.equal(settleFree(item, page, today).how, 'read');
-  assert.ok(passages(page(SEC).text, 'gpu', [GPU_Q]).includes(NEW));
-  const d = agree(item, changed(), changed({ summary: 'Shared GPUs.' }), page);
+  const d = agree(
+    item,
+    changed(),
+    changed({ verdict: 'answer', summary: 'Shared GPUs.' }),
+    page,
+  );
   const out = sharedPartsSchema.parse(
     parse(editFile(text, item, newPart(item, d, page, today), page)),
   );
@@ -131,6 +136,24 @@ test('anything less than agreement and a real quote leaves the answer alone', ()
   assert.throws(() =>
     editFile(text, item, newPart(item, d, page, today), page),
   );
+});
+
+test('a second reader who gives our own answer without knowing it confirms it, in our wording', () => {
+  const words = 'dedicated deployments come with single-tenant GPUs';
+  const { item, page } = flagged('gpu', without(GPU_Q, words));
+  const row = (verdict) => ({
+    verdict,
+    answer: 'dedicated',
+    summary: 'Other wording.',
+    sources: [{ url: SEC, quote: words }],
+  });
+  for (const first of ['same', 'changed']) {
+    const d = agree(item, row(first), row('answer'), page);
+    const part = newPart(item, d, page, today);
+    assert.equal(part.answer, 'dedicated');
+    assert.equal(part.summary, item.current.summary);
+    assert.equal(part.sources[0].quote, words);
+  }
 });
 
 test('new wording on a silent page can open an answer; "still doesn\'t say" keeps the first date', () => {

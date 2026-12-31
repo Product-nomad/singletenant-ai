@@ -1,0 +1,17 @@
+// Is a quote on the page as read? Quote marks, dashes and spacing aside, it must be word for word.
+const MIN_QUOTE_CHARS = 8;
+
+const normalise = (s) =>
+  String(s ?? '')
+    .normalize('NFKC')
+    .replace(/[\u2018\u2019\u201A\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u2033]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export function quoteOnPage(pageText, quote) {
+  const q = normalise(quote);
+  return q.length >= MIN_QUOTE_CHARS && normalise(pageText).includes(q);
+}

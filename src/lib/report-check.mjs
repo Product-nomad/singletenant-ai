@@ -1,13 +1,19 @@
 // Checking a correction report against the vendor's own page (box job `corrections`; ops/README.md). The report itself is
 // hostile: here it only ever supplies a link, which must pass acceptSource, and nothing it says reaches an edit.
 import { parseDocument } from 'yaml';
+import {
+  answerLabel,
+  answerOf,
+  fieldLabel,
+  isGap,
+  readAnswer,
+  setAnswer,
+  wordsCarry,
+} from './answers.mjs';
+import { quoteOnPage } from './quotes.mjs';
 import { TARGET } from './reports.mjs';
 import { PRIMARY_DOMAINS, registrable } from './substance-gate.mjs';
-import {
-  applyConfirmations,
-  applyTextEdit,
-  quoteOnPage,
-} from './verify-desk.mjs';
+import { applyConfirmations } from './verify-desk.mjs';
 
 // Parts of a vendor's own site where anyone can write.
 const PUBLIC_POSTS =
@@ -114,6 +120,7 @@ export function factsFor(target, { units, page, vendors }) {
         file: c.file,
         kind: c.kind,
         vendor: slug,
+        name: vendors.find((v) => v.slug === slug)?.name ?? slug,
         field: c.field,
         label: label(c.field),
         value: c.value,
@@ -188,11 +195,11 @@ export function reportPlan(facts, ids, source, today) {
 
 /**
  * @param {any} plan
- * @param {any} results Claude's answers; nothing in them counts without a quote that is on a page
- * @param {(page: { url: string, text_file: string }) => string} pageText
- * @returns {{ code: string, claim?: any, quote?: string, source?: string, result?: any }}
+ * @param {any} results the first reader's answers; nothing in them counts without a quote that is on a page
+ * @param {(page: { url: string, text_file: string }) => { ok: boolean, whole: boolean, text: string }} pageOf
+ * @returns {{ code: string, claim?: any, quote?: string, source?: string, from?: string, to?: string }}
  */
-export function decide(plan, results, pageText) {
+export function decide(plan, results, pageOf) {
   const [unit] = plan.units;
   const checked = [];
   for (const claim of unit.claims) {
@@ -200,44 +207,51 @@ export function decide(plan, results, pageText) {
       (x) => x?.id === claim.id,
     );
     if (!r || !['confirmed', 'differs'].includes(r.verdict)) continue;
-    const page = unit.pages.find((p) =>
-      quoteOnPage(pageText(p).split('\n').slice(1).join('\n'), r.quote),
+    const from = answerOf(claim.field, claim.value);
+    const to =
+      r.verdict === 'differs' ? readAnswer(claim.field, r.answer) : from;
+    const page = unit.pages.find(
+      (p) =>
+        pageOf(p).ok &&
+        quoteOnPage(pageOf(p).text, r.quote) &&
+        (!to || wordsCarry(claim.field, to, String(r.quote), p.url)),
     );
     if (page)
       checked.push({
         claim,
-        result: r,
+        verdict: r.verdict,
         quote: String(r.quote),
         source: page.url,
+        from,
+        to,
       });
   }
-  const differs = checked.find((c) => c.result.verdict === 'differs');
+  const differs = checked.find((c) => c.verdict === 'differs');
   if (differs) {
-    const { old_text, new_text, summary } = differs.result;
+    // Our own words can't be compared by a second reader, and an answer is never emptied on a report's page alone.
     const usable =
-      old_text && typeof new_text === 'string' && String(summary ?? '').trim();
+      differs.to && !isGap(differs.to) && differs.to !== differs.from;
     return { code: usable ? 'fix' : 'by-hand', ...differs };
   }
-  return checked.length
-    ? { code: 'source-agrees', ...checked[0] }
-    : { code: 'not-stated' };
+  if (checked.length) return { code: 'source-agrees', ...checked[0] };
+  // A page we couldn't read in full doesn't show that it isn't said.
+  return {
+    code: unit.pages.every((p) => pageOf(p).ok && pageOf(p).whole)
+      ? 'not-stated'
+      : 'unreadable',
+  };
 }
 
-const dayText = (iso) =>
-  new Date(iso).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-
-/** The corrected file. A new source page is added beside the old ones, with today's date. */
-export function applyFix(text, { claim, result, source }, today) {
-  const summary = tidy(result.summary);
-  const edited = applyTextEdit(text, result.old_text, result.new_text);
+const BLOCK = {
+  isolation: ['isolation'],
+  pricing: ['pricing'],
+  'sovereignty.data_residency_guarantee': ['sovereignty'],
+};
+/** The corrected file. A new source page is added beside the old ones, with today's date, and becomes the evidence. */
+export function applyFix(text, { claim, to, source }, today) {
+  const edited = setAnswer(text, claim.field, to);
   if (claim.kind === 'pricing') return edited;
-  if (claim.kind === 'page')
-    return `${edited.replace(/^(updated: *"?)\d{4}-\d{2}-\d{2}/m, `$1${today}`).trimEnd()}\n\n*Correction, ${dayText(today)}: ${summary} Logged on the [corrections page](/corrections/).*\n`;
+  let out = edited;
   const rows = () => {
     const items = parseDocument(out).get('sources').items;
     return items.map((n, sourceIndex) => ({
@@ -248,12 +262,25 @@ export function applyFix(text, { claim, result, source }, today) {
       end: n.range[1],
     }));
   };
-  let out = edited;
   const mine = rows().filter((r) => r.field === claim.field);
   if (!mine.some((r) => r.url === source)) {
     const at = mine.at(-1).end;
     const nl = out[at - 1] === '\n' ? '' : '\n';
     out = `${out.slice(0, at)}${nl}  - field: ${claim.field}\n    url: ${source}\n    verified: "${today}"${nl ? '' : '\n'}${out.slice(at)}`;
+    const doc = parseDocument(out);
+    const i = (doc.toJS().compliance ?? []).findIndex(
+      (c) => `compliance.${c.cert}` === claim.field,
+    );
+    const block = i >= 0 ? ['compliance', i] : BLOCK[claim.field];
+    if (block)
+      for (const [node, v] of [
+        ['verified', `"${today}"`],
+        ['evidence_url', source],
+      ]
+        .map(([k, v]) => [doc.getIn([...block, k], true), v])
+        .filter(([n]) => n?.range)
+        .sort((a, b) => b[0].range[0] - a[0].range[0]))
+        out = out.slice(0, node.range[0]) + v + out.slice(node.range[1]);
   }
   return applyConfirmations(
     out,
@@ -262,14 +289,5 @@ export function applyFix(text, { claim, result, source }, today) {
   );
 }
 
-const tidy = (s) =>
-  String(s)
-    .replace(/\s*\u2014\s*/g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(' ')
-    .slice(0, 50)
-    .join(' ');
-
-export const logEntry = ({ claim, result, source }, today) =>
-  `- date: "${today}"\n  type: corrected\n  vendors: [${claim.vendor}]\n  summary: >-\n    ${tidy(result.summary)}\n  sources:\n    - ${source}\n\n`;
+export const logEntry = ({ claim, from, to, source }, today) =>
+  `- date: "${today}"\n  type: corrected\n  vendors: [${claim.vendor}]\n  summary: >-\n    ${claim.name ?? claim.vendor}'s ${fieldLabel(claim.field)} answer corrected from "${answerLabel(from)}" to "${answerLabel(to)}" after a report and two separate readings of the vendor's page.\n  sources:\n    - ${source}\n\n`;

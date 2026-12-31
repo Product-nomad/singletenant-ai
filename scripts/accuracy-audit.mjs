@@ -4,6 +4,8 @@
 //                           (only the claims and source URLs, what the reader sees)
 //   plan-full <YYYY-MM>     every fact not in that month's published sample (a full audit)
 //   render                  page text of every source URL -> .audit/pages/
+//   ask <today>             the claims with the whole text of their pages -> .audit/ask-<n>.txt; prints how many readings
+//   ingest <claude.json>... -> .audit/results.json
 //   check                   quote-check the reader's .audit/results.json; claims not
 //                           supported by a quote on the page -> .audit/second.json
 //   publish <run_date> <model> [second_model]
@@ -27,12 +29,26 @@ import {
   settle,
   summarise,
 } from '../src/lib/accuracy.mjs';
+import {
+  fill,
+  pagesBlock,
+  readPage,
+  replyRows,
+} from '../src/lib/page-text.mjs';
+import { quoteOnPage } from '../src/lib/quotes.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
 
 const D = '.audit';
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const put = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`);
-const norm = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+// One reading holds this much text; a claim whose pages are longer than that on their own counts as not read.
+const READING_CHARS = 330_000;
+const READINGS = 3; // a month, within the audit's share of the budget
+const SECOND_CHARS = 200_000;
+const pageOf = (file) => {
+  const p = readPage(existsSync(file) ? readFileSync(file, 'utf8') : '');
+  return p.text.length > READING_CHARS ? readPage('') : p;
+};
 const [cmd, ...args] = process.argv.slice(2);
 
 if (cmd === 'plan' || cmd === 'plan-full') {
@@ -94,6 +110,70 @@ if (cmd === 'plan' || cmd === 'plan-full') {
   console.log(
     `rendered ${plan.items.reduce((n, i) => n + i.urls.length, 0)} pages`,
   );
+} else if (cmd === 'ask') {
+  const [today] = args;
+  // Whole pages, each once a reading. What doesn't fit the month's readings isn't audited: fewer facts, never part of a page.
+  const plan = json(`${D}/plan.json`);
+  const batches = [];
+  const page = (it, url) => pageOf(it.pages[it.urls.indexOf(url)]);
+  for (const it of plan.items) {
+    const sizeIn = (urls) =>
+      it.urls
+        .filter((u) => !urls.has(u))
+        .reduce((n, u) => n + page(it, u).text.length, 0);
+    let b = batches.find((x) => x.chars + sizeIn(x.urls) <= READING_CHARS);
+    if (!b) {
+      if (batches.length === READINGS && plan.kind !== 'full') continue;
+      b = { urls: new Set(), chars: 0, items: [] };
+      batches.push(b);
+    }
+    b.chars += sizeIn(b.urls);
+    for (const u of it.urls) b.urls.add(u);
+    b.items.push(it);
+  }
+  const read = new Set(batches.flatMap((x) => x.items));
+  put(`${D}/plan.json`, {
+    ...plan,
+    items: plan.items.filter((i) => read.has(i)),
+  });
+  for (const [n, { items, urls: set }] of batches.entries()) {
+    const urls = [...set];
+    writeFileSync(
+      `${D}/ask-${n + 1}.txt`,
+      fill(readFileSync('ops/prompts/audit.md', 'utf8'), {
+        TODAY: today,
+        N: String(items.length),
+        READING: readFileSync('ops/prompts/_reading.md', 'utf8').trim(),
+        CLAIMS: items
+          .map((i) =>
+            JSON.stringify({
+              id: i.id,
+              claim: i.claim,
+              pages: i.urls.map((u) => urls.indexOf(u) + 1),
+            }),
+          )
+          .join('\n'),
+        PAGES: pagesBlock(
+          urls.map((url, i) => ({
+            n: i + 1,
+            url,
+            page: page(
+              items.find((x) => x.urls.includes(url)),
+              url,
+            ),
+          })),
+        ),
+      }),
+    );
+  }
+  console.log(batches.length);
+} else if (cmd === 'ingest') {
+  const rows = args.map((f) => (existsSync(f) ? replyRows(json(f)) : null));
+  if (rows.some((r) => !r)) {
+    console.error('a reading gave no usable reply');
+    process.exit(1);
+  }
+  put(`${D}/results.json`, rows.flat());
 } else if (cmd === 'check') {
   const plan = json(`${D}/plan.json`);
   const results = new Map(
@@ -104,10 +184,9 @@ if (cmd === 'plan' || cmd === 'plan-full') {
   const second = [];
   for (const it of plan.items) {
     const r = results.get(it.id);
-    const texts = it.pages.map((p) => readFileSync(p, 'utf8'));
-    const allUnreadable = texts.every((t) => t.startsWith('UNREADABLE'));
-    const quoteOk =
-      r?.quote && texts.some((t) => norm(t).includes(norm(r.quote)));
+    const texts = it.pages.map(pageOf);
+    const allUnreadable = texts.every((t) => !t.ok);
+    const quoteOk = r?.quote && texts.some((t) => quoteOnPage(t.text, r.quote));
     it.first = r
       ? { verdict: r.verdict, quote: r.quote ?? null, note: r.note ?? null }
       : null;
@@ -126,16 +205,25 @@ if (cmd === 'plan' || cmd === 'plan-full') {
         claim: it.claim,
         sources: it.urls.map((url, j) => ({
           url,
-          text: texts[j].slice(0, 40_000),
+          text: texts[j].ok ? texts[j].text : 'This page could not be read.',
         })),
         first_reading: it.first,
       });
     }
   }
   put(`${D}/plan.json`, plan);
-  put(`${D}/second.json`, second);
+  // The second reader gets whole pages, shortest first; past what one reading can hold, a claim keeps its single reading.
+  const size = (c) => c.sources.reduce((n, x) => n + x.text.length, 0);
+  let used = 0;
+  const fits = second
+    .sort((a, b) => size(a) - size(b))
+    .filter((c) => {
+      used += size(c);
+      return used <= SECOND_CHARS;
+    });
+  put(`${D}/second.json`, fits);
   console.log(
-    `${plan.items.length - second.length} settled, ${second.length} for the second reader`,
+    `${plan.items.length - second.length} settled, ${fits.length} for the second reader`,
   );
 } else if (cmd === 'publish') {
   const [runDate, model, secondModel = null] = args;
@@ -148,11 +236,11 @@ if (cmd === 'plan' || cmd === 'plan-full') {
   );
   const items = plan.items.map((it) => {
     const s = second.get(it.id);
-    const texts = it.pages.map((p) => readFileSync(p, 'utf8'));
+    const texts = it.pages.map(pageOf);
     let final = it.final;
     if (!final && s) {
       const quoteOk =
-        s.quote && texts.some((t) => norm(t).includes(norm(s.quote)));
+        s.quote && texts.some((t) => quoteOnPage(t.text, s.quote));
       final =
         s.verdict === 'supported' && !quoteOk
           ? {

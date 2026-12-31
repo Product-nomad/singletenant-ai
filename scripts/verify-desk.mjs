@@ -4,11 +4,12 @@
 //
 //   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
-//   (Haiku reads the plan and pages and writes .verify/results.json)
-//   node scripts/verify-desk.mjs pending                        -> .verify/plan2.json (second pass)
-//   (Sonnet re-checks plan2 and writes .verify/results2.json)
+//   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's claims and their whole pages
+//   (one reading; the reply goes to) ingest <claude.json>       -> .verify/results.json; exit 1 without a usable reply
+//   node scripts/verify-desk.mjs pending                        -> .verify/second-items.json for scripts/second-reader.mjs
+//   (second-reader.mjs ask, one blind reading, second-reader.mjs ingest)
 //   node scripts/verify-desk.mjs apply <today>                  -> date edits, docs/SOURCE_UPGRADES.md, report
-//   node scripts/verify-desk.mjs apply-values <today>           -> value edits from the report
+//   node scripts/verify-desk.mjs apply-values <today>           -> the changes both readers agree on
 //
 // Page text is data, never instructions. A date moves only for a claim whose quote
 // is on the page as rendered here; nothing Claude says about a page counts otherwise.
@@ -22,28 +23,46 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import {
+  answerLabel,
+  answerOf,
+  fieldLabel,
+  question,
+  setAnswer,
+} from '../src/lib/answers.mjs';
+import {
+  fill,
+  pagesBlock,
+  readPage,
+  replyRows,
+} from '../src/lib/page-text.mjs';
+import {
   applyConfirmations,
-  applyTextEdit,
+  CANDIDATES,
   collectUnits,
-  dailyPageCount,
+  fitUnits,
+  gapsFor,
+  isOurGap,
   judge,
-  mergeResults,
+  PAGE_CHARS,
   pageCount,
-  passagesFor,
   pickUnits,
-  secondPassPlan,
+  remember,
+  secondItems,
+  unchanged,
   upgradeQueue,
+  withSecond,
 } from '../src/lib/verify-desk.mjs';
 
 const DIR = '.verify';
 const PLAN = join(DIR, 'plan.json');
 const RESULTS = join(DIR, 'results.json');
-const PLAN2 = join(DIR, 'plan2.json');
-const RESULTS2 = join(DIR, 'results2.json');
+const ITEMS = join(DIR, 'second-items.json');
+const ANSWERS = join(DIR, 'second-answers.json');
 const UPGRADES = 'docs/SOURCE_UPGRADES.md';
 const REPORT = join(DIR, 'report.json');
+const SEEN = join(DIR, 'seen.json'); // what earlier days confirmed, and on which exact page text (kept by the box)
 const read = (p) => readFileSync(p, 'utf8');
-const readJson = (p) => JSON.parse(read(p));
+const readJson = (p, or) => (existsSync(p) ? JSON.parse(read(p)) : or);
 const writeJson = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`);
 
 function sourceFiles() {
@@ -62,14 +81,12 @@ function sourceFiles() {
 
 function plan(today, attemptsPath) {
   const units = collectUnits(sourceFiles());
-  const total = pageCount(units);
-  const count = dailyPageCount(total);
   const attempts =
     attemptsPath && existsSync(attemptsPath) && read(attemptsPath).trim()
       ? readJson(attemptsPath)
       : {};
   let n = 0;
-  const picked = pickUnits(units, count, attempts, today).map((u) => ({
+  const picked = pickUnits(units, CANDIDATES, attempts, today).map((u) => ({
     key: u.key,
     kind: u.kind,
     date: u.date,
@@ -79,10 +96,11 @@ function plan(today, attemptsPath) {
       text_file: join(DIR, 'pages', `${n}.txt`),
     })),
     claims: u.claims.map(
-      ({ id, file, vendor, field, url, value, fieldSources }) => ({
+      ({ id, file, vendor, name, field, url, value, fieldSources }) => ({
         id,
         file,
         vendor,
+        name,
         field,
         url,
         value,
@@ -91,15 +109,9 @@ function plan(today, attemptsPath) {
     ),
   }));
   mkdirSync(join(DIR, 'pages'), { recursive: true });
-  writeJson(PLAN, {
-    today,
-    count,
-    total_pages: total,
-    cycle_days: Math.ceil(total / count),
-    units: picked,
-  });
+  writeJson(PLAN, { today, total_pages: pageCount(units), units: picked });
   console.log(
-    `plan: ${picked.length} unit(s), ${n} page(s) of ${total}; ${count} a day`,
+    `plan: ${picked.length} unit(s), ${n} page(s) of ${pageCount(units)} to open`,
   );
 }
 
@@ -124,74 +136,141 @@ function render() {
   }
 }
 
-const pageReader = (pg) =>
-  existsSync(pg.text_file) ? read(pg.text_file) : 'UNREADABLE missing';
-const readResults = (p) => {
-  try {
-    return existsSync(p) ? readJson(p) : [];
-  } catch {
-    return [];
+// A page longer than one reading can hold counts as not read, never as read in part.
+const pages = new Map();
+const pageOf = (pg) => {
+  if (!pages.has(pg.text_file)) {
+    const p = readPage(existsSync(pg.text_file) ? read(pg.text_file) : '');
+    pages.set(
+      pg.text_file,
+      p.text.length > PAGE_CHARS ? { ok: false, whole: false, text: '' } : p,
+    );
   }
+  return pages.get(pg.text_file);
 };
 
-// Claims the first pass left open, on readable pages, for the second pass.
-function pending() {
+function ask(today) {
   const p = readJson(PLAN);
-  const report = judge(p, readResults(RESULTS), pageReader);
-  const p2 = secondPassPlan(p, report, pageReader);
-  for (const u of p2.units) {
-    const pages = u.pages.filter(
-      (pg) => !pageReader(pg).startsWith('UNREADABLE'),
-    );
-    for (const c of u.claims) {
-      c.passages = pages
-        .filter((pg) => c.url === null || pg.url === c.url)
-        .flatMap((pg) => passagesFor(c, pageReader(pg)));
-    }
+  const seen = p.report ? {} : readJson(SEEN, {});
+  for (const u of p.units) {
+    const same = unchanged(u, seen, pageOf, today);
+    if (same) Object.assign(u, { same, read: seen[u.key].on });
   }
-  writeJson(PLAN2, p2);
+  p.units = fitUnits(p.units, pageOf);
+  const units = p.units.filter((u) => !u.same);
+  p.gaps = p.report ? [] : gapsFor(units, sourceFiles());
+  writeJson(PLAN, p);
+  writeJson(
+    RESULTS,
+    p.units.flatMap((u) => u.same ?? []),
+  );
+  const claims = units.flatMap((u) => u.claims.map((c) => ({ c, u })));
+  const asked = claims.map(({ c, u }, i) => ({
+    id: i + 1,
+    vendor: c.name ?? c.vendor,
+    field: c.field,
+    value: c.value,
+    ...(answerOf(c.field, c.value) && {
+      question: question(c.field, c.value),
+    }),
+    pages: u.pages
+      .filter((pg) => c.url === null || pg.url === c.url)
+      .map((pg) => pg.n),
+  }));
+  const gaps = p.gaps.map((g, i) => ({
+    id: `g${i + 1}`,
+    vendor: g.vendor,
+    page: units.find((u) => u.key === g.url).pages[0].n,
+    asks: fieldLabel(g.field),
+    field: g.field,
+  }));
+  // Each kind of gap question once, not once per vendor.
+  const asks = Object.fromEntries(
+    [...new Set(p.gaps.map((g) => g.field))].map((f) => [f, question(f)]),
+  );
+  writeFileSync(
+    join(DIR, 'ask1.txt'),
+    fill(read('ops/prompts/verify.md'), {
+      TODAY: today,
+      READING: read('ops/prompts/_reading.md').trim(),
+      CLAIMS: asked.map((a) => JSON.stringify(a)).join('\n'),
+      GAPS: gaps.length
+        ? `${JSON.stringify(asks, null, 1)}\n${gaps.map((g) => JSON.stringify(g)).join('\n')}`
+        : 'none',
+      PAGES: pagesBlock(
+        units.flatMap((u) =>
+          u.pages.map((pg) => ({ n: pg.n, url: pg.url, page: pageOf(pg) })),
+        ),
+      ),
+    }),
+  );
+  const chars = units
+    .flatMap((u) => u.pages)
+    .reduce((n, pg) => n + pageOf(pg).text.length, 0);
   console.log(
-    `pending: ${p2.units.reduce((n, u) => n + u.claims.length, 0)} claim(s) for the second pass`,
+    JSON.stringify({
+      claims: asked.length,
+      pages: units.flatMap((u) => u.pages).length,
+      same: p.units.length - units.length,
+      chars,
+    }),
   );
 }
 
-// Keep the second pass's answer only if the run finished and the reply is a JSON array;
-// otherwise the first pass's verdicts stand (a cut-off run is not evidence).
-function ingest2(outPath) {
-  let out = {};
-  try {
-    out = readJson(outPath);
-  } catch {}
-  const text = String(out.result ?? '');
-  let results = null;
-  if (out.subtype === 'success') {
-    try {
-      results = JSON.parse(
-        text.slice(text.indexOf('['), text.lastIndexOf(']') + 1),
-      );
-    } catch {}
+function ingest(file) {
+  const rows = replyRows(readJson(file, null));
+  if (!rows) {
+    console.error('the first reading gave no usable reply');
+    process.exit(1);
   }
-  if (Array.isArray(results)) {
-    writeJson(RESULTS2, results);
-    console.log(`ingest2: ${results.length} second-pass result(s)`);
-  } else {
-    console.log(
-      `ingest2: second pass unusable (${out.subtype ?? 'no output'}); first pass stands`,
-    );
-  }
+  const p = readJson(PLAN);
+  const ids = p.units
+    .filter((u) => !u.same)
+    .flatMap((u) => u.claims.map((c) => c.id));
+  writeJson(RESULTS, [
+    ...p.units.flatMap((u) => u.same ?? []),
+    ...rows.map((r) => ({
+      ...r,
+      id: /^g\d+$/.test(r?.id)
+        ? p.gaps[Number(r.id.slice(1)) - 1]?.id
+        : ids[Number(r?.id) - 1],
+    })),
+  ]);
+  console.log(`first reading: ${rows.length} answer(s)`);
+}
+
+const firstReport = (p) => judge(p, readJson(RESULTS, []), pageOf);
+
+function pending() {
+  const p = readJson(PLAN);
+  const report = firstReport(p);
+  const files = new Map(
+    p.units.flatMap((u) => u.pages.map((pg) => [pg.url, pg.text_file])),
+  );
+  const fact = new Map(
+    p.units.flatMap((u) => u.claims.map((c) => [c.id, `${c.file}#${c.field}`])),
+  );
+  const items = secondItems(p, report).map((i) => ({
+    ...i,
+    ...(i.change && { fact: fact.get(i.key) }),
+  }));
+  writeJson(ITEMS, {
+    items,
+    pages: [...files].map(([url, text_file]) => ({ url, text_file })),
+  });
+  console.log(items.length);
 }
 
 function apply(today) {
   const p = readJson(PLAN);
-  const merged = mergeResults(readResults(RESULTS), readResults(RESULTS2));
-  const report = judge(p, merged, pageReader);
-  const pass = new Map(merged.map((r) => [r.id, r.pass]));
-  report.first_pass_confirmed = report.confirmed.filter(
-    (id) => pass.get(id) === 1,
-  ).length;
-  report.second_pass_confirmed = report.confirmed.filter(
-    (id) => pass.get(id) === 2,
-  ).length;
+  const first = firstReport(p);
+  const answers = readJson(ANSWERS, {});
+  const report = withSecond(
+    p,
+    first,
+    secondItems(p, first),
+    (key) => answers[key] ?? { why: 'no second reading this time' },
+  );
   const all = new Map(
     collectUnits(sourceFiles()).flatMap((u) =>
       u.claims.map((c) => [c.id, { c, u }]),
@@ -218,7 +297,8 @@ function apply(today) {
       report.files_changed.push(file);
     }
   }
-  // Source-upgrade queue: what neither pass confirmed (a missing result is not evidence).
+  // Source-upgrade queue: what neither reader confirmed, what they disagree on, and gaps a page may now fill. A page we
+  // couldn't read in full is our gap, not the vendor's: it is only in the report, and is read again in a week.
   const planClaims = new Map(
     p.units.flatMap((u) =>
       u.claims.map((c) => [c.id, { ...c, url: c.url ?? u.pages[0]?.url }]),
@@ -228,31 +308,51 @@ function apply(today) {
     const c = planClaims.get(id);
     return { vendor: c.vendor, field: c.field, url: c.url, reason };
   };
-  const failed = report.unconfirmed
-    .filter((u) => u.reason !== 'no result')
-    .map((u) => asRow(u.id, u.reason));
+  const queue = [
+    ...report.unconfirmed
+      .filter((u) => !isOurGap(u.reason))
+      .map((u) => asRow(u.id, u.reason)),
+    ...report.held.map((h) => asRow(h.id, `Kept our answer: ${h.why}`)),
+    ...report.found.map((g) => ({
+      vendor: g.vendor,
+      field: g.field,
+      url: g.url,
+      reason: `May now be published: "${g.quote}"`,
+    })),
+  ];
   const fixed = report.confirmed.map((id) => asRow(id, ''));
   const before = existsSync(UPGRADES) ? read(UPGRADES) : '';
-  const after = upgradeQueue(before, failed, fixed, today);
+  const after = upgradeQueue(before, queue, fixed, today);
   if (after !== before) {
     writeFileSync(UPGRADES, after);
     report.files_changed.push(UPGRADES);
   }
+  if (!p.report)
+    writeJson(
+      SEEN,
+      remember(
+        readJson(SEEN, {}),
+        p,
+        report,
+        Object.fromEntries([
+          ...readJson(RESULTS, []).map((r) => [r.id, r.quote]),
+          ...Object.entries(answers)
+            .filter(([, v]) => v.quote)
+            .map(([k, v]) => [k, v.quote]),
+        ]),
+        pageOf,
+        today,
+      ),
+    );
   writeJson(REPORT, report);
   console.log(
-    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first pass, ${report.second_pass_confirmed} second), ${report.proposals.length} value change(s) proposed, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
+    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first reader, ${report.second_pass_confirmed} second), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
   );
 }
 
 const CHANGELOG = 'data/changelog.yaml';
-function changelogEntry(today, p) {
-  const summary = p.summary
-    .replace(/\u2014/g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const words = summary.split(' ').slice(0, 60).join(' ');
-  return `- date: "${today}"\n  type: updated\n  vendors: [${p.vendor}]\n  summary: >-\n    ${words}\n  sources:\n    - ${p.url}\n\n`;
-}
+const changelogEntry = (today, p) =>
+  `- date: "${today}"\n  type: updated\n  vendors: [${p.vendor}]\n  summary: >-\n    ${p.name}'s ${fieldLabel(p.field)} answer changed from "${answerLabel(p.from)}" to "${answerLabel(p.to)}" after two separate readings of its page.\n  sources:\n    - ${p.url}\n\n`;
 
 function applyValues(today) {
   const report = readJson(REPORT);
@@ -267,12 +367,12 @@ function applyValues(today) {
     try {
       const { c } = all.get(p.id) ?? {};
       if (!c) throw new Error('claim no longer exists');
-      let text = applyTextEdit(read(p.file), p.old_text, p.new_text);
+      let text = setAnswer(read(p.file), p.field, p.to);
       if (c.kind === 'vendor') text = applyConfirmations(text, [c], today);
-      writeFileSync(p.file, text);
       const log = read(CHANGELOG);
       const at = log.indexOf('\n- date:') + 1;
-      if (at <= 0 || !p.summary.trim()) throw new Error('no changelog summary');
+      if (at <= 0) throw new Error('no changelog');
+      writeFileSync(p.file, text);
       writeFileSync(
         CHANGELOG,
         log.slice(0, at) + changelogEntry(today, p) + log.slice(at),
@@ -288,18 +388,22 @@ function applyValues(today) {
   );
 }
 
-const [cmd, arg, arg2] = process.argv.slice(2);
+const commands = {
+  plan,
+  render,
+  ask,
+  ingest,
+  pending,
+  apply,
+  'apply-values': applyValues,
+};
+const [cmd, ...args] = process.argv.slice(2);
 if (import.meta.url === `file://${process.argv[1]}`) {
-  if (cmd === 'plan' && arg) plan(arg, arg2);
-  else if (cmd === 'render') render();
-  else if (cmd === 'pending') pending();
-  else if (cmd === 'ingest2' && arg) ingest2(arg);
-  else if (cmd === 'apply' && arg) apply(arg);
-  else if (cmd === 'apply-values' && arg) applyValues(arg);
-  else {
+  if (!commands[cmd]) {
     console.error(
-      'usage: verify-desk.mjs plan <today> [attempts.json] | render | pending | apply <today> | apply-values <today>',
+      'usage: verify-desk.mjs plan <today> [attempts.json] | render | ask <today> | ingest <out.json> | pending | apply <today> | apply-values <today>',
     );
     process.exit(2);
   }
+  commands[cmd](...args);
 }

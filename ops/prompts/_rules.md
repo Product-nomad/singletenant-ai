@@ -30,17 +30,21 @@ Budget: about ${{BUDGET}} of Claude usage and at most {{MAX_TURNS}} turns. {{DFS
 Search data: the newest local snapshot is {{SNAPSHOT}}; you may also query the search-console tools (read-only) for
 sc-domain:singletenant.ai and https://singletenant.ai/.
 
-To read a source that WebFetch can't (a JavaScript trust centre, text in an iframe, a PDF or a .docx), run
-`node scripts/render-text.mjs <url> [term ...]`: it renders the page in headless Chromium (desktop user agent), retries
-once in headless Firefox if the page is blocked or empty, or extracts the document text, and with terms prints only the
-matching lines. Its first line says which browser read the page, or starts `UNREADABLE` (exit code 3) when neither
-could. Use it before you call a field unverifiable. If a source still can't be read, record it in `docs/owner-log.md`
-as "unreadable source" with the URL and the reason from that line, and keep the field's old date.
+**Read every vendor page with our reader, never with WebFetch** (blocked for vendors' sites) or from a search result:
+`node scripts/render-text.mjs --save <url>` opens the page in a real browser with every closed panel, tab and "show more" opened,
+follows redirects, reads PDFs and .docx files, and saves the whole text to a file. Then read that file **in full** with the Read
+tool, in parts if it's long. Don't search it for words: a promise may use words you didn't expect. (Only for contracts and lists
+over 60,000 characters: read the headings, then every section that could matter, in full.) What a click opened is under
+`[Opened by a click: ...]`; text under `[Hidden text our clicks did not open]` can be quoted only if a visitor can open it.
 
-The script also opens every closed panel, tab and "show more", and prints that text under `[Opened by a click: ...]`.
-Record "unknown" or "Not stated" only after reading the whole page that way: run it without terms and read the text,
-because a promise may use words you didn't search for. A page marked "not read in full" can't show that something is missing.
-Text under `[Hidden text our clicks did not open]` can be quoted only if a visitor can open it.
+If the first line starts `UNREADABLE` (exit code 3) or says "not read in full", the page shows nothing about what is missing.
+Record it in `docs/owner-log.md` as "unreadable source" with the URL and reason, and keep the field's value and old date.
+Record "unknown" or "Not stated" only after reading in full every page the current answer cites.
+
+**A second reader checks every changed answer.** After your run, another reader who sees neither your answer nor ours reads the pages
+you cite in full. If they don't give the same answer, a script puts ours back and flags it. So cite the page that proves the
+answer by itself. Changes to an existing profile's own words (notes, summary line, billing model) can't be checked that way and are
+put back too: write what you'd change in `docs/owner-log.md` instead.
 
 A page that says its content is AI-generated can't be a source for anything (`render-text.mjs` refuses it). A blog,
 article, press or sales page can't be the evidence for a certificate or contract: use the vendor's terms, documentation

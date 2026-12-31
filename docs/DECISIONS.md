@@ -9,6 +9,15 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-31** · The 45 comparison pages kept out of Google stay out. Review them on 24 March 2027 (the Friday digest carries the
+  reminder). `src/lib/compare-search.mjs`.
+- **2026-12-31** · The automatic jobs read to the standard of the 30 December re-read: whole pages with every panel opened, the
+  same words get the same answer, and "couldn't read" is never "Not stated". Before a job changes a published answer, a second
+  reader who sees neither our answer nor the first reader's must give the same one; if not, ours stays and is flagged. Within the
+  existing budget: fewer answers a run, not less care. `ops/prompts/_reading.md`, `src/lib/second-reader.mjs`. How it fits: a
+  site's hidden menu is read once, a page that is word for word what a paid reading confirmed is only dated (read afresh after 120
+  days), $1.60 of the corrections desk's $3 a month goes to the fact check ($1.40) and the audit ($0.20), and a month's audit covers fewer than 20 facts
+  if their pages don't fit three readings.
 - **2026-12-30** · The shortlist, claim checker and dedicated-or-shared pages come first on the homepage and are linked where they help.
   The organisation's `sameAs` is the GitHub repo and MCP registry listing only: no LinkedIn or personal profiles. Comparison pages
   with no Google views in 90 days leave search but stay on the site; the rest are left alone. `src/lib/compare-search.mjs`.

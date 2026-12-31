@@ -7,9 +7,9 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
    results, new launches, directories. Spend at most $0.05 of DataForSEO; otherwise use WebSearch. Add each vendor not
    already in `src/content/vendors/` or in the queue or Decided tables as a `lead`, with how it was found, and add the
    sweep's row (date, how, count). Leads are never sources.
-2. **Assess up to 3 leads** from the front of the queue: leads marked "gate passed" first, then UK- or EU-parented
+2. **Assess 1 lead** (a second only if well under half the budget is spent) from the front of the queue: leads marked "gate passed" first, then UK- or EU-parented
    vendors with UK or EU capacity, then the rest, oldest first. Read only the vendor's own pages (docs, pricing, terms,
-   DPA, trust centre); use `node scripts/render-text.mjs <url> [term ...]` for pages WebFetch can't read.
+   DPA, trust centre), each in full with `node scripts/render-text.mjs --save <url>`.
    - **Qualifies and every field can be sourced:** write `src/content/vendors/<slug>.yaml` to the schema in
      `src/schemas/vendor.mjs`, using a current profile such as `src/content/vendors/scaleway.yaml` as the pattern. Every
      field cites the page it came from, dated today ({{TODAY}}), and only after you read it today. A fact you can't
@@ -20,13 +20,16 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
      close.
    - **Can't be assessed** (pages unreadable or missing): `parked` with the reason and a re-check date.
    Move each assessed vendor from the queue to "Decided" with today's date.
-3. **Source upgrades** (after the assessments, if budget remains): take up to 3 rows from the top of
-   `docs/SOURCE_UPGRADES.md`. For each, look on that vendor's own pages for one that states the field's current value
-   (`render-text.mjs` with the value's words). If you find it, re-point that field's entry in `sources` (and the
-   evidence URL of its block, if it is the same page) to the new page, dated today, and remove the row. If the
-   vendor's pages show a different value, correct it with a `corrected` entry in `data/changelog.yaml` and remove the
-   row. If no page supports it, set the value `unknown` (or drop a certification) with a `corrected` entry. Value
-   corrections make the run `48h`; re-pointing a source is `low`.
+3. **Source upgrades** (after the assessment, if budget remains): take 1 row, or 2 if they share a page, from the top of
+   `docs/SOURCE_UPGRADES.md`. Read that vendor's own pages in full for the answer to that field.
+   - A page states the current value: re-point that field's entry in `sources` (and the evidence URL of its block, if it is the
+     same page) to it, dated today, and remove the row.
+   - The pages show a different value, or a row marked "May now be published" holds: change it, cite the page, add a `corrected`
+     (or `updated`) entry to `data/changelog.yaml` and remove the row.
+   - You read every page the value cites **in full** and none supports it: set it `unknown` (or drop the certification) with a
+     `corrected` entry. If any of them couldn't be read in full, change nothing and leave the row.
+   - A row marked "Kept our answer" means two readers differed: change it only with a page that settles it in plain words.
+   Value changes make the run `48h`; re-pointing a source is `low`.
 4. If you run short of budget, finish the vendor you're on and leave the rest in the queue. A half-sourced profile is
    never committed: delete it and park the vendor with the reason.
 5. **Risk:** `48h` if you added a vendor; otherwise `low` (queue bookkeeping).
