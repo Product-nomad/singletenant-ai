@@ -18,6 +18,9 @@ export const loadChanges = () =>
 /** Certificates looked for on a vendor's site and not found (data/no-evidence.yaml). */
 export const loadNoEvidence = () => read('data/no-evidence.yaml') ?? [];
 
+/** Pages we couldn't read (data/unread-pages.yaml): a gap of ours, never "Not stated". */
+export const loadUnreadPages = () => read('data/unread-pages.yaml') ?? [];
+
 /** url -> Internet Archive snapshot URL */
 export const loadArchives = () =>
   new Map(

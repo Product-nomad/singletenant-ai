@@ -10,7 +10,8 @@ export const HIDDEN =
   '[Hidden text our clicks did not open. Quote it only if a visitor can open it]';
 
 /** Runs in the page, so it can use nothing from this file. */
-async function readAll([opened, hidden, clicking = true]) {
+async function readAll([opened, hidden, clicking = true, skip = []]) {
+  const CLICKED = 'clicked: ';
   const MAX_CLICKS = 250;
   const DEADLINE = Date.now() + 30_000;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -34,7 +35,7 @@ async function readAll([opened, hidden, clicking = true]) {
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG']);
   // Cookie settings are about the website, not the service, and differ by the visitor's country (30 Dec 2026).
   const COOKIES =
-    '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root';
+    '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root, #ccc';
   const INLINE = /^(inline|contents|ruby)/;
   // All text by block, whether it shows or not.
   const everything = () => {
@@ -133,9 +134,27 @@ async function readAll([opened, hidden, clicking = true]) {
     if (a && !a.getAttribute('href').startsWith('#')) e.preventDefault();
   };
   document.addEventListener('click', stay, true);
+  // How the reader names a button to leave alone after reopening the page: by its words, or, in the site's own menu, by the
+  // whole menu, because if one entry there goes to another page the rest do too (docs side menus, GitHub's file tree).
+  const MENU =
+    'nav, aside, [role="navigation"], [role="tree"], [id*="sidebar" i], [class*="sidebar" i]';
+  const titleOf = (el) =>
+    lines(el.innerText || el.textContent || '')
+      .join(' ')
+      .slice(0, 120);
+  const nameOf = (el) => {
+    const menu = el.closest(MENU);
+    return menu
+      ? `menu:${menu.tagName}#${menu.id}.${menu.getAttribute('class') ?? ''}`.slice(
+          0,
+          200,
+        )
+      : titleOf(el);
+  };
   const done = new Set();
   let clicks = 0;
   let cut = false;
+  let last = '';
   // Again after each round: a panel can hold more panels.
   for (let round = 0; clicking && round < 3 && !moved(); round++) {
     const todo = elements(document).filter(
@@ -149,13 +168,16 @@ async function readAll([opened, hidden, clicking = true]) {
       }
       if (!el.isConnected || !canOpen(el)) continue;
       done.add(el);
-      const title = lines(el.innerText || el.textContent || '')
-        .join(' ')
-        .slice(0, 120);
+      const title = titleOf(el);
+      const name = nameOf(el);
+      if (skip.includes(name)) continue;
+      last = name;
       clicks++;
+      window.name = CLICKED + name; // outlives the page, so the reader can tell which click left it
       el.click();
       await wait(120);
-      if (moved()) break;
+      if (moved()) return { left: name };
+      window.name = '';
       add(
         `${opened}${title || el.getAttribute('aria-label') || '?'}]`,
         lines(visible()),
@@ -163,7 +185,8 @@ async function readAll([opened, hidden, clicking = true]) {
     }
     if (cut) break;
     await wait(500); // text a panel fetches when it opens
-    if (!moved()) add(`${opened}loaded later]`, lines(visible()));
+    if (moved()) return { left: last };
+    add(`${opened}loaded later]`, lines(visible()));
   }
   // Same text, other line breaks: hidden text counts as new only if its words haven't been read in any order of lines.
   const flat = (s) => s.replace(/\s+/g, '').toLowerCase();
@@ -180,7 +203,10 @@ async function readAll([opened, hidden, clicking = true]) {
 
 /** For Playwright: frame.evaluate(...readAllIn). */
 export const readAllIn = [readAll, [OPENED, HIDDEN]];
+/** The same, leaving alone what a first try showed takes the visitor to another page. @param {string[]} skip */
+export const readAllBut = (skip) => [readAll, [OPENED, HIDDEN, true, skip]];
 /** The same without clicking, for a page that hangs when something on it is clicked. */
 export const readAllUnclicked = [readAll, [OPENED, HIDDEN, false]];
-/** For WebDriver BiDi, which takes source text. */
-export const readAllSource = `(${readAll})(${JSON.stringify([OPENED, HIDDEN])}).then(JSON.stringify)`;
+/** For WebDriver BiDi, which takes source text. @param {string[]} skip */
+export const readAllSource = (skip) =>
+  `(${readAll})(${JSON.stringify([OPENED, HIDDEN, true, skip])}).then(JSON.stringify)`;

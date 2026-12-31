@@ -24,20 +24,35 @@ sources:
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
     verified: "2026-12-05"
   - field: regions
+    url: https://www.ovhcloud.com/en/public-cloud/regions-availability/
+    verified: "2026-12-30"
+  - field: regions
+    url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    verified: "2026-12-30"
+  - field: regions
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.ISO27001
     url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: compliance.C5
     url: https://www.ovhcloud.com/en/compliance/c5/
     verified: "2026-12-24"
   - field: compliance.GDPR_DPA
-    url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
-    verified: "2026-12-24"
+    url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Data_Protection_Agreement-gb.pdf
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://www.ovhcloud.com/en/compliance/soc-1-2-3/
-    verified: "2026-12-28"
+    verified: "2026-12-30"
+  - field: compliance.SOC2_TYPE2
+    url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    verified: "2026-12-30"
+  - field: compliance.SOC3
+    url: https://us.ovhcloud.com/compliance/soc-1-2-3/
+    verified: "2026-12-30"
+  - field: compliance.HIPAA_BAA
+    url: https://us.ovhcloud.com/legal/terms-of-service/
+    verified: "2026-12-30"
   - field: pricing
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
     verified: "2026-12-05"
@@ -81,29 +96,44 @@ deployment_models:
 
 regions:
   - EU
+  - CA
+  - US
 
 compliance:
   - cert: ISO27001
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/iso-27001-27017-27018/
-    verified: "2026-12-24"
-    scope: company
-    condition: except services in US datacentres
+    verified: "2026-12-30"
+    scope: service
+    condition: 'except services in US datacentres'
   - cert: C5
     level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/c5/
     verified: "2026-12-24"
     scope: company
   - cert: GDPR_DPA
-    level: stated
-    evidence_url: https://www.ovhcloud.com/en-gb/terms-and-conditions/contracts/
-    verified: "2026-12-24"
+    level: contractual
+    evidence_url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Data_Protection_Agreement-gb.pdf
+    verified: "2026-12-30"
     scope: company
   - cert: SOC2_TYPE2
-    level: stated
+    level: contractual
     evidence_url: https://www.ovhcloud.com/en/compliance/soc-1-2-3/
-    verified: "2026-12-28"
+    verified: "2026-12-30"
+    scope: product
+    condition: 'for AI Deploy, in EU regions'
+  - cert: SOC3
+    level: contractual
+    evidence_url: https://us.ovhcloud.com/compliance/soc-1-2-3/
+    verified: "2026-12-30"
+    scope: service
+    condition: 'only for the US datacentres'
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://us.ovhcloud.com/legal/terms-of-service/
+    verified: "2026-12-30"
     scope: company
+    condition: 'only from OVHcloud US'
 
 pricing:
   model: Per 1M tokens (AI Endpoints, input/output priced separately)

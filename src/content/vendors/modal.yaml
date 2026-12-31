@@ -25,7 +25,7 @@ sources:
     verified: "2026-12-05"
   - field: regions
     url: https://modal.com/docs/guide/region-selection
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.SOC2_TYPE2
     url: https://trust.modal.com/
     verified: "2026-12-24"
@@ -69,8 +69,12 @@ deployment_models:
 # across US (us), the EEA (eu -> europe), the UK (uk) and Asia-Pacific (ap) plus
 # narrower zones. Modal lists uk as a broad region distinct from eu; it was
 # omitted before the uk bucket existed.
+# GLOBAL: "Modal runs containers globally" unless a region is chosen.
 regions:
+  - GLOBAL
   - US
+  - CA
+  - MX
   - GB
   - EU
   - APAC

@@ -26,20 +26,20 @@ facts:
       - C5 contractual
       - FEDRAMP contractual
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
   fireworks-ai:
     data_residency: unknown
     parent_jurisdiction: US
-    isolation: dedicated-gpus
+    isolation: isolated-network
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
 ---
 
 Which to choose for production depends on three things: the model, how steady your traffic is, and
@@ -59,9 +59,9 @@ costs 1.5 times as much. The guide linked above says it scales to zero after an 
 default. Requests then fail until it is back up, so keep one copy running in production.
 
 **Location.** The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the
-regions where your content is stored, and AWS says it won't move content from them except as the law
-requires. That is a contract term. Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
-where data is stored. Our data therefore says Not verified.
+regions where your content is stored, and AWS says it won't move content from them except as the
+law requires. That is a contract term. Fireworks can [restrict an account to US-only
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says
+the setting doesn't cover where data is stored. Our data therefore says Not verified.
 
 Both are US companies. We haven't compared their speed, and this page doesn't rank them.

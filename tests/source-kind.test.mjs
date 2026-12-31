@@ -77,16 +77,27 @@ test('a marketing page is blocked as the evidence for a certificate or contract'
     'https://www.together.ai/blog/soc-2-compliance',
     'https://blog.example.com/we-are-certified',
     'https://example.com/press/soc-2',
+    'https://www.runpod.io',
+    'https://www.scaleway.com/en/',
+    'https://huggingface.co/',
+    'https://example.com/landing/assets/security-overview.pdf',
+    'https://example.com/blog/our-new-agreement',
   ]) {
     assert.ok(isMarketingPage(url), url);
     assert.ok(
-      problems(withBaa(url)).some((m) => /blog, article, press/.test(m)),
+      problems(withBaa(url)).some((m) =>
+        /home page, blog, article, press/.test(m),
+      ),
       url,
     );
   }
   for (const url of [
     'https://modal.com/docs/guide/security',
     'https://trust.coreweave.com/documentation',
+    'https://trust.runpod.io/',
+    'https://security.scaleway.com',
+    'https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf',
+    'https://docs.databricks.com/aws/en/resources/databricks-geos',
   ]) {
     assert.ok(!isMarketingPage(url), url);
     assert.deepEqual(problems(withBaa(url)), [], url);

@@ -24,7 +24,7 @@ sources:
     url: https://docs.coreweave.com/products/cks
     verified: "2026-12-12"
   - field: regions
-    url: https://www.coreweave.com/ai-data-centers
+    url: https://docs.coreweave.com/platform/regions/all-availability-zones
     verified: "2026-12-12"
   - field: regions
     url: https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
@@ -74,9 +74,10 @@ deployment_models:
 # two UK data centres (Crawley and London Docklands) operational since 2024,
 # hosting its NVIDIA GPU platform. Source:
 # https://www.coreweave.com/news/coreweave-announces-two-initial-data-centers-in-the-uk-are-now-operational
-# Regions carry no evidence field in schema v2.
+# CA from the docs' zone list: CA-EAST-01A, Ontario, General Access.
 regions:
   - US
+  - CA
   - GB
   - EU
 

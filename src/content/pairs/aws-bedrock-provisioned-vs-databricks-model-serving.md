@@ -16,6 +16,8 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
     verified: "2026-12-30"
+  - url: https://docs.databricks.com/aws/en/security/privacy/fedramp
+    verified: "2026-12-30"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual
@@ -26,7 +28,7 @@ facts:
       - C5 contractual
       - FEDRAMP contractual
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -36,11 +38,13 @@ facts:
     isolation: reserved-throughput
     prices_public: "true"
     certifications:
+      - C5 stated
       - FEDRAMP contractual
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
+      - SOC3 contractual
 ---
 
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves capacity on
@@ -58,11 +62,13 @@ hour, which is $7.00 at the listed $0.070 each.
 
 Location is where the evidence differs. The [AWS Customer
 Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where your content is
-stored, and AWS says it won't move content from them except as the law requires. That is a contract
-term. Databricks says it processes customer content in the same
+stored, and AWS says it won't move content from them except as the law requires. That is a
+contract term. Databricks says it processes customer content in the same
 [Geo](https://docs.databricks.com/aws/en/resources/databricks-geos), a group of regions, as your
 workspace unless cross-Geo processing is on. It is on by default outside the US and EU. That is
 product documentation, so we record it as Stated.
 
-Both list FedRAMP, and in both cases the public page leaves the exact product unclear: see [what
-certifications name](/blog/what-ai-hosting-certifications-cover/). Both are US companies.
+Both list FedRAMP. Databricks'
+[documentation](https://docs.databricks.com/aws/en/security/privacy/fedramp) names Model Serving.
+AWS ties it to Bedrock's serverless models, so ask whether Provisioned Throughput is included: see
+[what certifications name](/blog/what-ai-hosting-certifications-cover/). Both are US companies.

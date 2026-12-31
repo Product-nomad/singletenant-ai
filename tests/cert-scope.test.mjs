@@ -47,13 +47,13 @@ test('a scope that changes in the data stops the build and says what to write', 
     change('modal', 'SOC2_TYPE2', { scope: 'product' }),
   );
   assert.ok(
-    issues.some((i) => i.includes('4 name the product')),
+    issues.some((i) => i.includes('12 name the product')),
     issues.join('\n'),
   );
-  assert.ok(issues.some((i) => i.includes('| SOC 2 Type II | 15 | 3 |')));
+  assert.ok(issues.some((i) => i.includes('| SOC 2 Type II | 15 | 5 |')));
   assert.ok(
     issues.some((i) =>
-      i.includes('baseten, coreweave, huggingface-inference-endpoints, modal'),
+      i.includes('huggingface-inference-endpoints, modal, nebius'),
     ),
   );
 });
@@ -75,16 +75,16 @@ test('a removed certification or an added contract stops the build', () => {
       : v,
   );
   assert.ok(
-    certFigureIssues(text, more).some((i) => i.includes('29 contracts')),
+    certFigureIssues(text, more).some((i) => i.includes('31 contracts')),
   );
 });
 
 test('a wrong figure anywhere in the text is caught', () => {
   for (const [a, b] of [
-    ['24 cover the company', '25 cover the company'],
-    ['| Unclear | 8 |', '| Unclear | 9 |'],
-    ['| FedRAMP | 3 | 0 | 1 | 0 | 2 |', '| FedRAMP | 3 | 1 | 0 | 0 | 2 |'],
-    ['Of 44 certifications', 'Of 62 certifications'],
+    ['19 cover the company', '20 cover the company'],
+    ['| Unclear | 3 |', '| Unclear | 4 |'],
+    ['| FedRAMP | 5 | 2 | 2 | 0 | 1 |', '| FedRAMP | 5 | 1 | 3 | 0 | 1 |'],
+    ['Of 50 certifications', 'Of 62 certifications'],
     ['## How we counted', 'Only 3 of 62 name it.\n\n## How we counted'],
   ]) {
     assert.ok(text.includes(a), a);

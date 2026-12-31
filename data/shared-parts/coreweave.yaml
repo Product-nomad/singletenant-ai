@@ -20,16 +20,15 @@ parts:
       - url: https://docs.coreweave.com/products/inference/models
       - url: https://docs.coreweave.com/products/inference/scaling
   - part: network
-    answer: no-evidence
-    summary: You get your own entry point, called a gateway. The pages don't say whether the network behind it is shared.
-    first_looked: "2026-12-30"
+    answer: shared-kept-apart
+    summary: CoreWeave's cloud carries several customers. Your deployment gets its own entry point, called a gateway.
+    kept_apart_by: a separate private network for each customer.
+    checked: "2026-12-30"
     sources:
-      - url: https://docs.coreweave.com/products/inference/gateways
-      - url: https://docs.coreweave.com/products/inference/dedicated
-    notes:
-      - text: CoreWeave says this of all its customers. It names no product, and doesn't say what is shared.
-        url: https://docs.coreweave.com/policies/terms-of-service/security-and-compliance
-        quote: comprehensive logical separation of all its customers in storage, network and execution layers
+      - url: https://docs.coreweave.com/security
+        quote: supports multiple tenants with resource-intensive workloads
+      - url: https://docs.coreweave.com/security
+        quote: network segmentation and virtual private cloud (VPC) architectures provide tenant isolation
   - part: storage
     answer: no-evidence
     summary: Your model stays in your own CoreWeave storage bucket. The pages don't say whether the storage under it is shared.

@@ -18,12 +18,12 @@ sources:
     verified: "2026-12-24"
   - url: https://modal.com/docs/guide/region-selection
     verified: "2026-12-24"
-  - url: https://docs.baseten.co/deployment/regional-deployments
-    verified: "2026-12-24"
   - url: https://www.baseten.co/terms-and-conditions/
     verified: "2026-12-24"
   - url: https://modal.com/docs/guide/security
     verified: "2026-12-24"
+  - url: https://docs.baseten.co/deployment/regional-environments
+    verified: "2026-12-30"
 facts:
   baseten:
     data_residency: stated
@@ -31,6 +31,7 @@ facts:
     isolation: customer-vpc
     prices_public: "true"
     certifications:
+      - FEDRAMP contractual
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
@@ -49,9 +50,9 @@ facts:
 Both serve your models on GPUs they manage. They differ in price, where the workload can run, and
 how firmly they commit to a location.
 
-[Baseten](/vendors/baseten/) [bills GPUs by the minute](https://www.baseten.co/pricing): an H100 is
-about $6.50 an hour. [Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing): an
-H100 is about $4.29 an hour, with processor and memory on top.
+[Baseten](/vendors/baseten/) [bills GPUs by the minute](https://www.baseten.co/pricing): an H100
+is about $6.50 an hour. [Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing):
+an H100 is about $4.29 an hour, with processor and memory on top.
 
 Baseten has more hosting options. It also offers
 [single-tenant](https://docs.baseten.co/hosting-options/single-tenant) hosting on infrastructure
@@ -60,11 +61,11 @@ that keeps prompts and outputs inside your own cloud account.
 
 Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
 regions you choose without your written consent. That is a contract term. Its [guide to
-regions](https://modal.com/docs/guide/region-selection) adds that a chosen region costs 1.15 to 1.75
-times the base price. Baseten's [regional
-deployments](https://docs.baseten.co/deployment/regional-deployments) restrict every copy of a model
-to one region, the US or the EU. That is a product control, not a contract term, so we record it as
-Stated.
+regions](https://modal.com/docs/guide/region-selection) adds that a chosen region costs 1.15 to
+1.75 times the base price. Baseten's [regional
+environments](https://docs.baseten.co/deployment/regional-environments) keep every copy of a
+model, and the requests sent to it, in one region. That is in its documentation, not its contract
+terms, so we record it as Stated.
 
 For health data, Baseten's [terms](https://www.baseten.co/terms-and-conditions/) offer a HIPAA
 business associate agreement as an addendum. Modal's [security

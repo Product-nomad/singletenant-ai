@@ -16,6 +16,7 @@ import {
   openQuestions,
 } from '../lib/open-questions.mjs';
 import { loadSharedParts, sharedPartQuestions } from '../lib/shared-parts.mjs';
+import { unreadPages } from '../lib/vendor-questions.mjs';
 
 const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
 const changes = loadChanges();
@@ -99,6 +100,7 @@ const CAUSE: Record<string, string> = {
                 <li id={q.id}>
                   <h3>{q.question}</h3>
                   <p>{q.note}</p>
+                  <p class="oq-send"><b>Ask the vendor:</b> <q>{q.send}</q></p>
                   <p class="oq-meta">
                     First recorded <time datetime={q.since}>{day(q.since)}</time>,{' '}
                     <span data-since={q.since}>{days(daysOpen(q.since, today))}</span> ago ·{' '}
@@ -130,6 +132,21 @@ const CAUSE: Record<string, string> = {
           </ul>
         </section>
       )}
+
+      <h2 id="unread">Pages we couldn't read</h2>
+      <p>
+        These wouldn't load for us, need a sign-in, or are sent only on request. We
+        don't sign in, fill in forms or get round blocks, so an answer may be in one.
+      </p>
+      <ul>
+        {unreadPages().map((u) => (
+          <li>
+            <a href={`/vendors/${u.vendor}/`}>{vendors.find((v: { slug: string }) => v.slug === u.vendor)?.name}</a>:{' '}
+            {u.what}. {u.reason[0].toUpperCase() + u.reason.slice(1)} (tried {day(u.tried)}).{' '}
+            <a href={u.url} target="_blank" rel="noopener noreferrer">Page</a>
+          </li>
+        ))}
+      </ul>
 
       <h2 id="how">How this list is made</h2>
       <p>
@@ -163,5 +180,6 @@ const CAUSE: Record<string, string> = {
   .oq-list li:target { border-left: 3px solid var(--color-accent); padding-left: 0.8rem; }
   .oq-list h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
   .oq-list p { margin: 0; font-size: 0.95rem; }
+  .oq-list .oq-send { margin-top: 0.35rem; }
   .oq-list .oq-meta { margin-top: 0.3rem; font-size: 0.85rem; color: var(--color-ink-soft); }
 </style>

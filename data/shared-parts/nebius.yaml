@@ -60,13 +60,17 @@ parts:
         quote: Use common base URL API for all dedicated endpoint management operations
   - part: logs
     answer: no-evidence
-    summary: The pages don't say whether your logs are held with other customers'.
+    summary: Nebius's own pages disagree on whether prompts are kept by default. Turn on zero data retention, and get it in writing.
     first_looked: "2026-12-30"
     sources:
+      - url: https://docs.nebius.com/legal/token-factory
       - url: https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
       - url: https://docs.nebius.com/legal/dpa
     notes:
-      - text: Prompts and outputs are kept unless you turn on zero data retention.
+      - text: The service terms say prompts are not stored by default.
+        url: https://docs.nebius.com/legal/token-factory
+        quote: By default, Nebius does not store
+      - text: The legal guide says they are kept unless you change a setting.
         url: https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
         quote: Unless you enable Zero Data Retention, we keep your inputs and outputs
   - part: prompt-caching

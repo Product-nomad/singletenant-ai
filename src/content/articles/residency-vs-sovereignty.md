@@ -2,7 +2,7 @@
 title: "Data residency vs data sovereignty vs operational sovereignty"
 description: "Data residency is where data sits; data sovereignty is whose law governs it; operational sovereignty is who can reach it. How the LLM hosts we track compare on each."
 pub_date: 2026-07-19
-updated: 2026-11-23
+updated: 2026-12-30
 category: "guide"
 target_keyword: "data residency vs data sovereignty"
 keywords:
@@ -93,7 +93,8 @@ The three stack rather than compete:
   database, [Civo](/vendors/civo/) is the only UK-parented host and the only
   one recorded as sovereign for the UK, a different position for a UK buyer
   than any EU- or US-parented option; [OVHcloud](/vendors/ovhcloud/) and
-  [Scaleway](/vendors/scaleway/) are recorded as sovereign for the EU. The
+  [Scaleway](/vendors/scaleway/), with [Infercom](/vendors/infercom/), are
+  recorded as sovereign for the EU. The
   [UK buyer's position](/blog/uk-buyer-position/) sets out what that does and
   does not settle.
 
@@ -132,3 +133,5 @@ three, and to know which one a vendor's claim actually covers.
 
 This piece is analysis, not legal advice. A specific procurement should be
 checked against the current rules and with counsel.
+
+*Correction, 30 December 2026: we had the grades for Civo and Scaleway the wrong way round. Civo's data processing agreement ties personal data to the jurisdiction you select, so it is Contractual. Scaleway's promises only notice, so it is Stated.*

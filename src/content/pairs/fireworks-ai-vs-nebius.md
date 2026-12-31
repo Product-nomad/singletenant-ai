@@ -26,30 +26,30 @@ facts:
   fireworks-ai:
     data_residency: unknown
     parent_jurisdiction: US
-    isolation: dedicated-gpus
+    isolation: isolated-network
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
       - HIPAA_BAA stated
       - ISO27001 contractual
-      - SOC2_TYPE2 stated
+      - SOC2_TYPE2 contractual
   nebius:
     data_residency: contractual
     parent_jurisdiction: NL
     isolation: dedicated-gpus
-    prices_public: unknown
+    prices_public: "false"
     certifications:
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
-      - ISO27001 stated
-      - SOC2_TYPE2 stated
-      - SOC3 stated
+      - HIPAA_BAA stated
+      - ISO27001 contractual
+      - SOC2_TYPE2 contractual
+      - SOC3 contractual
 ---
 
 [Nebius](/vendors/nebius/) is the one with a European parent. Under its [services
-agreement](https://docs.nebius.com/legal/agreement), customers outside the United States and Israel
-contract with Nebius B.V. under Dutch law. Newer US customers of its inference service contract with
-Nebius Inc. instead. [Fireworks AI](/vendors/fireworks-ai/) is a US company, and its
+agreement](https://docs.nebius.com/legal/agreement), customers outside the United States and
+Israel contract with Nebius B.V. under Dutch law. Newer US customers of its inference service
+contract with Nebius Inc. instead. [Fireworks AI](/vendors/fireworks-ai/) is a US company, and its
 [terms](https://fireworks.ai/terms-of-service) are governed by Delaware law.
 
 Nebius doesn't claim to be sovereign for the EU, and we don't record it as such.
@@ -57,15 +57,15 @@ Nebius doesn't claim to be sovereign for the EU, and we don't record it as such.
 The Nebius [data processing agreement](https://docs.nebius.com/legal/dpa) says dedicated endpoints
 process your content in the region you select, apart from limited processing needed to run and
 support the service. That is a contract term. Fireworks can [restrict an account to US-only
-inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says the setting doesn't cover
-where data is stored. Our data therefore says Not verified.
+inference](https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location), but says
+the setting doesn't cover where data is stored. Our data therefore says Not verified.
 
-Fireworks [bills dedicated deployments by the GPU second](https://fireworks.ai/pricing): an H100 is
-$8.00 an hour, and keeping it in a chosen region costs 1.5 times as much. Nebius bills a dedicated
-endpoint [while at least one replica is
+Fireworks [bills dedicated deployments by the GPU second](https://fireworks.ai/pricing): an H100
+is $8.00 an hour, and keeping it in a chosen region costs 1.5 times as much. Nebius bills a
+dedicated endpoint [while at least one replica is
 running](https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy),
 and we found no public dedicated rate.
 
 Nebius offers [shared or single-tenant
-endpoints](https://nebius.com/services/token-factory/enterprise-grade-inference). Fireworks gives a
-deployment [dedicated GPUs](https://docs.fireworks.ai/guides/ondemand-deployments).
+endpoints](https://nebius.com/services/token-factory/enterprise-grade-inference). Fireworks gives
+a deployment [dedicated GPUs](https://docs.fireworks.ai/guides/ondemand-deployments).

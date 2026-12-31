@@ -22,6 +22,8 @@ sources:
     verified: "2026-12-24"
   - url: https://modal.com/docs/guide/security
     verified: "2026-12-24"
+  - url: https://docs.databricks.com/aws/en/security/privacy/fedramp
+    verified: "2026-12-30"
 facts:
   databricks-model-serving:
     data_residency: stated
@@ -29,11 +31,13 @@ facts:
     isolation: reserved-throughput
     prices_public: "true"
     certifications:
+      - C5 stated
       - FEDRAMP contractual
       - GDPR_DPA contractual
       - HIPAA_BAA contractual
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
+      - SOC3 contractual
   modal:
     data_residency: contractual
     parent_jurisdiction: US
@@ -44,14 +48,15 @@ facts:
       - SOC2_TYPE2 contractual
 ---
 
-[Databricks Model Serving](/vendors/databricks-model-serving/) serves models inside a data platform.
-[Modal](/vendors/modal/) runs any model or code you give it on GPUs it manages.
+[Databricks Model Serving](/vendors/databricks-model-serving/) serves models inside a data
+platform. [Modal](/vendors/modal/) runs any model or code you give it on GPUs it manages.
 
-Modal's list price is lower for the same chip. It [bills by the second](https://modal.com/pricing):
-an H100 is about $4.29 an hour, with processor and memory on top. On Databricks, GPU serving is
-[priced in Databricks units](https://www.databricks.com/product/pricing/model-serving): an H100 uses
-100 an hour, which is $7.00 at the listed $0.070 each, with the cloud machine included. Both can
-[scale to zero](https://docs.databricks.com/aws/en/machine-learning/model-serving/) when idle.
+Modal's list price is lower for the same chip. It [bills by the
+second](https://modal.com/pricing): an H100 is about $4.29 an hour, with processor and memory on
+top. On Databricks, GPU serving is [priced in Databricks
+units](https://www.databricks.com/product/pricing/model-serving): an H100 uses 100 an hour, which
+is $7.00 at the listed $0.070 each, with the cloud machine included. Both can [scale to
+zero](https://docs.databricks.com/aws/en/machine-learning/model-serving/) when idle.
 
 Location is the clearest difference. Modal's [terms](https://modal.com/legal/terms) say it won't
 process customer data outside the regions you choose without your written consent. That is a
@@ -61,6 +66,7 @@ workspace unless cross-Geo processing is on. It is on by default outside the US 
 product documentation, so we record it as Stated.
 
 Databricks lists [FedRAMP authorisations](https://www.databricks.com/trust/compliance/fedramp) on
-AWS and Azure. The page doesn't say whether Model Serving is included, so ask. For health data, it
+AWS and Azure. Its [documentation](https://docs.databricks.com/aws/en/security/privacy/fedramp)
+lists Model Serving for custom models as covered on AWS, in named US regions. For health data, it
 publishes a standard [HIPAA agreement](https://www.databricks.com/legal/baa), while Modal offers
 HIPAA on its [Enterprise plan](https://modal.com/docs/guide/security). Both are US companies.

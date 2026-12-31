@@ -28,7 +28,7 @@ facts:
       - C5 contractual
       - FEDRAMP contractual
       - GDPR_DPA contractual
-      - HIPAA_BAA contractual
+      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -60,7 +60,7 @@ break-even](/guides/tco-dedicated-vs-shared/).
 
 Both put location in the contract. The [AWS Customer Agreement](https://aws.amazon.com/agreement/)
 lets you choose the regions where your content is stored, and AWS says it won't move content from
-them except as the law requires. Modal's [terms](https://modal.com/legal/terms) say it won't process
-customer data outside the regions you choose without your written consent.
+them except as the law requires. Modal's [terms](https://modal.com/legal/terms) say it won't
+process customer data outside the regions you choose without your written consent.
 
 Both are US companies.

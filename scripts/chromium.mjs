@@ -2,7 +2,7 @@
 // browser than the headless shell. Everything a visitor could open is opened (scripts/open-page.mjs). Used by
 // scripts/render-text.mjs and scripts/shared-parts-pages.mjs. Nothing is downloaded.
 import { chromium } from 'playwright';
-import { readAllIn, readAllUnclicked } from './open-page.mjs';
+import { readAllBut, readAllUnclicked } from './open-page.mjs';
 import { desktopUserAgent } from './render-lib.mjs';
 
 const READ_LIMIT = 45_000; // the page's own limit on clicking is 30 seconds
@@ -18,9 +18,24 @@ const within = (promise, ms) => {
 
 // A click can send a page's own script into an endless loop (Microsoft's "Expand table", 30 Dec 2026), which would hang us
 // and in the end take the browser down. Stop the script, then read everything in the page without clicking.
-async function readFrame(frame, cdp, limit) {
-  const all = await within(frame.evaluate(...readAllIn), limit);
+async function readFrame(frame, cdp, limit, skip) {
+  let gone = false;
+  const all = await within(
+    frame.evaluate(...readAllBut(skip)).catch((e) => {
+      gone = /navigation|destroyed|detached/i.test(e.message);
+      return null;
+    }),
+    limit,
+  );
+  if (all?.left !== undefined) return { left: all.left };
   if (all) return all;
+  if (gone) {
+    const name = await within(
+      frame.evaluate(() => window.name),
+      5000,
+    );
+    return { left: name?.startsWith('clicked: ') ? name.slice(9) : '' };
+  }
   await within(cdp.send('Runtime.terminateExecution'), 5000);
   const unclicked = await within(frame.evaluate(...readAllUnclicked), 20000);
   return unclicked && { ...unclicked, partial: true };
@@ -45,20 +60,27 @@ export async function readWithChromium(url, shared, limit = READ_LIMIT) {
       extraHTTPHeaders: { 'Accept-Language': 'en-GB,en;q=0.9' },
     });
     const page = await context.newPage();
-    // Read once the text is there. Some pages never go quiet (chat widgets, analytics) or never finish loading (video), so
-    // those waits have a limit and no page is given up for them. One retry on a network error such as a DNS miss.
+    // Read once the text is there and has stopped growing. "Loaded" can't be the sign: some pages never report it
+    // (databricks.com), some take 20 seconds to send any text (azure.microsoft.com), some never go quiet.
     const open = async () => {
-      const go = () =>
-        page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
-      // If the page is there but a slow script holds up the rest (databricks.com), read what has come.
-      const res = await go().catch(async (e) => {
-        if (/Timeout/.test(e.message) && page.url() !== 'about:blank')
-          return null;
+      const go = () => page.goto(url, { waitUntil: 'commit', timeout: 30000 });
+      const res = await go().catch(async () => {
         await new Promise((r) => setTimeout(r, 3000));
         return go();
       });
+      const size = () =>
+        within(
+          page.evaluate(() => document.body?.innerText.trim().length ?? 0),
+          3000,
+        );
+      for (let last = -1, still = 0, i = 0; i < 40 && still < 3; i++) {
+        const now = (await size()) ?? 0;
+        still = now > 0 && now === last ? still + 1 : 0;
+        last = now;
+        await page.waitForTimeout(700);
+      }
       await page
-        .waitForLoadState('networkidle', { timeout: 8000 })
+        .waitForLoadState('networkidle', { timeout: 6000 })
         .catch(() => {});
       return res;
     };
@@ -78,9 +100,25 @@ export async function readWithChromium(url, shared, limit = READ_LIMIT) {
     const finalUrl = page.url();
     const parts = [];
     const cdp = await context.newCDPSession(page); // before anything can hang: a page that has can't be attached to
-    for (const frame of page.frames()) {
-      const got = await readFrame(frame, cdp, limit);
-      if (got?.text.trim()) parts.push(got);
+    const main = page.mainFrame();
+    const skip = [];
+    let got = await readFrame(main, cdp, limit, skip);
+    // A button that takes the visitor elsewhere: open the page again and leave that button alone.
+    while (got?.left !== undefined && skip.length < 8) {
+      if (!got.left || skip.includes(got.left)) break;
+      skip.push(got.left);
+      await open();
+      got = await readFrame(main, cdp, limit, skip);
+    }
+    if (got?.left !== undefined) {
+      await open();
+      got = await within(main.evaluate(...readAllUnclicked), 20000);
+      if (got) got.partial = true;
+    }
+    if (got?.text.trim()) parts.push(got);
+    for (const frame of page.frames().filter((f) => f !== main)) {
+      const inner = await readFrame(frame, cdp, limit, []);
+      if (inner?.text?.trim()) parts.push(inner);
     }
     return {
       status,

@@ -27,6 +27,7 @@ import { loadPricingSheets } from '../../lib/pricing.mjs';
 import { vendorProfileSchema } from '../../lib/schema.mjs';
 import { loadSharedParts } from '../../lib/shared-parts.mjs';
 import { vendorTitle, withBrand } from '../../lib/titles.mjs';
+import { unreadPages, vendorQuestions } from '../../lib/vendor-questions.mjs';
 
 export const getStaticPaths = (async () => {
   const vendors = await getCollection('vendors');
@@ -42,6 +43,10 @@ const { data } = vendor;
 const pricingSheet = loadPricingSheets().get(data.slug);
 // Pilot, a few vendors only (data/shared-parts).
 const sharedParts = loadSharedParts().get(data.slug);
+
+// What the vendor's public pages don't answer, in words a buyer can send.
+const questions = vendorQuestions(data);
+const unread = unreadPages(data.slug);
 
 // Schema.org: the SoftwareApplication (now with provider + last-verified date)
 // plus a BreadcrumbList, emitted as one @graph. See src/lib/schema.mjs.
@@ -277,6 +282,43 @@ const fmtUnknown = (val: string | boolean) => {
         )
       }
 
+      {
+        questions.length > 0 && (
+          <div>
+            <div class="fact-section-head">
+              <h2 class="m-0" id="ask">Ask {data.name}</h2>
+            </div>
+            <p class="m-0 mb-3 max-w-3xl">
+              We couldn't answer these from the vendor's public pages. The answer
+              may exist and be shared privately, so a question here is never a no.
+            </p>
+            <ol class="ask m-0 pl-5 max-w-3xl">
+              {questions.map((q) => <li>{q.send}</li>)}
+            </ol>
+          </div>
+        )
+      }
+
+      {
+        unread.length > 0 && (
+          <div>
+            <div class="fact-section-head">
+              <h2 class="m-0" id="unread">What we couldn't read</h2>
+            </div>
+            <p class="m-0 mb-3 max-w-3xl">
+              The answer to a question above may be in here.
+            </p>
+            <ul class="m-0 pl-5 max-w-3xl">
+              {unread.map((u) => (
+                <li>
+                  We couldn't read {u.what}: {u.reason} (tried {u.tried}). <EvidenceLink url={u.url} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
       <div>
         <div class="fact-section-head">
           <h2 class="m-0">Sources</h2>
@@ -323,6 +365,8 @@ const fmtUnknown = (val: string | boolean) => {
 </BaseLayout>
 
 <style>
+  .ask { list-style: decimal; }
+  .ask li { margin: 0 0 0.6rem; padding-left: 0.25rem; }
   .fact-section-head {
     display: flex;
     align-items: baseline;

@@ -23,10 +23,7 @@ sources:
     verified: "2026-12-05"
   - field: regions
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
-    verified: "2026-12-05"
-  - field: regions
-    url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: compliance.SOC3
     url: https://aws.amazon.com/compliance/services-in-scope/SOC/
     verified: "2026-12-24"
@@ -34,8 +31,8 @@ sources:
     url: https://aws.amazon.com/compliance/iso-certified/
     verified: "2026-12-24"
   - field: compliance.HIPAA_BAA
-    url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
-    verified: "2026-12-24"
+    url: https://aws.amazon.com/compliance/hipaa-compliance/
+    verified: "2026-12-30"
   - field: compliance.C5
     url: https://aws.amazon.com/compliance/services-in-scope/C5/
     verified: "2026-12-24"
@@ -89,6 +86,8 @@ deployment_models:
 # (London)", United Kingdom, so uk is recorded alongside europe.
 regions:
   - US
+  - CA
+  - BR
   - GB
   - EU
   - APAC
@@ -107,9 +106,9 @@ compliance:
     verified: "2026-12-24"
     scope: service
   - cert: HIPAA_BAA
-    level: contractual
-    evidence_url: https://aws.amazon.com/compliance/hipaa-eligible-services-reference/
-    verified: "2026-12-24"
+    level: stated
+    evidence_url: https://aws.amazon.com/compliance/hipaa-compliance/
+    verified: "2026-12-30"
     scope: service
   - cert: C5
     level: contractual

@@ -21,29 +21,23 @@ sources:
     url: https://docs.nebius.com/overview/regions
     verified: "2026-12-24"
   - field: compliance.SOC2_TYPE2
-    url: https://nebius.com/trust-center
-    verified: "2026-12-24"
+    url: https://nebius.com/trust-center/soc-2
+    verified: "2026-12-30"
   - field: compliance.SOC3
-    url: https://nebius.com/trust-center
-    verified: "2026-12-24"
+    url: https://assets.nebius.com/assets/d0b8c921-777c-4ecc-b79f-e1d6259a4e85/Nebius%20SOC%203%20Report%202026%20-%20Final.pdf
+    verified: "2026-12-30"
   - field: compliance.ISO27001
-    url: https://nebius.com/trust-center
-    verified: "2026-12-24"
+    url: https://nebius.com/trust-center/iso-27001
+    verified: "2026-12-30"
   - field: compliance.GDPR_DPA
     url: https://docs.nebius.com/legal/dpa
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: compliance.HIPAA_BAA
     url: https://docs.nebius.com/legal/hipaa
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: pricing
     url: https://nebius.com/services/token-factory/inference-service
-    verified: "2026-12-24"
-  - field: pricing
-    url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
-    verified: "2026-12-24"
-  - field: pricing
-    url: https://nebius.com/services/token-factory/enterprise-grade-inference
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: sovereignty.data_residency_guarantee
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"
@@ -79,37 +73,37 @@ regions:
 
 compliance:
   - cert: SOC2_TYPE2
-    level: stated
-    evidence_url: https://nebius.com/trust-center
-    verified: "2026-12-24"
-    scope: company
+    level: contractual
+    evidence_url: https://nebius.com/trust-center/soc-2
+    verified: "2026-12-30"
+    scope: product
   - cert: SOC3
-    level: stated
-    evidence_url: https://nebius.com/trust-center
-    verified: "2026-12-24"
-    scope: company
+    level: contractual
+    evidence_url: https://assets.nebius.com/assets/d0b8c921-777c-4ecc-b79f-e1d6259a4e85/Nebius%20SOC%203%20Report%202026%20-%20Final.pdf
+    verified: "2026-12-30"
+    scope: product
   - cert: ISO27001
-    level: stated
-    evidence_url: https://nebius.com/trust-center
-    verified: "2026-12-24"
-    scope: company
+    level: contractual
+    evidence_url: https://nebius.com/trust-center/iso-27001
+    verified: "2026-12-30"
+    scope: product
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://docs.nebius.com/legal/dpa
-    verified: "2026-12-24"
-    scope: company
-  - cert: HIPAA_BAA
-    level: contractual
-    evidence_url: https://docs.nebius.com/legal/hipaa
-    verified: "2026-12-24"
+    verified: "2026-12-30"
     scope: product
-    condition: with zero data retention, on eligible API methods
+  - cert: HIPAA_BAA
+    level: stated
+    evidence_url: https://docs.nebius.com/legal/hipaa
+    verified: "2026-12-30"
+    scope: product
+    condition: 'for two chat endpoints, with Zero Data Retention on'
 
 pricing:
-  model: Per-token pricing, including dedicated endpoints; replicas billed while running
-  public: unknown
+  model: Per token for shared endpoints; dedicated endpoints per GPU-hour, price on request
+  public: false
   evidence_url: https://nebius.com/services/token-factory/inference-service
-  verified: "2026-12-24"
+  verified: "2026-12-30"
 
 sovereignty:
   # DPA 6.1 (checked 2026-10-22): for Token Factory dedicated endpoints,

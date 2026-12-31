@@ -65,16 +65,19 @@ region reads as what it is.
 
 ## Walking the sixteen
 
-Three vendors in the database are EU-parented.
+Three of these sixteen are EU-parented.
 [Nebius](/vendors/nebius/) contracts through a Dutch entity
 (parent jurisdiction NL). [OVHcloud](/vendors/ovhcloud/) is French.
-[Scaleway](/vendors/scaleway/) is also French. Scaleway and OVHcloud both
-commit in their contract terms to keeping data in the location the customer
-selects, which our [evidence levels](/methodology/#evidence-levels) record as
-Contractual. Nebius's
-[Data Processing Agreement](https://docs.nebius.com/legal/dpa) (section 6.1,
-checked 22 October 2026) now commits dedicated endpoints to the region the
-customer selects, so it is Contractual too. Jurisdiction and residency stay separate even here.
+[Scaleway](/vendors/scaleway/) is also French. OVHcloud and Nebius both
+commit in their contract terms to the location the customer selects, which our
+[evidence levels](/methodology/#evidence-levels) record as Contractual
+(Nebius in section 6.1 of its
+[Data Processing Agreement](https://docs.nebius.com/legal/dpa), for dedicated
+endpoints). Scaleway's
+[agreement](https://www-uploads.scaleway.com/DPA_2024_ENG_b0abb5cc26.pdf) lets
+you pick the location, but promises only to tell you before personal data is
+stored outside the EU, so we record it as Stated. Jurisdiction and residency
+stay separate even here.
 OVHcloud and Scaleway also claim sovereignty for their EU services on their own
 pages, so the data records them as sovereign for the EU; Nebius makes no such
 claim on the pages checked, so it is EU-parented without being recorded as EU
@@ -87,8 +90,10 @@ control is a UK-resident individual, with no foreign parent. The data records
 it as sovereign for the United Kingdom, and it is the only vendor here whose
 parent jurisdiction and residency point at the same country. Civo states that it keeps
 data in the UK under UK law, and there is no foreign parent to pull it into
-another jurisdiction. That statement is on Civo's own pages rather than in its
-service terms, so our data records it as Stated. For a UK buyer that is a genuinely different position
+another jurisdiction. Its
+[data processing agreement](https://www.civo.com/legal/data-processing-agreement)
+also commits to processing personal data in the jurisdiction you select, so our
+data records it as Contractual. For a UK buyer that is a genuinely different position
 from an EU-parented vendor, which is still foreign jurisdiction to a UK firm,
 and different again from a US-parented vendor offering a UK region, where the
 region is UK but the controlling law is not. The
@@ -108,8 +113,9 @@ region. On our current data that is
 [Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/). Every one
 has a US parent jurisdiction. Some go further on residency: AWS, Azure, Modal
 and Vertex AI commit in their contract terms to keeping data in a
-customer-chosen region, while Baseten, Databricks, Fireworks AI and RunPod
-state it only on their own pages. A contractual commitment is real and useful,
+customer-chosen region, while Baseten and Databricks state it only on their own
+pages. For the others we found a choice of where a workload runs, but no promise
+about the data. A contractual commitment is real and useful,
 but it is a residency commitment. It constrains where the data sits. It does not change the
 fact that the company holding it answers to US law.
 
@@ -117,15 +123,15 @@ That distinction is the whole point. A US-parented vendor with an EU region and
 a residency guarantee has answered the residency question well and the
 sovereignty question not at all.
 
-A final pair is US-parented and names no region outside the US that a buyer can
-pin, for different reasons. [NVIDIA NIM](/vendors/nvidia-nim/) is
+The last two are US-parented as well. [NVIDIA NIM](/vendors/nvidia-nim/) is
 run-anywhere software: you deploy the containers on infrastructure you choose,
 so there is no vendor-published region at all, and residency is whatever your
-own hosting is. [Together AI](/vendors/together-ai/) lets you
-[choose the regions a dedicated deployment runs in](https://docs.together.ai/docs/dedicated-endpoints/manage),
-but the regions its documentation names are in the US, and its terms make no
-residency commitment. Our data therefore records residency as Stated and the
-region as US, so a buyer cannot lean on an EU-region claim.
+own hosting is. [Together AI](/vendors/together-ai/) names US regions in its
+docs, and its
+[help centre](https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment)
+offers EU data centres, through sales, for customers who need inference and
+storage to stay in the EU. Its terms make no residency commitment, so our data
+records it as Stated. Get it written into your contract.
 
 ## What a regulated buyer should ask
 
@@ -156,3 +162,5 @@ The [jurisdictions index](/jurisdictions/) groups the same data by
 jurisdiction. Residency and sovereignty are
 different columns because they are different questions. Treating an EU region as
 EU sovereignty is the most common way to get this wrong.
+
+*Correction, 30 December 2026: an earlier version said Scaleway's location commitment was contractual, Civo's was not, RunPod and Fireworks AI stated one, and Together AI named only US regions. We read each source again. Logged on the [corrections page](/corrections/).*

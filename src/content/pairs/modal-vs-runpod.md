@@ -16,7 +16,7 @@ sources:
     verified: "2026-12-24"
   - url: https://modal.com/legal/terms
     verified: "2026-12-24"
-  - url: https://trust.runpod.io
+  - url: https://www.runpod.io/legal/data-processing-agreement
     verified: "2026-12-30"
 facts:
   modal:
@@ -28,13 +28,12 @@ facts:
       - GDPR_DPA contractual
       - SOC2_TYPE2 contractual
   runpod:
-    data_residency: stated
+    data_residency: unknown
     parent_jurisdiction: US
     isolation: dedicated-gpus
     prices_public: "true"
     certifications:
       - GDPR_DPA contractual
-      - HIPAA_BAA stated
       - ISO27001 contractual
       - SOC2_TYPE2 contractual
       - SOC3 contractual
@@ -43,17 +42,18 @@ facts:
 Both are US companies that people use to serve open models. They differ in how much they run for
 you, and in how firmly they commit to a location.
 
-[Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing): an H100 is about $4.29 an
-hour, with processor and memory on top. Its [Endpoints](https://modal.com/docs/guide/endpoints) run
-a model on dedicated capacity at the same rates. [RunPod](/vendors/runpod/) [rents whole
-GPUs](https://www.runpod.io/pricing), billed by the second: on Secure Cloud an H100 is $2.89 (PCIe)
-or $4.39 (SXM) an hour.
+[Modal](/vendors/modal/) [bills by the second](https://modal.com/pricing): an H100 is about $4.29
+an hour, with processor and memory on top. Its [Endpoints](https://modal.com/docs/guide/endpoints)
+run a model on dedicated capacity at the same rates. [RunPod](/vendors/runpod/) [rents whole
+GPUs](https://www.runpod.io/pricing), billed by the second: on Secure Cloud an H100 is $2.89
+(PCIe) or $4.39 (SXM) an hour.
 
-RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional (T3/T4)
-data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for business
-data.
+RunPod has [two clouds](https://docs.runpod.io/pods/overview): Secure Cloud in professional
+(T3/T4) data centres, and Community Cloud on vetted third-party machines. Use Secure Cloud for
+business data.
 
 Modal's [terms](https://modal.com/legal/terms) say it won't process customer data outside the
-regions you choose without your written consent. That is a contract term. RunPod's [trust
-centre](https://trust.runpod.io) says you can place workloads in the jurisdictions your policies
-require. That is the vendor's own page, not a contract term, so we record it as Stated.
+regions you choose without your written consent. That is a contract term. RunPod lets you pick a
+region, but its [data processing agreement](https://www.runpod.io/legal/data-processing-agreement)
+says that doesn't by itself fix where backups, logs or support access are. Our data therefore says
+Not verified.

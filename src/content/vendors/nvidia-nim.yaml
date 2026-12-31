@@ -23,12 +23,9 @@ sources:
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-24"
-  - field: compliance.ISO27001
-    url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-28"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-24"
+    verified: "2026-12-30"
   - field: pricing
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
@@ -43,10 +40,10 @@ sources:
     verified: "2026-12-05"
   - field: notes
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: notes
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: isolation
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
     verified: "2026-12-12"
@@ -66,15 +63,10 @@ deployment_models:
 regions: []
 
 compliance:
-  - cert: ISO27001
-    level: stated
-    evidence_url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
-    verified: "2026-12-28"
-    scope: company
   - cert: GDPR_DPA
     level: contractual
     evidence_url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
-    verified: "2026-12-24"
+    verified: "2026-12-30"
     condition: on DGX Cloud or NVIDIA Brev
     scope: unclear
     scope_note: The Cloud Services DPA lists Omniverse on DGX Cloud, DGX Cloud and NVIDIA Brev; NIM is not named.
@@ -102,8 +94,7 @@ notes: >-
   NIM containers self-host inference microservices, licensed for production
   via NVIDIA AI Enterprise. Dedicated deployments run in CSP model gardens, on
   NVIDIA Brev instances, or as private VPC endpoints via NVIDIA Cloud
-  Functions; Hugging Face offers selected serverless NIM endpoints. AI Trust
-  Center lists ISO 27001; SOC 2 type not specified. Cloud Services DPA
-  includes SCCs.
+  Functions; Hugging Face offers selected serverless NIM endpoints. The trust centre
+  describes ISO 27001 and SOC 2 but doesn't say NVIDIA holds either for NIM.
 
 featured: false

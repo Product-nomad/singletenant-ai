@@ -65,10 +65,10 @@ parts:
         url: https://docs.together.ai/docs/administration/zero-data-retention
         quote: in memory or on disk for up to 24 hours
   - part: staff-access
-    answer: no-evidence
-    summary: The pages don't say when Together AI staff can get into your deployment.
-    first_looked: "2026-12-30"
+    answer: staff-limited
+    summary: Support staff can view your account only if you turn that on. Access is logged and ends after a set time. The page doesn't cover engineers.
+    limit: only after you turn it on, for a set time
+    checked: "2026-12-30"
     sources:
-      - url: https://docs.together.ai/docs/dedicated-endpoints/overview
-      - url: https://docs.together.ai/docs/administration/security
-      - url: https://docs.together.ai/docs/administration/zero-data-retention
+      - url: https://docs.together.ai/docs/administration/support
+        quote: The setting is off by default. Access is logged and time-limited

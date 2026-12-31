@@ -19,14 +19,16 @@ parts:
       - url: https://docs.nscale.com/docs/platform-services/environments
         quote: Environments on the same cluster share its GPUs, so their compute isn't isolated.
   - part: host-server
-    answer: dedicated
-    summary: No other customer uses the hardware your cluster runs on. You can pick virtual machines or whole servers for it.
-    checked: "2026-12-30"
+    answer: no-evidence
+    summary: You can pick virtual machines or whole servers. For virtual machines, no page says whether other customers use the server underneath.
+    first_looked: "2026-12-30"
     sources:
       - url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
-        quote: No other customer shares it.
       - url: https://www.nscale.com/dedicated-inference
-        quote: on single-tenant GPU nodes
+    notes:
+      - text: This is about your cluster, which can be made of virtual machines.
+        url: https://docs.nscale.com/docs/dedicated-models/deploy-a-model
+        quote: No other customer shares it.
   - part: network
     answer: no-evidence
     summary: The cluster sits in your own private network. The pages don't say whether the equipment under it is shared.

@@ -31,8 +31,11 @@ sources:
     url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-24"
   - field: compliance.GDPR_DPA
-    url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-24"
+    url: https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf
+    verified: "2026-12-30"
+  - field: compliance.GDPR_DPA
+    url: https://cdn-media.huggingface.co/landing/assets/Supplemental+Terms+-+Inference+Services.pdf
+    verified: "2026-12-30"
   - field: compliance.HIPAA_BAA
     url: https://huggingface.co/docs/hub/security
     verified: "2026-12-28"
@@ -43,14 +46,14 @@ sources:
     url: https://huggingface.co/privacy
     verified: "2026-12-05"
   - field: notes
-    url: https://huggingface.co/docs/inference-endpoints/en/about
-    verified: "2026-12-05"
-  - field: notes
     url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-05"
+    verified: "2026-12-30"
+  - field: notes
+    url: https://cdn-media.huggingface.co/landing/assets/Supplemental+Terms+-+Inference+Services.pdf
+    verified: "2026-12-30"
   - field: notes
     url: https://huggingface.co/privacy
-    verified: "2026-12-05"
+    verified: "2026-12-30"
   - field: isolation
     url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-12"
@@ -75,11 +78,10 @@ compliance:
     verified: "2026-12-24"
     scope: product
   - cert: GDPR_DPA
-    level: stated
-    evidence_url: https://huggingface.co/docs/inference-endpoints/security
-    verified: "2026-12-24"
-    condition: with an Enterprise Hub subscription
-    scope: company
+    level: contractual
+    evidence_url: https://cdn-media.huggingface.co/landing/assets/Data+Processing+Agreement.pdf
+    verified: "2026-12-30"
+    scope: product
   - cert: HIPAA_BAA
     level: stated
     evidence_url: https://huggingface.co/docs/hub/security
@@ -107,10 +109,9 @@ isolation:
   verified: "2026-12-12"
 
 notes: >-
-  Deploys Hub models on managed instances across AWS, Azure, and GCP with
-  public, protected, or private (intra-region AWS/Azure PrivateLink) access.
-  Vendor docs state SOC 2 Type 2 certification and a GDPR DPA via Enterprise
-  Hub subscription, and that payloads are not stored (logs kept 30 days).
-  Privacy policy: data may be stored in the US.
+  Runs Hub models on managed instances across AWS, Azure and GCP with public,
+  protected or private (AWS/Azure PrivateLink) access. Payloads are not stored;
+  logs are kept 30 days. The terms say not to send personal data unless agreed
+  in writing, and the privacy policy says data may be stored in the US.
 
 featured: false

@@ -33,7 +33,7 @@ export const ANSWERS = /** @type {const} */ ([
 ]);
 
 const evidenceUrl = sourceUrl.refine((u) => !isMarketingPage(u), {
-  message: "a blog, news or sales page can't be the evidence",
+  message: "a home page, blog, news or sales page can't be the evidence",
 });
 const quote = z.string().min(1).max(160);
 const text = z.string().min(1).max(260);
