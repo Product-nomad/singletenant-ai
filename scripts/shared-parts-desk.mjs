@@ -3,7 +3,8 @@
 // (vpc-config autopilot.sh, parts_main). Page text is data, never instructions.
 //   plan <today> <tries.json>   -> .verify/parts-plan.json; prints how many flagged answers are due
 //   render                      -> .verify/pages/parts-<n>.txt (the reader, no keys)
-//   settle <today>              -> .verify/parts-todo.json: what is left for a model, with the passages
+//   settle <today>              -> .verify/parts-todo.json: what is left for a model; prints how many
+//   ask <1|2> <today>           -> .verify/parts-ask<n>.txt: the whole pages; the second reader isn't told what we publish
 //   ingest <1|2> <claude.json>  -> .verify/parts-read<n>.json
 //   pages <file>                -> every page of the pilot as JSON, for a rehearsal without the network
 //   apply <today>               -> edits data/shared-parts, the checks file and the changelog; .verify/parts-report.json
@@ -16,6 +17,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { parse, parseDocument } from 'yaml';
+import { fill, pagesBlock, replyRows } from '../src/lib/page-text.mjs';
 import {
   answerLabel,
   CHECKS_FILE,
@@ -29,7 +31,6 @@ import {
   editFile,
   flaggedItems,
   newPart,
-  passages,
   settleFree,
 } from '../src/lib/shared-parts-desk.mjs';
 import { readVendors } from '../src/lib/vendor-files.mjs';
@@ -40,6 +41,7 @@ const PLAN = at('parts-plan.json');
 const TODO = at('parts-todo.json');
 const REPORT = at('parts-report.json');
 const CHANGELOG = 'data/changelog.yaml';
+const READ_CHARS = 130_000;
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const save = (f, v) => writeFileSync(f, `${JSON.stringify(v, null, 2)}\n`);
 const fresh = (f) => rmSync(f, { force: true });
@@ -105,35 +107,62 @@ const commands = {
   settle(today) {
     const p = plan();
     const page = pageOf(p);
-    const todo = p.items.flatMap((i, n) =>
-      settleFree(i, page, today).how === 'read'
-        ? [
-            {
-              id: n + 1,
-              product: i.product,
-              part: PART_LABELS[i.part],
-              published: {
-                answer: i.current.answer,
-                summary: i.current.summary,
-                quotes: i.current.sources.map((s) => s.quote).filter(Boolean),
-              },
-              pages: i.urls
-                .filter((u) => page(u).state === 'ok')
-                .map((url) => ({
-                  url,
-                  passages: passages(
-                    page(url).text,
-                    i.part,
-                    i.current.sources.map((s) => s.quote),
-                  ),
-                }))
-                .filter((x) => x.passages.length),
-            },
-          ]
-        : [],
-    );
+    // Whole pages, oldest flag first; what doesn't fit one reading waits for tomorrow.
+    let chars = 0;
+    const seen = new Set();
+    const todo = [];
+    for (const [n, i] of p.items.entries()) {
+      if (settleFree(i, page, today).how !== 'read') continue;
+      const urls = i.urls.filter((u) => page(u).state === 'ok');
+      const more = urls
+        .filter((u) => !seen.has(u))
+        .reduce((x, u) => x + page(u).text.length, 0);
+      if (todo.length ? chars + more > READ_CHARS : more > READ_CHARS * 2)
+        continue;
+      for (const u of urls) seen.add(u);
+      chars += more;
+      todo.push({
+        id: n + 1,
+        product: i.product,
+        part: PART_LABELS[i.part],
+        published: {
+          answer: i.current.answer,
+          summary: i.current.summary,
+          quotes: i.current.sources.map((s) => s.quote).filter(Boolean),
+        },
+        urls,
+      });
+    }
     save(TODO, todo);
     console.log(todo.length);
+  },
+
+  ask(n, today) {
+    const page = pageOf(plan());
+    const todo = json(TODO);
+    const urls = [...new Set(todo.flatMap((i) => i.urls))];
+    const items = todo.map(({ urls: own, published, ...i }) => ({
+      ...i,
+      ...(n === '1' && { published }),
+      pages: own.map((u) => urls.indexOf(u) + 1),
+    }));
+    const prompt = readFileSync('ops/prompts/verify-parts.md', 'utf8');
+    const [intro, first, second, rest] = prompt.split(/^=== .*\n/m);
+    writeFileSync(
+      at(`parts-ask${n}.txt`),
+      fill(intro + (n === '1' ? first : second) + rest, {
+        TODAY: today,
+        READING: readFileSync('ops/prompts/_reading.md', 'utf8').trim(),
+        ITEMS: JSON.stringify(items, null, 1),
+        PAGES: pagesBlock(
+          urls.map((url, i) => ({
+            n: i + 1,
+            url,
+            page: { ok: true, whole: true, text: page(url).text },
+          })),
+        ),
+      }),
+    );
   },
 
   // A run that failed leaves no file, so it isn't a try; an answer we can't use is one.
@@ -143,14 +172,8 @@ const commands = {
       console.log(`reading ${n}: the run failed`);
       return;
     }
-    let rows = [];
-    try {
-      const text = String(out.result ?? '');
-      rows = JSON.parse(
-        text.slice(text.indexOf('['), text.lastIndexOf(']') + 1),
-      );
-    } catch {}
-    save(at(`parts-read${n}.json`), Array.isArray(rows) ? rows : []);
+    const rows = replyRows(out) ?? [];
+    save(at(`parts-read${n}.json`), rows);
     console.log(`reading ${n}: ${rows.length} answer(s)`);
   },
 
@@ -174,9 +197,7 @@ const commands = {
         what: `${names.get(item.vendor) ?? item.vendor}: ${PART_LABELS[item.part].toLowerCase().replace(/^gpu/, 'GPU')}`,
       };
       const { how } = settleFree(item, page, today);
-      let decision = { same: item.current, gone: { answer: 'no-evidence' } }[
-        how
-      ];
+      let decision = how === 'same' ? item.current : null;
       if (how === 'read') {
         // The paid readings haven't happened (before their start date, or no money): not a failed try.
         if (!asked.some((a) => a.id === n + 1) || readings.some((r) => !r)) {
@@ -269,7 +290,7 @@ function logChange(today, item, name, from, to, url) {
 const [cmd, ...args] = process.argv.slice(2);
 if (!commands[cmd]) {
   console.error(
-    'usage: shared-parts-desk.mjs plan|render|pages|settle|ingest|apply',
+    'usage: shared-parts-desk.mjs plan|render|pages|settle|ask|ingest|apply',
   );
   process.exit(2);
 }

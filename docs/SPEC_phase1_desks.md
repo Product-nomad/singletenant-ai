@@ -88,6 +88,8 @@ The cost per run below is an estimate from this month's ledger. The first two we
 
 ### 3.1 Verification desk
 
+Since 31 Dec 2026 `ops/README.md` (`verify`) describes how this desk works; the page counts below are history.
+
 - **When:** daily at 06:20 (before health at 06:50).
 - **Does:** re-reads the 4 source pages with the oldest verified dates. Each page re-verifies every field that cites it,
   so no field passes 60 days.

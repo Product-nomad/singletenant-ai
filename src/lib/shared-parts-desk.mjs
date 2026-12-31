@@ -7,12 +7,7 @@
 // A removal is written by the script, in its own words. Nothing here can turn "not stated" into "shared" without a quote.
 import { isMap, parseDocument } from 'yaml';
 import { sharedPartsSchema } from '../schemas/shared-parts.mjs';
-import {
-  aboutPart,
-  answerKey,
-  checkAnswer,
-  sentences,
-} from './shared-parts-check.mjs';
+import { answerKey, checkAnswer } from './shared-parts-check.mjs';
 import { isMarketingPage } from './source-kind.mjs';
 
 export const RETRY_DAYS = 7;
@@ -85,12 +80,11 @@ const keepNotes = (notes, page) =>
   notes.filter((n) => onPage(page(n.url), n.quote));
 
 /**
- * What a script can settle by itself: { how: 'unread' } to try again later, { how: 'same' | 'gone' }, or { how: 'read' }
- * when somebody has to read the passages.
+ * What a script can settle by itself: { how: 'unread' } to try again later, { how: 'same' }, or { how: 'read' } when the
+ * pages have to be read. A script never removes an answer: that takes two readers (Simon, 31 Dec 2026).
  */
 export function settleFree(item, page, today) {
   const { current, part, check } = item;
-  const pages = item.urls.map((u) => [u, page(u)]);
   const notes = [...current.notes, item.product_note].filter(Boolean);
   // A page we couldn't open proves nothing either way.
   if (
@@ -109,12 +103,6 @@ export function settleFree(item, page, today) {
     today,
   );
   if (!again.flag) return { how: 'same' };
-  const said = pages.some(
-    ([, p]) => p?.state === 'ok' && aboutPart(p.text, part).length > 0,
-  );
-  const read = pages.some(([, p]) => p?.state === 'ok');
-  if (!said && read && pages.every(([, p]) => p?.state !== 'unread'))
-    return { how: 'gone' };
   return { how: 'read' };
 }
 const ownBase = (base, sources) =>
@@ -123,24 +111,6 @@ const ownBase = (base, sources) =>
       sources.some((s) => (s.quote ? k.startsWith(`${s.url} "`) : k === s.url)),
     ),
   );
-
-/** What the model gets for one page: the sentences on the part, and those that share words with the old quote. */
-export function passages(text, part, quotes, max = 18) {
-  const words = new Set(
-    quotes.flatMap((q) => q?.toLowerCase().match(/[a-z]{5,}/g) ?? []),
-  );
-  const about = new Set(aboutPart(text, part));
-  const near = (s) =>
-    (s.toLowerCase().match(/[a-z]{5,}/g) ?? []).filter((w) => words.has(w))
-      .length;
-  return [...new Set(sentences(text))]
-    .map((s, i) => ({ s, i, score: near(s) + (about.has(s) ? 2 : 0) }))
-    .filter((x) => x.score >= 2)
-    .sort((a, b) => b.score - a.score || a.i - b.i)
-    .slice(0, max)
-    .sort((a, b) => a.i - b.i)
-    .map((x) => x.s.slice(0, 700));
-}
 
 const FIELDS = ['limit', 'kept_apart_by', 'if_you_ask'];
 /** One reading, checked: null if it can't be used. */
@@ -185,13 +155,23 @@ export function usable(item, r, page) {
   };
 }
 
-/** Two readings make a decision only when they give the same answer; otherwise null. */
+/** The second reader's answer in the first one's form. It isn't told what we publish, so it can't say "same". */
+export const blind = (r) =>
+  r && r.verdict === 'answer' ? { ...r, verdict: 'changed' } : r;
+
+/**
+ * Two readings make a decision only when they give the same answer; otherwise null. When that is the answer we publish, our
+ * own wording stays, with the first reader's quotes.
+ */
 export function agree(item, first, second, page) {
   const a = usable(item, first, page);
-  const b = usable(item, second, page);
-  return a && b && a.answer === b.answer && !!a.changed === !!b.changed
-    ? a
-    : null;
+  const b = usable(item, blind(second), page);
+  if (!a || !b || a.answer !== b.answer) return null;
+  if (!a.changed || a.answer !== item.current.answer) return a;
+  // The same kind of answer with other small print (a staff-access limit): a script can't compare the words.
+  return FIELDS.some((k) => a[k] && a[k] !== item.current[k])
+    ? null
+    : { answer: a.answer, limit: item.current.limit, sources: a.sources };
 }
 
 const GONE = 'The pages we cite no longer say. They did when we first looked.';

@@ -1,14 +1,14 @@
 # Source upgrades
 
-Claims the verification desk couldn't confirm at their cited source on either pass (Haiku, then Sonnet), or whose
-source page wouldn't render. Each needs a better primary source, found on the vendor's own pages. The discovery desk
-takes up to 3 rows a run (`ops/prompts/discovery.md`). Simon's decision of 19 Dec 2026: these shouldn't sit until
-the day-50 warning.
+What the daily check left open after two readers read the cited pages in full: answers neither could confirm, answers they
+disagree on ("Kept our answer"), and gaps a page may now fill ("May now be published"). A page we couldn't read in full isn't
+here: that is our gap, not the vendor's, and it is tried again a week later. The discovery desk takes 1 or 2 rows a run
+(`ops/prompts/discovery.md`).
 
-Rules: the verification desk adds a row once and removes it when the claim is next confirmed. A row is fixed by
-re-pointing the field's source to a page that says it (the value unchanged, the date moved), or by correcting or
-setting the value `unknown` when no page supports it (a `corrected` entry in `data/changelog.yaml`). Never fill a
-field from memory, press or a comparison site.
+Rules: a row is added once and removed when the answer is next confirmed. It is fixed by re-pointing the field's source to a page
+that says it, or by correcting the value, or, only when every cited page was read in full and none supports it, by setting it
+`unknown` (each with a `corrected` entry in `data/changelog.yaml`). A changed answer stays only if a second reader who sees neither
+answer agrees (`scripts/second-reader.mjs`). Never fill a field from memory, press or a comparison site.
 
 | Vendor | Field | Cited source | Why not confirmed | Since |
 |---|---|---|---|---|
