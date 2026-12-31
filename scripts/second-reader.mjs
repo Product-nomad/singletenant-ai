@@ -314,10 +314,27 @@ function tidy(base, files) {
         .join(''),
     );
   }
+  // A queue row that left because of the change comes back; the rest of the desk's work on the queue stays.
+  const queue = 'docs/SOURCE_UPGRADES.md';
+  const rows = was(base, queue);
+  if (rows !== null && existsSync(queue)) {
+    const now = read(queue);
+    const lost = rows
+      .split('\n')
+      .filter(
+        (l) =>
+          slugs.has(l.split('|')[1]?.trim()) && !now.split('\n').includes(l),
+      );
+    if (lost.length)
+      writeFileSync(queue, `${now.trimEnd()}\n${lost.join('\n')}\n`);
+  }
+  // A candidate's "added" decision goes with its profile. Settled gaps are rarely touched, so they go back whole.
+  const profileGone = files.some(
+    (f) => f.startsWith('src/') && was(base, f) === null,
+  );
   for (const f of [
-    'docs/SOURCE_UPGRADES.md',
-    'docs/CANDIDATES.md',
     'data/no-evidence.yaml',
+    ...(profileGone ? ['docs/CANDIDATES.md'] : []),
   ]) {
     const t = was(base, f);
     if (t !== null && existsSync(f)) writeFileSync(f, t);

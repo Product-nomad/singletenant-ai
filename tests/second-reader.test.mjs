@@ -18,6 +18,10 @@ import { parse } from 'yaml';
 import { pagesBlock, readPage } from '../src/lib/page-text.mjs';
 import { fitItems, secondAnswer } from '../src/lib/second-reader.mjs';
 
+// Run from a commit hook, git's own settings point at the real repository; these throwaway ones must never touch it.
+for (const k of Object.keys(process.env))
+  if (k.startsWith('GIT_')) delete process.env[k];
+
 const root = mkdtempSync(join(tmpdir(), 'second-'));
 after(() => rmSync(root, { recursive: true, force: true }));
 const F = 'src/content/vendors/civo.yaml';
@@ -129,6 +133,10 @@ test('a wrong change is put back, with its public log entry, and the desk log sa
     `# Log\n\n## 2027-01-05\n\nCorrected Civo.\n\n${s.read('docs/owner-log.md')}`,
   );
   s.write(
+    'docs/CANDIDATES.md',
+    `${s.read('docs/CANDIDATES.md')}\nA decision about someone else.\n`,
+  );
+  s.write(
     '.autopilot-commits.json',
     JSON.stringify([
       { message: 'a', paths: [F, 'data/changelog.yaml'] },
@@ -138,6 +146,11 @@ test('a wrong change is put back, with its public log entry, and the desk log sa
   s.second(PAGE, says('GB'));
   const r = s.enforce();
   assert.match(r.held[0].why, /two readers differ: "IE" and "GB"/);
+  assert.match(
+    s.read('docs/CANDIDATES.md'),
+    /someone else/,
+    'unrelated work stays',
+  );
   assert.equal(s.read(F), was);
   assert.equal(s.read('data/changelog.yaml'), log);
   assert.match(
@@ -255,4 +268,30 @@ test('what does not fit one reading waits; a page is never cut, and cannot close
     },
   ]);
   assert.equal(block.match(/<\/?page\b/g).length, 2);
+});
+
+test('a queue row that a blocked change had closed is open again', () => {
+  const s = site();
+  const f = 'docs/SOURCE_UPGRADES.md';
+  const row =
+    '| civo | sovereignty.parent_jurisdiction | https://x | not_found | 2026-12-01 |';
+  s.write(f, `${s.read(f).trimEnd()}\n${row}\n`);
+  execFileSync(
+    'git',
+    [
+      '-c',
+      'user.name=t',
+      '-c',
+      'user.email=t@example.com',
+      'commit',
+      '-qam',
+      'row',
+    ],
+    { cwd: s.dir },
+  );
+  edit(s);
+  s.write(f, s.read(f).replace(`${row}\n`, ''));
+  s.second(PAGE, says('GB'));
+  s.enforce();
+  assert.ok(s.read(f).split('\n').includes(row));
 });
