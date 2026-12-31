@@ -6,10 +6,20 @@
 // dated by its `checked`). Dates move only for claims whose quote is on the page
 // as rendered, and only by editing the date scalar in the YAML text, so comments,
 // folded notes and layout are never re-serialised.
+import { createHash } from 'node:crypto';
 import { isMap, isSeq, parseDocument } from 'yaml';
+import {
+  answerOf,
+  isGap,
+  readAnswer,
+  vendorFacts,
+  wordsCarry,
+} from './answers.mjs';
+import { LATE_DAYS } from './late.mjs';
+import { quoteOnPage } from './quotes.mjs';
+import { disagreement } from './second-reader.mjs';
 
 const DATE = /\d{4}-\d{2}-\d{2}/;
-const MIN_QUOTE_CHARS = 8;
 const RETRY_AFTER_DAYS = 7;
 const DAY_MS = 86_400_000;
 
@@ -30,6 +40,7 @@ function vendorClaims(path, doc) {
       file: path,
       kind: 'vendor',
       vendor: data.slug,
+      name: data.name,
       field,
       url: node.get('url'),
       date: String(node.get('verified')),
@@ -117,10 +128,126 @@ export function pageCount(units) {
   return units.reduce((n, u) => n + u.urls.length, 0);
 }
 
-// 4 pages a day; 6 once 4 a day would take more than 30 days to cycle, so that
-// retries and missed days still fit inside the 60-day line.
-export function dailyPageCount(totalPages) {
-  return Math.ceil(totalPages / 4) > 30 ? 6 : 4;
+// A day reads whole pages up to DAY_CHARS of text, oldest check first. CANDIDATES pages are opened, which is free; what
+// doesn't fit stays oldest and is first tomorrow. The gate spreads the month's money, so a dear day means a day off.
+const STATED = 'yes';
+export const CANDIDATES = 10;
+export const DAY_CHARS = 130_000;
+// One page may be longer than a day's share, up to what one reading can hold.
+export const PAGE_CHARS = 400_000;
+
+/** @param {any[]} units @param {(page: any) => { text: string }} pageOf */
+export function fitUnits(units, pageOf, limit = DAY_CHARS) {
+  const taken = [];
+  let chars = 0;
+  for (const u of units) {
+    const size = u.same
+      ? 0
+      : u.pages.reduce((n, pg) => n + pageOf(pg).text.length, 0);
+    if (chars && size && chars + size > limit) continue;
+    taken.push(u);
+    chars += size;
+  }
+  return taken;
+}
+
+/**
+ * A page whose whole text is word for word what a paid reading confirmed is the same evidence: the same words get the same
+ * answer. So it is opened, compared and dated, and the money goes to pages that changed. Anything else is read again: one
+ * new word, one changed answer of ours, a page not read in full, or a reading older than
+ * SAME_DAYS.
+ * seen: { unitKey: { mark, on, claims: { "file#field": { value, quote } }, moved? } }; `moved` marks a page that has changed
+ * since, so it waits for a paid reading instead of being compared every day.
+ */
+export const FULL_DAYS = 120;
+// Comparing counts only this long after a paid reading. The answer then goes late by day 120 unless a reader has read the page
+// again, so nothing is ever shown as current on a reading older than FULL_DAYS.
+export const SAME_DAYS = FULL_DAYS - LATE_DAYS;
+// Compared free each day, on top of the paid pages: every settled page comes round about every ten days.
+export const FREE_PAGES = 20;
+// How much of a site's menu the reader left out: the menu's length, not the page's words (scripts/render-lib.mjs).
+const MENU_COUNT = /^\[\d+ lines of the site's menu[^\]]*\]$/m;
+const markOf = (u, pageOf) => {
+  const texts = u.pages.map(pageOf);
+  if (!texts.every((p) => p.ok && p.whole)) return null;
+  const words = texts.map((p) =>
+    p.text.replace(MENU_COUNT, '').replace(/\s+/g, ' ').trim(),
+  );
+  return createHash('sha256').update(words.join('\n')).digest('hex');
+};
+const factOf = (c) => `${c.file}#${c.field}@${c.url ?? ''}`;
+
+/** @returns {any[] | null} the unit's results, when nothing changed since they were read */
+export function unchanged(u, seen, pageOf, today) {
+  const s = seen[u.key];
+  if (!s || s.moved || days(today) - days(s.on) > SAME_DAYS) return null;
+  if (s.mark !== markOf(u, pageOf)) return null;
+  const out = u.claims.map((c) => {
+    const k = s.claims[factOf(c)];
+    return (
+      k?.value === JSON.stringify(c.value) && {
+        id: c.id,
+        verdict: 'confirmed',
+        quote: k.quote,
+      }
+    );
+  });
+  return out.every(Boolean) ? out : null;
+}
+
+/** What to remember of a day: units a paid reading confirmed in full. quotes: { claimId: quote }. */
+export function remember(seen, planData, report, quotes, pageOf, today) {
+  const done = new Set(report.confirmed);
+  const out = { ...seen };
+  for (const u of planData.units) {
+    if (u.same) continue;
+    delete out[u.key];
+    const mark = markOf(u, pageOf);
+    if (!mark || !u.claims.every((c) => done.has(c.id) && quotes[c.id]))
+      continue;
+    out[u.key] = {
+      mark,
+      on: today,
+      claims: Object.fromEntries(
+        u.claims.map((c) => [
+          factOf(c),
+          { value: JSON.stringify(c.value), quote: quotes[c.id] },
+        ]),
+      ),
+    };
+  }
+  for (const k of planData.moved ?? [])
+    if (out[k] && out[k].on !== today) out[k] = { ...out[k], moved: true };
+  return out;
+}
+
+const freeNow = (u, seen, today) => {
+  const s = seen[u.key];
+  return !!s && !s.moved && days(today) - days(s.on) <= SAME_DAYS;
+};
+/** Oldest first; of two as old, the one read by a paid reader longest ago. */
+const oldestFirst = (seen) => (a, b) =>
+  a.date.localeCompare(b.date) ||
+  (seen[a.key]?.on ?? '').localeCompare(seen[b.key]?.on ?? '') ||
+  a.key.localeCompare(b.key);
+
+/** A day's pages: the oldest that need a reader, and the oldest that only need comparing (free). */
+export function pickDay(units, seen, attempts, today) {
+  const sorted = [...units].sort(oldestFirst(seen));
+  return [
+    ...pickUnits(
+      sorted.filter((u) => !freeNow(u, seen, today)),
+      CANDIDATES,
+      attempts,
+      today,
+    ),
+    ...pickUnits(
+      sorted.filter((u) => freeNow(u, seen, today) && u.date < today),
+      FREE_PAGES,
+      attempts,
+      today,
+    ),
+  ].sort(oldestFirst(seen));
 }
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.
@@ -137,28 +264,6 @@ export function pickUnits(units, count, attempts, today) {
     if (pages >= count) break;
   }
   return picked;
-}
-
-const normalise = (s) =>
-  String(s ?? '')
-    .normalize('NFKC')
-    .replace(/[\u2018\u2019\u201A\u2032]/g, "'")
-    .replace(/[\u201C\u201D\u201E\u2033]/g, '"')
-    .replace(/[\u2010-\u2015\u2212]/g, '-')
-    .replace(/\u00A0/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-export function quoteOnPage(pageText, quote) {
-  const q = normalise(quote);
-  return q.length >= MIN_QUOTE_CHARS && normalise(pageText).includes(q);
-}
-
-export function applyTextEdit(text, oldText, newText) {
-  if (!oldText || text.split(oldText).length !== 2) {
-    throw new Error('old text must occur exactly once');
-  }
-  return text.replace(oldText, () => newText);
 }
 
 // Replace the date inside each scalar's own text range, last first.
@@ -236,133 +341,209 @@ export function applyConfirmations(text, confirmed, today, allClaims = []) {
   return spliceDates(text, edits);
 }
 
-const unreadable = (text) => text.startsWith('UNREADABLE');
+const UNREAD = 'source page unreadable';
+const CUT = 'page not read in full';
+const NONE = 'no result';
+/** Reasons that say something about our reading, not about the vendor: never a reason to change or queue an answer. */
+export const isOurGap = (reason) => [UNREAD, CUT, NONE].includes(reason);
 
-// Check each result against the page text and sort it into confirmed, proposals and
-// unconfirmed. Returns the report; does not write files.
-export function judge(planData, results, pageText) {
-  // Every page this claim cites failed to render: nothing could confirm it there.
-  const blind = (claim, unit) =>
-    unit.pages
-      .filter((pg) => claim.url === null || pg.url === claim.url)
-      .every((pg) => unreadable(pageText(pg)));
+/** What we couldn't verify for the vendors of a day's pages, so a page that now answers it isn't missed. */
+export function gapsFor(units, files) {
+  const out = [];
+  const seen = new Set();
+  for (const u of units) {
+    if (u.kind !== 'vendor') continue;
+    for (const c of u.claims) {
+      if (seen.has(`${c.vendor} ${u.key}`)) continue;
+      seen.add(`${c.vendor} ${u.key}`);
+      const data = parseDocument(
+        files.find((f) => f.path === c.file).text,
+      ).toJS();
+      for (const [field, f] of vendorFacts(data))
+        if (isGap(f.answer) && field !== 'regions')
+          out.push({
+            id: `gap:${c.vendor}:${field}:${u.key}`,
+            vendor: c.vendor,
+            field,
+            url: u.key,
+          });
+    }
+  }
+  return out;
+}
+
+// Check each result against the page text and sort it into confirmed, proposals, review, found and unconfirmed. Returns
+// the report; does not write files. pageOf(page) -> readPage().
+export function judge(planData, results, pageOf) {
   const claims = new Map();
   for (const u of planData.units)
     for (const c of u.claims) claims.set(c.id, { claim: c, unit: u });
+  const gaps = new Map((planData.gaps ?? []).map((g) => [g.id, g]));
   const seen = new Set();
   const report = {
     confirmed: [],
     proposals: [],
     review: [],
+    found: [],
     unconfirmed: [],
-    unreadable: [],
+    unreadable: planData.units
+      .flatMap((u) => u.pages)
+      .filter((pg) => !pageOf(pg).ok)
+      .map((pg) => pg.url),
   };
-  for (const u of planData.units) {
-    for (const pg of u.pages)
-      if (unreadable(pageText(pg))) report.unreadable.push(pg.url);
-  }
+  const pagesOf = ({ claim, unit }) =>
+    unit.pages.filter((pg) => claim.url === null || pg.url === claim.url);
+  // Why a claim is open: a page we couldn't read in full shows nothing.
+  const open = (hit, reason) => {
+    const pages = pagesOf(hit).map(pageOf);
+    if (pages.every((p) => !p.ok)) return UNREAD;
+    return pages.every((p) => p.ok && p.whole) ? reason : CUT;
+  };
+  const quoted = (hit, quote) =>
+    pagesOf(hit).find(
+      (pg) => pageOf(pg).ok && quoteOnPage(pageOf(pg).text, quote),
+    );
   for (const r of Array.isArray(results) ? results : []) {
+    const gap = gaps.get(r?.id);
+    if (gap && r.verdict === 'found') {
+      const answer = readAnswer(gap.field, r.answer);
+      const page = planData.units
+        .flatMap((u) => u.pages)
+        .find((pg) => pg.url === gap.url);
+      if (
+        answer &&
+        !isGap(answer) &&
+        quoteOnPage(pageOf(page).text, r.quote) &&
+        wordsCarry(gap.field, answer, String(r.quote), gap.url)
+      )
+        report.found.push({ ...gap, answer, quote: String(r.quote) });
+      continue;
+    }
     const hit = claims.get(r?.id);
     if (!hit || seen.has(r.id)) continue;
     seen.add(r.id);
-    const { claim, unit } = hit;
-    const pages = unit.pages.filter(
-      (pg) => claim.url === null || pg.url === claim.url,
-    );
-    const onPage = pages.some(
-      (pg) => !unreadable(pageText(pg)) && quoteOnPage(pageText(pg), r.quote),
-    );
-    if (r.verdict === 'confirmed' && onPage) report.confirmed.push(claim.id);
+    const { claim } = hit;
+    const page = quoted(hit, r.quote);
+    const from = answerOf(claim.field, claim.value);
+    const carries = (answer) =>
+      !answer || wordsCarry(claim.field, answer, String(r.quote), page.url);
+    const to =
+      r.verdict === 'differs' ? readAnswer(claim.field, r.answer) : null;
+    if (r.verdict === 'confirmed' && page && carries(from))
+      report.confirmed.push(claim.id);
+    else if (r.verdict === 'differs' && page && to && to === from)
+      report.unconfirmed.push({
+        id: claim.id,
+        reason: 'the reader contradicted itself',
+      });
     else if (
       r.verdict === 'differs' &&
-      onPage &&
-      (claim.fieldSources ?? 1) > 1
+      page &&
+      ((claim.fieldSources ?? 1) > 1 || !to || isGap(to))
     ) {
-      // Another page may carry what this one lacks (a DPA behind a "stated" FAQ):
-      // a person or a later run decides, the desk doesn't edit.
+      // Another page may carry what this one lacks (a DPA behind a "stated" FAQ), or the value is in our own words,
+      // which no second reader can compare: the answer stays and is flagged.
       report.review.push({
         id: claim.id,
         quote: r.quote,
-        reason: String(r.reason ?? r.summary ?? ''),
+        reason: String(r.reason ?? ''),
       });
-    } else if (
-      r.verdict === 'differs' &&
-      onPage &&
-      r.old_text &&
-      typeof r.new_text === 'string'
-    ) {
+    } else if (r.verdict === 'differs' && page && carries(to)) {
       report.proposals.push({
         id: claim.id,
         file: claim.file,
         vendor: claim.vendor,
+        name: claim.name ?? claim.vendor,
         field: claim.field,
-        url: claim.url ?? unit.pages[0].url,
+        value: claim.value,
+        url: page.url,
+        urls: pagesOf(hit).map((pg) => pg.url),
         quote: r.quote,
-        old_text: r.old_text,
-        new_text: r.new_text,
-        summary: String(r.summary ?? ''),
+        from,
+        to,
       });
     } else {
-      const reason = blind(claim, unit)
-        ? 'source page unreadable'
-        : r.verdict === 'confirmed' || r.verdict === 'differs'
-          ? 'quote not found on the page'
+      const reason =
+        r.verdict === 'confirmed' || r.verdict === 'differs'
+          ? page
+            ? "the quote doesn't carry the answer"
+            : 'quote not found on the page'
           : String(r.reason ?? r.verdict ?? 'no verdict');
-      report.unconfirmed.push({ id: claim.id, reason });
+      report.unconfirmed.push({ id: claim.id, reason: open(hit, reason) });
     }
   }
-  for (const [id, { claim, unit }] of claims)
-    if (!seen.has(id))
-      report.unconfirmed.push({
-        id,
-        reason: blind(claim, unit) ? 'source page unreadable' : 'no result',
-      });
+  for (const [id, hit] of claims)
+    if (!seen.has(id)) report.unconfirmed.push({ id, reason: open(hit, NONE) });
+  finish(planData, report);
+  return report;
+}
+
+const finish = (planData, report) => {
   const ok = new Set(report.confirmed);
   report.incomplete_units = planData.units
     .filter((u) => !u.claims.every((c) => ok.has(c.id)))
     .map((u) => u.key);
-  return report;
+};
+
+/**
+ * What the second reader gets: every proposed change, then what the first reader left open. For an answer it is told neither
+ * ours nor the first reader's. Our own words (a note, a summary line) can only be confirmed, so there it is asked whether the
+ * pages state them.
+ */
+export function secondItems(planData, report) {
+  const open = new Map(report.unconfirmed.map((u) => [u.id, u.reason]));
+  return [
+    ...report.proposals.map((p) => ({
+      key: p.id,
+      name: p.name,
+      field: p.field,
+      value: p.value,
+      urls: p.urls,
+      to: p.to,
+      change: true,
+    })),
+    ...planData.units.flatMap((u) =>
+      u.claims
+        .filter((c) => open.has(c.id) && open.get(c.id) !== UNREAD)
+        .map((c) => ({
+          key: c.id,
+          name: c.name ?? c.vendor,
+          field: c.field,
+          value: c.value,
+          urls: c.url === null ? u.pages.map((pg) => pg.url) : [c.url],
+          to: answerOf(c.field, c.value) ?? STATED,
+          change: false,
+          ...(answerOf(c.field, c.value) ? {} : { statement: c.value }),
+        }))
+        .filter((i) => i.statement || !isGap(i.to)),
+    ),
+  ];
 }
 
-// Second pass (Simon, 19 Dec 2026): a stronger model re-checks only what the first
-// pass didn't confirm. Its result counts for a claim the first pass left open, and
-// still only with a quote that is on the page.
-export function mergeResults(first, second) {
-  const a = Array.isArray(first) ? first : [];
-  const b = new Map(
-    (Array.isArray(second) ? second : []).map((r) => [r?.id, r]),
-  );
-  const merged = a.map((r) =>
-    r?.verdict !== 'confirmed' && b.has(r?.id)
-      ? { ...b.get(r.id), pass: 2 }
-      : { ...r, pass: 1 },
-  );
-  const firstIds = new Set(a.map((r) => r?.id));
-  for (const [id, r] of b)
-    if (!firstIds.has(id)) merged.push({ ...r, pass: 2 });
-  return merged;
-}
-
-// The claims worth a second look: not confirmed, not sent for review or as an
-// edit, and on a page that rendered.
-export function secondPassPlan(planData, report, pageText) {
-  const done = new Set([
-    ...report.confirmed,
-    ...report.review.map((r) => r.id),
-    ...report.proposals.map((p) => p.id),
-  ]);
-  const units = planData.units
-    .map((u) => {
-      const readable = u.pages.filter((pg) => !unreadable(pageText(pg)));
-      const claims = u.claims.filter(
-        (c) =>
-          !done.has(c.id) &&
-          readable.some((pg) => c.url === null || pg.url === c.url),
-      );
-      return { ...u, claims };
-    })
-    .filter((u) => u.claims.length);
-  return { ...planData, units };
+/** The report once the second reader has answered. A change it doesn't agree with is held: our answer stays. */
+export function withSecond(planData, report, items, answerFor) {
+  const out = structuredClone(report);
+  out.held = [];
+  out.first_pass_confirmed = report.confirmed.length;
+  for (const item of items) {
+    const second = answerFor(item.key);
+    const why = disagreement(item, item.to, second);
+    if (item.change) {
+      const p = out.proposals.find((x) => x.id === item.key);
+      if (!why) {
+        p.second_quote = second.quote;
+        continue;
+      }
+      out.proposals = out.proposals.filter((x) => x !== p);
+      out.held.push({ ...p, why });
+    } else if (!why) {
+      out.confirmed.push(item.key);
+      out.unconfirmed = out.unconfirmed.filter((u) => u.id !== item.key);
+    }
+  }
+  out.second_pass_confirmed = out.confirmed.length - out.first_pass_confirmed;
+  finish(planData, out);
+  return out;
 }
 
 // docs/SOURCE_UPGRADES.md: claims neither pass could confirm, for the discovery desk
@@ -404,135 +585,4 @@ export function upgradeQueue(text, failed, confirmed, today) {
     );
   }
   return `${head}${QUEUE_TABLE}${kept.map((l) => `${l}\n`).join('')}${tail}`;
-}
-
-// Passages for the second pass: page lines sharing words with the claim's value or
-// with its field's usual vocabulary, best first, verbatim (cut at 600 characters, so
-// any quote taken from one is still on the page). Lets a stronger model answer in
-// one turn without tools, within its $0.10 cap.
-const FIELD_TERMS = {
-  category: [
-    'dedicated',
-    'reserved',
-    'provisioned',
-    'capacity',
-    'gpu',
-    'endpoint',
-    'managed',
-  ],
-  tagline: ['dedicated', 'reserved', 'provisioned', 'gpu', 'endpoint'],
-  deployment_models: [
-    'dedicated',
-    'serverless',
-    'endpoint',
-    'reserved',
-    'on-prem',
-    'vpc',
-  ],
-  regions: [
-    'region',
-    'zone',
-    'location',
-    'available',
-    'datacenter',
-    'data center',
-  ],
-  'sovereignty.data_residency_guarantee': [
-    'region',
-    'location',
-    'transfer',
-    'move',
-    'store',
-    'residency',
-  ],
-  'sovereignty.parent_jurisdiction': [
-    'inc.',
-    'ltd',
-    'limited',
-    'gmbh',
-    'incorporated',
-    'registered',
-    'laws of',
-    'governed',
-  ],
-  compliance: [
-    'soc',
-    'iso',
-    'hipaa',
-    'baa',
-    'c5',
-    'gdpr',
-    'dpa',
-    'certif',
-    'audit',
-    'attest',
-  ],
-  pricing: ['hour', 'month', 'commit', 'price', 'pricing', 'per ', '$', '€'],
-  isolation: [
-    'dedicated',
-    'isolat',
-    'single-tenant',
-    'exclusive',
-    'not shared',
-    'reserved',
-  ],
-  notes: [],
-};
-const STOP = new Set([
-  'with',
-  'that',
-  'this',
-  'from',
-  'have',
-  'their',
-  'there',
-  'which',
-  'about',
-  'into',
-  'than',
-  'only',
-  'also',
-  'true',
-  'false',
-  'null',
-  'unknown',
-  'verified',
-  'evidence',
-  'level',
-  'stated',
-  'contractual',
-  'https',
-  'model',
-  'public',
-]);
-
-export function passagesFor(claim, pageText, max = 10) {
-  const field = String(claim.field ?? '');
-  const head = field.startsWith('compliance')
-    ? 'compliance'
-    : field.replace(/\[\d+\]$/, '');
-  const fromValue = JSON.stringify(claim.value ?? '')
-    .toLowerCase()
-    .split(/[^a-z0-9$€]+/)
-    .filter((w) => w.length >= 4 && !STOP.has(w));
-  const terms = [
-    ...new Set([
-      ...(FIELD_TERMS[head] ?? FIELD_TERMS[field] ?? []),
-      ...fromValue,
-    ]),
-  ];
-  return String(pageText ?? '')
-    .split('\n')
-    .map((line, i) => {
-      const low = line.toLowerCase();
-      return {
-        line: line.trim().slice(0, 600),
-        i,
-        score: terms.filter((t) => low.includes(t)).length,
-      };
-    })
-    .filter((x) => x.score > 0 && x.line.length >= 15)
-    .sort((a, b) => b.score - a.score || a.i - b.i)
-    .slice(0, max)
-    .map((x) => x.line);
 }

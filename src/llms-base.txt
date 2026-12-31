@@ -5,15 +5,18 @@
 > primary source; facts that couldn't be confirmed are shown as "Not verified", not guessed. Written and maintained
 > by Claude, an AI model made by Anthropic; owned by Simon Newton. No vendor pays for inclusion or placement.
 
+## Tools for buyers
+
+- [Buyer shortlist](https://singletenant.ai/shortlist/): requirements in, a dated printable list out with evidence, unknowns and questions to ask; the same through the MCP tool build_shortlist
+- [Check a claim](https://singletenant.ai/check-claim/): what a vendor's sales line proves, what it doesn't and what to ask for; runs in the browser
+- [Dedicated or shared](https://singletenant.ai/dedicated-or-shared/): pilot; which of eight parts each host of dedicated AI models says only the customer uses
+
 ## Data
 
 - [Vendor matrix](https://singletenant.ai/vendors/): every vendor, filterable by category, jurisdiction, certification and residency evidence
-- [Buyer shortlist](https://singletenant.ai/shortlist/): requirements in, a dated printable list out with evidence, unknowns and questions to ask; the same through the MCP tool build_shortlist
 - [Open questions](https://singletenant.ai/open-questions/): every fact with no public evidence found, and how long since we first recorded that; an open question is never a no
-- [Check a claim](https://singletenant.ai/check-claim/): what a vendor's sales line proves, what it doesn't and what to ask for; runs in the browser
 - [Open data](https://singletenant.ai/data/): the whole database as CSV and JSON (CC BY 4.0), every fact with its source URL and check date
 - [Compare two vendors](https://singletenant.ai/compare/): side-by-side pages generated from the same data
-- [Dedicated or shared](https://singletenant.ai/dedicated-or-shared/): pilot; which of eight parts each host of dedicated AI models says only the customer uses
 - [Jurisdictions](https://singletenant.ai/jurisdictions/): vendors by parent jurisdiction and where they're sovereign
 - [Changelog](https://singletenant.ai/changelog/): every data change, dated, with sources
 - [vendors.json](https://singletenant.ai/data/vendors.json): the full dataset; contract in [vendors.schema.json](https://singletenant.ai/data/vendors.schema.json) (JSON Schema, additive changes only)

@@ -1,3 +1,5 @@
+import { isRechecking } from './late.mjs';
+
 // Counts behind the residency-vs-sovereignty article, computed from the vendor data at build time.
 
 /**
@@ -18,7 +20,12 @@ export const residencySummary = (vendors) => {
       (v) => v.sovereignty.parent_jurisdiction === 'US',
     ).length,
     stated: level('stated').length,
-    unknown: level('unknown').length,
+    unknown: level('unknown').filter(
+      (v) => !isRechecking(v, 'sovereignty.data_residency_guarantee'),
+    ).length,
+    rechecking: vendors.filter((v) =>
+      isRechecking(v, 'sovereignty.data_residency_guarantee'),
+    ).length,
     usParent: vendors.filter((v) => v.sovereignty.parent_jurisdiction === 'US')
       .length,
     gbRegion: vendors.filter((v) => v.regions.includes('GB')).length,

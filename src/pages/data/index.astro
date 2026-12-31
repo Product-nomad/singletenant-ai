@@ -1,13 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadChangelog } from '../../lib/changelog.mjs';
 import { ATTRIBUTION, datasetRecords } from '../../lib/dataset.mjs';
 import { dataPageSchema } from '../../lib/schema.mjs';
+import { getVendors } from '../../lib/vendors';
 
 const [latest] = loadChangelog();
 const version = latest.date;
-const records = datasetRecords(await getCollection('vendors'));
+const records = datasetRecords(await getVendors());
 let facts = 0;
 for (const r of records) {
   facts +=

@@ -3,7 +3,9 @@
 //   report-check.mjs facts <target>                          -> JSON: the facts a report on this page may concern
 //   report-check.mjs source <target> <link>                  -> the address to read; exit 3 if it isn't a usable source
 //   report-check.mjs plan <today> <target> <source> <ids>    -> .verify/plan.json
+//   (verify-desk.mjs ask and ingest: one reading of the whole pages)
 //   report-check.mjs finish <today>                          -> judges .verify/results.json, makes any edit, prints JSON
+//   (second-reader.mjs plan, render, ask, ingest, enforce: the edit stays only if a blind second reader agrees)
 import {
   existsSync,
   mkdirSync,
@@ -12,6 +14,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { parse } from 'yaml';
+import { readPage } from '../src/lib/page-text.mjs';
 import {
   acceptSource,
   applyFix,
@@ -55,12 +58,13 @@ function facts(target) {
 
 function finish(today) {
   const plan = JSON.parse(read('.verify/plan.json'));
-  const text = (p) => (existsSync(p.text_file) ? read(p.text_file) : '');
+  const page = (p) =>
+    readPage(existsSync(p.text_file) ? read(p.text_file) : '');
   let results = [];
   try {
     results = JSON.parse(read('.verify/results.json'));
   } catch {}
-  const d = decide(plan, results, text);
+  const d = decide(plan, results, page);
   let code = d.code;
   if (code === 'fix') {
     try {
@@ -101,7 +105,10 @@ else if (cmd === 'source' && b) {
   console.log(ok);
 } else if (cmd === 'plan' && ids) {
   mkdirSync('.verify/pages', { recursive: true });
-  const plan = reportPlan(facts(b).facts, ids.split(','), c, a);
+  const plan = {
+    ...reportPlan(facts(b).facts, ids.split(','), c, a),
+    report: true,
+  };
   writeFileSync('.verify/plan.json', `${JSON.stringify(plan, null, 2)}\n`);
   console.log(JSON.stringify(plan.units[0].pages));
 } else if (cmd === 'finish' && a) console.log(JSON.stringify(finish(a)));

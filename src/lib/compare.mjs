@@ -1,6 +1,7 @@
 // Compare-page helpers: canonical pair routing and the data-derived
 // differences summary (thin-page mitigation, SPEC §9): every sentence is
 // computed from the two vendor YAML records. No invented prose.
+import { KEPT_OUT, REVIEWED } from './compare-search.mjs';
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
@@ -8,6 +9,9 @@ import {
   jurisdictionName,
   NOT_VERIFIED,
 } from './labels.mjs';
+import { isRechecking, RECHECKING, recheckedCerts } from './late.mjs';
+
+const rechecking = RECHECKING.toLowerCase();
 
 // Canonical compare URL: the pair is ordered alphabetically by slug, so each
 // unordered pair has exactly one page. The reverse ordering 301s to this
@@ -43,14 +47,17 @@ export const differencesSummary = (a, b) => {
   lines.push({
     topic: 'Category',
     text:
-      a.category === b.category
-        ? `Both are ${CATEGORY_LABELS[a.category]} offerings.`
-        : `${a.name} is a ${CATEGORY_LABELS[a.category]} offering; ${b.name} is ${CATEGORY_LABELS[b.category]}.`,
+      a.category === 'unknown' || b.category === 'unknown'
+        ? `Category: ${a.name} ${(CATEGORY_LABELS[a.category] ?? rechecking).toLowerCase()}, ${b.name} ${(CATEGORY_LABELS[b.category] ?? rechecking).toLowerCase()}.`
+        : a.category === b.category
+          ? `Both are ${CATEGORY_LABELS[a.category]} offerings.`
+          : `${a.name} is a ${CATEGORY_LABELS[a.category]} offering; ${b.name} is ${CATEGORY_LABELS[b.category]}.`,
   });
 
   // Isolation: the most isolated option each vendor documents
   // (/editorial-policy/#what-qualifies).
   const iso = (v) => {
+    if (isRechecking(v, 'isolation')) return rechecking;
     const l = isolationLabel(v.isolation?.level ?? 'unknown');
     return l.charAt(0).toLowerCase() + l.slice(1);
   };
@@ -66,19 +73,27 @@ export const differencesSummary = (a, b) => {
   const certsB = b.compliance.map((c) => c.cert);
   const label = (cert) => CERT_LABELS[cert];
   const shared = certsA.filter((c) => certsB.includes(c)).map(label);
-  const onlyA = certsA.filter((c) => !certsB.includes(c)).map(label);
-  const onlyB = certsB.filter((c) => !certsA.includes(c)).map(label);
+  // "Only A" is a claim about B too, so a certificate of B's being re-checked can't be in it.
+  const [lateA, lateB] = [recheckedCerts(a), recheckedCerts(b)];
+  const only = (mine, theirs, late) =>
+    mine.filter((c) => !theirs.includes(c) && !late.includes(c)).map(label);
+  const onlyA = only(certsA, certsB, lateB);
+  const onlyB = only(certsB, certsA, lateA);
   const certParts = [];
   if (shared.length > 0) certParts.push(`Both document ${listJoin(shared)}.`);
   if (onlyA.length > 0)
     certParts.push(`Only ${a.name} documents ${listJoin(onlyA)}.`);
   if (onlyB.length > 0)
     certParts.push(`Only ${b.name} documents ${listJoin(onlyB)}.`);
-  for (const [certs, vendor] of [
-    [certsA, a],
-    [certsB, b],
+  for (const [certs, vendor, late] of [
+    [certsA, a, lateA],
+    [certsB, b, lateB],
   ]) {
-    if (certs.length === 0)
+    if (late.length > 0)
+      certParts.push(
+        `${RECHECKING} for ${vendor.name}: ${listJoin(late.map(label))}.`,
+      );
+    else if (certs.length === 0)
       certParts.push(`No certifications verified for ${vendor.name}.`);
   }
   lines.push({ topic: 'Compliance', text: certParts.join(' ') });
@@ -91,7 +106,7 @@ export const differencesSummary = (a, b) => {
       return `${v.name} commits to data residency in its contract terms`;
     if (g === 'stated')
       return `${v.name} states data residency on its own pages (not contractual)`;
-    return `${v.name}'s data residency is not verified`;
+    return `${v.name}'s data residency is ${isRechecking(v, 'sovereignty.data_residency_guarantee') ? rechecking : 'not verified'}`;
   };
   const gA = a.sovereignty.data_residency_guarantee;
   const gB = b.sovereignty.data_residency_guarantee;
@@ -102,26 +117,32 @@ export const differencesSummary = (a, b) => {
         ? 'Both commit to data residency in their contract terms.'
         : gA === gB && gA === 'stated'
           ? 'Both state data residency on their own pages; neither commits to it contractually.'
-          : gA === gB && gA === 'unknown'
+          : gA === gB &&
+              gA === 'unknown' &&
+              ![a, b].some((v) =>
+                isRechecking(v, 'sovereignty.data_residency_guarantee'),
+              )
             ? 'Neither has verified data residency evidence.'
             : `${residency(a)}; ${residency(b)}.`,
   });
 
   const jur = (v) =>
     v.sovereignty.parent_jurisdiction === 'unknown'
-      ? NOT_VERIFIED.toLowerCase()
+      ? isRechecking(v, 'sovereignty.parent_jurisdiction')
+        ? rechecking
+        : NOT_VERIFIED.toLowerCase()
       : jurisdictionName(v.sovereignty.parent_jurisdiction);
   lines.push({
     topic: 'Jurisdiction',
     text:
-      jur(a) === jur(b) && jur(a) !== NOT_VERIFIED.toLowerCase()
+      jur(a) === jur(b) && a.sovereignty.parent_jurisdiction !== 'unknown'
         ? `Both parent companies are under ${jur(a)} jurisdiction.`
         : `Parent jurisdiction: ${a.name} ${jur(a)}, ${b.name} ${jur(b)}.`,
   });
 
   const pricing = (v) => {
     if (v.pricing.model === 'unknown')
-      return `${v.name}'s pricing model is not verified`;
+      return `${v.name}'s pricing model is ${isRechecking(v, 'pricing') ? rechecking : 'not verified'}`;
     const pub =
       v.pricing.public === true
         ? 'published pricing'
@@ -163,7 +184,7 @@ export const PAIR_DIMENSIONS = [
   'pricing',
 ];
 
-// Pairs scoring below this are rendered noindex,follow: still reachable from
+// For pairs not yet reviewed in compare-search.mjs. Those scoring below this are rendered noindex,follow: still reachable from
 // both vendor profiles and the /compare/ picker, but kept out of the index.
 // Calibrated against the 16-vendor set in AUDIT.md (2026-10-17).
 export const INDEX_MIN_SCORE = 40;
@@ -274,5 +295,6 @@ export const pairIsIndexable = (a, b, overrides = INDEX_OVERRIDES) => {
   const key = comparePath(a.slug, b.slug).slice('/compare/'.length, -1);
   if (overrides.index.includes(key)) return true;
   if (overrides.noindex.includes(key)) return false;
+  if (REVIEWED.has(a.slug) && REVIEWED.has(b.slug)) return !KEPT_OUT.has(key);
   return pairDistinctiveness(a, b).score >= INDEX_MIN_SCORE;
 };

@@ -1,6 +1,8 @@
 // Pure helpers for scripts/render-text.mjs, kept apart so they can be tested
 // without a browser (tests/render.test.mjs).
 
+import { HIDDEN } from './open-page.mjs';
+
 const BLOCKING_STATUSES = new Set([401, 403, 429, 503]);
 
 // Interstitials from the common bot managers (Cloudflare, Akamai, Imperva,
@@ -47,4 +49,33 @@ export function readRecord({ url, reader, status, chars, tried, at }) {
     chars,
     tried: tried ?? [],
   };
+}
+
+/**
+ * A page's text without the site's own menu, which many sites hide in full on every page (OVHcloud: 87,000 characters).
+ * Only hidden lines go, only in runs of five or more that the home page has too, and the text says how many. Everything a
+ * visitor sees or opens on this page stays.
+ */
+export function withoutSiteMenu(text, home) {
+  const at = text.indexOf(HIDDEN);
+  if (at < 0) return text;
+  const known = new Set(home.split('\n').map((l) => l.trim()));
+  const kept = [];
+  let run = [];
+  let left = 0;
+  const flush = () => {
+    if (run.filter((l) => l.trim()).length >= 5) left += run.length;
+    else kept.push(...run);
+    run = [];
+  };
+  for (const line of text.slice(at + HIDDEN.length + 1).split('\n')) {
+    if (!line.trim() ? run.length : known.has(line.trim())) run.push(line);
+    else {
+      flush();
+      kept.push(line);
+    }
+  }
+  flush();
+  if (!left) return text;
+  return `${text.slice(0, at)}${HIDDEN}\n[${left} lines of the site's menu, the same on its home page, are left out]\n${kept.join('\n')}`;
 }

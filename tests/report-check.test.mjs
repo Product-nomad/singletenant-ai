@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parse } from 'yaml';
+import { readPage } from '../src/lib/page-text.mjs';
 import {
   acceptSource,
   applyFix,
@@ -76,14 +77,13 @@ const plan = reportPlan(
   'https://modal.com/pricing',
   '2027-01-02',
 );
-const page = (body) => () => `HTTP 200 https://modal.com/pricing\n${body}`;
+const page = (body) => () =>
+  readPage(`HTTP 200 https://modal.com/pricing\n${body}`);
 const fix = {
   id,
   verdict: 'differs',
-  quote: 'Billing is now per minute only',
-  old_text: 'model: Per-second GPU, CPU core, and memory billing',
-  new_text: 'model: Per-minute GPU billing',
-  summary: 'Modal now bills by the minute.',
+  quote: 'Contact sales for all prices',
+  answer: 'false',
 };
 
 test('unknown ids are dropped', () => {
@@ -107,14 +107,14 @@ test('nothing counts without a quote that is on the page', () => {
     'not-stated',
   );
   assert.equal(
-    decide(plan, [fix], page('Billing is now per minute only.')).code,
+    decide(plan, [fix], page('Contact sales for all prices.')).code,
     'fix',
   );
   assert.equal(
     decide(
       plan,
-      [{ ...fix, old_text: undefined }],
-      page('Billing is now per minute only.'),
+      [{ ...fix, answer: undefined }],
+      page('Contact sales for all prices.'),
     ).code,
     'by-hand',
   );
@@ -129,9 +129,10 @@ test('nothing counts without a quote that is on the page', () => {
 });
 
 test('a fix changes the value, dates its source and leaves the rest alone', () => {
-  const d = decide(plan, [fix], page('Billing is now per minute only.'));
+  const d = decide(plan, [fix], page('Contact sales for all prices.'));
   const after = parse(applyFix(text, d, '2027-01-02'));
-  assert.equal(after.pricing.model, 'Per-minute GPU billing');
+  assert.equal(after.pricing.public, false);
+  assert.equal(after.pricing.model, vendor.pricing.model);
   assert.equal(
     after.sources.find((s) => s.field === 'pricing').verified,
     '2027-01-02',
@@ -143,7 +144,7 @@ test('a fix changes the value, dates its source and leaves the rest alone', () =
 test('a page we did not cite yet is added as a source', () => {
   const src = 'https://modal.com/pricing/new';
   const d = {
-    ...decide(plan, [fix], page('Billing is now per minute only.')),
+    ...decide(plan, [fix], page('Contact sales for all prices.')),
     source: src,
   };
   const after = parse(applyFix(text, d, '2027-01-02'));
@@ -152,9 +153,18 @@ test('a page we did not cite yet is added as a source', () => {
     after.sources.filter((s) => s.field === 'pricing').map((s) => s.url),
     ['https://modal.com/pricing', src],
   );
+  assert.equal(after.pricing.evidence_url, src, 'it is now the evidence');
 });
 
-test('an article gets a dated correction note', () => {
+test('a page that was not read in full never shows that something is not stated', () => {
+  const cut = () =>
+    readPage(
+      'HTTP 200 https://modal.com/pricing · read by chromium · not read in full\nPrices.',
+    );
+  assert.equal(decide(plan, [], cut).code, 'unreadable');
+});
+
+test('an article is in our own words, so a report on it is flagged for a session, never edited', () => {
   const p = {
     path: 'src/content/articles/x.md',
     text: '---\nupdated: "2026-11-01"\n---\n\nThe Act came into force on 1 June 2025, as [the text](https://www.legislation.gov.uk/x) says.\n',
@@ -173,18 +183,9 @@ test('an article gets a dated correction note', () => {
         id: 'f1',
         verdict: 'differs',
         quote: 'comes into force on 19 June 2025',
-        old_text: '1 June 2025',
-        new_text: '19 June 2025',
-        summary: 'The date was wrong.',
       },
     ],
-    page('It comes into force on 19 June 2025.'),
+    () => readPage('HTTP 200 x\nThe Act comes into force on 19 June 2025.'),
   );
-  const out = applyFix(p.text, d, '2027-01-02');
-  assert.match(out, /updated: "2027-01-02"/);
-  assert.match(out, /on 19 June 2025, as/);
-  assert.match(
-    out,
-    /\*Correction, 2 January 2027: The date was wrong\. Logged/,
-  );
+  assert.equal(d.code, 'by-hand');
 });

@@ -4,16 +4,23 @@
 // address, which browsers never send. No ranking, sign-up or tracking.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CERT_LABELS, jurisdictionName } from '../lib/labels.mjs';
+import { toolSchema } from '../lib/schema.mjs';
 import { DATA_REGIONS, PLACES } from '../lib/shortlist.mjs';
 import { CERTS } from '../schemas/enums.mjs';
 
 const byName = (a: string, b: string) =>
   jurisdictionName(a).localeCompare(jurisdictionName(b));
+
+const title = 'Shortlist builder for dedicated LLM hosting';
+const description =
+  'Enter requirements such as UK data, HIPAA or dedicated hardware and get a dated, printable shortlist of LLM hosts with evidence, unknowns and questions to ask.';
+const schema = toolSchema({ path: '/shortlist/', name: title, description });
 ---
 
 <BaseLayout
-  title="Shortlist builder for dedicated LLM hosting"
-  description="Enter requirements such as UK data, HIPAA or dedicated hardware and get a dated, printable shortlist of LLM hosts with evidence, unknowns and questions to ask."
+  title={title}
+  description={description}
+  schema={schema}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Buyer shortlist', path: '/shortlist/' },

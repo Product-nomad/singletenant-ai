@@ -10,11 +10,14 @@ import LastVerified from '../../components/LastVerified.astro';
 import PricingSheet from '../../components/PricingSheet.astro';
 import SharedParts from '../../components/SharedParts.astro';
 import SourcesList from '../../components/SourcesList.astro';
+import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { comparePath } from '../../lib/compare.mjs';
+import { formatVerified } from '../../lib/dates.mjs';
 import { guidesCovering } from '../../lib/guides.mjs';
 import {
+  CERT_LABELS,
   deploymentLabel,
   displayName,
   evidenceLevelLabel,
@@ -22,15 +25,24 @@ import {
   jurisdictionName,
   NOT_VERIFIED,
   regionLabel,
+  sourceFieldLabel,
 } from '../../lib/labels.mjs';
+import {
+  isRechecking,
+  lateFrom,
+  RECHECKING,
+  RECHECKING_WHY,
+  recheckedCerts,
+} from '../../lib/late.mjs';
 import { loadPricingSheets } from '../../lib/pricing.mjs';
 import { vendorProfileSchema } from '../../lib/schema.mjs';
 import { loadSharedParts } from '../../lib/shared-parts.mjs';
 import { vendorTitle, withBrand } from '../../lib/titles.mjs';
 import { unreadPages, vendorQuestions } from '../../lib/vendor-questions.mjs';
+import { getVendors } from '../../lib/vendors';
 
 export const getStaticPaths = (async () => {
-  const vendors = await getCollection('vendors');
+  const vendors = await getVendors();
   return vendors.map((vendor) => ({
     params: { slug: vendor.data.slug },
     props: { vendor },
@@ -57,7 +69,7 @@ const pageTitle = withBrand(vendorTitle(data));
 
 // Every comparison involving this vendor, each of the 105 canonical compare
 // pages is linked from both of its vendors' profiles.
-const allVendors = await getCollection('vendors');
+const allVendors = await getVendors();
 
 // Published guides that cover this vendor link back from its profile.
 const guides = guidesCovering(await getCollection('guides'), [data.slug]);
@@ -65,7 +77,12 @@ const compareCandidates = allVendors
   .filter((v) => v.data.slug !== data.slug)
   .sort((x, y) => x.data.name.localeCompare(y.data.name));
 
-// sources[] grouped by field, in the order the YAML lists them.
+// The answer, or "Being re-checked" while our own check of it is late.
+const or = (field: string, text: string) =>
+  isRechecking(data, field) ? RECHECKING : text;
+const RES = 'sovereignty.data_residency_guarantee';
+const PARENT = 'sovereignty.parent_jurisdiction';
+const lateCerts = recheckedCerts(data);
 const fmtUnknown = (val: string | boolean) => {
   if (val === 'unknown') return NOT_VERIFIED;
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
@@ -113,17 +130,17 @@ const fmtUnknown = (val: string | boolean) => {
         <div class="fact-section-head">
           <h2 class="m-0">Pricing</h2>
           {data.pricing.evidence_url && <EvidenceLink url={data.pricing.evidence_url} />}
-          <LastVerified date={data.pricing.verified} />
+          <LastVerified date={data.pricing.verified} rechecking={isRechecking(data, 'pricing')} />
         </div>
         <table class="data-table">
           <tbody>
             <tr>
               <td class="fact-label">Pricing model</td>
-              <td>{fmtUnknown(data.pricing.model)}</td>
+              <td data-late-from={lateFrom(data, 'pricing')}>{or('pricing', fmtUnknown(data.pricing.model))}</td>
             </tr>
             <tr>
               <td class="fact-label">Public pricing</td>
-              <td>{fmtUnknown(data.pricing.public)}</td>
+              <td data-late-from={lateFrom(data, 'pricing')}>{or('pricing', fmtUnknown(data.pricing.public))}</td>
             </tr>
           </tbody>
         </table>
@@ -135,7 +152,7 @@ const fmtUnknown = (val: string | boolean) => {
         <div class="fact-section-head">
           <h2 class="m-0">Isolation</h2>
           {data.isolation.evidence_url && <EvidenceLink url={data.isolation.evidence_url} />}
-          <LastVerified date={data.isolation.verified} />
+          <LastVerified date={data.isolation.verified} rechecking={isRechecking(data, 'isolation')} />
         </div>
         <table class="data-table">
           <tbody>
@@ -144,7 +161,7 @@ const fmtUnknown = (val: string | boolean) => {
                 Most isolated option documented
                 (<a href="/editorial-policy/#what-qualifies">levels</a>)
               </td>
-              <td>{isolationLabel(data.isolation.level)}</td>
+              <td data-late-from={lateFrom(data, 'isolation')}>{or('isolation', isolationLabel(data.isolation.level))}</td>
             </tr>
           </tbody>
         </table>
@@ -160,15 +177,15 @@ const fmtUnknown = (val: string | boolean) => {
           <tbody>
             <tr>
               <td class="fact-label">Deployment models</td>
-              <td>
-                {data.deployment_models.length > 0
+              <td data-late-from={lateFrom(data, 'deployment_models')}>
+                {or('deployment_models', data.deployment_models.length > 0
                   ? data.deployment_models.map(deploymentLabel).join(', ')
-                  : NOT_VERIFIED}
+                  : NOT_VERIFIED)}
               </td>
             </tr>
             <tr>
               <td class="fact-label">Regions</td>
-              <td>{data.regions.length > 0 ? data.regions.map(regionLabel).join(', ') : NOT_VERIFIED}</td>
+              <td data-late-from={lateFrom(data, 'regions')}>{or('regions', data.regions.length > 0 ? data.regions.map(regionLabel).join(', ') : NOT_VERIFIED)}</td>
             </tr>
           </tbody>
         </table>
@@ -188,7 +205,7 @@ const fmtUnknown = (val: string | boolean) => {
           leaves it unclear.
         </p>
         {
-          data.compliance.length === 0 ? (
+          data.compliance.length + lateCerts.length === 0 ? (
             <p class="m-0 text-sm font-mono" style="color: var(--color-mute);">
               {NOT_VERIFIED}
             </p>
@@ -197,7 +214,7 @@ const fmtUnknown = (val: string | boolean) => {
               <tbody>
                 {data.compliance.map((c) => (
                   <tr>
-                    <td>
+                    <td data-late-from={lateFrom(data, `compliance.${c.cert}`)}>
                       <CertBadge
                         cert={c.cert}
                         level={c.level}
@@ -210,6 +227,9 @@ const fmtUnknown = (val: string | boolean) => {
                     </td>
                   </tr>
                 ))}
+                {lateCerts.map((c: string) => (
+                  <tr><td><span style="font-weight: 600;">{CERT_LABELS[c as keyof typeof CERT_LABELS]}</span> {RECHECKING}</td></tr>
+                ))}
               </tbody>
             </table>
           )
@@ -220,7 +240,7 @@ const fmtUnknown = (val: string | boolean) => {
         <div class="fact-section-head">
           <h2 class="m-0">Sovereignty</h2>
           {data.sovereignty.evidence_url && <EvidenceLink url={data.sovereignty.evidence_url} />}
-          <LastVerified date={data.sovereignty.verified} />
+          <LastVerified date={data.sovereignty.verified} rechecking={isRechecking(data, RES) || isRechecking(data, PARENT)} />
         </div>
         <table class="data-table">
           <tbody>
@@ -229,14 +249,14 @@ const fmtUnknown = (val: string | boolean) => {
                 Data residency
                 (<a href="/methodology/#evidence-levels">evidence level</a>)
               </td>
-              <td>{evidenceLevelLabel(data.sovereignty.data_residency_guarantee)}</td>
+              <td data-late-from={lateFrom(data, RES)}>{or(RES, evidenceLevelLabel(data.sovereignty.data_residency_guarantee))}</td>
             </tr>
             <tr>
               <td class="fact-label">Parent jurisdiction</td>
-              <td>
-                {data.sovereignty.parent_jurisdiction === 'unknown'
+              <td data-late-from={lateFrom(data, PARENT)}>
+                {or(PARENT, data.sovereignty.parent_jurisdiction === 'unknown'
                   ? NOT_VERIFIED
-                  : `${jurisdictionName(data.sovereignty.parent_jurisdiction)} (${data.sovereignty.parent_jurisdiction})`}
+                  : `${jurisdictionName(data.sovereignty.parent_jurisdiction)} (${data.sovereignty.parent_jurisdiction})`)}
               </td>
             </tr>
             <tr>
@@ -244,10 +264,12 @@ const fmtUnknown = (val: string | boolean) => {
                 Sovereign for
                 (<a href="/methodology/#sovereign-for">rule</a>)
               </td>
-              <td>
+              <td data-late-from={lateFrom(data, 'sovereign_for.*')}>
                 {data.sovereign_for.length > 0
                   ? data.sovereign_for.map(jurisdictionName).join(', ')
-                  : 'Not recorded'}
+                  : (data.being_rechecked ?? []).some((l) => l.field.startsWith('sovereign_for.'))
+                    ? RECHECKING
+                    : 'Not recorded'}
               </td>
             </tr>
           </tbody>
@@ -263,6 +285,22 @@ const fmtUnknown = (val: string | boolean) => {
             <p class="m-0 max-w-3xl" style="color: var(--color-ink-soft);">
               {data.notes}
             </p>
+          </div>
+        )
+      }
+
+      {
+        data.being_rechecked.length > 0 && (
+          <div>
+            <div class="fact-section-head">
+              <h2 class="m-0" id="being-rechecked">{RECHECKING}</h2>
+            </div>
+            <p class="m-0 mb-3 max-w-3xl">{RECHECKING_WHY}</p>
+            <ul class="m-0 pl-5">
+              {data.being_rechecked.map((l) => (
+                <li>{sourceFieldLabel(l.field)}: last checked {formatVerified(l.last_checked)}</li>
+              ))}
+            </ul>
           </div>
         )
       }
@@ -318,6 +356,13 @@ const fmtUnknown = (val: string | boolean) => {
           </div>
         )
       }
+
+      <div>
+        <div class="fact-section-head">
+          <h2 class="m-0">Before you talk to {data.name}</h2>
+        </div>
+        <ToolLinks claim={`paste a line from ${data.name}'s sales page or email and see what it proves.`} />
+      </div>
 
       <div>
         <div class="fact-section-head">

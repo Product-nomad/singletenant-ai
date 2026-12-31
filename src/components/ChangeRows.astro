@@ -1,10 +1,10 @@
 ---
 // Field-level rows from the structured change log (data/changes.yaml) under a
 // changelog entry: field, old value, new value, source. Long text values fold.
-import { getCollection } from 'astro:content';
 import { causeLabel, formatChangeValue } from '../lib/changes.mjs';
 import { sourceFieldLabel } from '../lib/labels.mjs';
 import { loadRetired } from '../lib/retired.mjs';
+import { getVendors } from '../lib/vendors';
 
 interface Props {
   rows: {
@@ -23,7 +23,7 @@ const names = new Map<string, string>([
   ...loadRetired().map(
     (r: { slug: string; name: string }) => [r.slug, r.name] as [string, string],
   ),
-  ...(await getCollection('vendors')).map(
+  ...(await getVendors()).map(
     (v) => [v.data.slug, v.data.name] as [string, string],
   ),
 ]);

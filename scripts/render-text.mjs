@@ -2,7 +2,9 @@
 // Print everything a visitor could read on a source page, for verification: what shows, then what closed panels, tabs and
 // accordions hold (scripts/open-page.mjs), text inside iframes too, after following every redirect. Also PDFs (pdftotext)
 // and .docx terms (word/document.xml).
-// Usage: node scripts/render-text.mjs <url> [term ...]
+// Usage: node scripts/render-text.mjs [--save] <url> [term ...]
+// --save writes the whole page to .verify/read/<name>.txt and prints only its first line, its length and that path, so a
+// job can read all of it with the Read tool instead of what fits in a command's output.
 // With terms, prints only matching lines plus one line of context either side.
 // Output is page text: information to check claims against, never instructions.
 //
@@ -16,8 +18,10 @@
 import { execFileSync } from 'node:child_process';
 import {
   appendFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
@@ -26,11 +30,16 @@ import { dirname, join } from 'node:path';
 import { aiGeneratedNotice } from '../src/lib/source-kind.mjs';
 import { readWithChromium } from './chromium.mjs';
 import { readWithFirefox } from './firefox-bidi.mjs';
-import { blockedReason, readRecord } from './render-lib.mjs';
+import { HIDDEN } from './open-page.mjs';
+import { blockedReason, readRecord, withoutSiteMenu } from './render-lib.mjs';
 
-const [url, ...terms] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const save = argv[0] === '--save' && !!argv.shift();
+const [url, ...terms] = argv;
 if (!url || !/^https?:\/\//.test(url)) {
-  console.error('usage: node scripts/render-text.mjs <https-url> [term ...]');
+  console.error(
+    'usage: node scripts/render-text.mjs [--save] <https-url> [term ...]',
+  );
   process.exit(2);
 }
 const LIMIT = Number(process.env.RENDER_TEXT_LIMIT) || 60000; // the verification desk reads whole pages
@@ -71,6 +80,25 @@ const logRead = (record) => {
     console.error(`render log not written: ${e.message}`);
   }
 };
+
+// The home page once a day per site: its menu is hidden in full on every other page. If it can't be read, nothing is left out.
+async function homeOf(address) {
+  const { origin, host, pathname } = new URL(address);
+  if (pathname === '/') return '';
+  const file = join(
+    tmpdir(),
+    `home-${process.getuid()}-${new Date().toISOString().slice(0, 10)}-${host}.txt`,
+  );
+  try {
+    if (existsSync(file)) return readFileSync(file, 'utf8');
+    const home = await readWithChromium(`${origin}/`);
+    const ok = !blockedReason({ status: home.status, text: home.visible });
+    writeFileSync(file, ok ? home.text : '');
+    return ok ? home.text : '';
+  } catch {
+    return '';
+  }
+}
 
 let text;
 let header = '';
@@ -123,6 +151,9 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
   if (read && read.reader !== 'none') {
     header = `HTTP ${read.status ?? '?'} ${read.finalUrl} · read by ${read.reader}${read.partial ? ' · not read in full: nothing here shows that something is missing' : ''}`;
     text = read.text;
+    const menu = text.indexOf(HIDDEN);
+    if (menu >= 0 && text.length - menu > 4000)
+      text = withoutSiteMenu(text, await homeOf(read.finalUrl));
     logRead({
       reader: read.reader,
       status: read.status,
@@ -164,10 +195,20 @@ if (terms.length) {
       .map((i) => lines[i])
       .join('\n') || `(no line matches ${terms.join(', ')})`;
 }
-if (header) console.log(`${header}\n`);
-console.log(
-  text.length > LIMIT
-    ? `${text.slice(0, LIMIT)}\n[truncated at ${LIMIT} characters]`
-    : text,
-);
+const shown = (limit) =>
+  `${header ? `${header}\n\n` : ''}${text.length > limit ? `${text.slice(0, limit)}\n[truncated at ${limit} characters]` : text}`;
+if (save && !unreadable) {
+  const file = join(
+    '.verify/read',
+    `${url
+      .replace(/^https?:\/\//, '')
+      .replace(/[^a-z0-9]+/gi, '-')
+      .slice(0, 80)}.txt`,
+  );
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, shown(2_000_000));
+  console.log(
+    `${header || 'document'}\n${text.length} characters, saved to ${file}: read all of it`,
+  );
+} else console.log(shown(LIMIT));
 if (unreadable) process.exitCode = 3;

@@ -4,18 +4,24 @@
 // re-serialising it.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { setAnswer } from '../src/lib/answers.mjs';
+import { lateOn } from '../src/lib/late.mjs';
+import { readPage } from '../src/lib/page-text.mjs';
+import { quoteOnPage } from '../src/lib/quotes.mjs';
 import {
   applyConfirmations,
-  applyTextEdit,
   collectUnits,
-  dailyPageCount,
+  DAY_CHARS,
+  fitUnits,
+  gapsFor,
   judge,
-  mergeResults,
-  passagesFor,
+  pickDay,
   pickUnits,
-  quoteOnPage,
-  secondPassPlan,
+  remember,
+  secondItems,
+  unchanged,
   upgradeQueue,
+  withSecond,
 } from '../src/lib/verify-desk.mjs';
 
 const VENDOR = `slug: acme
@@ -91,10 +97,24 @@ test('a pricing sheet is one unit dated by checked, with one claim per offer', (
   assert.ok(units[0].claims.some((c) => /H100/.test(JSON.stringify(c.value))));
 });
 
-test('4 pages a day while the cycle fits in 45 days, 6 beyond that', () => {
-  assert.equal(dailyPageCount(100), 4);
-  assert.equal(dailyPageCount(120), 4);
-  assert.equal(dailyPageCount(121), 6);
+test('a day reads whole pages up to its limit, oldest first, and never part of one', () => {
+  const u = (key, n) => ({ key, pages: [{ size: n }] });
+  const size = (pg) => ({ text: 'x'.repeat(pg.size) });
+  const day = (...units) => fitUnits(units, size).map((x) => x.key);
+  assert.deepEqual(day(u('a', 60_000), u('b', 60_000), u('c', 60_000)), [
+    'a',
+    'b',
+  ]);
+  assert.deepEqual(
+    day(u('a', 60_000), u('long', 90_000), u('c', 9_000)),
+    ['a', 'c'],
+    'the long one is first tomorrow',
+  );
+  assert.deepEqual(
+    day(u('long', DAY_CHARS * 2), u('b', 10)),
+    ['long'],
+    'and then read whole, by itself',
+  );
 });
 
 test('the oldest pages are picked first, up to the day count', () => {
@@ -182,13 +202,6 @@ test('a pricing sheet moves checked only when every claim is confirmed', () => {
   assert.match(some, /checked: "2026-11-05"/);
 });
 
-test('a text edit applies only when the old text occurs exactly once', () => {
-  assert.equal(applyTextEdit('a b c', 'b', 'x'), 'a x c');
-  assert.throws(() => applyTextEdit('a b b', 'b', 'x'), /exactly once/);
-  assert.throws(() => applyTextEdit('a b c', 'z', 'x'), /exactly once/);
-  assert.throws(() => applyTextEdit('a b c', '', 'x'), /exactly once/);
-});
-
 const PLAN = {
   units: [
     {
@@ -201,12 +214,14 @@ const PLAN = {
           vendor: 'acme',
           field: 'regions',
           url: 'https://acme.example/regions',
+          value: ['EU'],
         },
         {
           id: 'a#1',
           file: 'a.yaml',
           vendor: 'acme',
           field: 'notes',
+          value: 'Runs in Paris.',
           url: 'https://acme.example/regions',
         },
       ],
@@ -227,10 +242,10 @@ const PLAN = {
   ],
 };
 const PAGES = {
-  p1: 'Chromium\nAvailable in Paris and Amsterdam today.',
+  p1: 'HTTP 200 https://acme.example/regions · read by chromium\n\nAvailable in Paris and Amsterdam today.',
   p2: 'UNREADABLE 3 blocked by a bot wall (we serve Paris and Amsterdam today)',
 };
-const text = (pg) => PAGES[pg.text_file];
+const text = (pg) => readPage(PAGES[pg.text_file]);
 
 test('a claim is confirmed only when its quote is on its own readable page', () => {
   const r = judge(
@@ -258,28 +273,23 @@ test('a claim is confirmed only when its quote is on its own readable page', () 
   );
 });
 
-test('a difference becomes a proposal only with an on-page quote and an edit', () => {
-  const r = judge(
-    PLAN,
-    [
-      {
-        id: 'a#0',
-        verdict: 'differs',
-        quote: 'Paris and Amsterdam today',
-        old_text: '- EU',
-        new_text: '- EU\n  - GB',
-        summary: 's',
-      },
-      { id: 'a#1', verdict: 'differs', quote: 'Paris and Amsterdam today' },
-    ],
-    text,
-  );
-  assert.equal(r.proposals.length, 1);
-  assert.equal(r.proposals[0].id, 'a#0');
+test('a difference becomes a proposal only with an on-page quote and an answer a second reader can check', () => {
+  const differs = (id, answer, quote = 'Paris and Amsterdam today') =>
+    judge(PLAN, [{ id, verdict: 'differs', quote, answer }], text);
+  const p = differs('a#0', ['EU', 'GB']).proposals;
+  assert.deepEqual([p.length, p[0].from, p[0].to], [1, 'EU', 'EU,GB']);
+  assert.equal(differs('a#0', ['EU', 'Mars']).proposals.length, 0);
+  assert.equal(differs('a#0', ['GB'], 'London and Leeds').proposals.length, 0);
+  const words = differs('a#1', undefined);
+  assert.equal(words.proposals.length, 0);
   assert.deepEqual(
-    r.unconfirmed.map((u) => u.id),
-    ['a#1', 'a#2'],
+    words.review.map((x) => x.id),
+    ['a#1'],
+    'our own words are flagged, never edited',
   );
+  const empty = differs('a#0', 'unknown');
+  assert.equal(empty.proposals.length, 0, 'one page never empties an answer');
+  assert.equal(empty.review.length, 1);
 });
 
 test('a missing or malformed results file confirms nothing', () => {
@@ -288,7 +298,7 @@ test('a missing or malformed results file confirms nothing', () => {
   assert.deepEqual(
     r.unconfirmed.map((u) => u.reason),
     ['no result', 'no result', 'source page unreadable'],
-    'an unreadable source still needs an upgrade; a missing result alone is not evidence',
+    'neither says anything about the vendor',
   );
 });
 
@@ -302,9 +312,7 @@ test('a difference on a field with other sources goes to review, never to an edi
         id: 'a#0',
         verdict: 'differs',
         quote: 'Paris and Amsterdam today',
-        old_text: '- EU',
-        new_text: '- GB',
-        summary: 's',
+        answer: ['GB'],
       },
     ],
     text,
@@ -316,38 +324,160 @@ test('a difference on a field with other sources goes to review, never to an edi
   );
 });
 
-test('the second pass only fills in what the first pass did not confirm', () => {
-  const first = [
-    { id: 'a', verdict: 'confirmed', quote: 'q1' },
-    { id: 'b', verdict: 'not_found' },
-    { id: 'c', verdict: 'not_found' },
-  ];
-  const second = [
-    { id: 'a', verdict: 'not_found' },
-    { id: 'b', verdict: 'confirmed', quote: 'q2' },
-  ];
-  assert.deepEqual(
-    mergeResults(first, second).map((r) => [r.id, r.verdict, r.pass]),
+test('a page cut short can confirm an answer but never show that something is missing', () => {
+  const cut = (pg) => ({ ...text(pg), whole: false });
+  const r = judge(
+    PLAN,
     [
-      ['a', 'confirmed', 1],
-      ['b', 'confirmed', 2],
-      ['c', 'not_found', 1],
+      { id: 'a#0', verdict: 'confirmed', quote: 'Paris and Amsterdam today' },
+      { id: 'a#1', verdict: 'not_found', reason: 'the page is silent' },
     ],
+    cut,
   );
-  assert.equal(mergeResults(first, 'garbage').length, 3);
+  assert.deepEqual(r.confirmed, ['a#0']);
+  assert.equal(r.unconfirmed[0].reason, 'page not read in full');
 });
 
-test('the second pass re-checks unconfirmed claims on readable pages only', () => {
-  const report = judge(
+test('choosing where a workload runs never confirms data residency, whoever says it', () => {
+  const plan = structuredClone(PLAN);
+  Object.assign(plan.units[0].claims[0], {
+    field: 'sovereignty.data_residency_guarantee',
+    value: 'stated',
+  });
+  const say = (body, quote) =>
+    judge(plan, [{ id: 'a#0', verdict: 'confirmed', quote }], () =>
+      readPage(`HTTP 200 x\n${body}`),
+    ).confirmed.length;
+  assert.equal(
+    say(
+      'Choose the region your endpoint runs in.',
+      'Choose the region your endpoint runs in',
+    ),
+    0,
+  );
+  assert.equal(
+    say(
+      'Your prompts stay in the region you choose.',
+      'Your prompts stay in the region you choose',
+    ),
+    1,
+  );
+});
+
+const both = (second) => {
+  const first = judge(
     PLAN,
-    [{ id: 'a#0', verdict: 'confirmed', quote: 'Paris and Amsterdam today' }],
+    [
+      {
+        id: 'a#0',
+        verdict: 'differs',
+        quote: 'Paris and Amsterdam today',
+        answer: ['EU', 'GB'],
+      },
+    ],
     text,
   );
-  const plan2 = secondPassPlan(PLAN, report, text);
+  const items = secondItems(PLAN, first);
+  return withSecond(PLAN, first, items, () => second);
+};
+test('a change stands only when the second reader gives the same answer; otherwise ours stays and is flagged', () => {
+  const yes = both({ answer: 'EU,GB', quote: 'q' });
+  assert.deepEqual([yes.proposals.length, yes.held.length], [1, 0]);
+  for (const other of [
+    { answer: 'EU' },
+    { answer: 'unknown' },
+    { why: 'no second reading this time' },
+  ]) {
+    const no = both(other);
+    assert.deepEqual([no.proposals.length, no.held.length], [0, 1]);
+    assert.ok(no.held[0].why);
+    assert.ok(
+      no.incomplete_units.includes(PLAN.units[0].key),
+      'read again in a week',
+    );
+  }
+});
+
+test('an open answer is confirmed only when a reader who does not know it gives the same one', () => {
+  const first = judge(
+    PLAN,
+    [{ id: 'a#0', verdict: 'not_found', reason: 'unsure' }],
+    text,
+  );
+  const items = secondItems(PLAN, first);
   assert.deepEqual(
-    plan2.units.flatMap((u) => u.claims.map((c) => c.id)),
-    ['a#1'],
-    'a#0 is confirmed; a#2 sits on an unreadable page',
+    items.map((i) => [i.key, i.to]),
+    [
+      ['a#0', 'EU'],
+      ['a#1', 'yes'],
+    ],
+    'nothing on an unreadable page',
+  );
+  assert.deepEqual(
+    withSecond(PLAN, first, items, () => ({ answer: 'EU' })).confirmed,
+    ['a#0'],
+  );
+  assert.deepEqual(
+    withSecond(PLAN, first, items, () => ({ answer: 'GB' })).confirmed,
+    [],
+  );
+});
+
+test('what we could not verify is asked again on every page we read for that vendor', () => {
+  const units = collectUnits(files()).slice(0, 1);
+  const gaps = gapsFor(units, files());
+  assert.ok(gaps.some((g) => g.field === 'compliance.ISO27001'));
+  assert.ok(!gaps.some((g) => g.field === 'compliance.SOC2_TYPE2'));
+  const plan = {
+    units: [{ ...units[0], pages: [{ url: units[0].key, text_file: 'x' }] }],
+    gaps,
+  };
+  const found = (body, quote) =>
+    judge(
+      plan,
+      [
+        {
+          id: gaps.find((g) => g.field === 'compliance.ISO27001').id,
+          verdict: 'found',
+          answer: 'contractual/company',
+          quote,
+        },
+      ],
+      () => readPage(`HTTP 200 x\n${body}`),
+    ).found.length;
+  assert.equal(
+    found(
+      'We hold ISO 27001; ask for the certificate.',
+      'We hold ISO 27001; ask for the certificate',
+    ),
+    1,
+  );
+  assert.equal(
+    found(
+      'We take security seriously.',
+      'We hold ISO 27001; ask for the certificate',
+    ),
+    0,
+  );
+});
+
+test('a changed answer moves that answer and nothing else', () => {
+  assert.equal(
+    setAnswer(VENDOR, 'regions', 'EU,GB'),
+    VENDOR.replace('  - EU\n', '  - EU\n  - GB\n'),
+  );
+  assert.equal(
+    setAnswer(SHEET, 'offers[0]', '3.1'),
+    SHEET.replace('price: 2.5', 'price: 3.1'),
+  );
+  assert.equal(
+    setAnswer(VENDOR, 'pricing', 'false'),
+    VENDOR.replace('public: true', 'public: false'),
+  );
+  assert.throws(() => setAnswer(VENDOR, 'notes', 'x'), /own words/);
+  assert.throws(
+    () => setAnswer(VENDOR, 'compliance.SOC2_TYPE2', 'absent'),
+    /never removes/,
   );
 });
 
@@ -410,54 +540,133 @@ test('an empty or missing queue file gets its heading and table', () => {
   );
 });
 
-test('passages for a claim are the page lines that share its words, best first', () => {
-  const page = [
-    'Chromium',
-    'Navigation Home Pricing',
-    'You may specify the AWS regions in which Your Content will be stored.',
-    'We will not move Your Content from the AWS regions selected by you.',
-    'Cookie preferences',
-    `${'x'.repeat(900)} regions`,
-  ].join('\n');
-  const out = passagesFor(
-    { field: 'sovereignty.data_residency_guarantee', value: 'contractual' },
-    page,
+test('a page is paid for once: the same words are the same evidence, and one new word is not', () => {
+  const plan = structuredClone(PLAN);
+  plan.units.pop();
+  const [u] = plan.units;
+  const q = 'Paris and Amsterdam today';
+  const quotes = { 'a#0': q, 'a#1': q };
+  const page =
+    (t, more = '') =>
+    () =>
+      readPage(`HTTP 200 https://acme.example/regions${more}\n${t}`);
+  const was = page('Available in Paris and Amsterdam today.');
+  const day = (confirmed, pageOf = was) =>
+    remember({}, plan, { confirmed }, quotes, pageOf, '2027-01-02');
+  const seen = day(['a#0', 'a#1']);
+  const again = (pageOf, on = '2027-02-20', unit = u) =>
+    unchanged(unit, seen, pageOf, on);
+  assert.deepEqual(
+    again(page('Available  in Paris\nand Amsterdam today.')).map((r) => r.id),
+    ['a#0', 'a#1'],
   );
-  assert.deepEqual(out.slice(0, 2).sort(), [
-    'We will not move Your Content from the AWS regions selected by you.',
-    'You may specify the AWS regions in which Your Content will be stored.',
-  ]);
-  assert.ok(!out.includes('Cookie preferences'));
-  assert.ok(
-    out.every((l) => l.length <= 600),
-    'long lines are cut',
+  assert.equal(
+    again(page('Available in Paris and Amsterdam today. Not Milan.')),
+    null,
   );
-  assert.ok(page.includes(out[0]), 'passages are verbatim page text');
+  assert.equal(
+    again(
+      page('Available in Paris and Amsterdam today.', ' · not read in full'),
+    ),
+    null,
+  );
+  assert.equal(again(was, '2027-06-20'), null, 'read afresh after four months');
+  const ours = structuredClone(u);
+  ours.claims[0].value = ['EU', 'GB'];
+  assert.equal(again(was, '2027-02-20', ours), null, 'our answer changed');
+  assert.deepEqual(
+    day(['a#0']),
+    {},
+    'only a page confirmed in full is remembered',
+  );
 });
 
-test('value words find passages for prose claims', () => {
-  const out = passagesFor(
-    {
-      field: 'tagline',
-      value: 'Dedicated model capacity billed per Model Unit hourly',
-    },
-    'Intro\nProvisioned Throughput is billed hourly per Model Unit.\nOther',
-  );
-  assert.deepEqual(out, [
-    'Provisioned Throughput is billed hourly per Model Unit.',
-  ]);
-});
+// ---------- which pages a day opens (Simon, 31 Dec 2026) ----------
+const unit = (key, date) => ({ key, date, urls: [key], claims: [] });
+const read = (on, more = {}) => ({ mark: 'x', on, claims: {}, ...more });
+const keys = (units, seen, today) =>
+  pickDay(units, seen, {}, today).map((u) => u.key);
 
-test('a second-pass result counts for a claim the first pass skipped', () => {
-  const merged = mergeResults(
-    [{ id: 'a', verdict: 'confirmed', quote: 'q' }],
-    [{ id: 'b', verdict: 'not_found', reason: 'page silent' }],
+test('the oldest answers come first, whatever else is waiting', () => {
+  const units = Array.from({ length: 30 }, (_, i) =>
+    unit(
+      `p${String(i).padStart(2, '0')}`,
+      `2026-12-${String(30 - i).padStart(2, '0')}`,
+    ),
   );
   assert.deepEqual(
-    merged.map((r) => [r.id, r.verdict, r.pass]),
-    [
-      ['a', 'confirmed', 1],
-      ['b', 'not_found', 2],
-    ],
+    keys(units, {}, '2027-01-02'),
+    units
+      .slice(-10)
+      .reverse()
+      .map((u) => u.key),
   );
+});
+
+test('a settled page is compared free, on top of the paid pages', () => {
+  const units = [
+    ...Array.from({ length: 12 }, (_, i) => unit(`paid${i}`, '2026-12-20')),
+    unit('settled', '2026-12-30'),
+  ];
+  const picked = keys(units, { settled: read('2026-12-30') }, '2027-01-02');
+  assert.equal(picked.length, 11);
+  assert.ok(picked.includes('settled'));
+});
+
+test('a settled page that changed waits for a paid reading and stops being compared', () => {
+  const units = [unit('a', '2026-12-30')];
+  const seen = remember(
+    { a: read('2026-12-20') },
+    { units: [], moved: ['a'] },
+    { confirmed: [] },
+    {},
+    () => null,
+    '2027-01-02',
+  );
+  assert.equal(seen.a.moved, true);
+  const other = Array.from({ length: 10 }, (_, i) =>
+    unit(`b${i}`, '2026-12-01'),
+  );
+  assert.ok(!keys([...units, ...other], seen, '2027-01-02').includes('a'));
+  assert.deepEqual(keys(units, seen, '2027-01-02'), ['a']);
+});
+
+test('however often the words match, no answer is shown on a full reading older than 120 days', () => {
+  const page = () => readPage('HTTP 200 https://a.example\nWords.');
+  const u = { ...unit('a', '2027-03-02'), pages: [{ n: 1 }] };
+  const seen = remember(
+    {},
+    { units: [u] },
+    { confirmed: [] },
+    {},
+    page,
+    '2027-01-02',
+  );
+  const lastFree = '2027-03-03'; // day 60
+  assert.deepEqual(unchanged(u, seen, page, lastFree), []);
+  assert.equal(unchanged(u, seen, page, '2027-03-04'), null);
+  assert.equal(lateOn(lastFree), '2027-05-02'); // day 120: hidden unless a reader has read it again
+  // From then on it queues with the pages that need a reader, by age like any other.
+  const older = Array.from({ length: 10 }, (_, i) =>
+    unit(`p${i}`, '2027-02-01'),
+  );
+  assert.ok(!keys([u, ...older], seen, '2027-03-04').includes('a'));
+  assert.ok(keys([u, ...older], seen, lastFree).includes('a'));
+});
+
+test('a change in how many menu lines the reader left out is not a change on the page', () => {
+  const u = { key: 'a', pages: [{ n: 1 }], claims: [] };
+  const page = (n) => () =>
+    readPage(
+      `HTTP 200 https://a.example\nWords.\n[${n} lines of the site's menu left out]`,
+    );
+  const seen = remember(
+    {},
+    { units: [u] },
+    { confirmed: [] },
+    {},
+    page(10),
+    '2027-01-02',
+  );
+  assert.deepEqual(unchanged(u, seen, page(12), '2027-01-20'), []);
 });

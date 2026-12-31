@@ -109,6 +109,7 @@ const fact = open({
   field: z.string(),
   value: VALUE.describe('"unknown" means not confirmed from a primary source, never "no"'),
   known: z.boolean(),
+  being_rechecked: z.boolean().optional().describe('Our last check is 60 days old or more, so the answer is left out until we check it: a gap of ours'),
   evidence_level: z.string().describe('contractual, stated, unknown, or a note that this fact is not graded'),
   source_url: z.string().nullable().describe('Primary source; null when the fact is unknown'),
   checked: date.nullable().describe('Date the source was read; null when the fact is unknown'),

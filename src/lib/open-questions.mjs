@@ -5,6 +5,7 @@
 // we first recorded finding no public evidence (the change log, or data/no-evidence.yaml for a certificate we looked for),
 // not the day the vendor was added: time we hadn't looked must not make a vendor look slow.
 import { CERT_LABELS, CERT_SCOPE_LABELS } from './labels.mjs';
+import { isRechecking } from './late.mjs';
 
 export const NO_EVIDENCE = 'No public evidence found.';
 const CONTRACTS = ['HIPAA_BAA', 'GDPR_DPA'];
@@ -140,7 +141,8 @@ export function openQuestions(vendors, changes, looked = []) {
       });
     };
     for (const [field, f] of Object.entries(FACTS))
-      if (f.open(v))
+      if (f.open(v) && !isRechecking(v, field))
+        // late is our gap, not an open question
         add(
           questionId(v.slug, field),
           field,
@@ -175,8 +177,9 @@ export function openQuestions(vendors, changes, looked = []) {
       );
     }
     for (const cert of ASKED_OF_ALL) {
-      if (v.compliance.some((c) => c.cert === cert)) continue;
       const field = `compliance.${cert}`;
+      if (v.compliance.some((c) => c.cert === cert) || isRechecking(v, field))
+        continue;
       const search = looked.find((l) => l.vendor === v.slug && l.cert === cert);
       const dropped = changes.find(
         (c) => c.vendor === v.slug && c.field === field && none(c.new),
@@ -206,6 +209,7 @@ export function answeredQuestions(vendors, changes, from) {
     const cert = c.field?.startsWith('compliance.') && c.field.slice(11);
     const fact = FACTS[c.field];
     if (!v || seen.has(key) || !(fact || ASKED_OF_ALL.includes(cert))) continue;
+    if (isRechecking(v, c.field)) continue;
     const stillOpen = cert
       ? !v.compliance.some((x) => x.cert === cert && x.scope !== 'unclear')
       : fact.open(v);

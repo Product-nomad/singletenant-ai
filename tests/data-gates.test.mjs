@@ -1,5 +1,5 @@
-// Build gates on the data (/methodology/#last-verified): a fact with no source, a
-// check date in the future, or a fact past the 60-day re-check line stops the build.
+// Build gates on the data (/methodology/#last-verified): a fact with no source, a check date in the future, or so many late
+// answers that the daily check must be broken. One late answer only comes off its own page (tests/late.test.mjs).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dataGateIssues } from '../src/lib/data-gates.mjs';
@@ -43,22 +43,6 @@ test('a source dated after today fails', () => {
   assert.match(r[0].detail, /category/);
 });
 
-test('a fact 61 days past its check fails; 60 days passes', () => {
-  assert.deepEqual(
-    dataGateIssues({
-      vendors: [vendor({ cert: '2026-10-24' })],
-      today: '2026-12-23',
-    }),
-    [],
-  );
-  const r = dataGateIssues({
-    vendors: [vendor({ cert: '2026-10-24' })],
-    today: '2026-12-24',
-  });
-  assert.deepEqual(kinds(r), ['overdue']);
-  assert.match(r[0].detail, /compliance\.ISO27001.*61 days/);
-});
-
 test('a populated fact block without an evidence URL fails as unsourced', () => {
   const v = vendor();
   v.pricing = { model: 'per GPU-hour', public: true, verified: '2026-12-01' };
@@ -71,14 +55,14 @@ test('a populated fact block without an evidence URL fails as unsourced', () => 
 test('pricing sheets: checked date and per-offer sources are gated too', () => {
   const sheet = {
     vendor: 'acme',
-    checked: '2026-10-01',
+    checked: '2026-12-25',
     offers: [{ gpu: 'L4', price: 1, source: '' }],
   };
   assert.deepEqual(
     kinds(
       dataGateIssues({ vendors: [], pricing: [sheet], today: '2026-12-24' }),
     ),
-    ['overdue', 'unsourced'],
+    ['future', 'unsourced'],
   );
 });
 

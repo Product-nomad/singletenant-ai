@@ -19,12 +19,19 @@ import { CREDIT_TEXT, OWNER } from './authorship.mjs';
 
 export const ORGANIZATION_ID = `${SITE}/#organization`;
 
+// Our own pages elsewhere, so search engines can tell who runs the site. No LinkedIn or personal profiles (Simon, 30 Dec 2026).
+export const SAME_AS = [
+  'https://github.com/Product-nomad/singletenant-ai',
+  'https://registry.modelcontextprotocol.io/?q=ai.singletenant%2Fvendors',
+];
+
 export const organization = () => ({
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
   name: 'singletenant.ai',
   url: `${SITE}/`,
   logo: `${SITE}/favicon.svg`,
+  sameAs: SAME_AS,
   founder: { '@type': 'Person', name: OWNER },
 });
 
@@ -353,5 +360,63 @@ export const dataPageSchema = ({ description, version }) => ({
       { name: 'Home', path: '/' },
       { name: 'Data', path: '/data/' },
     ]),
+  ],
+});
+
+// /shortlist/ and /check-claim/: free tools that run in the reader's browser. No offers, ratings or reviews: there are none.
+export const toolSchema = ({ path, name, description }) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': `${abs(path)}#app`,
+      name,
+      description,
+      url: abs(path),
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      inLanguage: 'en-GB',
+      publisher: organization(),
+    },
+  ],
+});
+
+// /dedicated-or-shared/: the table as a Dataset, with the vendors in its rows. Its date is the oldest reading in the table,
+// so it never claims to be fresher than the page.
+export const sharedPartsSchema = ({
+  path,
+  name,
+  description,
+  parts,
+  rows,
+}) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Dataset',
+      '@id': `${abs(path)}#dataset`,
+      name,
+      description,
+      url: abs(path),
+      isAccessibleForFree: true,
+      license: DATA_LICENSE,
+      creator: organization(),
+      publisher: organization(),
+      variableMeasured: parts,
+      dateModified: rows.map((r) => r.checked).sort()[0],
+    },
+    {
+      '@type': 'ItemList',
+      name: `Vendors in "${name}"`,
+      numberOfItems: rows.length,
+      itemListElement: rows.map((r, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: r.name,
+        url: abs(`/vendors/${r.vendor}/`),
+      })),
+    },
   ],
 });

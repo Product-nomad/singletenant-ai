@@ -3,6 +3,7 @@
 // shows; descriptions lead with the biggest verified difference in a pair.
 import { pairDistinctiveness } from './compare.mjs';
 import { CERT_LABELS, jurisdictionName } from './labels.mjs';
+import { recheckedCerts } from './late.mjs';
 
 export const TITLE_LIMIT = 60;
 const DESCRIPTION_LIMIT = 160;
@@ -68,7 +69,14 @@ const leads = (a, b, parts) => {
         parts.jurisdiction,
         `${A}'s parent is in the ${jurisdictionName(pa)}; ${B}'s is in the ${jurisdictionName(pb)}.`,
       ]);
-    } else {
+    } else if (
+      // "Only A" needs both sides checked.
+      ![a, b].some((v) =>
+        (v.being_rechecked ?? []).some((l) =>
+          l.field.startsWith('sovereign_for.'),
+        ),
+      )
+    ) {
       const [who, codes] =
         (a.sovereign_for ?? []).length > 0
           ? [A, a.sovereign_for]
@@ -89,14 +97,16 @@ const leads = (a, b, parts) => {
   if (parts.compliance > 0) {
     const ca = a.compliance.map((c) => c.cert);
     const cb = b.compliance.map((c) => c.cert);
-    const onlyA = ca.filter((c) => !cb.includes(c));
-    const onlyB = cb.filter((c) => !ca.includes(c));
+    const [la, lb] = [recheckedCerts(a), recheckedCerts(b)];
+    const onlyA = ca.filter((c) => !cb.includes(c) && !lb.includes(c));
+    const onlyB = cb.filter((c) => !ca.includes(c) && !la.includes(c));
     const bits = [
       onlyA.length > 0 && `only ${A} documents ${certNames(onlyA)}`,
       onlyB.length > 0 && `only ${B} documents ${certNames(onlyB)}`,
     ].filter(Boolean);
     const text = bits.join('; ');
-    out.push([parts.compliance, `${text[0].toUpperCase()}${text.slice(1)}.`]);
+    if (text)
+      out.push([parts.compliance, `${text[0].toUpperCase()}${text.slice(1)}.`]);
   }
   // Highest score first; ties keep the order jurisdiction, pricing, compliance.
   return out.sort((x, y) => y[0] - x[0]).map(([, text]) => text);

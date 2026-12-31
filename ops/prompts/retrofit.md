@@ -17,11 +17,10 @@ How to retrofit:
   a new piece needs, and no mapping table. Every other rule applies: one link per source per section with refer-backs, one link per vendor profile, identifiers as names, bodies
   named exactly as the source names them, at most 2 "our reading", and no unsourced claims or unlabelled judgements.
   Turn an unlabelled judgement into a sourced statement, a labelled reading or a question for the vendor, or cut it.
-- Dated facts: re-read each source with `node scripts/render-text.mjs <url>` and copy the quote verbatim into
+- Dated facts: re-read each source with `node scripts/render-text.mjs --save <url>` and copy the quote verbatim into
   `dated_facts` with `as_of: "{{TODAY}}"`; add "(as of <today in words>)" to the sentence. If the source no longer
   says what the page says, don't silently change the fact: correct it only if the page you read today plainly states
   the new value, and say so in `.autopilot-summary.md`.
-- If a source won't load, retry it with `render-text.mjs` (Chromium, then Firefox) before you write around it.
 - Don't change `pub_date` or `last_verified`. Set `updated: "{{TODAY}}"` if the frontmatter has an `updated` field or
   the schema allows one.
 - A comparison (`src/content/pairs/*.md`) is written from the vendor data. When the gate says it is "out of date with our

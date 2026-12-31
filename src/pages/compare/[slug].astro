@@ -4,26 +4,30 @@ import type { GetStaticPaths } from 'astro';
 import AdSlot from '../../components/AdSlot.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import SourcesList from '../../components/SourcesList.astro';
+import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { differencesSummary, pairIsIndexable } from '../../lib/compare.mjs';
 import { oldest } from '../../lib/dates.mjs';
 import { guidesCovering } from '../../lib/guides.mjs';
 import { deploymentLabel, displayName } from '../../lib/labels.mjs';
+import { isRechecking, RECHECKING_NOTE } from '../../lib/late.mjs';
 import { staleFacts } from '../../lib/pair-facts.mjs';
 import { vendorComparisonSchema } from '../../lib/schema.mjs';
+import { loadSharedParts } from '../../lib/shared-parts.mjs';
 import {
   compareDescription,
   compareTitle,
   withBrand,
 } from '../../lib/titles.mjs';
+import { getVendors } from '../../lib/vendors';
 
 export const getStaticPaths = (async () => {
   // One page per unordered pair, canonically ordered alphabetically by slug
   // (15 vendors → 105 pages). The reverse ordering 301s to the canonical URL
   // via _redirects; both directions as separate pages would be duplicate
   // content. See DECISIONS.md ADR on the '-vs-' separator.
-  const vendors = (await getCollection('vendors')).sort((x, y) =>
+  const vendors = (await getVendors()).sort((x, y) =>
     x.data.slug.localeCompare(y.data.slug),
   );
   const paths = [];
@@ -59,6 +63,8 @@ const analysis = (await getCollection('pairs')).find(
 const outdated = analysis
   ? staleFacts(analysis.data, [a.data, b.data]).length > 0
   : false;
+const onlyLate =
+  outdated && staleFacts(analysis?.data, [a.full, b.full]).length === 0;
 const Analysis =
   analysis && !outdated ? (await render(analysis)).Content : undefined;
 
@@ -71,6 +77,9 @@ const guides = guidesCovering(await getCollection('guides'), [
 // Find shared and differentiated deployment models
 const sharedDeployment = a.data.deployment_models.filter((opt) =>
   b.data.deployment_models.includes(opt),
+);
+const deploymentLate = [a, b].some((v) =>
+  isRechecking(v.data, 'deployment_models'),
 );
 const aOnly = a.data.deployment_models.filter(
   (opt) => !b.data.deployment_models.includes(opt),
@@ -87,14 +96,20 @@ const lastVerified = oldest([a.data.last_verified, b.data.last_verified]);
 // from the two YAML records; unknowns say "not verified".
 const differences = differencesSummary(a.data, b.data);
 
+// Only when the pilot covers both: with one of them, the page couldn't compare the pair.
+const pilot = loadSharedParts();
+const shared = [a, b]
+  .filter((v) => pilot.has(v.data.slug))
+  .map((v) => ({ slug: v.data.slug, name: v.data.name }));
+
 // Schema.org: the pairwise comparison as a Dataset (about the two vendor
 // SoftwareApplications) plus a BreadcrumbList. See src/lib/schema.mjs.
 const schema = vendorComparisonSchema({ a, b, description });
 
-// Low-distinctiveness pairs stay reachable (both profiles and the /compare/
-// picker link them) but are kept out of the index and the sitemap. Rule and
-// threshold: src/lib/compare.mjs, AUDIT.md section 2.
-const noIndex = !pairIsIndexable(a.data, b.data);
+// Some pairs stay reachable (both profiles and the /compare/ picker link them)
+// but are kept out of the index and the sitemap: src/lib/compare-search.mjs.
+// A late answer is out for a few days: it must not move a page in or out of search, so this uses the whole record.
+const noIndex = !pairIsIndexable(a.full, b.full);
 ---
 
 <BaseLayout
@@ -151,8 +166,9 @@ const noIndex = !pairIsIndexable(a.data, b.data);
     <section class="border-b border-[var(--color-rule)]">
       <div class="mx-auto max-w-3xl px-6 py-8">
         <p class="m-0 text-sm" style="color: var(--color-ink-soft);">
-          Our data on one of these vendors has changed since we wrote about this
-          pair, so we've taken the written analysis down until it is updated.
+          {onlyLate
+            ? "We are re-checking an answer this pair's written analysis relies on, so it is hidden until that is done."
+            : "Our data on one of these vendors has changed since we wrote about this pair, so we've taken the written analysis down until it is updated."}
           Everything below is current.
         </p>
       </div>
@@ -226,6 +242,18 @@ const noIndex = !pairIsIndexable(a.data, b.data);
     </div>
   </section>
 
+  <section class="border-b border-[var(--color-rule)]">
+    <div class="mx-auto max-w-5xl px-6 py-12">
+      <p class="eyebrow mb-3">Go further</p>
+      <h2 class="mt-0 mb-4 pt-0 border-none">Narrow it down</h2>
+      <ToolLinks
+        claim="paste what either vendor told you and see what it proves."
+        shared={shared}
+        both={shared.length === 2}
+      />
+    </div>
+  </section>
+
   <!-- Provenance: every field's primary source and check date, both vendors -->
   <section class="border-b border-[var(--color-rule)]" id="sources">
     <div class="mx-auto max-w-5xl px-6 py-12">
@@ -255,6 +283,7 @@ const noIndex = !pairIsIndexable(a.data, b.data);
         Deployment differentiation
       </h2>
 
+      {deploymentLate ? <p class="m-0 text-sm">{RECHECKING_NOTE}</p> : (
       <div class="grid md:grid-cols-3 gap-6">
         <div>
           <p class="text-xs font-mono uppercase tracking-wider mb-3" style="color: var(--color-accent);">
@@ -290,6 +319,7 @@ const noIndex = !pairIsIndexable(a.data, b.data);
           }
         </div>
       </div>
+      )}
     </div>
   </section>
 

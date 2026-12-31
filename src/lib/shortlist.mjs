@@ -11,6 +11,7 @@ import {
   jurisdictionName,
 } from '../schemas/jurisdictions.mjs';
 import { CERT_LABELS, evidenceLevelLabel, isolationLabel } from './labels.mjs';
+import { isRechecking, RECHECKING_NOTE, recordWithoutLate } from './late.mjs';
 
 export const PLACES = [...Object.keys(COUNTRIES), ...Object.keys(BLOCS)];
 export const DATA_REGIONS = [
@@ -104,7 +105,9 @@ function dataRegion(v, code, contractOnly) {
         'unconfirmed',
         v.regions.length
           ? `Regions documented: ${names}. ${cap(where)} isn't named separately.`
-          : 'Regions not verified.',
+          : isRechecking(v, 'regions')
+            ? RECHECKING_NOTE
+            : 'Regions not verified.',
         evidence,
         `Can you run ${v.name} in ${where}? ${ask}`,
       ];
@@ -136,7 +139,9 @@ function dataRegion(v, code, contractOnly) {
     ];
   return [
     'unconfirmed',
-    `Runs in ${where}, but we couldn't verify a commitment to keep data there.`,
+    isRechecking(v, 'sovereignty.data_residency_guarantee')
+      ? `Runs in ${where}. Whether data is kept there: ${RECHECKING_NOTE.toLowerCase()}`
+      : `Runs in ${where}, but we couldn't verify a commitment to keep data there.`,
     evidence,
     ask,
   ];
@@ -150,7 +155,14 @@ function dedicated(v) {
   const l = v.isolation.level;
   const ask = `Which hardware is reserved for us alone with ${v.name}, on which plan, and what is still shared (network, control plane, logs, support access)?`;
   if (l === 'unknown')
-    return ['unconfirmed', 'Isolation not verified.', [NONE], ask];
+    return [
+      'unconfirmed',
+      isRechecking(v, 'isolation')
+        ? RECHECKING_NOTE
+        : 'Isolation not verified.',
+      [NONE],
+      ask,
+    ];
   const e = [
     cite('not graded', v.isolation.evidence_url, v.isolation.verified),
   ];
@@ -178,7 +190,7 @@ function certification(v, cert, contractOnly) {
   if (!c)
     return [
       'unconfirmed',
-      'Not verified.',
+      isRechecking(v, `compliance.${cert}`) ? RECHECKING_NOTE : 'Not verified.',
       [NONE],
       contract
         ? `Will you sign a ${name} that covers ${v.name}?`
@@ -216,7 +228,14 @@ function parent(v, code, avoid) {
   const p = v.parent_jurisdiction;
   const ask = `Which company in your group signs our contract, which can access our data, and under which country's law?`;
   if (p === 'unknown')
-    return ['unconfirmed', 'Parent company not verified.', [NONE], ask];
+    return [
+      'unconfirmed',
+      isRechecking(v, 'sovereignty.parent_jurisdiction')
+        ? RECHECKING_NOTE
+        : 'Parent company not verified.',
+      [NONE],
+      ask,
+    ];
   const inPlace = covers(code, p);
   const [url, on] = sourceOf(v, 'sovereignty.parent_jurisdiction');
   return [
@@ -237,7 +256,14 @@ function prices(v) {
     return ['met', `Prices published. ${p.model}.`, e, ask];
   if (p.public === false)
     return ['not_met', 'No published prices for this service.', e, ask];
-  return ['unconfirmed', 'Published prices not verified.', e, ask];
+  return [
+    'unconfirmed',
+    isRechecking(v, 'pricing')
+      ? RECHECKING_NOTE
+      : 'Published prices not verified.',
+    e,
+    ask,
+  ];
 }
 
 /**
@@ -248,7 +274,8 @@ function prices(v) {
 export function buildShortlist(dataset, r, today) {
   const labels = requirementLabels(r);
   if (!labels.length) throw new Error('Give at least one requirement.');
-  const vendors = [...dataset.vendors]
+  const vendors = dataset.vendors
+    .map((v) => recordWithoutLate(v, today))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
     .map((v) => {
       /** @type {[string, string, any[], string][]} */
@@ -468,6 +495,8 @@ const code = (value) => {
     h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0;
   return (h % 46656).toString(36).padStart(3, '0');
 };
+// An answer being re-checked isn't a change by the vendor or by us, now or when it comes back.
+const LATE = 'zzz';
 const LETTER = { met: 'm', unconfirmed: 'u', not_met: 'x' };
 const STATUS_OF = { m: 'met', u: 'unconfirmed', x: 'not_met' };
 
@@ -476,11 +505,19 @@ export function toSnapshot(dataset, r, today) {
   const fields = requirementFields(r);
   const was = buildShortlist(dataset, r, today)
     .vendors.map((x) => {
-      const v = dataset.vendors.find((d) => d.slug === x.slug);
+      const v = recordWithoutLate(
+        dataset.vendors.find((d) => d.slug === x.slug),
+        today,
+      );
+      const late = (i) => fields[i].some((f) => isRechecking(v, f));
       return (
         code(x.slug) +
         x.findings
-          .map((f, i) => LETTER[f.status] + code(factBehind(v, fields[i], r)))
+          .map((f, i) =>
+            late(i)
+              ? `u${LATE}`
+              : LETTER[f.status] + code(factBehind(v, fields[i], r)),
+          )
           .join('')
       );
     })
@@ -560,6 +597,8 @@ export function changedSince(dataset, changes, r, then, today) {
       continue;
     }
     v.findings.forEach((f, i) => {
+      const today_ = now?.get(code(v.slug))?.[i];
+      if (before?.[i] === `u${LATE}` || today_ === `u${LATE}`) return;
       const logged = changes.filter(
         (c) => c.vendor === v.slug && fields[i].includes(c.field),
       );
@@ -567,8 +606,7 @@ export function changedSince(dataset, changes, r, then, today) {
       const rows = logged.filter((c) =>
         before ? c.date >= then.made : c.date > then.made,
       );
-      if (before ? before[i] === now?.get(code(v.slug))?.[i] : !rows.length)
-        return;
+      if (before ? before[i] === today_ : !rows.length) return;
       const about = rows.length ? rows : logged.slice(0, 1);
       const causes = about.map((c) => c.cause ?? null);
       const cause = causes.includes('vendor')

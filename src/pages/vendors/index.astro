@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import VendorMatrix from '../../components/VendorMatrix.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadChangelog } from '../../lib/changelog.mjs';
 import { vendorDirectorySchema } from '../../lib/schema.mjs';
+import { getVendors } from '../../lib/vendors';
 
-const vendors = await getCollection('vendors');
+const vendors = await getVendors();
 
 const description =
   'Directory of dedicated and single-tenant LLM hosting providers: deployment models, compliance certifications, pricing model, and data residency, each fact linked to a primary source.';

@@ -1,5 +1,10 @@
 # singletenant.ai — STATE
 
+**Late answers (2026-12-31, Simon):** at 60 days an answer is hidden as "Being re-checked" (`src/lib/late.mjs`); the site stops
+publishing only above a third late. Get vendors through `getVendors()` (`src/lib/vendors.ts`), never the collection: a test
+insists. `full` on a vendor is the uncut record, only for deciding whether a page is indexed. Look at another day with
+`BUILD_DAY=2027-02-03 npm run build`. The policy and methodology wording follows in its own 48-hour PR.
+
 **Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`, the 11 vendors we list that sell managed dedicated
 inference, plus CoreWeave's Kubernetes service as a second view. Overview: `/dedicated-or-shared/`; vendors left out and why are in
 `LEFT_OUT` (`src/lib/shared-parts.mjs`), and a test fails if a vendor is in neither list. Scores are for our own use:
@@ -12,6 +17,11 @@ pages, fix the answer and set the part's own `checked`. To drop the pilot, delet
 **Pages are read in full (2026-12-30, Simon):** the reader (`scripts/open-page.mjs`, `scripts/chromium.mjs`) clicks open every panel
 and tab, and follows redirects; `tests/open-page.test.mjs` proves it on a page with hidden text. "Not stated" and `unknown` are only
 for pages read that way.
+
+**Tools first (2026-12-30, Simon):** the three buyer tools lead the homepage and `/llms.txt`. Which comparison pages Google may list
+is a fixed list in `src/lib/compare-search.mjs`, from Search Console views 1 Oct to 30 Dec; only pairs with a vendor added later go by
+the score. 44 of the 45 pages taken out belong to Exoscale, Infercom and Nscale, live since 24 Dec, so they had had no time to earn
+views. Google's AI answers clicks are in the box's monthly AI report.
 
 **Read like a careful buyer (2026-12-30, Simon):** all 343 answers read twice, the second time blind. Rules that change answers
 most: residency needs words about data, not about where a workload runs; a home page is a sales page; "dedicated" counts only for the

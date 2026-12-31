@@ -1,12 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import VendorMatrix from '../components/VendorMatrix.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getArticles } from '../lib/articles';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { homeStats } from '../lib/home-stats.mjs';
 import { websiteSchema } from '../lib/schema.mjs';
+import { TOOLS } from '../lib/tools.mjs';
+import { getVendors } from '../lib/vendors';
 
-const vendors = await getCollection('vendors');
+const vendors = await getVendors();
 
 // Stats computed from the data, never hardcoded
 const stats = homeStats(
@@ -14,7 +16,7 @@ const stats = homeStats(
   loadChangelog(),
 );
 
-const articles = await getCollection('articles', ({ data }) => !data.draft);
+const articles = await getArticles();
 const recentArticles = articles
   .sort((a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf())
   .slice(0, 3);
@@ -56,6 +58,18 @@ const schema = websiteSchema({ description: schemaDescription });
         What we can't verify, we say.
       </p>
 
+      <h2 class="sr-only">Tools for buyers</h2>
+      <ul class="tools">
+        {TOOLS.map((t) => (
+          <li>
+            <a href={t.path}>
+              <span class="tool-name">{t.name}</span>
+              <span class="tool-text">{t.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
       <dl class="stat-strip">
         <div>
           <dt>Vendors tracked</dt>
@@ -82,12 +96,6 @@ const schema = websiteSchema({ description: schemaDescription });
       <nav class="intent-chips" aria-label="Where to start">
         <a class="intent-chip" href="/open-questions/">
           See the open questions
-        </a>
-        <a class="intent-chip" href="/shortlist/">
-          Build a shortlist
-        </a>
-        <a class="intent-chip" href="/check-claim/">
-          Check a vendor's claim
         </a>
         <a class="intent-chip" href="/jurisdictions/">
           Filter by jurisdiction
@@ -144,6 +152,53 @@ const schema = websiteSchema({ description: schemaDescription });
 </BaseLayout>
 
 <style>
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tools li {
+    margin: 0;
+  }
+
+  .tools a {
+    display: block;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .tools a:hover {
+    border-color: var(--color-accent);
+  }
+
+  .tools a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .tool-name {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--color-accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .tool-text {
+    display: block;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
   .intent-chips {
     display: flex;
     flex-wrap: wrap;

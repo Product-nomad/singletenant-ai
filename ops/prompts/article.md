@@ -41,7 +41,7 @@ The substance gate (spec 5.1) must pass, or the article is rejected and nothing 
 - **Judgements.** An unsourced judgement is allowed only when it is labelled "our reading", at most 2 per article. Any
   other judgement needs a source. The gate counts them; the second reader rejects an unlabelled one.
 - **Unreadable sources.** If a key source won't load or comes back empty, read it again with
-  `node scripts/render-text.mjs <url>` (Chromium, then Firefox) before you write around the gap. Only if that also fails,
+  `node scripts/render-text.mjs --save <url>` before you write around the gap. Only if that also fails,
   say plainly in the article which source you couldn't read and make no claim that depends on it.
 - Never write "we tested", "in our benchmarks", "hands-on" or anything implying the site ran the products.
 
