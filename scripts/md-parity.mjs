@@ -2,6 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { buildDay } from '../src/lib/build-day.mjs';
+import { withoutLate } from '../src/lib/late.mjs';
 import {
   guideParity,
   textParity,
@@ -16,7 +18,8 @@ const check = (name, list) => {
   for (const p of list) problems.push(`${name}: ${p}`);
 };
 let n = 0;
-for (const v of readVendors('src/content/vendors')) {
+for (const file of readVendors('src/content/vendors')) {
+  const v = withoutLate(file, buildDay());
   check(
     `vendors/${v.slug}.md`,
     vendorParity(

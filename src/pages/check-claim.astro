@@ -1,7 +1,6 @@
 ---
 // The claim checker (Simon, 28 Dec 2026). The rules are in src/lib/claims.mjs. It runs in the reader's browser: the pasted
 // text is never sent, saved or put in the address. The only request is for our own /data/vendors.json.
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   loadArchives,
@@ -11,8 +10,9 @@ import {
 import { datasetRecords } from '../lib/dataset.mjs';
 import { openQuestions } from '../lib/open-questions.mjs';
 import { toolSchema } from '../lib/schema.mjs';
+import { getVendors } from '../lib/vendors';
 
-const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
+const vendors = datasetRecords(await getVendors(), loadArchives());
 const open = openQuestions(vendors, loadChanges(), loadNoEvidence()).map(
   (q) => q.id,
 );

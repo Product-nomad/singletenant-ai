@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import ChangeRows from '../components/ChangeRows.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -8,6 +7,7 @@ import { loadChangelog } from '../lib/changelog.mjs';
 import { changelogTimeline } from '../lib/changes.mjs';
 import { CHANGE_TYPE_LABELS } from '../lib/labels.mjs';
 import { loadRetired } from '../lib/retired.mjs';
+import { getVendors } from '../lib/vendors';
 
 const entries = loadChangelog();
 const rows = loadChanges();
@@ -17,7 +17,7 @@ const timeline = changelogTimeline(entries, rows) as {
   unmatched: typeof rows;
 }[];
 
-const vendors = await getCollection('vendors');
+const vendors = await getVendors();
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
 // Removed vendors keep their changelog history but have no profile to link.
 const retiredNames = new Map(loadRetired().map((r) => [r.slug, r.name]));

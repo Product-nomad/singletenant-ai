@@ -1,15 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import ReportForm from '../components/ReportForm.astro';
 import { FEATURES } from '../config/features.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { corrections } from '../lib/corrections.mjs';
 import { loadRetired } from '../lib/retired.mjs';
+import { getVendors } from '../lib/vendors';
 
 const LAST_UPDATED = '2026-12-24';
 const log: ReturnType<typeof loadChangelog> = corrections(loadChangelog());
-const vendors = await getCollection('vendors');
+const vendors = await getVendors();
 const vendorNames = new Map(vendors.map((v) => [v.data.slug, v.data.name]));
 // Removed vendors keep their changelog history but have no profile to link.
 const retiredNames = new Map(loadRetired().map((r) => [r.slug, r.name]));

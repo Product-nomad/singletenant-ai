@@ -3,9 +3,11 @@
 // issue per problem; the build fails on any.
 //   unsourced  a populated fact, or a price, with no source URL
 //   future     a check or change date after today
-//   overdue    a fact last checked more than lineDays ago
+//   late       more than a third of all answers are 60 days old or more (src/lib/late.mjs). Up to there a late answer is only
+//              taken off its own page, and every other change still goes out.
 //   unscoped   a certification with no scope, or an unclear scope with no quote (/methodology/#cert-scope)
 import { CERT_SCOPES } from '../schemas/enums.mjs';
+import { LATE_DAYS, lateState } from './late.mjs';
 
 const DAY_MS = 86_400_000;
 const day = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
@@ -48,29 +50,23 @@ const vendorFacts = (v) => [
 ];
 
 /**
- * @param {{ vendors: object[], pricing?: object[], dated?: {where: string, date: string}[], today: string, lineDays?: number }} input
- * @returns {{ kind: 'unsourced'|'future'|'overdue'|'unscoped', where: string, detail: string }[]}
+ * @param {{ vendors: object[], pricing?: object[], dated?: {where: string, date: string}[], today: string, lateBefore?: number | null }} input
+ *   lateBefore: how many answers were late before this change, when that is known
+ * @returns {{ kind: 'unsourced'|'future'|'late'|'unscoped', where: string, detail: string }[]}
  */
 export function dataGateIssues({
   vendors,
   pricing = [],
   dated = [],
   today,
-  lineDays = 60,
+  lateBefore = null,
 }) {
   const issues = [];
   const add = (kind, where, detail) => issues.push({ kind, where, detail });
   const checkDate = (where, label, iso) => {
     if (!iso) return;
-    const age = day(today) - day(iso);
-    if (age < 0)
+    if (day(iso) > day(today))
       add('future', where, `${label} is dated ${iso}, after today (${today})`);
-    else if (age > lineDays)
-      add(
-        'overdue',
-        where,
-        `${label} last checked ${iso}, ${age} days ago (line: ${lineDays})`,
-      );
   };
 
   for (const v of vendors) {
@@ -113,5 +109,13 @@ export function dataGateIssues({
     if (day(d.date.length === 7 ? `${d.date}-01` : d.date) > day(today))
       add('future', d.where, `dated ${d.date}, after today (${today})`);
   }
+  // Past the limit nothing goes out except a change that brings the number down: that is the way back.
+  const state = lateState({ vendors, pricing, today });
+  if (state.broken && !(lateBefore !== null && state.late.length < lateBefore))
+    add(
+      'late',
+      'the whole site',
+      `${state.late.length} of ${state.total} answers were last checked ${LATE_DAYS} days ago or more (limit: ${state.limit}), oldest ${state.late[0].last_checked}. The daily check has stopped working: fix that, not the dates`,
+    );
   return issues;
 }

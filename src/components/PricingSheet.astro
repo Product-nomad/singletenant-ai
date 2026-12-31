@@ -1,4 +1,6 @@
 ---
+import { buildDay } from '../lib/build-day.mjs';
+import { isLate, lateOn, RECHECKING_NOTE } from '../lib/late.mjs';
 // GPU pricing sheet for a vendor profile (data/pricing/<slug>.yaml), the
 // first slice of the pricing tracker. Shows each rate as published plus the
 // derived per-GPU-hour figure, the date the sheet was checked and its sources.
@@ -24,6 +26,7 @@ interface Props {
 }
 
 const { sheet } = Astro.props;
+const late = isLate(sheet.checked, buildDay());
 const LABEL: Record<string, string> = {
   dedicated: 'Dedicated',
   serverless: 'Serverless',
@@ -36,8 +39,10 @@ const LABEL: Record<string, string> = {
   <div class="fact-section-head">
     <h2 class="m-0">GPU prices</h2>
     {sheet.sources.map((s) => <EvidenceLink url={s.url} />)}
-    <LastVerified date={sheet.checked} />
+    <LastVerified date={late ? undefined : sheet.checked} rechecking={late} />
   </div>
+  {late ? <p class="m-0 text-sm">{RECHECKING_NOTE}</p> : (
+  <div data-late-from={lateOn(sheet.checked)}>
   <div class="sheet-wrap">
   <table class="data-table pricing-sheet">
     <thead>
@@ -69,6 +74,8 @@ const LABEL: Record<string, string> = {
       GPU-hour is our conversion of the published unit.
     </li>
   </ul>
+  </div>
+  )}
 </div>
 
 <style>

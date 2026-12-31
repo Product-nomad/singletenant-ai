@@ -41,7 +41,7 @@ export const datasetVendorSchema = z
     renamed: z.object({ from: z.string(), to: z.string() }).loose().optional(),
     vendor_url: url,
     profile_url: url,
-    category: z.enum(CATEGORIES),
+    category: z.enum([...CATEGORIES, 'unknown']),
     isolation: evidence(z.enum([...ISOLATION_LEVELS, 'unknown'])),
     deployment_models: z.array(z.string()),
     regions: z
@@ -96,6 +96,12 @@ export const datasetVendorSchema = z
     last_verified: date.describe(
       "The oldest check date among the record's current facts (/methodology/#last-verified)",
     ),
+    being_rechecked: z
+      .array(z.object({ field: z.string(), last_checked: date }).loose())
+      .optional()
+      .describe(
+        "Answers left out because our last check is 60 days old or more: a gap of ours, not the vendor's",
+      ),
     sources: z.array(
       z
         .object({

@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles } from '../../lib/articles';
 import { WRITER } from '../../lib/authorship.mjs';
 
-const articles = (
-  await getCollection('articles', ({ data }) => !data.draft)
-).sort((a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf());
+const articles = (await getArticles()).sort(
+  (a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf(),
+);
 ---
 
 <BaseLayout

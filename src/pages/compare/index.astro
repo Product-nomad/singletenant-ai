@@ -6,11 +6,11 @@
 // 105 pairs. Progressive enhancement: the picker ships hidden and JS reveals
 // it; with JS off the reader gets a one-line pointer to the directory, never a
 // wall of links.
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { displayName } from '../../lib/labels.mjs';
+import { getVendors } from '../../lib/vendors';
 
-const vendors = (await getCollection('vendors')).sort((a, b) =>
+const vendors = (await getVendors()).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),
 );
 // Renamed products list under both names, "Old (now New)", so a reader

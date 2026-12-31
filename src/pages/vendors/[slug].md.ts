@@ -1,14 +1,14 @@
 // /vendors/<slug>.md: the profile as markdown for agents, from the same YAML (src/lib/markdown.mjs).
-import { getCollection } from 'astro:content';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { loadArchives } from '../../lib/change-log.mjs';
 import { vendorMarkdown } from '../../lib/markdown.mjs';
 import { loadPricingSheets } from '../../lib/pricing.mjs';
 import { loadSharedParts } from '../../lib/shared-parts.mjs';
 import { unreadPages, vendorQuestions } from '../../lib/vendor-questions.mjs';
+import { getVendors } from '../../lib/vendors';
 
 export const getStaticPaths = (async () =>
-  (await getCollection('vendors')).map((v) => ({
+  (await getVendors()).map((v) => ({
     params: { slug: v.data.slug },
     props: { data: v.data },
   }))) satisfies GetStaticPaths;

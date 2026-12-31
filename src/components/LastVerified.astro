@@ -2,12 +2,15 @@
 // LastVerified: per-section date chip (spec §4). No date = the section's
 // facts are unverified and say so; never render a bare claim.
 import { formatVerified } from '../lib/dates.mjs';
+import { RECHECKING } from '../lib/late.mjs';
 
 interface Props {
   date?: string | undefined;
+  /** Our check is late: the gap is ours, so it isn't "Not verified". */
+  rechecking?: boolean;
 }
 
-const { date } = Astro.props;
+const { date, rechecking = false } = Astro.props;
 ---
 
 {
@@ -16,7 +19,7 @@ const { date } = Astro.props;
       verified <time datetime={date}>{formatVerified(date)}</time>
     </span>
   ) : (
-    <span class="last-verified unverified">Not verified</span>
+    <span class="last-verified unverified">{rechecking ? RECHECKING : 'Not verified'}</span>
   )
 }
 

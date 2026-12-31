@@ -12,12 +12,14 @@ import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbra
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { addDays, answerDates, isRechecking, lateOn } from '../lib/late.mjs';
 import { markdownPath } from '../lib/markdown.mjs';
 import { breadcrumbSchema } from '../lib/schema.mjs';
 import {
   loadSearchOverrides,
   searchOverride,
 } from '../lib/search-overrides.mjs';
+import { getVendors } from '../lib/vendors';
 
 interface Props {
   title: string;
@@ -54,6 +56,15 @@ const brand = override ? `${title} | singletenant.ai`.length <= 60 : pageBrand;
 const crumbs = breadcrumbs && breadcrumbSchema(breadcrumbs);
 // Markdown twin for agents (src/lib/markdown.mjs); noindex pages (stub guides) have none.
 const markdownTwin = noIndex ? null : markdownPath(Astro.url.pathname);
+
+// Counts and headlines can't change without a build. If the daily one hasn't come by the day after an answer goes late, every
+// page says so (src/scripts/late.ts).
+const nextLate = (await getVendors())
+  .flatMap(({ data }) =>
+    [...answerDates(data)].filter(([f]) => !isRechecking(data, f)),
+  )
+  .map(([, checked]) => lateOn(checked))
+  .sort()[0];
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const fullOgImage = new URL(ogImage, Astro.site).toString();
@@ -120,9 +131,16 @@ const socialTitle = ogTitle ?? titleWithBrand;
   </head>
   <body class="grain">
     <Header />
+    <p class="late-bar" data-late-bar={nextLate && addDays(nextLate, 1)} hidden>
+      This site's daily update is overdue. Some answers and counts here may rest on checks more than 60 days old, so confirm
+      them with the vendor.
+    </p>
     <main>
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/late';
+    </script>
   </body>
 </html>

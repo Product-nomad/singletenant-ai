@@ -4,6 +4,7 @@
 // Rules (brief, Simon 24 Dec 2026): every fact comes with its evidence level, source URL, check date and profile URL;
 // vendors whose fact is unknown for a filter are returned separately from non-matches; results are in alphabetical
 // order and are never ranked, scored or recommended.
+import { isRechecking, recheckedCerts } from '../src/lib/late.mjs';
 import { buildShortlist, UNKNOWN_NOTE } from '../src/lib/shortlist.mjs';
 import { covers, isRegionCode } from '../src/schemas/jurisdictions.mjs';
 
@@ -32,16 +33,33 @@ const sourceFor = (v, field) => {
   return list[0] ? { source_url: list[0].url, checked: list[0].verified } : { source_url: null, checked: null };
 };
 
-/** One fact in the shape every tool returns. */
-const fact = (v, field, value, evidence_level, source) => ({
+// The dataset's fact names against the source fields late answers are recorded under.
+const SOURCE_FIELD = {
+  parent_jurisdiction: 'sovereignty.parent_jurisdiction',
+  data_residency: 'sovereignty.data_residency_guarantee',
+  'pricing.model': 'pricing',
+  'pricing.public': 'pricing',
+};
+const isLateFact = (v, field) =>
+  field === 'sovereign_for'
+    ? (v.being_rechecked ?? []).some((l) => l.field.startsWith('sovereign_for.'))
+    : isRechecking(v, SOURCE_FIELD[field] ?? field);
+
+/** One fact in the shape every tool returns. A late one has no source or date: we stand behind neither until it is checked. */
+const fact = (v, field, value, evidence_level, given) => {
+  const late = isLateFact(v, field);
+  const source = late ? { source_url: null, checked: null } : given;
+  return {
   field,
-  value,
-  known: value !== 'unknown' && !(Array.isArray(value) && value.length === 0),
+  value: late && Array.isArray(value) && !value.length ? 'unknown' : value,
+  ...(late && { being_rechecked: true }),
+  known: !late && value !== 'unknown' && !(Array.isArray(value) && value.length === 0),
   evidence_level,
   source_url: source.source_url,
   checked: source.checked,
   profile_url: v.profile_url,
-});
+  };
+};
 
 /** Every fact of a vendor record, each with its evidence. */
 export const vendorFacts = (v) => [
@@ -63,6 +81,7 @@ export const vendorFacts = (v) => [
       ...(c.condition && { condition: c.condition }),
     }),
   ),
+  ...recheckedCerts(v).map((c) => fact(v, `compliance.${c}`, 'unknown', 'unknown', { source_url: null, checked: null })),
   fact(v, 'pricing.model', v.pricing.model, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),
   fact(v, 'pricing.public', v.pricing.public, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),
 ];
@@ -78,6 +97,7 @@ export const testFilter = (v, name, want, filters) => {
   const f = (field) => vendorFacts(v).find((x) => x.field === field);
   switch (name) {
     case 'category':
+      if (v.category === 'unknown') return { verdict: 'unknown', fact: f('category') };
       return { verdict: v.category === want ? 'match' : 'no', fact: f('category') };
     case 'isolation':
       if (v.isolation.level === 'unknown') return { verdict: 'unknown', fact: f('isolation') };
@@ -98,6 +118,7 @@ export const testFilter = (v, name, want, filters) => {
       const c = f(`compliance.${want}`);
       // A certification that isn't listed was not verified; the site never records "does not hold".
       if (!c) return { verdict: 'unknown', fact: { field: `compliance.${want}`, value: 'unknown', known: false, evidence_level: 'unknown', source_url: null, checked: null, profile_url: v.profile_url } };
+      if (c.being_rechecked) return { verdict: 'unknown', fact: c };
       // Held, but the source doesn't make clear it covers this product: unconfirmed for this filter.
       if (c.scope === 'unclear') return { verdict: 'unknown', fact: c };
       const min = filters.evidence_level;

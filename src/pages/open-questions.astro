@@ -1,8 +1,8 @@
 ---
 // The open questions (Simon, 28 Dec 2026): facts with no public evidence found, worked out from the vendor data at each
 // build (src/lib/open-questions.mjs). A sourced answer in the data removes its question; nothing here is typed in.
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDay } from '../lib/build-day.mjs';
 import {
   loadArchives,
   loadChanges,
@@ -17,12 +17,11 @@ import {
 } from '../lib/open-questions.mjs';
 import { loadSharedParts, sharedPartQuestions } from '../lib/shared-parts.mjs';
 import { unreadPages } from '../lib/vendor-questions.mjs';
+import { getVendors } from '../lib/vendors';
 
-const vendors = datasetRecords(await getCollection('vendors'), loadArchives());
+const vendors = datasetRecords(await getVendors(), loadArchives());
 const changes = loadChanges();
-const today = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Europe/London',
-}).format(new Date());
+const today = buildDay();
 const from = new Date(Date.parse(today) - 60 * 86_400_000)
   .toISOString()
   .slice(0, 10);
@@ -41,6 +40,11 @@ const SECTIONS = shared.length
       { id: 'shared', title: 'What is shared with other customers (pilot)' },
     ]
   : FACT_SECTIONS;
+const late = vendors.reduce(
+  (n: number, v: { being_rechecked: unknown[] }) =>
+    n + v.being_rechecked.length,
+  0,
+);
 const answered = answeredQuestions(vendors, changes, from);
 const day = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -75,6 +79,12 @@ const CAUSE: Record<string, string> = {
         evidence for the answer. It may exist and be shared privately, so ask
         the vendor. An open question is never a no.
       </p>
+      {late > 0 && (
+        <p class="m-0 mb-3 max-w-3xl">
+          {late === 1 ? 'One more answer is' : `${late} more answers are`} being
+          re-checked by us and not counted here.
+        </p>
+      )}
       <p class="m-0 mb-3 max-w-3xl" data-clock>
         <strong>What the days mean:</strong> the time since we first recorded
         finding no public evidence. They say how long our record has had the

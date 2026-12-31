@@ -2,6 +2,8 @@
 // same data the HTML templates read (vendor YAML, pricing sheets, guide files, the rendered methodology page), with
 // every fact's source URL and check date, and gaps written as "Not verified" (unconfirmed, never "no").
 // Served as /<path>.md with X-Robots-Tag: noindex (public/_headers, worker/index.mjs).
+
+import { buildDay } from './build-day.mjs';
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
@@ -15,6 +17,13 @@ import {
   regionLabel,
   sourceFieldLabel,
 } from './labels.mjs';
+import {
+  isLate,
+  isRechecking,
+  RECHECKING,
+  RECHECKING_WHY,
+  recheckedCerts,
+} from './late.mjs';
 import { perGpuHour, publishedPrice } from './pricing.mjs';
 import { sharedPartsMarkdown } from './shared-parts.mjs';
 
@@ -58,41 +67,46 @@ export const vendorFacts = (d) => {
   const p = d.pricing;
   const i = d.isolation;
   const s = d.sovereignty;
+  const or = (field, value) => (isRechecking(d, field) ? RECHECKING : value);
   return [
     {
       section: 'Pricing',
       label: 'Pricing model',
-      value: factValue(p.model),
+      value: or('pricing', factValue(p.model)),
       url: p.evidence_url,
       verified: p.verified,
     },
     {
       section: 'Pricing',
       label: 'Public pricing',
-      value: factValue(p.public),
+      value: or('pricing', factValue(p.public)),
       url: p.evidence_url,
       verified: p.verified,
     },
     {
       section: 'Isolation',
       label: 'Most isolated option documented',
-      value: isolationLabel(i.level),
+      value: or('isolation', isolationLabel(i.level)),
       url: i.evidence_url,
       verified: i.verified,
     },
     {
       section: 'Deployment',
       label: 'Deployment models',
-      value: d.deployment_models.length
-        ? d.deployment_models.map(deploymentLabel).join(', ')
-        : NOT_VERIFIED,
+      value: or(
+        'deployment_models',
+        d.deployment_models.length
+          ? d.deployment_models.map(deploymentLabel).join(', ')
+          : NOT_VERIFIED,
+      ),
     },
     {
       section: 'Deployment',
       label: 'Regions',
-      value: d.regions.length
-        ? d.regions.map(regionLabel).join(', ')
-        : NOT_VERIFIED,
+      value: or(
+        'regions',
+        d.regions.length ? d.regions.map(regionLabel).join(', ') : NOT_VERIFIED,
+      ),
     },
     ...d.compliance.map((c) => ({
       section: 'Compliance',
@@ -101,20 +115,30 @@ export const vendorFacts = (d) => {
       url: c.evidence_url,
       verified: c.verified,
     })),
+    ...recheckedCerts(d).map((c) => ({
+      section: 'Compliance',
+      label: CERT_LABELS[c] ?? c,
+      value: RECHECKING,
+    })),
     {
       section: 'Sovereignty',
       label: 'Data residency',
-      value: evidenceLevelLabel(s.data_residency_guarantee),
+      value: or(
+        'sovereignty.data_residency_guarantee',
+        evidenceLevelLabel(s.data_residency_guarantee),
+      ),
       url: s.evidence_url,
       verified: s.verified,
     },
     {
       section: 'Sovereignty',
       label: 'Parent jurisdiction',
-      value:
+      value: or(
+        'sovereignty.parent_jurisdiction',
         s.parent_jurisdiction === 'unknown'
           ? NOT_VERIFIED
           : `${jurisdictionName(s.parent_jurisdiction)} (${s.parent_jurisdiction})`,
+      ),
       url: s.evidence_url,
       verified: s.verified,
     },
@@ -123,7 +147,11 @@ export const vendorFacts = (d) => {
       label: 'Sovereign for',
       value: d.sovereign_for.length
         ? d.sovereign_for.map(jurisdictionName).join(', ')
-        : 'Not recorded',
+        : (d.being_rechecked ?? []).some((l) =>
+              l.field.startsWith('sovereign_for.'),
+            )
+          ? RECHECKING
+          : 'Not recorded',
     },
   ];
 };
@@ -133,7 +161,9 @@ export const unknownFacts = (d) => [
   ...vendorFacts(d)
     .filter((f) => f.value === NOT_VERIFIED)
     .map((f) => f.label),
-  ...(d.compliance.length === 0 ? ['Compliance certifications'] : []),
+  ...(d.compliance.length === 0 && !recheckedCerts(d).length
+    ? ['Compliance certifications']
+    : []),
 ];
 
 const factTable = (facts) =>
@@ -149,7 +179,7 @@ const factTable = (facts) =>
 
 /**
  * @param {any} d vendor data after the schema (last_verified derived)
- * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any, questions?: { send: string }[], unread?: { what: string, reason: string, tried: string, url: string }[] }} [extra]
+ * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any, questions?: { send: string }[], today?: string, unread?: { what: string, reason: string, tried: string, url: string }[] }} [extra]
  */
 export const vendorMarkdown = (
   d,
@@ -159,6 +189,7 @@ export const vendorMarkdown = (
     sharedParts,
     questions = [],
     unread = [],
+    today = buildDay(),
   } = {},
 ) => {
   const facts = vendorFacts(d);
@@ -170,7 +201,7 @@ export const vendorMarkdown = (
     '',
     `- HTML profile: ${SITE}/vendors/${d.slug}/`,
     `- Vendor site: ${d.url}`,
-    `- Category: ${CATEGORY_LABELS[d.category] ?? d.category}`,
+    `- Category: ${CATEGORY_LABELS[d.category] ?? RECHECKING}`,
     ...(d.renamed
       ? [`- Renamed by the vendor: ${d.renamed.from} is now ${d.renamed.to}`]
       : []),
@@ -183,7 +214,9 @@ export const vendorMarkdown = (
     '',
     factTable(bySection('Pricing')),
   ];
-  if (sheet) {
+  if (sheet && isLate(sheet.checked, today))
+    out.push('', `### GPU prices: ${RECHECKING.toLowerCase()}`);
+  else if (sheet) {
     out.push(
       '',
       `### GPU prices (checked ${sheet.checked}, ${sheet.currency})`,
@@ -218,7 +251,9 @@ export const vendorMarkdown = (
     '',
     "Evidence levels: Contractual (contract terms, or a certificate or audit report) or Stated (the vendor's own pages).",
     '',
-    d.compliance.length ? factTable(bySection('Compliance')) : NOT_VERIFIED,
+    bySection('Compliance').length
+      ? factTable(bySection('Compliance'))
+      : NOT_VERIFIED,
   );
   const scopeNotes = d.compliance.filter((c) => c.scope_note);
   if (scopeNotes.length)
@@ -232,6 +267,17 @@ export const vendorMarkdown = (
     );
   out.push('', '## Sovereignty', '', factTable(bySection('Sovereignty')));
   if (d.notes) out.push('', '## Analyst note', '', d.notes.trim());
+  if (d.being_rechecked?.length)
+    out.push(
+      '',
+      `## ${RECHECKING}`,
+      '',
+      RECHECKING_WHY,
+      '',
+      ...d.being_rechecked.map(
+        (l) => `- ${sourceFieldLabel(l.field)}: last checked ${l.last_checked}`,
+      ),
+    );
   const unknown = unknownFacts(d);
   out.push(
     '',

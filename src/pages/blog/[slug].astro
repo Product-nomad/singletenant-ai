@@ -1,11 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import ResidencyTable from '../../components/ResidencyTable.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getArticles } from '../../lib/articles';
+import { CERT_ARTICLE, certArticle } from '../../lib/cert-article.mjs';
+import { getVendors } from '../../lib/vendors';
 
 export const getStaticPaths = (async () => {
-  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  const articles = await getArticles();
   return articles.map((article) => ({
     params: { slug: article.id },
     props: { article },
@@ -15,9 +18,12 @@ export const getStaticPaths = (async () => {
 const { article } = Astro.props;
 // Articles are plain Markdown, so the desks can edit them: `<ResidencyTable />` on a line of its own places the table.
 const { Content } = await render(article);
-const parts = (article.rendered?.html ?? '').split(
-  /<ResidencyTable\s*(?:\/>|><\/ResidencyTable>)/i,
-);
+const isCounts = article.id === CERT_ARTICLE;
+const vendors = isCounts ? (await getVendors()).map((v) => v.data) : [];
+const built = article.rendered?.html ?? '';
+// The article that counts certificates shows the counts without any being re-checked (src/lib/cert-article.mjs).
+const html = isCounts ? certArticle(built, vendors) : built;
+const parts = html.split(/<ResidencyTable\s*(?:\/>|><\/ResidencyTable>)/i);
 ---
 
 <ArticleLayout
@@ -33,7 +39,7 @@ const parts = (article.rendered?.html ?? '').split(
   jurisdiction={article.data.jurisdiction}
 >
   {
-    parts.length === 1 ? (
+    parts.length === 1 && html === built ? (
       <Content />
     ) : (
       parts.map((html, i) => (

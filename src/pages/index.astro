@@ -1,13 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import VendorMatrix from '../components/VendorMatrix.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getArticles } from '../lib/articles';
 import { loadChangelog } from '../lib/changelog.mjs';
 import { homeStats } from '../lib/home-stats.mjs';
 import { websiteSchema } from '../lib/schema.mjs';
 import { TOOLS } from '../lib/tools.mjs';
+import { getVendors } from '../lib/vendors';
 
-const vendors = await getCollection('vendors');
+const vendors = await getVendors();
 
 // Stats computed from the data, never hardcoded
 const stats = homeStats(
@@ -15,7 +16,7 @@ const stats = homeStats(
   loadChangelog(),
 );
 
-const articles = await getCollection('articles', ({ data }) => !data.draft);
+const articles = await getArticles();
 const recentArticles = articles
   .sort((a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf())
   .slice(0, 3);

@@ -2,6 +2,13 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## The 60-day limit applies to one answer (branch `feat/late-answers`)
+
+- 2026-12-31: An answer last checked 60 days ago or more reads "Being re-checked" and is left out of every count, headline, filter, comparison, shortlist, download and AI-tool reply until it is checked. One shared step does it (`src/lib/late.mjs`); pages get vendors only through `src/lib/vendors.ts`. If a date passes between builds, `src/scripts/late.ts` hides the answer on the day, and says so on every page when the daily build is overdue.
+- 2026-12-31: One late answer no longer stops a build. The build fails only when more than a third of all answers are late, unless the change brings the number down (`src/lib/data-gates.mjs`).
+- 2026-12-31: The daily check also compares up to 20 settled pages a day, free. An unchanged page is dated, for 60 days after its last paid reading, so no answer is shown on a full reading older than 120 days.
+- 2026-12-31: Dataset: `being_rechecked` on each vendor (JSON and CSV). MCP server 1.5.0: `being_rechecked` on a fact. `BUILD_DAY=YYYY-MM-DD` builds the site as on another day.
+
 ## Tools first (branch `feat/tools-first`)
 
 - 2026-12-30: The shortlist, claim checker and dedicated-or-shared pages lead the homepage and `/llms.txt`, and vendor profiles, comparisons and guides link to them (`src/lib/tools.mjs`, `src/components/ToolLinks.astro`).

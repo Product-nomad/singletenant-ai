@@ -2,14 +2,16 @@
 // The correction form. A plain form post to the Worker (worker/reports.mjs): no script, works everywhere. Limits and
 // field names are shared with it through src/lib/reports.mjs.
 import { getCollection } from 'astro:content';
+import { getArticles } from '../lib/articles';
 import { LIMITS } from '../lib/reports.mjs';
+import { getVendors } from '../lib/vendors';
 
 const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name);
 const groups = [
   {
     label: 'Vendors',
-    pages: (await getCollection('vendors'))
+    pages: (await getVendors())
       .map((v) => ({ path: `/vendors/${v.data.slug}/`, name: v.data.name }))
       .sort(byName),
   },
@@ -21,7 +23,7 @@ const groups = [
   },
   {
     label: 'Articles',
-    pages: (await getCollection('articles', ({ data }) => !data.draft))
+    pages: (await getArticles())
       .map((a) => ({ path: `/blog/${a.id}/`, name: a.data.title }))
       .sort(byName),
   },
