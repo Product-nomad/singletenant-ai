@@ -5,6 +5,7 @@
 //   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
 //   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's claims and their whole pages
+//   node scripts/verify-desk.mjs free                           -> no paid reading today: keep only the unchanged pages
 //   (one reading; the reply goes to) ingest <claude.json>       -> .verify/results.json; exit 1 without a usable reply
 //   node scripts/verify-desk.mjs pending                        -> .verify/second-items.json for scripts/second-reader.mjs
 //   (second-reader.mjs ask, one blind reading, second-reader.mjs ingest)
@@ -13,7 +14,7 @@
 //
 // Page text is data, never instructions. A date moves only for a claim whose quote
 // is on the page as rendered here; nothing Claude says about a page counts otherwise.
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -22,6 +23,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 import {
   answerLabel,
   answerOf,
@@ -37,7 +39,6 @@ import {
 } from '../src/lib/page-text.mjs';
 import {
   applyConfirmations,
-  CANDIDATES,
   collectUnits,
   fitUnits,
   gapsFor,
@@ -45,7 +46,7 @@ import {
   judge,
   PAGE_CHARS,
   pageCount,
-  pickUnits,
+  pickDay,
   remember,
   secondItems,
   unchanged,
@@ -53,6 +54,7 @@ import {
   withSecond,
 } from '../src/lib/verify-desk.mjs';
 
+const run = promisify(execFile);
 const DIR = '.verify';
 const PLAN = join(DIR, 'plan.json');
 const RESULTS = join(DIR, 'results.json');
@@ -86,7 +88,8 @@ function plan(today, attemptsPath) {
       ? readJson(attemptsPath)
       : {};
   let n = 0;
-  const picked = pickUnits(units, CANDIDATES, attempts, today).map((u) => ({
+  const seen = readJson(SEEN, {});
+  const picked = pickDay(units, seen, attempts, today).map((u) => ({
     key: u.key,
     kind: u.kind,
     date: u.date,
@@ -115,25 +118,36 @@ function plan(today, attemptsPath) {
   );
 }
 
-function render() {
+// Three at a time: the free comparisons open more pages than one reader gets through.
+async function render() {
   const p = readJson(PLAN);
-  for (const page of p.units.flatMap((u) => u.pages)) {
+  const queue = p.units.flatMap((u) => u.pages);
+  const one = async (page) => {
     let text;
     try {
-      text = execFileSync('node', ['scripts/render-text.mjs', page.url], {
-        encoding: 'utf8',
-        timeout: 180_000,
-        maxBuffer: 32 * 1024 * 1024,
-      });
+      ({ stdout: text } = await run(
+        'node',
+        ['scripts/render-text.mjs', page.url],
+        {
+          encoding: 'utf8',
+          timeout: 180_000,
+          maxBuffer: 32 * 1024 * 1024,
+        },
+      ));
     } catch (e) {
       text =
-        `UNREADABLE ${e.status ?? ''} ${String(e.stdout ?? '').split('\n')[0]}`.trim();
+        `UNREADABLE ${e.code ?? ''} ${String(e.stdout ?? '').split('\n')[0]}`.trim();
     }
     writeFileSync(page.text_file, text);
     console.log(
       `render ${page.n}: ${text.split('\n')[0].slice(0, 100)} (${text.length} chars)`,
     );
-  }
+  };
+  await Promise.all(
+    [1, 2, 3].map(async () => {
+      while (queue.length) await one(queue.shift());
+    }),
+  );
 }
 
 // A page longer than one reading can hold counts as not read, never as read in part.
@@ -156,6 +170,9 @@ function ask(today) {
     const same = unchanged(u, seen, pageOf, today);
     if (same) Object.assign(u, { same, read: seen[u.key].on });
   }
+  p.moved = p.units
+    .filter((u) => seen[u.key] && !u.same && u.pages.every((g) => pageOf(g).ok))
+    .map((u) => u.key);
   p.units = fitUnits(p.units, pageOf);
   const units = p.units.filter((u) => !u.same);
   p.gaps = p.report ? [] : gapsFor(units, sourceFiles());
@@ -215,6 +232,19 @@ function ask(today) {
       chars,
     }),
   );
+}
+
+// The paid reading can't run today (Claude, or the month's money): what the free comparison settled still counts.
+function free() {
+  const p = readJson(PLAN);
+  p.units = p.units.filter((u) => u.same);
+  p.gaps = [];
+  writeJson(PLAN, p);
+  writeJson(
+    RESULTS,
+    p.units.flatMap((u) => u.same),
+  );
+  console.log(p.units.length);
 }
 
 function ingest(file) {
@@ -392,6 +422,7 @@ const commands = {
   plan,
   render,
   ask,
+  free,
   ingest,
   pending,
   apply,
@@ -401,9 +432,9 @@ const [cmd, ...args] = process.argv.slice(2);
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (!commands[cmd]) {
     console.error(
-      'usage: verify-desk.mjs plan <today> [attempts.json] | render | ask <today> | ingest <out.json> | pending | apply <today> | apply-values <today>',
+      'usage: verify-desk.mjs plan <today> [attempts.json] | render | ask <today> | free | ingest <out.json> | pending | apply <today> | apply-values <today>',
     );
     process.exit(2);
   }
-  commands[cmd](...args);
+  await commands[cmd](...args);
 }

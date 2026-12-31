@@ -4,9 +4,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { sharedPartsSchema } from '../schemas/shared-parts.mjs';
+import { buildDay } from './build-day.mjs';
+import { isLate, RECHECKING } from './late.mjs';
 import { answerKey } from './shared-parts-check.mjs';
 
-const LINE_DAYS = 60; // the site's re-check line (/methodology/#last-verified)
 export const CHECKS_FILE = 'data/shared-parts-checks.yaml';
 
 export const PART_LABELS = {
@@ -28,7 +29,7 @@ const ANSWER_LABELS = {
   'staff-limited': 'Limited',
   'prompts-not-kept': 'Prompts and outputs not kept by default',
   'no-evidence': 'Not stated',
-  withdrawn: 'Not re-checked in time',
+  withdrawn: RECHECKING,
 };
 export const answerLabel = (p) =>
   p.limit ? `${ANSWER_LABELS[p.answer]}: ${p.limit}` : ANSWER_LABELS[p.answer];
@@ -126,10 +127,6 @@ export const sharedPartQuestions = (d, vendorName) =>
     })),
   );
 
-const londonToday = () =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(
-    new Date(),
-  );
 const readChecks = () =>
   existsSync(CHECKS_FILE)
     ? (parse(readFileSync(CHECKS_FILE, 'utf8'))?.answers ?? {})
@@ -159,7 +156,7 @@ export function readSharedParts(
  * @returns {Map<string, any>}
  */
 export function loadSharedParts(
-  today = londonToday(),
+  today = buildDay(),
   checks = readChecks(),
   files = readSharedParts(),
 ) {
@@ -173,9 +170,8 @@ export function loadSharedParts(
         const c = checks[answerKey(d.vendor, viewId, p.part)];
         const own = c?.checked === written ? c : null; // a result for an older reading of the page says nothing
         const read = own && own.read > written ? own.read : written;
-        const age = (Date.parse(today) - Date.parse(read)) / 86_400_000;
         const part = { ...p, read, flag: own?.flag };
-        return age <= LINE_DAYS
+        return !isLate(read, today)
           ? part
           : { part: p.part, answer: 'withdrawn', read, sources: [], notes: [] };
       });

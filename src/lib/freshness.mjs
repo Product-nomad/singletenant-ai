@@ -1,21 +1,41 @@
-// Profile freshness against the cadence promised on /editorial-policy/#cadence.
-// A profile's age is whole days since its last_verified (the oldest field
-// source date). "due" is at or past warnDays and under lineDays; "breached" is
-// at or past lineDays. Both are sorted oldest first.
+// What the daily health run says about late answers (scripts/freshness.mjs). Pure.
+import { formatVerified } from './dates.mjs';
+import { sourceFieldLabel } from './labels.mjs';
+import { ageOn, LATE_DAYS, lateOn, lateState, WARN_DAYS } from './late.mjs';
 
-const DAY_MS = 86_400_000;
-const dayNumber = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
+const label = (a) =>
+  a.field === 'price list' ? 'price list' : sourceFieldLabel(a.field);
+const line = (a) => ({
+  id: `${a.vendor}/${a.field}`,
+  answer: `${a.name}: ${label(a)}`,
+  last_checked: a.last_checked,
+  late_on: lateOn(a.last_checked),
+});
 
-export function freshness(vendors, today, warnDays, lineDays) {
-  const aged = vendors
-    .map(({ slug, last_verified }) => ({
-      slug,
-      last_verified,
-      age: dayNumber(today) - dayNumber(last_verified),
-    }))
-    .sort((a, b) => b.age - a.age || a.slug.localeCompare(b.slug));
+/** @param {{ vendors: any[], pricing?: any[], today: string }} data as the files have them */
+export function freshness(data) {
+  const s = lateState(data);
+  // For the Friday digest: a week more than the warning, so every answer is named at least two weeks ahead.
+  const ahead = s.answers.filter(
+    (a) =>
+      ageOn(a.last_checked, data.today) >= LATE_DAYS - WARN_DAYS - 7 &&
+      ageOn(a.last_checked, data.today) < LATE_DAYS,
+  );
+  const first = s.soon[0] && lateOn(s.soon[0].last_checked);
   return {
-    due: aged.filter((x) => x.age >= warnDays && x.age < lineDays),
-    breached: aged.filter((x) => x.age >= lineDays),
+    state: s.broken
+      ? 'blocked'
+      : s.late.length
+        ? 'late'
+        : s.soon.length
+          ? 'soon'
+          : 'ok',
+    total: s.total,
+    limit: s.limit,
+    late: s.late.map(line),
+    soon: s.soon.map(line),
+    three_weeks: ahead.map(line),
+    first_late_on: first ?? null,
+    first_late_words: first ? formatVerified(first) : null,
   };
 }

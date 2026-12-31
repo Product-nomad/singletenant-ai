@@ -51,6 +51,7 @@ export const datasetRecords = (vendors, archives = new Map()) =>
         verified: v.pricing?.verified ?? null,
       },
       last_verified: v.last_verified,
+      being_rechecked: v.being_rechecked ?? [],
       sources: (v.sources ?? []).map((s) =>
         archives.has(s.url) ? { ...s, archive_url: archives.get(s.url) } : s,
       ),
@@ -68,7 +69,7 @@ export const datasetJson = (records, version) => ({
   changelog: `${SITE}/changelog/`,
   changes: `${SITE}/data/changes.json`,
   notes:
-    '"unknown" means the fact could not be confirmed from a primary source on the verified date; it is not a negative.',
+    '"unknown" means the fact could not be confirmed from a primary source on the verified date; it is not a negative. If the field is in being_rechecked, our last check is 60 days old or more, so the answer is left out until it is checked.',
   vendors: records,
 });
 
@@ -97,6 +98,7 @@ export const CSV_COLUMNS = [
   'vendor_url',
   // Added 24 Dec 2026, last so existing column positions don't move.
   'compliance_scope',
+  'being_rechecked',
 ];
 
 // RFC 4180 quoting, plus a leading apostrophe on cells a spreadsheet would
@@ -133,6 +135,7 @@ export const toCsv = (records) => {
     r.profile_url,
     r.vendor_url,
     r.compliance.map((c) => `${c.cert}:${c.scope}`),
+    r.being_rechecked.map((l) => l.field),
   ]);
   return `${[CSV_COLUMNS, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
 };

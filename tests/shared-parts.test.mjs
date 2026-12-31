@@ -135,12 +135,12 @@ test('every gap is an open question for that vendor, dated from when we first lo
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('the section leaves the page once its check is more than 60 days old', () => {
+test('the section leaves the page once its check is 60 days old', () => {
   const { checked } = raw();
   const plus = (n) =>
     new Date(Date.parse(checked) + n * 86_400_000).toISOString().slice(0, 10);
-  assert.ok(loadSharedParts(plus(60), {}).has('coreweave'));
-  assert.equal(loadSharedParts(plus(61), {}).has('coreweave'), false);
+  assert.ok(loadSharedParts(plus(59), {}).has('coreweave'));
+  assert.equal(loadSharedParts(plus(60), {}).has('coreweave'), false);
   assert.throws(() => loadSharedParts(plus(-1), {}), /future/);
 });
 

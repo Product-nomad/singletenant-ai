@@ -2,8 +2,8 @@
 // dependency; reads the same articles collection the /blog/ pages use, so any
 // non-draft article appears here automatically. BaseLayout links /rss.xml.
 
-import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { getArticles } from '../lib/articles';
 
 const SITE = 'https://singletenant.ai';
 
@@ -18,9 +18,9 @@ const escapeXml = (value: string) =>
   value.replace(/[<>&'"]/g, (c) => ENTITIES[c] ?? c);
 
 export const GET: APIRoute = async () => {
-  const articles = (
-    await getCollection('articles', ({ data }) => !data.draft)
-  ).sort((a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf());
+  const articles = (await getArticles()).sort(
+    (a, b) => b.data.pub_date.valueOf() - a.data.pub_date.valueOf(),
+  );
 
   const items = articles
     .map(

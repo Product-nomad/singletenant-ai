@@ -5,6 +5,7 @@
 // the site publishes.
 import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
+import { datasetWithoutLate } from '../src/lib/late.mjs';
 import { SERVER_INFO } from './mcp-discovery.mjs';
 import {
   changesInput,
@@ -29,7 +30,7 @@ const INSTRUCTIONS =
   'singletenant.ai: an independent, evidence-linked dataset of single-tenant and dedicated LLM hosting vendors. ' +
   'Every fact comes with its evidence level, primary source URL, check date and profile URL. ' +
   '"unknown" means the fact could not be confirmed from a primary source, never "no"; vendors with an unknown fact for a ' +
-  'filter are returned separately from matches. Results are alphabetical; the site never ranks or recommends vendors. ' +
+  'filter are returned separately from matches. A fact marked being_rechecked is unknown only because our own last check is 60 days old or more. Results are alphabetical; the site never ranks or recommends vendors. ' +
   'Data is CC BY 4.0: cite the profile_url.';
 
 /** Fetch a published JSON file from the static assets, once per isolate (a deploy starts new isolates). */
@@ -49,6 +50,10 @@ export const loadJson = (env, path) => {
   }
   return cache.get(path);
 };
+
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+/** The dataset without answers that are late today, whenever the file was built (src/lib/late.mjs). */
+export const loadVendors = async (env, on = today()) => datasetWithoutLate(await loadJson(env, '/data/vendors.json'), on);
 
 /** The one log line per call: tool, filters, time. Nothing about the caller. */
 export const logCall = (tool, filters) =>
@@ -88,7 +93,7 @@ export const createServer = (env) => {
       outputSchema: searchOutput,
       annotations: READ_ONLY,
     },
-    async (args) => run('search_vendors', args, async () => searchVendors(await loadJson(env, '/data/vendors.json'), args))(),
+    async (args) => run('search_vendors', args, async () => searchVendors(await loadVendors(env), args))(),
   );
 
   server.registerTool(
@@ -100,7 +105,7 @@ export const createServer = (env) => {
       outputSchema: vendorOutput,
       annotations: READ_ONLY,
     },
-    async ({ slug }) => run('get_vendor', { slug: loggable(slug) }, async () => getVendor(await loadJson(env, '/data/vendors.json'), slug))(),
+    async ({ slug }) => run('get_vendor', { slug: loggable(slug) }, async () => getVendor(await loadVendors(env), slug))(),
   );
 
   server.registerTool(
@@ -113,7 +118,7 @@ export const createServer = (env) => {
       annotations: READ_ONLY,
     },
     async ({ slugs }) =>
-      run('compare_vendors', { slugs: slugs.map(loggable) }, async () => compareVendors(await loadJson(env, '/data/vendors.json'), slugs))(),
+      run('compare_vendors', { slugs: slugs.map(loggable) }, async () => compareVendors(await loadVendors(env), slugs))(),
   );
 
   server.registerTool(
@@ -128,7 +133,7 @@ export const createServer = (env) => {
     },
     async ({ since, vendor, limit }) =>
       run('get_changes', { since, vendor: vendor && loggable(vendor) }, async () =>
-        getChanges(await loadJson(env, '/data/changes.json'), { since, vendor, limit }, await loadJson(env, '/data/vendors.json')),
+        getChanges(await loadJson(env, '/data/changes.json'), { since, vendor, limit }, await loadVendors(env)),
       )(),
   );
 
@@ -147,7 +152,7 @@ export const createServer = (env) => {
     },
     async (args) =>
       run('build_shortlist', args, async () =>
-        shortlist(await loadJson(env, '/data/vendors.json'), args, new Date().toISOString().slice(0, 10)),
+        shortlist(await loadVendors(env), args, today()),
       )(),
   );
   return server;

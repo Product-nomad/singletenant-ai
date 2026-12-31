@@ -5,7 +5,6 @@
 // Progressive enhancement: the full table renders statically; the filter
 // bar ships `hidden` and is revealed by the enhancement script. With JS
 // disabled the reader gets the complete matrix, never a broken filter.
-import type { CollectionEntry } from 'astro:content';
 import {
   alternateNames,
   CATEGORY_LABELS,
@@ -19,10 +18,17 @@ import {
   NOT_VERIFIED,
   regionLabel,
 } from '../lib/labels.mjs';
+import {
+  isRechecking,
+  lateFrom,
+  RECHECKING,
+  recheckedCerts,
+} from '../lib/late.mjs';
+import type { Vendor } from '../lib/vendors';
 import CategoryTag from './CategoryTag.astro';
 
 interface Props {
-  vendors: CollectionEntry<'vendors'>[];
+  vendors: Vendor[];
   // Homepage passes this to default to the first-visit scan set (6 columns)
   // with a "Show all columns" toggle. The full directory omits it and shows
   // every column. Progressive enhancement: with JS off, the full table renders
@@ -56,8 +62,11 @@ const sovereignPresent = [
 ].sort(byName);
 
 // Search text per row: every name a reader might type, old and new.
-const searchText = (d: CollectionEntry<'vendors'>['data']) =>
+const searchText = (d: Vendor['data']) =>
   [d.name, ...alternateNames(d), d.slug].join(' ').toLowerCase();
+/** The answer, or "Being re-checked" while our own check is late. */
+const or = (d: Vendor['data'], field: string, text: string) =>
+  isRechecking(d, field) ? RECHECKING : text;
 const pricingLabel = (model: string) =>
   model === 'unknown' ? NOT_VERIFIED : model;
 ---
@@ -213,15 +222,15 @@ const pricingLabel = (model: string) =>
                 )}
               </a>
             </th>
-            <td><CategoryTag category={data.category} /></td>
-            <td>{isolationLabel(data.isolation.level)}</td>
-            <td class="matrix-col-extra">
-              {data.deployment_models.length > 0
+            <td data-late-from={lateFrom(data, 'category')}><CategoryTag category={data.category} /></td>
+            <td data-late-from={lateFrom(data, 'isolation')}>{or(data, 'isolation', isolationLabel(data.isolation.level))}</td>
+            <td class="matrix-col-extra" data-late-from={lateFrom(data, 'deployment_models')}>
+              {or(data, 'deployment_models', data.deployment_models.length > 0
                 ? data.deployment_models.map(deploymentLabel).join(', ')
-                : NOT_VERIFIED}
+                : NOT_VERIFIED)}
             </td>
-            <td>{data.regions.length > 0 ? data.regions.map(regionLabel).join(', ') : NOT_VERIFIED}</td>
-            <td>
+            <td data-late-from={lateFrom(data, 'regions')}>{or(data, 'regions', data.regions.length > 0 ? data.regions.map(regionLabel).join(', ') : NOT_VERIFIED)}</td>
+            <td data-late-from={lateFrom(data, 'compliance.*')}>
               {data.compliance.length > 0
                 ? data.compliance.map((e, i) => (
                     <>
@@ -239,11 +248,19 @@ const pricingLabel = (model: string) =>
                       )}
                     </>
                   ))
-                : NOT_VERIFIED}
+                : recheckedCerts(data).length === 0 && NOT_VERIFIED}
+              {recheckedCerts(data).length > 0 && (
+                <span class="jurisdiction">
+                  {RECHECKING}: {recheckedCerts(data).map((c: string) => CERT_LABELS[c as keyof typeof CERT_LABELS]).join(', ')}
+                </span>
+              )}
             </td>
-            <td class="matrix-col-extra">{pricingLabel(data.pricing.model)}</td>
-            <td>
-              {evidenceLevelLabel(data.sovereignty.data_residency_guarantee)}
+            <td class="matrix-col-extra" data-late-from={lateFrom(data, 'pricing')}>{or(data, 'pricing', pricingLabel(data.pricing.model))}</td>
+            <td data-late-from={lateFrom(data, 'sovereignty.*', 'sovereign_for.*')}>
+              {or(data, 'sovereignty.data_residency_guarantee', evidenceLevelLabel(data.sovereignty.data_residency_guarantee))}
+              {isRechecking(data, 'sovereignty.parent_jurisdiction') && (
+                <span class="jurisdiction">(parent: {RECHECKING.toLowerCase()})</span>
+              )}
               {data.sovereignty.parent_jurisdiction !== 'unknown' && (
                 <span class="jurisdiction">
                   ({jurisdictionName(data.sovereignty.parent_jurisdiction)} parent)

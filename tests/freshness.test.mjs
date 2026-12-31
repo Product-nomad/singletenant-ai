@@ -1,47 +1,54 @@
-// The freshness check behind the daily health alert: /editorial-policy/#cadence
-// promises every field is re-checked at least every 60 days, so a profile whose
-// last_verified is nearing or past that line must be reported.
+// What the daily health run is told about late answers: two weeks' warning, then which are late, then "blocked".
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { freshness } from '../src/lib/freshness.mjs';
 
-const v = (slug, last_verified) => ({ slug, last_verified });
-
-test('a profile past the warning age is reported as due', () => {
-  const r = freshness([v('old', '2026-10-17')], '2026-12-06', 50, 60);
-  assert.deepEqual(r.due, [
-    { slug: 'old', last_verified: '2026-10-17', age: 50 },
-  ]);
-  assert.deepEqual(r.breached, []);
+const vendor = (slug, dates) => ({
+  slug,
+  name: slug.toUpperCase(),
+  sources: Object.entries(dates).map(([field, verified]) => ({
+    field,
+    url: `https://${slug}.example/${field}`,
+    verified,
+  })),
 });
+const many = (n, date) =>
+  Array.from({ length: n }, (_, i) => vendor(`v${i}`, { pricing: date }));
+const on = (today, vendors, pricing = []) =>
+  freshness({ vendors, pricing, today });
 
-test('a profile past the 60-day line is reported as breached, not due', () => {
-  const r = freshness([v('old', '2026-10-17')], '2026-12-16', 50, 60);
-  assert.deepEqual(r.breached, [
-    { slug: 'old', last_verified: '2026-10-17', age: 60 },
-  ]);
-  assert.deepEqual(r.due, []);
-});
-
-test('fresh profiles are not reported', () => {
-  const r = freshness([v('new', '2026-12-01')], '2026-12-06', 50, 60);
-  assert.deepEqual(r, { due: [], breached: [] });
-});
-
-test('reported profiles are oldest first', () => {
-  const r = freshness(
-    [v('b', '2026-10-17'), v('a', '2026-10-10'), v('c', '2026-12-01')],
-    '2026-12-06',
-    50,
-    60,
-  );
+test('an answer 45 days old is quiet; at 46 days it has two weeks left and we say so', () => {
+  const v = [vendor('a', { pricing: '2026-12-05' })];
+  assert.equal(on('2027-01-19', v).state, 'ok');
+  const r = on('2027-01-20', v);
+  assert.equal(r.state, 'soon');
+  assert.equal(r.first_late_on, '2027-02-03');
   assert.deepEqual(
-    r.due.map((x) => x.slug),
-    ['a', 'b'],
+    r.soon.map((x) => x.id),
+    ['a/pricing'],
   );
 });
 
-test('ages count whole days across a clock change', () => {
-  const r = freshness([v('x', '2026-10-17')], '2026-11-01', 1, 60);
-  assert.equal(r.due[0].age, 15);
+test('the oldest of an answer’s sources decides, and price lists count', () => {
+  const v = vendor('a', { pricing: '2027-01-10' });
+  v.sources.push({
+    field: 'pricing',
+    url: 'https://a.example/2',
+    verified: '2026-12-05',
+  });
+  const r = on('2027-01-20', [v], [{ vendor: 'a', checked: '2026-12-04' }]);
+  assert.deepEqual(
+    r.soon.map((x) => x.id),
+    ['a/price list', 'a/pricing'],
+  );
+});
+
+test('late, then blocked only past a third of all answers', () => {
+  const fresh = many(20, '2027-02-01');
+  const late = (n) =>
+    Array.from({ length: n }, (_, i) =>
+      vendor(`late${i}`, { pricing: '2026-12-05' }),
+    );
+  assert.equal(on('2027-02-03', [...fresh, ...late(10)]).state, 'late');
+  assert.equal(on('2027-02-03', [...fresh, ...late(11)]).state, 'blocked');
 });

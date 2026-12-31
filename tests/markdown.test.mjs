@@ -111,7 +111,7 @@ test('a price sheet appears with the published rate and the per-GPU-hour figure'
     ],
   };
   assert.match(
-    vendorMarkdown(v, { sheet }),
+    vendorMarkdown(v, { sheet, today: '2026-12-20' }),
     /\| H100 \| 80 GiB \| Dedicated \| \$0\.10833 per minute \| \$6\.50 \| \[www\.baseten\.co\]/,
   );
 });

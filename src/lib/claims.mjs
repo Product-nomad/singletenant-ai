@@ -4,6 +4,7 @@
 // about a named vendor comes from the same rules as the shortlist, so the two can't disagree. It explains wording; it
 // never says a vendor is wrong.
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
+import { datasetWithoutLate, isRechecking, RECHECKING_NOTE } from './late.mjs';
 import { questionId } from './open-questions.mjs';
 import { buildShortlist, placesIn } from './shortlist.mjs';
 
@@ -436,7 +437,9 @@ function record(dataset, v, topic, place, today, open) {
         'Its contract terms commit to keeping data in a chosen region.',
       stated:
         'Its own pages say data stays in a chosen region. We found no contract term.',
-      unknown: 'No commitment to keep data in a chosen region found.',
+      unknown: isRechecking(v, field)
+        ? RECHECKING_NOTE
+        : 'No commitment to keep data in a chosen region found.',
     }[d.level];
     return from(
       {
@@ -457,9 +460,14 @@ function record(dataset, v, topic, place, today, open) {
         status: p === 'unknown' ? 'unconfirmed' : 'met',
         finding:
           p === 'unknown'
-            ? 'Parent company not confirmed.'
+            ? isRechecking(v, 'sovereignty.parent_jurisdiction')
+              ? RECHECKING_NOTE
+              : 'Parent company not confirmed.'
             : `Parent company: ${jurisdictionName(p)}. That shows ownership, not whether the claim is true.`,
-        evidence: s ? [{ source_url: s.url, checked: s.verified }] : [],
+        evidence:
+          s && p !== 'unknown'
+            ? [{ source_url: s.url, checked: s.verified }]
+            : [],
       },
       'sovereignty.parent_jurisdiction',
     );
@@ -522,7 +530,8 @@ function unchecked(sentence, vendors) {
  * @param {string} text the pasted claim
  * @param {{ dataset: any, open: string[], today: string, vendor?: string }} context open: ids of today's open questions
  */
-export function checkClaim(text, { dataset, open, today, vendor }) {
+export function checkClaim(text, { dataset: published, open, today, vendor }) {
+  const dataset = datasetWithoutLate(published, today);
   const pasted = String(text ?? '');
   const parts = sentences(pasted.slice(0, LIMIT));
   const vendors = vendor

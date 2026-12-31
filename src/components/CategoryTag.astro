@@ -1,5 +1,6 @@
 ---
 import { CATEGORY_LABELS } from '../lib/labels.mjs';
+import { RECHECKING } from '../lib/late.mjs';
 
 interface Props {
   category: string;
@@ -7,7 +8,7 @@ interface Props {
 
 const { category } = Astro.props;
 const label =
-  CATEGORY_LABELS[category as keyof typeof CATEGORY_LABELS] ?? category;
+  CATEGORY_LABELS[category as keyof typeof CATEGORY_LABELS] ?? RECHECKING;
 ---
 
 <span

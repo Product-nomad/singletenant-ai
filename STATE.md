@@ -1,5 +1,10 @@
 # singletenant.ai — STATE
 
+**Late answers (2026-12-31, Simon):** at 60 days an answer is hidden as "Being re-checked" (`src/lib/late.mjs`); the site stops
+publishing only above a third late. Get vendors through `getVendors()` (`src/lib/vendors.ts`), never the collection: a test
+insists. `full` on a vendor is the uncut record, only for deciding whether a page is indexed. Look at another day with
+`BUILD_DAY=2027-02-03 npm run build`. The policy and methodology wording follows in its own 48-hour PR.
+
 **Dedicated-or-shared pilot (2026-12-30, Simon):** `data/shared-parts/`, the 11 vendors we list that sell managed dedicated
 inference, plus CoreWeave's Kubernetes service as a second view. Overview: `/dedicated-or-shared/`; vendors left out and why are in
 `LEFT_OUT` (`src/lib/shared-parts.mjs`), and a test fails if a vendor is in neither list. Scores are for our own use:

@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { setAnswer } from '../src/lib/answers.mjs';
+import { lateOn } from '../src/lib/late.mjs';
 import { readPage } from '../src/lib/page-text.mjs';
 import { quoteOnPage } from '../src/lib/quotes.mjs';
 import {
@@ -14,6 +15,7 @@ import {
   fitUnits,
   gapsFor,
   judge,
+  pickDay,
   pickUnits,
   remember,
   secondItems,
@@ -577,4 +579,94 @@ test('a page is paid for once: the same words are the same evidence, and one new
     {},
     'only a page confirmed in full is remembered',
   );
+});
+
+// ---------- which pages a day opens (Simon, 31 Dec 2026) ----------
+const unit = (key, date) => ({ key, date, urls: [key], claims: [] });
+const read = (on, more = {}) => ({ mark: 'x', on, claims: {}, ...more });
+const keys = (units, seen, today) =>
+  pickDay(units, seen, {}, today).map((u) => u.key);
+
+test('the oldest answers come first, whatever else is waiting', () => {
+  const units = Array.from({ length: 30 }, (_, i) =>
+    unit(
+      `p${String(i).padStart(2, '0')}`,
+      `2026-12-${String(30 - i).padStart(2, '0')}`,
+    ),
+  );
+  assert.deepEqual(
+    keys(units, {}, '2027-01-02'),
+    units
+      .slice(-10)
+      .reverse()
+      .map((u) => u.key),
+  );
+});
+
+test('a settled page is compared free, on top of the paid pages', () => {
+  const units = [
+    ...Array.from({ length: 12 }, (_, i) => unit(`paid${i}`, '2026-12-20')),
+    unit('settled', '2026-12-30'),
+  ];
+  const picked = keys(units, { settled: read('2026-12-30') }, '2027-01-02');
+  assert.equal(picked.length, 11);
+  assert.ok(picked.includes('settled'));
+});
+
+test('a settled page that changed waits for a paid reading and stops being compared', () => {
+  const units = [unit('a', '2026-12-30')];
+  const seen = remember(
+    { a: read('2026-12-20') },
+    { units: [], moved: ['a'] },
+    { confirmed: [] },
+    {},
+    () => null,
+    '2027-01-02',
+  );
+  assert.equal(seen.a.moved, true);
+  const other = Array.from({ length: 10 }, (_, i) =>
+    unit(`b${i}`, '2026-12-01'),
+  );
+  assert.ok(!keys([...units, ...other], seen, '2027-01-02').includes('a'));
+  assert.deepEqual(keys(units, seen, '2027-01-02'), ['a']);
+});
+
+test('however often the words match, no answer is shown on a full reading older than 120 days', () => {
+  const page = () => readPage('HTTP 200 https://a.example\nWords.');
+  const u = { ...unit('a', '2027-03-02'), pages: [{ n: 1 }] };
+  const seen = remember(
+    {},
+    { units: [u] },
+    { confirmed: [] },
+    {},
+    page,
+    '2027-01-02',
+  );
+  const lastFree = '2027-03-03'; // day 60
+  assert.deepEqual(unchanged(u, seen, page, lastFree), []);
+  assert.equal(unchanged(u, seen, page, '2027-03-04'), null);
+  assert.equal(lateOn(lastFree), '2027-05-02'); // day 120: hidden unless a reader has read it again
+  // From then on it queues with the pages that need a reader, by age like any other.
+  const older = Array.from({ length: 10 }, (_, i) =>
+    unit(`p${i}`, '2027-02-01'),
+  );
+  assert.ok(!keys([u, ...older], seen, '2027-03-04').includes('a'));
+  assert.ok(keys([u, ...older], seen, lastFree).includes('a'));
+});
+
+test('a change in how many menu lines the reader left out is not a change on the page', () => {
+  const u = { key: 'a', pages: [{ n: 1 }], claims: [] };
+  const page = (n) => () =>
+    readPage(
+      `HTTP 200 https://a.example\nWords.\n[${n} lines of the site's menu left out]`,
+    );
+  const seen = remember(
+    {},
+    { units: [u] },
+    { confirmed: [] },
+    {},
+    page(10),
+    '2027-01-02',
+  );
+  assert.deepEqual(unchanged(u, seen, page(12), '2027-01-20'), []);
 });

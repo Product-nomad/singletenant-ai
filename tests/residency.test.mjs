@@ -27,6 +27,7 @@ test('residencySummary counts residency levels, foreign parents and UK/EU sovere
     contractualUsParent: 2,
     stated: 1,
     unknown: 1,
+    rechecking: 0,
     usParent: 3,
     gbRegion: 2,
     sovereignFor: { GB: ['c'], EU: ['b'] },

@@ -15,6 +15,7 @@ import {
   vendorFacts,
   wordsCarry,
 } from './answers.mjs';
+import { LATE_DAYS } from './late.mjs';
 import { quoteOnPage } from './quotes.mjs';
 import { disagreement } from './second-reader.mjs';
 
@@ -153,14 +154,25 @@ export function fitUnits(units, pageOf, limit = DAY_CHARS) {
 /**
  * A page whose whole text is word for word what a paid reading confirmed is the same evidence: the same words get the same
  * answer. So it is opened, compared and dated, and the money goes to pages that changed. Anything else is read again: one
- * new word, one changed answer of ours, a page not read in full, or a reading older than SAME_DAYS.
- * seen: { unitKey: { mark, on, claims: { "file#field": { value, quote } } } }
+ * new word, one changed answer of ours, a page not read in full, or a reading older than
+ * SAME_DAYS.
+ * seen: { unitKey: { mark, on, claims: { "file#field": { value, quote } }, moved? } }; `moved` marks a page that has changed
+ * since, so it waits for a paid reading instead of being compared every day.
  */
-export const SAME_DAYS = 120;
+export const FULL_DAYS = 120;
+// Comparing counts only this long after a paid reading. The answer then goes late by day 120 unless a reader has read the page
+// again, so nothing is ever shown as current on a reading older than FULL_DAYS.
+export const SAME_DAYS = FULL_DAYS - LATE_DAYS;
+// Compared free each day, on top of the paid pages: every settled page comes round about every ten days.
+export const FREE_PAGES = 20;
+// How much of a site's menu the reader left out: the menu's length, not the page's words (scripts/render-lib.mjs).
+const MENU_COUNT = /^\[\d+ lines of the site's menu[^\]]*\]$/m;
 const markOf = (u, pageOf) => {
   const texts = u.pages.map(pageOf);
   if (!texts.every((p) => p.ok && p.whole)) return null;
-  const words = texts.map((p) => p.text.replace(/\s+/g, ' ').trim());
+  const words = texts.map((p) =>
+    p.text.replace(MENU_COUNT, '').replace(/\s+/g, ' ').trim(),
+  );
   return createHash('sha256').update(words.join('\n')).digest('hex');
 };
 const factOf = (c) => `${c.file}#${c.field}@${c.url ?? ''}`;
@@ -168,7 +180,7 @@ const factOf = (c) => `${c.file}#${c.field}@${c.url ?? ''}`;
 /** @returns {any[] | null} the unit's results, when nothing changed since they were read */
 export function unchanged(u, seen, pageOf, today) {
   const s = seen[u.key];
-  if (!s || days(today) - days(s.on) > SAME_DAYS) return null;
+  if (!s || s.moved || days(today) - days(s.on) > SAME_DAYS) return null;
   if (s.mark !== markOf(u, pageOf)) return null;
   const out = u.claims.map((c) => {
     const k = s.claims[factOf(c)];
@@ -204,7 +216,38 @@ export function remember(seen, planData, report, quotes, pageOf, today) {
       ),
     };
   }
+  for (const k of planData.moved ?? [])
+    if (out[k] && out[k].on !== today) out[k] = { ...out[k], moved: true };
   return out;
+}
+
+const freeNow = (u, seen, today) => {
+  const s = seen[u.key];
+  return !!s && !s.moved && days(today) - days(s.on) <= SAME_DAYS;
+};
+/** Oldest first; of two as old, the one read by a paid reader longest ago. */
+const oldestFirst = (seen) => (a, b) =>
+  a.date.localeCompare(b.date) ||
+  (seen[a.key]?.on ?? '').localeCompare(seen[b.key]?.on ?? '') ||
+  a.key.localeCompare(b.key);
+
+/** A day's pages: the oldest that need a reader, and the oldest that only need comparing (free). */
+export function pickDay(units, seen, attempts, today) {
+  const sorted = [...units].sort(oldestFirst(seen));
+  return [
+    ...pickUnits(
+      sorted.filter((u) => !freeNow(u, seen, today)),
+      CANDIDATES,
+      attempts,
+      today,
+    ),
+    ...pickUnits(
+      sorted.filter((u) => freeNow(u, seen, today) && u.date < today),
+      FREE_PAGES,
+      attempts,
+      today,
+    ),
+  ].sort(oldestFirst(seen));
 }
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.

@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2026-12-31** · The 60-day limit applies to the late answer, not the whole site. The oldest answers are always checked first. A free
+  check that finds a source page word for word unchanged counts as checked and sets the date, for 60 days after a paid reading, so
+  every page gets a full paid reading at least every 120 days. At 60 days an answer reads "Being re-checked" and is left out of
+  counts, headlines and the shortlist until it is checked. Nothing is published only when more than a third of all answers are late
+  (or a change brings the number down). Simon is warned two weeks before any answer goes late. Same budget.
 - **2026-12-31** · The 45 comparison pages kept out of Google stay out. Review them on 24 March 2027 (the Friday digest carries the
   reminder). `src/lib/compare-search.mjs`.
 - **2026-12-31** · The automatic jobs read to the standard of the 30 December re-read: whole pages with every panel opened, the

@@ -2,7 +2,6 @@
 // Overview of the dedicated-or-shared pilot (Simon, 30 Dec 2026): every vendor in data/shared-parts, alphabetically, by the
 // eight parts. No scores and no ranking. The headline is checked against the data at each build (overview()).
 // One table: rows from 64rem, a card for each vendor below that. The roles keep it a table for screen readers either way.
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatVerified } from '../lib/dates.mjs';
 import { sharedPartsSchema } from '../lib/schema.mjs';
@@ -16,11 +15,10 @@ import {
   overview,
   PART_LABELS,
 } from '../lib/shared-parts.mjs';
+import { getVendors } from '../lib/vendors';
 
 const names = new Map<string, string>(
-  (await getCollection('vendors')).map(
-    (v) => [v.data.slug, v.data.name] as const,
-  ),
+  (await getVendors()).map((v) => [v.data.slug, v.data.name] as const),
 );
 const o = overview([...loadSharedParts().values()], names);
 const labels = PART_LABELS as Record<string, string>;
