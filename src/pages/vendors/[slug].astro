@@ -10,6 +10,7 @@ import LastVerified from '../../components/LastVerified.astro';
 import PricingSheet from '../../components/PricingSheet.astro';
 import SharedParts from '../../components/SharedParts.astro';
 import SourcesList from '../../components/SourcesList.astro';
+import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { comparePath } from '../../lib/compare.mjs';
@@ -318,6 +319,13 @@ const fmtUnknown = (val: string | boolean) => {
           </div>
         )
       }
+
+      <div>
+        <div class="fact-section-head">
+          <h2 class="m-0">Before you talk to {data.name}</h2>
+        </div>
+        <ToolLinks claim={`paste a line from ${data.name}'s sales page or email and see what it proves.`} />
+      </div>
 
       <div>
         <div class="fact-section-head">

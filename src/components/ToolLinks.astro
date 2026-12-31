@@ -1,0 +1,37 @@
+---
+// What to do next with our tools, in a sentence that fits the page. `shared`: the vendors on this page that are in the
+// dedicated-or-shared pilot; without one, that link would lead to a table that doesn't cover them.
+interface Props {
+  claim: string;
+  shared?: { slug: string; name: string }[];
+  both?: boolean;
+}
+const { claim, shared = [], both = false } = Astro.props;
+---
+
+<aside class="tool-links" aria-label="Tools for buyers">
+  <ul>
+    <li><a href="/check-claim/">Check a claim</a>: {claim}</li>
+    <li><a href="/shortlist/">Build a shortlist</a>: say what you need and see which vendors have evidence for it.</li>
+    {both && (
+      <li>
+        <a href={shared.length ? `/dedicated-or-shared/#${shared[0].slug}` : '/dedicated-or-shared/'}>Dedicated or shared?</a>:
+        {shared.length > 1
+          ? `which parts ${shared.map((s) => s.name).join(' and ')} say only you use.`
+          : 'which parts each host says only you use.'}
+      </li>
+    )}
+  </ul>
+</aside>
+
+<style>
+  .tool-links ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .tool-links li {
+    margin: 0.35rem 0;
+    font-size: 0.95rem;
+  }
+</style>

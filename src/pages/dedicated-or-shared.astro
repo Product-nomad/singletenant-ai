@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatVerified } from '../lib/dates.mjs';
+import { sharedPartsSchema } from '../lib/schema.mjs';
 import {
   CELL_KEY,
   LEFT_OUT,
@@ -23,12 +24,22 @@ const names = new Map<string, string>(
 );
 const o = overview([...loadSharedParts().values()], names);
 const labels = PART_LABELS as Record<string, string>;
+const title = 'Dedicated or shared? What AI hosts promise';
+const description = `What ${o.counts.vendors} hosts of dedicated AI models say only you use: GPU, server, network, storage, control plane, logs, prompt cache and staff access.`;
+const schema = sharedPartsSchema({
+  path: OVERVIEW_PATH,
+  name: title,
+  description,
+  parts: Object.values(labels),
+  rows: o.rows,
+});
 const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
 <BaseLayout
-  title="Dedicated or shared? What AI hosts promise"
-  description={`What ${o.counts.vendors} hosts of dedicated AI models say only you use: GPU, server, network, storage, control plane, logs, prompt cache and staff access.`}
+  title={title}
+  description={description}
+  schema={schema}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Dedicated or shared', path: OVERVIEW_PATH },
