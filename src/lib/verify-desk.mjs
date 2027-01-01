@@ -138,8 +138,9 @@ export const pageCount = (units) => new Set(units.flatMap((u) => u.urls)).size;
 // doesn't fit stays oldest and is first tomorrow. The gate spreads the month's money, so a dear day means a day off.
 const STATED = 'yes';
 export const CANDIDATES = 10;
-// 200,000 characters are about 85,000 tokens: one reading, at the meter's price of 1 January 2027, is then about $0.08.
-export const DAY_CHARS = 200_000;
+// 300,000 characters are about 125,000 tokens: both readings are then about $0.90 on the box's meter (1 January 2027). A larger
+// day reads more answers for the same use, because answers share pages.
+export const DAY_CHARS = 300_000;
 // One page may be longer than a day's share, up to what one reading can hold.
 export const PAGE_CHARS = 400_000;
 

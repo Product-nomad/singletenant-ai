@@ -112,12 +112,12 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
   const u = (key, n) => ({ key, pages: [{ size: n }] });
   const size = (pg) => ({ text: 'x'.repeat(pg.size) });
   const day = (...units) => fitUnits(units, size).map((x) => x.key);
-  assert.deepEqual(day(u('a', 90_000), u('b', 90_000), u('c', 90_000)), [
+  assert.deepEqual(day(u('a', 140_000), u('b', 140_000), u('c', 140_000)), [
     'a',
     'b',
   ]);
   assert.deepEqual(
-    day(u('a', 90_000), u('long', 150_000), u('c', 9_000)),
+    day(u('a', 140_000), u('long', 200_000), u('c', 9_000)),
     ['a', 'c'],
     'the long one is first tomorrow',
   );
