@@ -2,7 +2,7 @@
 title: "Data residency vs data sovereignty vs operational sovereignty"
 description: "Data residency is where data sits; data sovereignty is whose law governs it; operational sovereignty is who can reach it. How the LLM hosts we track compare on each."
 pub_date: 2026-07-19
-updated: 2026-12-30
+updated: 2027-01-01
 category: "guide"
 target_keyword: "data residency vs data sovereignty"
 keywords:
@@ -90,8 +90,8 @@ The three stack rather than compete:
   day-to-day control may not be.
 - **All three aligned**: a domestically parented vendor that keeps data
   in-country and operates it with domestic staff and control plane. In this
-  database, [Civo](/vendors/civo/) is the only UK-parented host and the only
-  one recorded as sovereign for the UK, a different position for a UK buyer
+  database, [Civo](/vendors/civo/) is the only host recorded as sovereign for the
+  UK ([Nscale](/vendors/nscale/) also has a UK parent, but names no region), a different position for a UK buyer
   than any EU- or US-parented option; [OVHcloud](/vendors/ovhcloud/) and
   [Scaleway](/vendors/scaleway/), with [Infercom](/vendors/infercom/), are
   recorded as sovereign for the EU. The

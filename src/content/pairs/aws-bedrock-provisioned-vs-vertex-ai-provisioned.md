@@ -6,6 +6,8 @@ verdict: >-
   hour with no commitment. Vertex AI (now the Gemini platform) suits teams that need Gemini models, or guaranteed
   capacity for a short event.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
@@ -51,16 +53,18 @@ put a location commitment in their terms. So the choice comes down to models, te
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
 tokens for one model. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way.
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions.
 
 [Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) reserves capacity in
 generative AI scale units on fixed-cost terms. Google offers [one-week
 terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai)
 for some models, meant for events such as a product launch.
 
-AWS's [pricing page](https://aws.amazon.com/bedrock/pricing/) includes worked examples, such as
-Titan Text Express at $18.40 per unit per hour on a one-month term. On 28 December 2026 Google's
+AWS's [pricing page](https://aws.amazon.com/bedrock/pricing/) prices only a few models, such as
+Cohere Embed 3 English at $6.76 per unit per hour on a one-month term (1 January 2027). On 28 December 2026 Google's
 [pricing page](https://cloud.google.com/model-garden/pricing) had one scale unit at $7.14 per hour
 on a one-week term and about $2.74 on a one-year term, on the global endpoint. The two units hold
 different amounts of work, so compare them on your own traffic.

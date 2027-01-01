@@ -6,6 +6,8 @@ verdict: >-
   any time. Azure OpenAI suits teams that need OpenAI's models and want a published price
   per unit.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://aws.amazon.com/bedrock/pricing/
@@ -55,10 +57,12 @@ differ in the unit, the term and how much of the price you can see.
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
 tokens for one model. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way. The [pricing
-page](https://aws.amazon.com/bedrock/pricing/) gives worked examples rather than a full table,
-such as Titan Text Express at $18.40 per unit per hour on a one-month term.
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions. The [pricing
+page](https://aws.amazon.com/bedrock/pricing/) prices only a few models, such as Cohere
+Embed 3 English at $6.76 per unit per hour on a one-month term (1 January 2027).
 
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) does the same for OpenAI's
 models. It is sold in provisioned throughput units (PTUs), [billed by the hour or through

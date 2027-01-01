@@ -7,7 +7,12 @@
 // publish date and the date its facts were last verified.
 import { z } from 'astro/zod';
 import { isJurisdiction } from './jurisdictions.mjs';
-import { datedFactsSchema, isoDate, sourceUrl } from './vendor.mjs';
+import {
+  datedFactsSchema,
+  isoDate,
+  pricesSchema,
+  sourceUrl,
+} from './vendor.mjs';
 
 export const STATUSES = ['stub', 'published'];
 
@@ -34,6 +39,7 @@ export const guideSchema = z
       .default([])
       .describe('Primary sources, each with the date it was checked'),
     dated_facts: datedFactsSchema,
+    prices: pricesSchema,
   })
   .strict()
   .superRefine((val, ctx) => {

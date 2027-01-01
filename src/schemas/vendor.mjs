@@ -84,6 +84,26 @@ export const datedFactsSchema = z
   .default([])
   .describe('Dated facts the verification desk re-checks near their date');
 
+// A price in the text, in the source's own words, so the daily fact check can look for it again (Simon, 1 Jan 2027).
+// `gives` lists the amounts worked out from it.
+export const pricesSchema = z
+  .array(
+    z
+      .object({
+        as_of: isoDate,
+        source: sourceUrl,
+        quote: z
+          .string()
+          .min(20)
+          .regex(/[$£€]\s?\d/, 'the quote must show the price')
+          .describe('Verbatim from the source'),
+        gives: z.array(z.string().regex(/^[$£€]\d/)).default([]),
+      })
+      .strict(),
+  )
+  .default([])
+  .describe('Published prices the daily fact check looks for again');
+
 export const maxWords = (limit, label) =>
   z
     .string()

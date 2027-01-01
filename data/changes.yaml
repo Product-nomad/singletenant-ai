@@ -1,6 +1,17 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2027-01-01-aws-bedrock-provisioned-notes
+  date: 2027-01-01
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: notes
+  old: Provisioned Throughput reserves per-model capacity in Model Units (MUs), billed hourly with no-commitment, 1-month, or 6-month terms; required for serving customised models. AWS states Bedrock content is stored at rest in the Region of use and not shared with model providers. Example per-MU rates are published for some models; most quotes require an AWS account team.
+  new: Provisioned Throughput reserves per-model capacity in Model Units (MUs), billed hourly with no-commitment, 1-month, or 6-month terms; needed for most customised models. AWS states Bedrock content is stored at rest in the Region of use and not shared with model providers. Example per-MU rates are published for some models; most quotes require an AWS account team.
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+  reason: We said every customised Bedrock model needs Provisioned Throughput. AWS now lets some run on demand, in two US regions. The profile, the Bedrock guide and six comparisons are corrected.
+  cause: record
+  commit: null
 - id: 2027-01-01-vertex-ai-provisioned-notes
   date: 2027-01-01
   type: updated

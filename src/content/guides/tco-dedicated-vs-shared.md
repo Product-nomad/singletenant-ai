@@ -5,55 +5,107 @@ audience: "Engineering leads and finance or procurement partners sizing an LLM w
 status: published
 order: 4
 pub_date: "2026-12-24"
-last_verified: "2026-12-24"
+updated: "2027-01-01"
+last_verified: "2027-01-01"
 vendors:
   - azure-openai-ptu
   - baseten
   - fireworks-ai
   - modal
+prices:
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+    gives: ["$10,950", "$3,900", "$3,315"]
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Regional 15 $2 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global Input: $5 Cached Input: $0.50 Output: $30"
+    gives: ["$10.00"]
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "H100 80 GiB VRAM $0.10833 $6.50"
+    gives: ["$4,745", "$1,144"]
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "GPT OSS 120B $0.10 \u2014 $0.50"
+    gives: ["$0.18"]
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 PCIe at $2.89/hr on Secure Cloud"
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 SXM at $4.39/hr on Secure Cloud"
+  - as_of: "2027-01-01"
+    source: https://modal.com/pricing
+    quote: "Nvidia H100 SXM5 $ 0.001192"
+    gives: ["$4.29"]
+  - as_of: "2027-01-01"
+    source: https://www.together.ai/pricing
+    quote: "NVIDIA HGX H100 $5.49"
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
+  - as_of: "2027-01-01"
+    source: https://www.coreweave.com/pricing
+    quote: "NVIDIA HGX H100 8 80 128 2,048 61.44 $64.56 $22.24 $8.07"
+  - as_of: "2027-01-01"
+    source: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
+    quote: "Subscription (Includes support²) 1 year $4,500 / GPU"
+  - as_of: "2027-01-01"
+    source: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
+    quote: "Consumption / Pay as you go $1 / hour / GPU + CSP Instance Cost(s)"
 sources:
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
+  - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing
+    verified: "2027-01-01"
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.coreweave.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://modal.com/docs/guide/region-selection
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.runpod.io/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://modal.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.together.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-    verified: "2026-12-24"
+    verified: "2027-01-01"
 ---
 
 Shared endpoints charge for each token. Dedicated capacity charges for time,
 whether or not you use it. So dedicated is cheaper only above a certain volume,
 and that volume depends far more on the model than on the vendor.
 
-On prices published on 24 December 2026, one proprietary model
+On prices published on 1 January 2027, one proprietary model
 ([Azure OpenAI](/vendors/azure-openai-ptu/), reserved monthly) broke even at
-about 390 million tokens a month, and one open model ([Baseten](/vendors/baseten/))
+about 390 million tokens a month, about as much as the smallest reservation can
+carry, and one open model ([Baseten](/vendors/baseten/))
 at about 26 billion. The [working](#break-even-on-published-prices) is below. If you need dedicated
 hosting for isolation or compliance, treat the difference as the price of that,
 not as a saving.
 
 ## Three ways of charging
 
-| Unit | You pay for | Example, 24 December 2026 |
+| Unit | You pay for | Example, 1 January 2027 |
 |---|---|---|
 | Tokens | What you send and receive | [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): GPT-5.5 Global, $5 per million input tokens and $30 per million output |
 | GPU time | Every minute the GPU is up | [Baseten](https://www.baseten.co/pricing): an H100 at $0.10833 a minute, about $6.50 an hour |
@@ -71,22 +123,24 @@ output token, no cached input, a month of 730 hours, and prices from the
 [Baseten](https://www.baseten.co/pricing) lists. Both prices in each row come from
 the same vendor, for the same model.
 
-| Dedicated option | Cost a month | Shared price per million tokens, 4 to 1 mix | Break-even a month |
-|---|---|---|---|
-| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units by the hour | $10,950 | $10.00 | 1.1 billion tokens |
-| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved monthly at $260 each | $3,900 | $10.00 | 390 million tokens |
-| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved yearly at $2,652 each | $3,315 | $10.00 | 332 million tokens |
-| [GPT OSS 120B on Baseten](https://www.baseten.co/pricing), one H100 all month | $4,745 | $0.18 | 26 billion tokens |
+| Dedicated option | Cost a month | Shared price per million tokens, 4 to 1 mix | Break-even a month | Can it carry that? |
+|---|---|---|---|---|
+| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units by the hour | $10,950 | $10.00 | 1.1 billion tokens | No: 15 units carry about 394 million |
+| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved monthly at $260 each | $3,900 | $10.00 | 390 million tokens | Only if 99% full, day and night |
+| [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved yearly at $2,652 each | $3,315 | $10.00 | 332 million tokens | Only if 84% full, day and night |
+| [GPT OSS 120B on Baseten](https://www.baseten.co/pricing), one H100 all month | $4,745 | $0.18 | 26 billion tokens | Ask the vendor |
 
 **Then check the capacity can carry it.** Break-even says what the volume costs,
 not whether the hardware can serve it. At the prices on the same list,
 26 billion tokens a month is about 10,000 tokens every second, day and night. Ask
 the vendor what one GPU sustains for your model and prompt length. For Azure,
-Microsoft's [billing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing)
-links a way to size the units your workload needs, and 15 may not be enough.
+Microsoft's [sizing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing)
+gives GPT-5.5 1,200 input tokens a minute per PTU and counts an output token as six.
+On the same page's figures, 15 PTUs carry about 394 million tokens a month at this mix
+with no cached input, so hourly billing never catches up with the shared price.
 
-What the example shows: when the shared price is high, reserved capacity can pay
-for itself at moderate volume. When an open model is cheap per token, a dedicated
+What the example shows: even when the shared price is high, reserved capacity pays
+for itself only if you keep it nearly full. When an open model is cheap per token, a dedicated
 GPU rarely wins on price alone.
 
 ## Idle time decides most of it
@@ -118,7 +172,7 @@ rate for the rest.
 
 ## Keeping data in a region can cost more
 
-| Vendor | Extra cost of a fixed location, 24 December 2026 |
+| Vendor | Extra cost of a fixed location, 1 January 2027 |
 |---|---|
 | [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) | GPT-5.5 by the hour: $1 per unit Global, $1.10 in a data zone, $2 in one region |
 | [Fireworks AI](https://fireworks.ai/pricing) | Region-restricted deployments cost 1.5 times the standard rate |
@@ -131,7 +185,7 @@ If you need data kept in one country, use these rates in your comparison.
 Published on-demand prices for a single GPU of the same type. They cover different things:
 some include the serving software and support, and some are a bare machine.
 
-| Vendor | Per hour, 24 December 2026 |
+| Vendor | Per hour, 1 January 2027 |
 |---|---|
 | [RunPod](https://www.runpod.io/pricing) | $2.89 (PCIe) or $4.39 (SXM), Secure Cloud |
 | [Modal](https://modal.com/pricing) | About $4.29, from $0.001192 a second; processor and memory are extra |
