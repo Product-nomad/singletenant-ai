@@ -392,7 +392,7 @@ function apply(today) {
     writeJson(SEEN, remember(readJson(SEEN, {}), p, report, pageOf, today));
   writeJson(REPORT, report);
   console.log(
-    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} by both readers, ${report.second_pass_confirmed} by the second alone), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed (${report.partial.length} of them only in part), ${Object.values(report.dropped).flat().length} source(s) taken off answers they don't back, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
+    `apply: ${report.confirmed.length} confirmed by both readers, ${report.split.length} where they differ, ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed (${report.partial.length} of them only in part), ${Object.values(report.dropped).flat().length} source(s) taken off answers they don't back, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
   );
 }
 

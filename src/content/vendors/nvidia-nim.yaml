@@ -37,7 +37,7 @@ sources:
     verified: "2026-12-05"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2027-01-01"
+    verified: "2026-12-05"
   - field: notes
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
     verified: "2026-12-30"

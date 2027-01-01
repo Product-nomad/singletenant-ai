@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Both readers, every time (branch `fix/nim-note`)
+
+- 2027-01-01: Fixed: the daily fact check still dated an answer when only its second reader confirmed it. Now both must. NVIDIA NIM's note was dated on one reader's yes this morning; its earlier date is back. The note itself was checked against its sources and is right.
+
 ## A full fact-check cycle in about three weeks (branch `feat/three-weeks`)
 
 - 2027-01-01: The daily fact check reads up to 20 pages and 400,000 characters a day (was 10 and 300,000). Both readers still read every page whole, and the evidence rules are the same.

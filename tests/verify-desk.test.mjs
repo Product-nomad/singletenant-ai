@@ -424,7 +424,7 @@ test('a change stands only when the second reader gives the same answer; otherwi
   }
 });
 
-test('an open answer is confirmed only when a reader who does not know it gives the same one', () => {
+test('an answer only the second reader confirms keeps its old date, and is listed as a split', () => {
   const first = judge(
     PLAN,
     [{ id: 'a#0', verdict: 'not_found', reason: 'unsure' }],
@@ -439,14 +439,16 @@ test('an open answer is confirmed only when a reader who does not know it gives 
     ],
     'nothing on an unreadable page',
   );
+  const alone = withSecond(PLAN, first, items, () => ({ answer: 'EU' }));
+  assert.deepEqual(alone.confirmed, []);
+  assert.ok(alone.unconfirmed.some((u) => u.id === 'a#0'));
+  assert.ok(alone.incomplete_units.includes(PLAN.units[0].key), 'read again');
   assert.deepEqual(
-    withSecond(PLAN, first, items, () => ({ answer: 'EU' })).confirmed,
-    ['a#0'],
+    alone.split.map((s) => [s.first, s.second]),
+    [['no', 'yes']],
   );
-  assert.deepEqual(
-    withSecond(PLAN, first, items, () => ({ answer: 'GB' })).confirmed,
-    [],
-  );
+  const neither = withSecond(PLAN, first, items, () => ({ answer: 'GB' }));
+  assert.deepEqual([neither.confirmed, neither.split], [[], []]);
 });
 
 test('what we could not verify is asked once a vendor, on all its pages open that day', () => {
@@ -716,7 +718,11 @@ test('a part no source backs is flagged by its own words; the sources that back 
     answer: 'yes',
     quotes: [{ url: B, quote: 'Support is 24/7' }],
   }));
-  assert.deepEqual([found.confirmed, found.partial], [[N], []]);
+  assert.deepEqual(
+    [found.confirmed, found.partial],
+    [[], r.partial],
+    'one yes does not close the open part',
+  );
   for (const bad of [[], undefined, ['We never said this'], [NOTE]])
     assert.deepEqual(
       say(bad).partial,
@@ -995,11 +1001,16 @@ test('an answer is dated only when the first reader and a blind second one both 
   const q = { url: A, quote: 'One unit costs $5 an hour' };
   const yes = after({ answer: 'true', quotes: [q] });
   assert.deepEqual(
-    [yes.confirmed, yes.first_pass_confirmed, yes.second_pass_confirmed],
-    [[P], 1, 0],
+    [yes.confirmed, yes.first_pass_confirmed, yes.split],
+    [[P], 1, []],
   );
   const no = after({ answer: 'false', quotes: [q] });
   assert.deepEqual([no.confirmed, no.first_pass_confirmed], [[], 0]);
+  assert.deepEqual(
+    no.split.map((s) => [s.first, s.second]),
+    [['yes', 'no']],
+  );
+  assert.deepEqual(after({ why: 'no second reading' }).split, []);
   assert.match(no.unconfirmed[0].reason, /two readers differ/);
   assert.ok(!no.unconfirmed[0].ours, 'flagged for the discovery desk');
   assert.deepEqual(no.incomplete_units, ['acme#pricing']);
