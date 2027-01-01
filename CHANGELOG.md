@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Google's Gemini platform (branch `data/gemini-platform`)
+
+- 2027-01-01: Google's platform is named the Gemini platform on every page that names it. A renamed product can carry the name it had in between (`renamed.between` in the vendor record and the open dataset), shown on the profile and findable in the matrix search and in structured data.
+
 ## The 60-day limit applies to one answer (branch `feat/late-answers`)
 
 - 2026-12-31: An answer last checked 60 days ago or more reads "Being re-checked" and is left out of every count, headline, filter, comparison, shortlist, download and AI-tool reply until it is checked. One shared step does it (`src/lib/late.mjs`); pages get vendors only through `src/lib/vendors.ts`. If a date passes between builds, `src/scripts/late.ts` hides the answer on the day, and says so on every page when the daily build is overdue.

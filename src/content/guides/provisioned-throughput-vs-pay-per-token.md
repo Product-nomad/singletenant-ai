@@ -80,7 +80,7 @@ deployment and notes on each profile.
 |---|---|---|
 | [Azure OpenAI](/vendors/azure-openai-ptu/) | Provisioned throughput unit (PTU) | [Hourly, or 1-month or 1-year reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing) |
 | [Amazon Bedrock](/vendors/aws-bedrock-provisioned/) | Model unit (MU) | [No commitment, 1 month or 6 months](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) |
-| [Vertex AI](/vendors/vertex-ai-provisioned/) | Generative AI scale unit (GSU) | Fixed-cost terms, [including 1-week terms for select models](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai) |
+| [Vertex AI](/vendors/vertex-ai-provisioned/) (now the Gemini platform) | Generative AI scale unit (GSU) | Fixed-cost terms, [including 1-week terms for select models](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai) |
 | [Databricks](/vendors/databricks-model-serving/) | [Model units or throughput bands](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis) | On-demand with no term commitment, or reserved |
 | [Together AI](/vendors/together-ai/) | [Throughput units (PTUs)](https://www.together.ai/pricing) or GPU-hours | Reserved capacity, or per GPU per hour |
 | [CoreWeave](/vendors/coreweave/) | GPU-hours | [On-demand, spot, or up to 60% off for committed usage](https://www.coreweave.com/pricing) |

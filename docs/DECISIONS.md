@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · Google's platform is called the Gemini platform everywhere on the site, as on Google's own name-changes page. "Vertex AI" and
+  the name in between, Gemini Enterprise Agent Platform, stay visible, because buyers still search for them. `vertex-ai-provisioned.yaml`.
+- **2027-01-01** · No paid step without a readable spending ledger: if it is missing or empty, paid jobs stop and Simon is told once. The nightly
+  off-site backup is removed; every existing copy stays. Sonnet as the second reader stays off until the 8 January forecast. vpc-config.
 - **2027-01-01** · The daily fact check judges each answer against all its sources together. Each source only has to back its own part;
   facts like the parent company or category need a source that covers them. If part of an answer has no source, find one or flag that
   part only. The evidence rules aren't loosened. Sonnet as the second reader for every answer is costed, not switched on.

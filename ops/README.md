@@ -25,7 +25,6 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 | First Saturday of Jan, Apr, Jul, Oct, 11:40 | `quarterly` | "State of dedicated LLM hosting" data report from the site's own dated history. January 2027 is skipped; next April 2027, on that month's retrofit and discovery money. |
 | Daily 08:00 | `mail` | Free, no model. Sorts mail to the site's address after the Worker has sent the owner a copy: corrections become correction reports, listing requests join `docs/CANDIDATES.md`. Never replies. |
 | 5th of the month 09:20 | `manager` | Measures every function, ranks the gaps and sets up to three fixes going through the existing desks ($0.40 cap); next month it checks whether they worked. It can't change rules, code or limits. |
-| Daily 04:20 | `st-backup` | Copies what isn't on GitHub (ledger, state, reports) to a private repository, fetches it back and compares it. |
 | Every 30 minutes and after a boot | `st-retry` | Runs a job that failed or was cut off once more. |
 
 The wrapper is `vpc-config/scripts/singletenant/autopilot.sh <mode>`. Since 24 Dec 2026 (Simon) it doesn't run as root:

@@ -3,7 +3,7 @@ pair: azure-openai-ptu-vs-vertex-ai-provisioned
 last_verified: "2026-12-24"
 verdict: >-
   Azure OpenAI suits teams that need OpenAI's models and want a published price for each
-  unit. Vertex AI suits teams that need Gemini models, a one-week term, or a location
+  unit. Vertex AI (now the Gemini platform) suits teams that need Gemini models, a one-week term, or a location
   commitment written into the service terms.
 sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing

@@ -86,7 +86,8 @@ piece describe. [18 U.S.C. &sect; 2713](https://www.law.cornell.edu/uscode/text/
 reaches a US-controlled company's data regardless of where it sits, so a UK
 region from [AWS Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/),
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) or
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) places the
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/)
+(Google now calls Vertex AI the Gemini platform) places the
 bytes in Britain while the controlling law stays American. A UK region is a
 residency fact. It is not a UK-jurisdiction fact.
 

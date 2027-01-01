@@ -38,7 +38,14 @@ export const datasetVendorSchema = z
   .object({
     slug: z.string(),
     name: z.string(),
-    renamed: z.object({ from: z.string(), to: z.string() }).loose().optional(),
+    renamed: z
+      .object({
+        from: z.string(),
+        to: z.string(),
+        between: z.string().optional(),
+      })
+      .loose()
+      .optional(),
     vendor_url: url,
     profile_url: url,
     category: z.enum([...CATEGORIES, 'unknown']),

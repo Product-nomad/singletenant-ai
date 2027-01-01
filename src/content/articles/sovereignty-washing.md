@@ -116,7 +116,8 @@ A vendor can score well on the second and still carry a foreign parent
 jurisdiction on the first.
 [AWS Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/),
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) and
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) each offer
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/)
+(Google now calls Vertex AI the Gemini platform) each offer
 European regions, and all three commit to data residency in their contract
 terms, yet each has a
 US parent jurisdiction in the [matrix](/vendors/). That is not a mark against the
