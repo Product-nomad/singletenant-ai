@@ -24,6 +24,10 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
    `docs/SOURCE_UPGRADES.md`. Read that vendor's own pages in full for the answer to that field.
    - A page states the current value: re-point that field's entry in `sources` (and the evidence URL of its block, if it is the
      same page) to it, dated today, and remove the row.
+   - "No source for this part": the rest of the answer is confirmed, so look only for a page that says the quoted words, and add it
+     to that field's `sources`. If you read the vendor's pages in full and none says them, take just those words out. Do these rows first.
+   - A parent company's country needs a page that says where it is incorporated: a company register, or the vendor's own "a Delaware
+     corporation". A governing-law clause or an office address doesn't say it.
    - The pages show a different value, or a row marked "May now be published" holds: change it, cite the page, add a `corrected`
      (or `updated`) entry to `data/changelog.yaml` and remove the row.
    - You read every page the value cites **in full** and none supports it: set it `unknown` (or drop the certification) with a

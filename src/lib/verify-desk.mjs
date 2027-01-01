@@ -1,13 +1,14 @@
 // The verification desk's logic (docs/SPEC_phase1_desks.md 3.1). Pure functions:
 // scripts/verify-desk.mjs does the file and process work.
 //
-// A unit is what one day's rotation re-reads: one cited source URL across the
-// vendor profiles, or one pricing sheet in data/pricing/ (all its source pages,
-// dated by its `checked`). Dates move only for claims whose quote is on the page
-// as rendered, and only by editing the date scalar in the YAML text, so comments,
-// folded notes and layout are never re-serialised.
+// A unit is what the desk checks at a time: one answer of a vendor profile with all the pages it cites (Simon, 1 Jan 2027), or
+// one pricing sheet in data/pricing/ (all its source pages, dated by its `checked`). An answer is judged on its sources
+// together; each source only has to back its own part, shown by a quote that is on that page as rendered, and only then does
+// that source's date move. Dates are edited as scalars in the YAML text, so comments, folded notes and layout are never
+// re-serialised.
 import { createHash } from 'node:crypto';
 import { isMap, isSeq, parseDocument } from 'yaml';
+import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 import {
   answerOf,
   isGap,
@@ -15,8 +16,8 @@ import {
   vendorFacts,
   wordsCarry,
 } from './answers.mjs';
-import { LATE_DAYS } from './late.mjs';
-import { quoteOnPage } from './quotes.mjs';
+import { LATE_DAYS, SOVEREIGN_RESTS_ON } from './late.mjs';
+import { backedBy } from './quotes.mjs';
 import { disagreement } from './second-reader.mjs';
 
 const DATE = /\d{4}-\d{2}-\d{2}/;
@@ -26,39 +27,60 @@ const DAY_MS = 86_400_000;
 const days = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
 const minDate = (dates) => [...dates].sort()[0];
 
+/** Each answer of a profile once, with every source row it has. */
 function vendorClaims(path, doc) {
   const sources = doc.get('sources');
   if (!isSeq(sources)) return [];
   const data = doc.toJS();
-  const perField = new Map();
-  for (const n of sources.items)
-    perField.set(n.get('field'), (perField.get(n.get('field')) ?? 0) + 1);
-  return sources.items.map((node, i) => {
+  const byField = new Map();
+  sources.items.forEach((node, index) => {
     const field = node.get('field');
-    return {
-      id: `${path}#${i}`,
-      file: path,
-      kind: 'vendor',
-      vendor: data.slug,
-      name: data.name,
-      field,
+    if (!byField.has(field)) byField.set(field, []);
+    byField.get(field).push({
       url: node.get('url'),
+      index,
       date: String(node.get('verified')),
-      value: fieldValue(data, field),
-      sourceIndex: i,
-      fieldSources: perField.get(field),
-    };
+    });
   });
+  const urlsOf = (field) => (byField.get(field) ?? []).map((r) => r.url);
+  return [...byField].map(([field, rows]) => ({
+    id: `${path}#${field}`,
+    file: path,
+    kind: 'vendor',
+    vendor: data.slug,
+    name: data.name,
+    field,
+    url: rows[0].url,
+    urls: urlsOf(field),
+    // Read with the pages of the answers it is worked out from; those pages are dated with their own answers.
+    ...(field.startsWith('sovereign_for.') && {
+      also: SOVEREIGN_RESTS_ON.flatMap(urlsOf).filter(
+        (url, i, a) => a.indexOf(url) === i && !urlsOf(field).includes(url),
+      ),
+    }),
+    rows,
+    date: minDate(rows.map((r) => r.date)),
+    value: fieldValue(data, field),
+  }));
 }
 
+// What the site says, without the date and link of the last check: those move without the answer changing.
+const bare = (v) => {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+  const { verified: _, evidence_url: __, ...rest } = v;
+  return rest;
+};
 function fieldValue(data, field) {
   const [head, rest] = field.split('.');
-  if (head === 'compliance') {
-    return (data.compliance ?? []).find((c) => c.cert === rest) ?? null;
+  if (head === 'sovereign_for') {
+    const place = jurisdictionName(rest);
+    return `The parent company is incorporated in ${place}. The service can run in ${place}. The vendor says customer data can be kept in ${place}, and itself calls the service sovereign there.`;
   }
+  if (head === 'compliance')
+    return bare(data.compliance?.find((c) => c.cert === rest)) ?? null;
   const v = data[head];
   if (rest && v && typeof v === 'object') return v[rest] ?? null;
-  return v ?? null;
+  return bare(v) ?? null;
 }
 
 function sheetUnit(path, doc) {
@@ -94,69 +116,56 @@ function sheetUnit(path, doc) {
 
 // files: [{ path, kind: 'vendor' | 'pricing', text }]. Units sorted oldest first.
 export function collectUnits(files) {
-  const byUrl = new Map();
-  const units = [];
-  for (const { path, kind, text } of files) {
-    const doc = parseDocument(text);
-    if (kind === 'pricing') {
-      units.push(sheetUnit(path, doc));
-      continue;
-    }
-    for (const claim of vendorClaims(path, doc)) {
-      if (!byUrl.has(claim.url)) {
-        const unit = {
-          key: claim.url,
-          kind: 'vendor',
-          urls: [claim.url],
-          claims: [],
-        };
-        byUrl.set(claim.url, unit);
-        units.push(unit);
-      }
-      byUrl.get(claim.url).claims.push(claim);
-    }
-  }
-  for (const u of units) {
-    if (u.kind === 'vendor') u.date = minDate(u.claims.map((c) => c.date));
-  }
-  return units.sort(
-    (a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key),
-  );
+  return files
+    .flatMap(({ path, kind, text }) => {
+      const doc = parseDocument(text);
+      if (kind === 'pricing') return [sheetUnit(path, doc)];
+      return vendorClaims(path, doc).map((claim) => ({
+        key: `${claim.vendor}#${claim.field}`,
+        kind: 'vendor',
+        date: claim.date,
+        urls: [...claim.urls, ...(claim.also ?? [])],
+        claims: [claim],
+      }));
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key));
 }
 
-export function pageCount(units) {
-  return units.reduce((n, u) => n + u.urls.length, 0);
-}
+/** Different pages: answers share them, and a page is opened and paid for once a day. */
+export const pageCount = (units) => new Set(units.flatMap((u) => u.urls)).size;
 
 // A day reads whole pages up to DAY_CHARS of text, oldest check first. CANDIDATES pages are opened, which is free; what
 // doesn't fit stays oldest and is first tomorrow. The gate spreads the month's money, so a dear day means a day off.
 const STATED = 'yes';
 export const CANDIDATES = 10;
-export const DAY_CHARS = 130_000;
+// 200,000 characters are about 85,000 tokens: one reading, at the meter's price of 1 January 2027, is then about $0.08.
+export const DAY_CHARS = 200_000;
 // One page may be longer than a day's share, up to what one reading can hold.
 export const PAGE_CHARS = 400_000;
 
+const pageKey = (pg) => pg.text_file ?? pg.url ?? pg;
 /** @param {any[]} units @param {(page: any) => { text: string }} pageOf */
 export function fitUnits(units, pageOf, limit = DAY_CHARS) {
   const taken = [];
+  const held = new Set();
   let chars = 0;
   for (const u of units) {
-    const size = u.same
-      ? 0
-      : u.pages.reduce((n, pg) => n + pageOf(pg).text.length, 0);
+    const fresh = u.same ? [] : u.pages.filter((pg) => !held.has(pageKey(pg)));
+    const size = fresh.reduce((n, pg) => n + pageOf(pg).text.length, 0);
     if (chars && size && chars + size > limit) continue;
     taken.push(u);
+    for (const pg of fresh) held.add(pageKey(pg));
     chars += size;
   }
   return taken;
 }
 
 /**
- * A page whose whole text is word for word what a paid reading confirmed is the same evidence: the same words get the same
+ * An answer whose pages are word for word what a paid reading confirmed has the same evidence: the same words get the same
  * answer. So it is opened, compared and dated, and the money goes to pages that changed. Anything else is read again: one
  * new word, one changed answer of ours, a page not read in full, or a reading older than
  * SAME_DAYS.
- * seen: { unitKey: { mark, on, claims: { "file#field": { value, quote } }, moved? } }; `moved` marks a page that has changed
+ * seen: { unitKey: { mark, on, claims: { "file#field": { value, urls, quotes } }, moved? } }; `moved` marks a page that has changed
  * since, so it waits for a paid reading instead of being compared every day.
  */
 export const FULL_DAYS = 120;
@@ -167,51 +176,64 @@ export const SAME_DAYS = FULL_DAYS - LATE_DAYS;
 export const FREE_PAGES = 20;
 // How much of a site's menu the reader left out: the menu's length, not the page's words (scripts/render-lib.mjs).
 const MENU_COUNT = /^\[\d+ lines of the site's menu[^\]]*\]$/m;
-const markOf = (u, pageOf) => {
-  const texts = u.pages.map(pageOf);
+const markOf = (pages, pageOf) => {
+  const texts = pages.map(pageOf);
   if (!texts.every((p) => p.ok && p.whole)) return null;
   const words = texts.map((p) =>
     p.text.replace(MENU_COUNT, '').replace(/\s+/g, ' ').trim(),
   );
   return createHash('sha256').update(words.join('\n')).digest('hex');
 };
-const factOf = (c) => `${c.file}#${c.field}@${c.url ?? ''}`;
+const factOf = (c) => `${c.file}#${c.field}`;
+const citedBy = (c, gone = []) =>
+  (c.urls ?? [c.url ?? '']).filter((url) => !gone.includes(url)).join(' ');
 
 /** @returns {any[] | null} the unit's results, when nothing changed since they were read */
 export function unchanged(u, seen, pageOf, today) {
   const s = seen[u.key];
   if (!s || s.moved || days(today) - days(s.on) > SAME_DAYS) return null;
-  if (s.mark !== markOf(u, pageOf)) return null;
+  if (s.mark !== markOf(u.pages, pageOf)) return null;
   const out = u.claims.map((c) => {
     const k = s.claims[factOf(c)];
     return (
-      k?.value === JSON.stringify(c.value) && {
+      k?.value === JSON.stringify(c.value) &&
+      k.urls === citedBy(c) && {
         id: c.id,
         verdict: 'confirmed',
-        quote: k.quote,
+        quotes: k.quotes,
       }
     );
   });
   return out.every(Boolean) ? out : null;
 }
 
-/** What to remember of a day: units a paid reading confirmed in full. quotes: { claimId: quote }. */
-export function remember(seen, planData, report, quotes, pageOf, today) {
-  const done = new Set(report.confirmed);
-  const out = { ...seen };
+/** What to remember of a day: units a paid reading confirmed in full, every source included. */
+export function remember(seen, planData, report, pageOf, today) {
+  const open = new Set(report.incomplete_units);
+  // Until 1 January 2027 a unit was one page, keyed by its address.
+  const out = Object.fromEntries(
+    Object.entries(seen).filter(([k]) => !k.startsWith('https://')),
+  );
   for (const u of planData.units) {
     if (u.same) continue;
     delete out[u.key];
-    const mark = markOf(u, pageOf);
-    if (!mark || !u.claims.every((c) => done.has(c.id) && quotes[c.id]))
-      continue;
+    const gone = u.claims.flatMap((c) => report.dropped?.[c.id] ?? []);
+    const mark = markOf(
+      u.pages.filter((pg) => !gone.includes(pg.url)),
+      pageOf,
+    );
+    if (!mark || open.has(u.key)) continue;
     out[u.key] = {
       mark,
       on: today,
       claims: Object.fromEntries(
         u.claims.map((c) => [
           factOf(c),
-          { value: JSON.stringify(c.value), quote: quotes[c.id] },
+          {
+            value: JSON.stringify(c.value),
+            urls: citedBy(c, gone),
+            quotes: report.backing[c.id].map((b) => b.quote),
+          },
         ]),
       ),
     };
@@ -235,15 +257,23 @@ const oldestFirst = (seen, attempts) => (a, b) =>
   (seen[a.key]?.on ?? '').localeCompare(seen[b.key]?.on ?? '') ||
   a.key.localeCompare(b.key);
 
-/** A day's pages: the oldest that need a reader, and the oldest that only need comparing (free). */
+/**
+ * A day's answers: the oldest that need a reader, every other answer that can be checked on the same pages, and the oldest
+ * that only need comparing (free).
+ */
 export function pickDay(units, seen, attempts, today) {
   const sorted = [...units].sort(oldestFirst(seen, attempts));
+  const paid = sorted.filter((u) => !freeNow(u, seen, today));
+  const first = pickUnits(paid, CANDIDATES, attempts, today);
+  const open = new Set(first.flatMap((u) => u.urls));
   return [
-    ...pickUnits(
-      sorted.filter((u) => !freeNow(u, seen, today)),
-      CANDIDATES,
-      attempts,
-      today,
+    ...first,
+    ...paid.filter(
+      (u) =>
+        !first.includes(u) &&
+        u.date < today &&
+        !waits(u, attempts, today) &&
+        u.urls.every((url) => open.has(url)),
     ),
     ...pickUnits(
       sorted.filter((u) => freeNow(u, seen, today) && u.date < today),
@@ -256,16 +286,18 @@ export function pickDay(units, seen, attempts, today) {
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.
 // Such a unit waits RETRY_AFTER_DAYS, so one unreadable page can't pin the queue.
+const waits = (u, attempts, today) =>
+  !!attempts[u.key] && days(today) - days(attempts[u.key]) < RETRY_AFTER_DAYS;
 export function pickUnits(units, count, attempts, today) {
   const picked = [];
-  let pages = 0;
+  const pages = new Set();
   for (const u of units) {
-    const last = attempts[u.key];
-    if (last && days(today) - days(last) < RETRY_AFTER_DAYS) continue;
-    if (picked.length && pages + u.urls.length > count) continue;
+    if (waits(u, attempts, today)) continue;
+    const all = new Set([...pages, ...u.urls]);
+    if (picked.length && all.size > count) continue;
     picked.push(u);
-    pages += u.urls.length;
-    if (pages >= count) break;
+    for (const url of u.urls) pages.add(url);
+    if (pages.size >= count) break;
   }
   return picked;
 }
@@ -291,7 +323,7 @@ const BLOCKS = {
 };
 
 // Moves the dates of the confirmed claims in one file's text. For a vendor
-// profile: each confirmed source date, then any evidence block (compliance entry,
+// profile: each source date in the claim's `dated` rows (all its rows if it names none), then any evidence block (compliance entry,
 // pricing, sovereignty, isolation) whose evidence URL's sources are all newer,
 // then last_verified to the oldest source date. For a pricing sheet: `checked`,
 // only when every claim of the sheet (allClaims) is confirmed.
@@ -307,13 +339,11 @@ export function applyConfirmations(text, confirmed, today, allClaims = []) {
   }
   const sources = doc.get('sources');
   const dates = sources.items.map((n) => String(n.get('verified')));
-  for (const c of confirmed) {
-    if (dates[c.sourceIndex] === today) continue;
-    dates[c.sourceIndex] = today;
-    edits.push({
-      node: sources.items[c.sourceIndex].get('verified', true),
-      date: today,
-    });
+  const rows = confirmed.flatMap((c) => c.dated ?? c.rows.map((r) => r.index));
+  for (const i of new Set(rows)) {
+    if (dates[i] === today) continue;
+    dates[i] = today;
+    edits.push({ node: sources.items[i].get('verified', true), date: today });
   }
   const sourceRows = sources.items.map((n, i) => ({
     field: n.get('field'),
@@ -345,6 +375,65 @@ export function applyConfirmations(text, confirmed, today, allClaims = []) {
   return spliceDates(text, edits);
 }
 
+/**
+ * Takes one source off an answer it doesn't back, and nothing else. An answer always keeps one. If the page was the link
+ * shown for the answer, the link moves to a source that does back it.
+ */
+export function dropSource(text, field, url, today) {
+  const doc = parseDocument(text);
+  const rows = doc.get('sources').items;
+  const row = rows.find(
+    (n) => n.get('field') === field && n.get('url') === url,
+  );
+  const left = rows.filter((n) => n.get('field') === field && n !== row);
+  if (!row || !left.length) return text;
+  const from = text.lastIndexOf('\n', row.range[0]) + 1;
+  const to = text.indexOf('\n', row.items.at(-1).value.range[1]) + 1;
+  if (!/^\s*- /.test(text.slice(from, to)) || to <= from)
+    throw new Error(`${field}: this source can't be taken out by itself`);
+  const compliance = doc.get('compliance');
+  const blocks = [
+    ...(isSeq(compliance)
+      ? compliance.items.map((n) => [
+          n,
+          (f) => f === `compliance.${n.get('cert')}`,
+        ])
+      : []),
+    ...Object.entries(BLOCKS).map(([k, matches]) => [doc.get(k), matches]),
+  ];
+  const edits = [[from, to, '']];
+  for (const [block, matches] of blocks) {
+    if (!isMap(block) || !matches(field) || block.get('evidence_url') !== url)
+      continue;
+    if (
+      rows.some(
+        (n) => n !== row && matches(n.get('field')) && n.get('url') === url,
+      )
+    )
+      continue;
+    const best = [...left].sort((a, b) =>
+      String(b.get('verified')).localeCompare(String(a.get('verified'))),
+    )[0];
+    const date = minDate(
+      rows
+        .filter(
+          (n) =>
+            n !== row &&
+            matches(n.get('field')) &&
+            n.get('url') === best.get('url'),
+        )
+        .map((n) => String(n.get('verified'))),
+    );
+    const at = (k) => block.get(k, true).range;
+    edits.push([at('evidence_url')[0], at('evidence_url')[1], best.get('url')]);
+    edits.push([at('verified')[0], at('verified')[1], `"${date}"`]);
+  }
+  const out = edits
+    .sort((a, b) => b[0] - a[0])
+    .reduce((t, [a, b, v]) => t.slice(0, a) + v + t.slice(b), text);
+  return applyConfirmations(out, [], today);
+}
+
 const UNREAD = 'source page unreadable';
 const CUT = 'page not read in full';
 const NONE = 'no result';
@@ -353,106 +442,144 @@ export const isOurGap = (reason) => [UNREAD, CUT, NONE].includes(reason);
 
 /** What we couldn't verify for the vendors of a day's pages, so a page that now answers it isn't missed. */
 export function gapsFor(units, files) {
-  const out = [];
-  const seen = new Set();
-  for (const u of units) {
-    if (u.kind !== 'vendor') continue;
-    for (const c of u.claims) {
-      if (seen.has(`${c.vendor} ${u.key}`)) continue;
-      seen.add(`${c.vendor} ${u.key}`);
-      const data = parseDocument(
-        files.find((f) => f.path === c.file).text,
-      ).toJS();
-      for (const [field, f] of vendorFacts(data))
-        if (isGap(f.answer) && field !== 'regions')
-          out.push({
-            id: `gap:${c.vendor}:${field}:${u.key}`,
-            vendor: c.vendor,
-            field,
-            url: u.key,
-          });
-    }
-  }
-  return out;
+  const pages = new Map(); // vendor file -> its pages open today
+  for (const u of units)
+    if (u.kind === 'vendor')
+      for (const c of u.claims)
+        pages.set(
+          c.file,
+          new Set([...(pages.get(c.file) ?? []), ...(c.urls ?? [c.url])]),
+        );
+  return [...pages].flatMap(([file, urls]) => {
+    const data = parseDocument(files.find((f) => f.path === file).text).toJS();
+    return [...vendorFacts(data)]
+      .filter(([field, f]) => isGap(f.answer) && field !== 'regions')
+      .map(([field]) => ({
+        id: `gap:${data.slug}:${field}`,
+        vendor: data.slug,
+        field,
+        urls: [...urls],
+      }));
+  });
 }
 
-// Check each result against the page text and sort it into confirmed, proposals, review, found and unconfirmed. Returns
-// the report; does not write files. pageOf(page) -> readPage().
+const PART = 'No source for this part: ';
+const squash = (s) => String(s).replace(/\s+/g, ' ').trim();
+const ownWords = (v) =>
+  typeof v === 'string' ? squash(v) : squash(JSON.stringify(v));
+/** The parts of our own words a reader says no page backs, when they really are parts of them; else null. */
+const openParts = (claim, r) => {
+  const parts = (Array.isArray(r.missing) ? r.missing : []).map(squash);
+  const all = ownWords(claim.value);
+  return parts.length &&
+    parts.every((p) => p.length > 2 && p !== all && all.includes(p))
+    ? parts
+    : null;
+};
+export const pagesOf = (unit, claim) =>
+  unit.pages.filter((pg) =>
+    claim.urls
+      ? [...claim.urls, ...(claim.also ?? [])].includes(pg.url)
+      : claim.url === null || pg.url === claim.url,
+  );
+const merge = (a, b) => [
+  ...a,
+  ...b.filter((x) => !a.some((y) => y.url === x.url)),
+];
+
+// Check each result against the text of all the answer's pages and sort it into confirmed, partial, proposals, review, found
+// and unconfirmed. Returns the report; does not write files. pageOf(page) -> readPage().
+//   backing: { claimId: [{ url, quote }] }, the sources shown to back their part
+//   partial: answers in our own words with a part no source backs; the rest of the answer is confirmed
 export function judge(planData, results, pageOf) {
   const claims = new Map();
   for (const u of planData.units)
     for (const c of u.claims) claims.set(c.id, { claim: c, unit: u });
   const gaps = new Map((planData.gaps ?? []).map((g) => [g.id, g]));
+  const allPages = [
+    ...new Map(
+      planData.units.flatMap((u) => u.pages).map((pg) => [pg.url, pg]),
+    ).values(),
+  ];
+  const read = (pages) =>
+    pages.map((pg) => ({ url: pg.url, page: pageOf(pg) }));
   const seen = new Set();
   const report = {
     confirmed: [],
+    partial: [],
     proposals: [],
     review: [],
     found: [],
     unconfirmed: [],
-    unreadable: planData.units
-      .flatMap((u) => u.pages)
-      .filter((pg) => !pageOf(pg).ok)
+    backing: {},
+    dropped: {},
+    whole: allPages
+      .filter((pg) => pageOf(pg).ok && pageOf(pg).whole)
       .map((pg) => pg.url),
+    unreadable: allPages.filter((pg) => !pageOf(pg).ok).map((pg) => pg.url),
   };
-  const pagesOf = ({ claim, unit }) =>
-    unit.pages.filter((pg) => claim.url === null || pg.url === claim.url);
   // Why a claim is open: a page we couldn't read in full shows nothing.
-  const open = (hit, reason) => {
-    const pages = pagesOf(hit).map(pageOf);
+  const open = ({ unit, claim }, reason) => {
+    const pages = pagesOf(unit, claim).map(pageOf);
     if (pages.every((p) => !p.ok)) return UNREAD;
     return pages.every((p) => p.ok && p.whole) ? reason : CUT;
   };
-  const quoted = (hit, quote) =>
-    pagesOf(hit).find(
-      (pg) => pageOf(pg).ok && quoteOnPage(pageOf(pg).text, quote),
-    );
   for (const r of Array.isArray(results) ? results : []) {
     const gap = gaps.get(r?.id);
     if (gap && r.verdict === 'found') {
       const answer = readAnswer(gap.field, r.answer);
-      const page = planData.units
-        .flatMap((u) => u.pages)
-        .find((pg) => pg.url === gap.url);
-      if (
-        answer &&
-        !isGap(answer) &&
-        quoteOnPage(pageOf(page).text, r.quote) &&
-        wordsCarry(gap.field, answer, String(r.quote), gap.url)
-      )
-        report.found.push({ ...gap, answer, quote: String(r.quote) });
+      const hit = backedBy(
+        read(allPages.filter((pg) => gap.urls.includes(pg.url))),
+        r,
+      ).find((b) => answer && wordsCarry(gap.field, answer, b.quote, b.url));
+      if (hit && !isGap(answer)) report.found.push({ ...gap, ...hit, answer });
       continue;
     }
     const hit = claims.get(r?.id);
     if (!hit || seen.has(r.id)) continue;
     seen.add(r.id);
-    const { claim } = hit;
-    const page = quoted(hit, r.quote);
+    const { claim, unit } = hit;
+    const pages = read(pagesOf(unit, claim));
+    const backing = backedBy(pages, r);
     const from = answerOf(claim.field, claim.value);
-    const carries = (answer) =>
-      !answer || wordsCarry(claim.field, answer, String(r.quote), page.url);
+    const carrying = (answer) =>
+      backing.find(
+        (b) => !answer || wordsCarry(claim.field, answer, b.quote, b.url),
+      );
     const to =
       r.verdict === 'differs' ? readAnswer(claim.field, r.answer) : null;
-    if (r.verdict === 'confirmed' && page && carries(from))
+    const parts = r.verdict === 'partly' && !from && openParts(claim, r);
+    if (r.verdict === 'confirmed' && carrying(from)) {
       report.confirmed.push(claim.id);
-    else if (r.verdict === 'differs' && page && to && to === from)
+      report.backing[claim.id] = backing;
+    } else if (parts && backing.length) {
+      const reason = `${PART}${parts.map((p) => `"${p}"`).join('; ')}`;
+      if (open(hit, reason) === reason) {
+        report.partial.push({ id: claim.id, parts });
+        report.backing[claim.id] = backing;
+      }
+      report.unconfirmed.push({ id: claim.id, reason: open(hit, reason) });
+    } else if (r.verdict === 'differs' && backing.length && to && to === from)
       report.unconfirmed.push({
         id: claim.id,
         reason: 'the reader contradicted itself',
       });
     else if (
       r.verdict === 'differs' &&
-      page &&
-      ((claim.fieldSources ?? 1) > 1 || !to || isGap(to))
+      backing.length &&
+      (!to ||
+        isGap(to) ||
+        (pages.length > 1 && !pages.every((p) => p.page.ok && p.page.whole)))
     ) {
-      // Another page may carry what this one lacks (a DPA behind a "stated" FAQ), or the value is in our own words,
-      // which no second reader can compare: the answer stays and is flagged.
+      // A page we couldn't read in full may carry what these lack (a DPA behind a "stated" FAQ), or the value is in our own
+      // words, which no second reader can compare: the answer stays and is flagged.
       report.review.push({
         id: claim.id,
-        quote: r.quote,
+        quote: backing[0].quote,
         reason: String(r.reason ?? ''),
       });
-    } else if (r.verdict === 'differs' && page && carries(to)) {
+    } else if (r.verdict === 'differs' && carrying(to)) {
+      const { url, quote } = carrying(to);
       report.proposals.push({
         id: claim.id,
         file: claim.file,
@@ -460,19 +587,22 @@ export function judge(planData, results, pageOf) {
         name: claim.name ?? claim.vendor,
         field: claim.field,
         value: claim.value,
-        url: page.url,
-        urls: pagesOf(hit).map((pg) => pg.url),
-        quote: r.quote,
+        url,
+        urls: pages.map((p) => p.url),
+        quote,
+        backing,
         from,
         to,
       });
     } else {
       const reason =
         r.verdict === 'confirmed' || r.verdict === 'differs'
-          ? page
+          ? backing.length
             ? "the quote doesn't carry the answer"
             : 'quote not found on the page'
-          : String(r.reason ?? r.verdict ?? 'no verdict');
+          : r.verdict === 'partly'
+            ? 'the reader left a part open without naming it'
+            : String(r.reason ?? r.verdict ?? 'no verdict');
       report.unconfirmed.push({ id: claim.id, reason: open(hit, reason) });
     }
   }
@@ -482,20 +612,49 @@ export function judge(planData, results, pageOf) {
   return report;
 }
 
+/** idle: { claimId: urls }, pages read in full from which no reader took a word for a confirmed answer. */
 const finish = (planData, report) => {
   const ok = new Set(report.confirmed);
+  report.idle = {};
+  const left = (c) => {
+    const done = new Set([
+      ...(report.backing[c.id] ?? []).map((b) => b.url),
+      ...(report.dropped[c.id] ?? []),
+    ]);
+    return (c.urls ?? []).filter((url) => !done.has(url));
+  };
+  for (const c of planData.units.flatMap((u) => u.claims)) {
+    const idle = left(c).filter((url) => report.whole.includes(url));
+    if (ok.has(c.id) && idle.length) report.idle[c.id] = idle;
+  }
   report.incomplete_units = planData.units
-    .filter((u) => !u.claims.every((c) => ok.has(c.id)))
+    .filter((u) => !u.claims.every((c) => ok.has(c.id) && !left(c).length))
     .map((u) => u.key);
 };
 
 /**
- * What the second reader gets: every proposed change, then what the first reader left open. For an answer it is told neither
- * ours nor the first reader's. Our own words (a note, a summary line) can only be confirmed, so there it is asked whether the
- * pages state them.
+ * What the second reader gets: every proposed change, what the first reader left open, and the confirmed answers with a
+ * source that seems to back none of it. For an answer it is told neither ours nor the first reader's. Our own words (a note,
+ * a summary line) can only be confirmed, so there it is asked whether the pages state them.
  */
 export function secondItems(planData, report) {
   const open = new Map(report.unconfirmed.map((u) => [u.id, u.reason]));
+  const ask = (wanted) =>
+    planData.units.flatMap((u) =>
+      u.claims.filter(wanted).map((c) => {
+        const answer = answerOf(c.field, c.value);
+        return {
+          key: c.id,
+          name: c.name ?? c.vendor,
+          field: c.field,
+          value: c.value,
+          urls: pagesOf(u, c).map((pg) => pg.url),
+          to: answer ?? STATED,
+          change: false,
+          ...(answer ? {} : { statement: c.value }),
+        };
+      }),
+    );
   return [
     ...report.proposals.map((p) => ({
       key: p.id,
@@ -506,43 +665,52 @@ export function secondItems(planData, report) {
       to: p.to,
       change: true,
     })),
-    ...planData.units.flatMap((u) =>
-      u.claims
-        .filter((c) => open.has(c.id) && open.get(c.id) !== UNREAD)
-        .map((c) => ({
-          key: c.id,
-          name: c.name ?? c.vendor,
-          field: c.field,
-          value: c.value,
-          urls: c.url === null ? u.pages.map((pg) => pg.url) : [c.url],
-          to: answerOf(c.field, c.value) ?? STATED,
-          change: false,
-          ...(answerOf(c.field, c.value) ? {} : { statement: c.value }),
-        }))
-        .filter((i) => i.statement || !isGap(i.to)),
-    ),
-  ];
+    ...ask((c) => open.has(c.id) && open.get(c.id) !== UNREAD),
+    ...ask((c) => report.idle[c.id]),
+  ].filter((i) => i.change || i.statement || !isGap(i.to));
 }
 
-/** The report once the second reader has answered. A change it doesn't agree with is held: our answer stays. */
+/**
+ * The report once the second reader has answered. A change it doesn't agree with is held: our answer stays. A source comes
+ * off an answer only when both readers gave the same answer, read that page in full and took nothing from it.
+ */
 export function withSecond(planData, report, items, answerFor) {
   const out = structuredClone(report);
   out.held = [];
   out.first_pass_confirmed = report.confirmed.length;
+  const unused = (urls, backing) =>
+    urls.filter(
+      (url) => out.whole.includes(url) && !backing.some((b) => b.url === url),
+    );
   for (const item of items) {
     const second = answerFor(item.key);
     const why = disagreement(item, item.to, second);
+    const theirs = second.quotes ?? [];
     if (item.change) {
       const p = out.proposals.find((x) => x.id === item.key);
       if (!why) {
         p.second_quote = second.quote;
+        p.backing = merge(p.backing, theirs);
+        p.dropped = unused(p.urls, p.backing);
         continue;
       }
       out.proposals = out.proposals.filter((x) => x !== p);
       out.held.push({ ...p, why });
+    } else if (report.idle[item.key]) {
+      if (!why) {
+        out.backing[item.key] = merge(out.backing[item.key], theirs);
+        const gone = unused(report.idle[item.key], out.backing[item.key]);
+        if (gone.length) out.dropped[item.key] = gone;
+      } else if (second.answer && !isGap(second.answer)) {
+        out.confirmed = out.confirmed.filter((id) => id !== item.key);
+        out.first_pass_confirmed--;
+        out.unconfirmed.push({ id: item.key, reason: why });
+      }
     } else if (!why) {
       out.confirmed.push(item.key);
+      out.backing[item.key] = merge(out.backing[item.key] ?? [], theirs);
       out.unconfirmed = out.unconfirmed.filter((u) => u.id !== item.key);
+      out.partial = out.partial.filter((u) => u.id !== item.key);
     }
   }
   out.second_pass_confirmed = out.confirmed.length - out.first_pass_confirmed;
@@ -550,43 +718,69 @@ export function withSecond(planData, report, items, answerFor) {
   return out;
 }
 
-// docs/SOURCE_UPGRADES.md: claims neither pass could confirm, for the discovery desk
-// to find a better primary source. A row is keyed by vendor, field and cited URL;
-// it is added once (no daily churn) and removed when the claim is confirmed.
+// docs/SOURCE_UPGRADES.md: answers neither pass could confirm, or only in part, for the discovery desk to find a better
+// primary source. One row an answer (and one a gap a page may now fill): it is added once (no daily churn) and removed when
+// the answer is confirmed.
 const QUEUE_TITLE = '# Source upgrades';
 const QUEUE_TABLE =
   '| Vendor | Field | Cited source | Why not confirmed | Since |\n|---|---|---|---|---|\n';
-const queueKey = (r) => `${r.vendor}|${r.field}|${r.url}`;
+const GAP = 'May now be published';
 const cell = (s) =>
   String(s ?? '')
     .replace(/\s+/g, ' ')
     .replace(/\|/g, '\\|')
-    .slice(0, 160);
-
-export function upgradeQueue(text, failed, confirmed, today) {
+    .slice(0, 400);
+const cellsOf = (line) =>
+  line.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
+const kindOf = (reason) =>
+  reason.startsWith(GAP) ? 'gap' : reason.startsWith(PART) ? 'part' : 'whole';
+const splitQueue = (text) => {
   let doc = text?.trim() ? text : `${QUEUE_TITLE}\n\n`;
   if (!doc.includes(QUEUE_TABLE))
     doc = `${doc.replace(/\s*$/, '\n\n')}${QUEUE_TABLE}`;
   const [head, rest] = doc.split(QUEUE_TABLE);
   const lines = rest.split('\n');
-  const tableEnd = lines.findIndex((l) => !l.startsWith('|'));
-  const rows = (tableEnd === -1 ? lines : lines.slice(0, tableEnd)).filter(
-    Boolean,
-  );
-  const tail = tableEnd === -1 ? '' : lines.slice(tableEnd).join('\n');
-  const keyOf = (line) => {
-    const cells = line.split(/(?<!\\)\|/).map((c) => c.trim());
-    return `${cells[1]}|${cells[2]}|${cells[3]}`;
+  const end = lines.findIndex((l) => !l.startsWith('|'));
+  return {
+    head,
+    rows: (end === -1 ? lines : lines.slice(0, end))
+      .filter(Boolean)
+      .map((line) => {
+        const [, vendor, field, , reason, since] = cellsOf(line);
+        return { line, vendor, field, kind: kindOf(reason), since };
+      }),
+    tail: end === -1 ? '' : lines.slice(end).join('\n'),
   };
-  const drop = new Set(confirmed.map(queueKey));
-  const kept = rows.filter((l) => !drop.has(keyOf(l)));
-  const have = new Set(kept.map(keyOf));
-  for (const r of failed) {
-    if (have.has(queueKey(r))) continue;
-    have.add(queueKey(r));
-    kept.push(
-      `| ${r.vendor} | ${r.field} | ${r.url} | ${cell(r.reason)} | ${today} |`,
-    );
+};
+const sameAnswer = (a) => (b) =>
+  a.vendor === b.vendor &&
+  a.field === b.field &&
+  (a.kind === 'gap') === (b.kind === 'gap');
+
+/** Has a part of this answer been without a source for as long as an answer may go unchecked? Then none of it is re-dated. */
+export function partOverdue(text, vendor, field, today) {
+  const row = splitQueue(text).rows.find(
+    (r) => r.kind === 'part' && r.vendor === vendor && r.field === field,
+  );
+  return !!row && days(today) - days(row.since) >= LATE_DAYS;
+}
+
+export function upgradeQueue(text, failed, confirmed, today) {
+  const { head, rows, tail } = splitQueue(text);
+  let kept = rows.filter(
+    (r) => r.kind === 'gap' || !confirmed.some(sameAnswer(r)),
+  );
+  for (const f of failed) {
+    const r = { ...f, kind: kindOf(f.reason) };
+    const old = kept.find(sameAnswer(r));
+    const line = (since) =>
+      `| ${r.vendor} | ${r.field} | ${r.url} | ${cell(r.reason)} | ${since} |`;
+    if (old && old.kind === r.kind) {
+      if (r.kind === 'part') old.line = line(old.since); // which part may change; how long one has been open doesn't
+      continue;
+    }
+    kept = kept.filter((x) => x !== old);
+    kept.push({ ...r, line: line(today), since: today });
   }
-  return `${head}${QUEUE_TABLE}${kept.map((l) => `${l}\n`).join('')}${tail}`;
+  return `${head}${QUEUE_TABLE}${kept.map((r) => `${r.line}\n`).join('')}${tail}`;
 }

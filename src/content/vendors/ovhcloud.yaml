@@ -60,8 +60,8 @@ sources:
     url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-we.pdf
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.ovhcloud.com/en/terms-and-conditions/
-    verified: "2026-12-05"
+    url: https://search.gleif.org/#/record/9695001J8OSOVX4TP939
+    verified: "2027-01-01"
   - field: sovereign_for.EU
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
     verified: "2026-12-05"

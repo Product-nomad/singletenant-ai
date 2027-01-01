@@ -15,3 +15,19 @@ export function quoteOnPage(pageText, quote) {
   const q = normalise(quote);
   return q.length >= MIN_QUOTE_CHARS && normalise(pageText).includes(q);
 }
+
+/** The quotes of one answer, one for each page that backs part of it: `quotes`, or a single `quote`. */
+export const quotesOf = (r) =>
+  [...(Array.isArray(r?.quotes) ? r.quotes : []), r?.quote]
+    .map((q) => (q && typeof q === 'object' ? q.quote : q))
+    .filter((q, i, a) => typeof q === 'string' && a.indexOf(q) === i);
+
+/**
+ * Which pages those quotes are on: [{ url, quote }], one entry a page. pages: [{ url, page }], page from readPage().
+ * A quote that is on none of them counts for nothing.
+ */
+export const backedBy = (pages, r) =>
+  pages.flatMap(({ url, page }) => {
+    const quote = page.ok && quotesOf(r).find((q) => quoteOnPage(page.text, q));
+    return quote ? [{ url, quote }] : [];
+  });
