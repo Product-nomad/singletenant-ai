@@ -19,7 +19,7 @@ sources:
     verified: "2026-12-05"
   - field: tagline
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: renamed
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
     verified: "2026-12-05"

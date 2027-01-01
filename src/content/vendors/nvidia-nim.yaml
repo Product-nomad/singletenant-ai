@@ -13,13 +13,13 @@ sources:
     verified: "2026-12-05"
   - field: tagline
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: tagline
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-24"
@@ -37,7 +37,7 @@ sources:
     verified: "2026-12-05"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: notes
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
     verified: "2026-12-30"
@@ -46,7 +46,7 @@ sources:
     verified: "2026-12-30"
   - field: isolation
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-12"
+    verified: "2027-01-01"
 
 deployment_models:
   - self-hosted-containers
@@ -88,7 +88,7 @@ sovereignty:
 isolation:
   level: on-premises
   evidence_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-  verified: "2026-12-12"
+  verified: "2027-01-01"
 
 notes: >-
   NIM containers self-host inference microservices, licensed for production
