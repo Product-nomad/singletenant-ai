@@ -93,7 +93,8 @@ The wrapper decides the route. It takes the stricter of the run's own `.autopilo
   `/disclosure/`, `/corrections/`, `/privacy/` or `/terms/`, or the hold's own code, can't merge until its latest commit
   has been public for 48 hours. This holds for interactive sessions too, and nobody has to approve it. The required
   `policy-hold` check enforces it (`src/lib/policy-hold.mjs`, set by `.github/workflows/policy-hold.yml` from main's
-  copy on every push and each half hour). Pushing again restarts the clock. Never merge past it with `--admin`; the only
+  copy on every push and each half hour). A new commit restarts the clock unless every
+  word of the page stays the same (Simon, 1 Jan 2027). Never merge past it with `--admin`; the only
   way round it is the automatic revert of a change that broke the live site. Keep `ops/`, `OWNERSHIP.md`,
   `docs/DECISIONS.md` and workflow edits out of such a PR, or the daily job can't merge it.
 - **After every merge** the wrapper waits for the Cloudflare Workers build of the merge commit, then reads

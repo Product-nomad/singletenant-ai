@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · No change to a title, an address or what Google can list because of ranking moves, until two weeks after Google's January 2027
+  core update finishes. This holds for every job and for interactive sessions. Fixing wrong facts carries on as normal. Google's status page gives the
+  end date; while it can't be read, the freeze stays. vpc-config `ranking_freeze.py`.
+- **2027-01-01** · A rule page keeps its original 48-hour clock only if its final published wording is identical to what was on show for the whole 48
+  hours. One different word restarts it. Replaces "pushing again restarts the clock" (24 Dec 2026). `src/lib/policy-hold.mjs`, in force once its own
+  48 hours are over.
 - **2027-01-01** · Every Telegram is at most four short sentences: no PR numbers, lists, file names or jargon. The Friday digest's four, in order:
   is the site healthy and does Simon need to do anything; the one thing that got better for buyers; the number that moved most and the
   likely reason ("we don't know why" when that is true); what is broken or at risk, left out when nothing is. The full report stays on the
