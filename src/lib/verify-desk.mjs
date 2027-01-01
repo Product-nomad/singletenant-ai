@@ -11,6 +11,7 @@ import { isMap, isSeq, parseDocument } from 'yaml';
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 import {
   answerOf,
+  fieldLabel,
   isGap,
   readAnswer,
   vendorFacts,
@@ -675,12 +676,22 @@ export function secondItems(planData, report) {
 }
 
 /**
- * The report once the second reader has answered. A change it doesn't agree with is held: our answer stays. A source comes
+ * The report once the second reader has answered. An answer is confirmed only when both readers give it: one reader's yes,
+ * whichever reader it is, leaves the old date (Simon, 1 Jan 2027). `split` lists where they differ.
+ * A change the second doesn't agree with is held: our answer stays. A source comes
  * off an answer only when both readers gave the same answer, read that page in full and took nothing from it.
  */
 export function withSecond(planData, report, items, answerFor) {
   const out = structuredClone(report);
   out.held = [];
+  out.split = [];
+  const split = (item, first, other) =>
+    out.split.push({
+      name: item.name,
+      field: fieldLabel(item.field),
+      first,
+      second: other,
+    });
   out.first_pass_confirmed = report.confirmed.length;
   const unused = (urls, backing) =>
     urls.filter(
@@ -690,6 +701,7 @@ export function withSecond(planData, report, items, answerFor) {
     const second = answerFor(item.key);
     const why = disagreement(item, item.to, second);
     const theirs = second.quotes ?? [];
+    const answered = second.answer || why === NOT_STATED;
     if (item.change) {
       const p = out.proposals.find((x) => x.id === item.key);
       if (!why) {
@@ -700,6 +712,7 @@ export function withSecond(planData, report, items, answerFor) {
       }
       out.proposals = out.proposals.filter((x) => x !== p);
       out.held.push({ ...p, why });
+      if (answered) split(item, 'change', 'no');
     } else if (report.confirmed.includes(item.key)) {
       if (!why) {
         out.backing[item.key] = merge(out.backing[item.key], theirs);
@@ -712,17 +725,12 @@ export function withSecond(planData, report, items, answerFor) {
           id: item.key,
           reason: why,
           // No usable second reading says nothing about the vendor's page: read again in a week, never queued.
-          ...(!second.answer && why !== NOT_STATED && { ours: true }),
+          ...(!answered && { ours: true }),
         });
+        if (answered) split(item, 'yes', 'no');
       }
-    } else if (!why) {
-      out.confirmed.push(item.key);
-      out.backing[item.key] = merge(out.backing[item.key] ?? [], theirs);
-      out.unconfirmed = out.unconfirmed.filter((u) => u.id !== item.key);
-      out.partial = out.partial.filter((u) => u.id !== item.key);
-    }
+    } else if (!why) split(item, 'no', 'yes');
   }
-  out.second_pass_confirmed = out.confirmed.length - out.first_pass_confirmed;
   finish(planData, out);
   return out;
 }
