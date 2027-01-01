@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## NHS guide: a deadline that has passed (branch `content/nhs-date`)
+
+- 2027-01-01: The NHS guide said some bodies "must" publish an interim security assessment by 31 December 2026. It now says they had to, and to ask for the result. The toolkit's page still states the date.
+
 ## Dates may move back; answers both readers must see again come first (branch `fix/date-back-and-first`)
 
 - 2027-01-01: `source-check` accepts a check date that only moves back when nothing else in the answer changes. NVIDIA NIM's isolation level is dated 12 December again: one reader's yes had moved it.
