@@ -324,12 +324,28 @@ test('a price must be listed with its source and the words it was read in (Simon
   );
 });
 
-test('the day a price was read must be in the text; written comparisons are not held to this', () => {
+test('the day a price was read must be in the text; a comparison page prints it itself', () => {
   const body = 'It costs $260 a unit a month.';
   assert.match(
     priceProblems(priced(PRICE, body))[0],
     /read on 1 January 2027, but the text doesn't show/,
   );
-  const pair = checkArticle(priced('', body), vendors, { pair: true });
-  assert.ok(!pair.failures.some((f) => /price/.test(f)));
+  const pair = (front) =>
+    checkArticle(priced(front, body), vendors, { pair: true }).failures.filter(
+      (f) => /price/.test(f),
+    );
+  assert.deepEqual(pair(PRICE), []);
+  assert.match(pair('')[0], /price \$260 not listed/);
+});
+
+test('amounts between ptu markers are taken from the sums only where the sums were checked', () => {
+  const body =
+    'Read on 1 January 2027.\n\n<!-- ptu:x -->\n\nIt costs $999.\n\n<!-- /ptu -->\n\nAnd $777.';
+  const found = (opts) =>
+    checkArticle(priced(PRICE, body), vendors, opts).failures.filter((f) =>
+      /^price/.test(f),
+    );
+  assert.equal(found({}).length, 2);
+  assert.match(found({ computed: true })[0], /\$777/);
+  assert.equal(found({ computed: true }).length, 1);
 });

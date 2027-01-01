@@ -16,7 +16,6 @@ prices:
   - as_of: "2027-01-01"
     source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     quote: "GPT-5.5 Global 15 $1 $260 $2,652"
-    gives: ["$10,950", "$3,900", "$3,315"]
   - as_of: "2027-01-01"
     source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
@@ -26,7 +25,6 @@ prices:
   - as_of: "2027-01-01"
     source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     quote: "GPT-5.5 Global Input: $5 Cached Input: $0.50 Output: $30"
-    gives: ["$10.00"]
   - as_of: "2027-01-01"
     source: https://www.baseten.co/pricing
     quote: "H100 80 GiB VRAM $0.10833 $6.50"
@@ -95,21 +93,33 @@ Shared endpoints charge for each token. Dedicated capacity charges for time,
 whether or not you use it. So dedicated is cheaper only above a certain volume,
 and that volume depends far more on the model than on the vendor.
 
-On prices published on 1 January 2027, one proprietary model
+<!-- ptu:summary -->
+
+On [prices published](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) on 1 January 2027, one proprietary model
 ([Azure OpenAI](/vendors/azure-openai-ptu/), reserved monthly) broke even at
-about 390 million tokens a month, about as much as the smallest reservation can
-carry, and one open model ([Baseten](/vendors/baseten/))
-at about 26 billion. The [working](#break-even-on-published-prices) is below. If you need dedicated
+about 390 million tokens a month with nothing cached, about as much as the smallest
+reservation can carry. One open model ([Baseten](/vendors/baseten/))
+broke even at about 26 billion. **Caching changes the Azure result:** on the same
+list, with 90% of input cached and very little output, the monthly reservation costs less
+once it is 52% busy.
+
+<!-- /ptu -->
+
+The [working](#break-even-on-published-prices) is below. If you need dedicated
 hosting for isolation or compliance, treat the difference as the price of that,
 not as a saving.
 
 ## Three ways of charging
 
+<!-- ptu:three-ways -->
+
 | Unit | You pay for | Example, 1 January 2027 |
-|---|---|---|
-| Tokens | What you send and receive | [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): GPT-5.5 Global, $5 per million input tokens and $30 per million output |
+| --- | --- | --- |
+| Tokens | What you send and receive | [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): GPT-5.5 Global, $5 per million input tokens, $0.50 cached and $30 per million output |
 | GPU time | Every minute the GPU is up | [Baseten](https://www.baseten.co/pricing): an H100 at $0.10833 a minute, about $6.50 an hour |
 | Reserved throughput | Capacity units, by the hour or for a term | [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/): GPT-5.5 Global, $1 per unit per hour, 15 units minimum |
+
+<!-- /ptu -->
 
 You can't compare these directly. Turn each into a monthly cost at your own
 volume, then compare.
@@ -123,8 +133,10 @@ output token, no cached input, a month of 730 hours, and prices from the
 [Baseten](https://www.baseten.co/pricing) lists. Both prices in each row come from
 the same vendor, for the same model.
 
+<!-- ptu:break-even -->
+
 | Dedicated option | Cost a month | Shared price per million tokens, 4 to 1 mix | Break-even a month | Can it carry that? |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units by the hour | $10,950 | $10.00 | 1.1 billion tokens | No: 15 units carry about 394 million |
 | [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved monthly at $260 each | $3,900 | $10.00 | 390 million tokens | Only if 99% full, day and night |
 | [GPT-5.5 Global](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), 15 units reserved yearly at $2,652 each | $3,315 | $10.00 | 332 million tokens | Only if 84% full, day and night |
@@ -135,13 +147,45 @@ not whether the hardware can serve it. At the prices on the same list,
 26 billion tokens a month is about 10,000 tokens every second, day and night. Ask
 the vendor what one GPU sustains for your model and prompt length. For Azure,
 Microsoft's [sizing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing)
-gives GPT-5.5 1,200 input tokens a minute per PTU and counts an output token as six.
-On the same page's figures, 15 PTUs carry about 394 million tokens a month at this mix
-with no cached input, so hourly billing never catches up with the shared price.
+gives GPT-5.5 1,200 input tokens a minute per PTU,
+and counts an output token as 6
+input tokens. On the same page's figures, 15 PTUs carry about 394 million tokens a month at
+this mix with nothing cached.
 
-What the example shows: even when the shared price is high, reserved capacity pays
-for itself only if you keep it nearly full. When an open model is cheap per token, a dedicated
-GPU rarely wins on price alone.
+<!-- /ptu -->
+
+What the example shows: with nothing cached, reserved Azure capacity pays for itself only
+if you keep it nearly full. When an open model is cheap per token, a dedicated
+GPU has to carry far more to win on price. Baseten's list shows no cached
+price for this model, so caching doesn't lower the shared bill there. Ask what one GPU
+sustains on your cached prompts before you rule it out.
+
+## When much of your input is cached
+
+<!-- ptu:cached -->
+
+The [sizing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing) says cached input uses no PTU capacity on models before
+GPT-6, and Standard still [charges for it](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). So heavily cached traffic, such as
+a chatbot or agent that resends a long prompt, can break even far sooner. By the same
+page's figures, and prices checked on 1 January 2027, this is how busy the 15 units
+must be to cost less than Standard:
+
+| Input that is cached | By the hour | Reserved monthly | Reserved yearly | Prices |
+| --- | --- | --- | --- | --- |
+| 0% | Never | 99% | 84% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 50% | Never | 90% | 76% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 80% | Never | 71% | 60% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 90% | Never | 52% | 44% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 95% | 96% | 34% | 29% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+
+**This table assumes input-heavy traffic: it counts no output.** At the 4 to 1 mix above,
+the same list gives 94% for a monthly reservation and 80% for a yearly one, even
+with 90% cached. From GPT-6 on, cached input uses capacity too. For GPT-6 Sol the same
+list gives about 99% for a monthly reservation, however much is cached. The
+[Azure guide](/guides/azure-openai-ptu-explained/#when-a-ptu-is-cheaper-than-paying-per-token)
+has the full working.
+
+<!-- /ptu -->
 
 ## Idle time decides most of it
 
@@ -207,7 +251,7 @@ some include the serving software and support, and some are a bare machine.
 
 1. Count a normal month's input and output tokens, and the busiest hour.
 2. Price that volume on a shared endpoint, with cached input if you reuse prompts.
-3. Get the vendor's sustained throughput for your model, and work out how many units or GPUs the busiest hour needs.
+3. Get the vendor's sustained throughput for your model at your cached share, and work out how many units or GPUs the busiest hour needs.
 4. Multiply by the hours you can't switch off, and add the regional rate if you need one.
 5. Add the costs above. If dedicated still costs more, that gap is what isolation costs you.
 

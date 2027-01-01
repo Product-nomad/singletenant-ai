@@ -23,11 +23,9 @@ prices:
   - as_of: "2027-01-01"
     source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     quote: "GPT-5.5 Global 15 $1 $260 $2,652"
-    gives: ["$15"]
   - as_of: "2027-01-01"
     source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
     quote: "GPT-5.5 Global Input: $5 Cached Input: $0.50 Output: $30"
-    gives: ["$5.40"]
 sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing
     verified: "2027-01-01"
@@ -112,21 +110,43 @@ different vendors' measures and cannot be compared one for one.
 The method is the same everywhere:
 
 1. Price the smallest reservation you could buy for the hours you need it.
-2. Price your expected token volume at the same model's per-token rates.
+2. Price your expected token volume at the same model's per-token rates, with cached
+   input priced separately.
 3. Compare, then check that the reservation's throughput covers your peak.
 
-With Microsoft's [published GPT-5.5 rates](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) on 1 January 2027
-(estimates, in US dollars): the minimum Global provisioned deployment is 15
-PTUs at $1 per PTU per hour, so $15 an hour. On the same list, Standard Global
-costs $5 per million input tokens and $30 per million output tokens, so $15 buys
-3 million input tokens or 500,000 output tokens.
+<!-- ptu:break-even -->
 
-Step 3 decides it. Microsoft's [sizing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing)
-gives GPT-5.5 1,200 input tokens a minute per PTU, so 15 PTUs carry at most
-1.08 million an hour. On the same list's prices that is $5.40 of Standard traffic,
-so paying by the hour never wins. The same list has a monthly reservation ($260 per PTU
-on Global), which breaks even only when the units are almost always full. The
-[Azure PTU guide](/guides/azure-openai-ptu-explained/) has the sums.
+Microsoft's [published GPT-5.5 rates](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) on 1 January 2027
+(estimates, in US dollars) show how this works. On the same list, the smallest Global deployment is 15
+PTUs at $1 each, so $15 an hour. The same list has Standard Global at $5 per
+million input tokens, $0.50 cached and $30 per million output.
+
+Step 3 decides it, and **caching changes the answer**. Microsoft's
+[sizing guide](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing)
+gives GPT-5.5 1,200 input tokens a minute per PTU,
+and counts an output token as 6
+input tokens. The same page says cached input uses no PTU capacity on models before GPT-6,
+while Standard still charges for it. By the same page's figures, this is how busy the
+15 PTUs must be to cost less than Standard, for traffic that is nearly all input:
+
+| Input that is cached | By the hour | Reserved monthly | Reserved yearly | Prices |
+| --- | --- | --- | --- | --- |
+| 0% | Never | 99% | 84% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 50% | Never | 90% | 76% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 80% | Never | 71% | 60% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 90% | Never | 52% | 44% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| 95% | 96% | 34% | 29% | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+
+Output tokens reduce the gain. With 90% cached and 20 input tokens for every output
+token, the same list gives 81% for a monthly reservation and 69% for a yearly one.
+From GPT-6 on, cached input uses capacity too. For GPT-6 Sol the same list gives about
+99% for a monthly reservation, however much is cached.
+
+<!-- /ptu -->
+
+These sums assume steady use all month and the same caching on both sides. The
+[Azure PTU guide](/guides/azure-openai-ptu-explained/#when-a-ptu-is-cheaper-than-paying-per-token)
+has every assumption and the full table.
 
 Spiky traffic usually favours per-token billing, or a reservation sized for the
 baseline with overflow sent elsewhere; Azure supports this with

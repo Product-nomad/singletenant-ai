@@ -2,6 +2,7 @@
 // before it can merge. Pure, so node --test covers it; scripts/substance-gate.mjs
 // runs it in CI on changed articles and guides.
 import { parse } from 'yaml';
+import { withoutComputed } from './ptu.mjs';
 
 /** False for a stub guide or a draft article. */
 export function isPublished(text) {
@@ -410,7 +411,8 @@ export function datedFacts(body) {
 
 // ---------- prices (Simon, 1 Jan 2027) ----------
 // Every amount of money on an article or guide is in the quote of a `prices` entry, or worked out from one (`gives`), and
-// the day it was read is shown in the text. The daily fact check then looks for each quote again.
+// the day it was read is shown in the text. The daily fact check then looks for each quote again. A comparison page prints that
+// day itself, from the same entries (Simon, 1 Jan 2027).
 const AMOUNT = /[$£€]\s?\d[\d,]*(?:\.\d+)?/g;
 const amounts = (s) =>
   [...String(s).matchAll(AMOUNT)].map((m) => ({
@@ -422,7 +424,7 @@ const inWords = (isoDay) => {
   return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
 };
 
-export function priceFailures(front, body) {
+export function priceFailures(front, body, { pair = false } = {}) {
   const entries = front.prices ?? [];
   const known = new Set(
     entries.flatMap((e) =>
@@ -439,7 +441,7 @@ export function priceFailures(front, body) {
       (a) =>
         `price ${a} not listed in prices (as_of, source, quote, or gives for a worked figure), so it can't be re-checked`,
     ),
-    ...[...new Set(entries.map((e) => inWords(e.as_of)))]
+    ...[...new Set(pair ? [] : entries.map((e) => inWords(e.as_of)))]
       .filter((day) => !body.replace(/\s+/g, ' ').includes(day))
       .map(
         (day) => `prices read on ${day}, but the text doesn't show that date`,
@@ -450,7 +452,8 @@ export function priceFailures(front, body) {
 /**
  * @param {string} text the article or guide file, frontmatter included
  * @param {{name: string, short_name?: string, url: string}[]} vendors
- * @param {{retrofit?: boolean, pair?: boolean}} [opts] pair: a written comparison, whose prices aren't listed;
+ * @param {{retrofit?: boolean, pair?: boolean}} [opts] pair: a written comparison, whose page prints
+ *   the day its prices were read; computed: the amounts between ptu markers have been checked against the recorded prices;
  *   retrofit: an existing page brought up to the rules needs
  *   MIN_PRIMARY_RETROFIT sources and no mapping table (Simon, 20 Dec 2026)
  */
@@ -513,7 +516,18 @@ export function checkArticle(text, vendors, opts = {}) {
         `dated_facts entry ${d.date} needs as_of, source and quote`,
       );
 
-  if (!opts.pair) failures.push(...priceFailures(front, body));
+  failures.push(
+    ...priceFailures(front, body, opts).filter(
+      (f) =>
+        !opts.computed ||
+        !f.startsWith('price $') ||
+        priceFailures(
+          front,
+          cleanBody(withoutComputed(rawBody)),
+          opts,
+        ).includes(f),
+    ),
+  );
 
   const testing = body.match(TESTING);
   if (testing && !/\]\(\/methods\//.test(body))

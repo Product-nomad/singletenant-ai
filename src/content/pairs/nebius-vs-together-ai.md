@@ -17,11 +17,15 @@ sources:
   - url: https://docs.nebius.com/legal/dpa
     verified: "2026-12-24"
   - url: https://www.together.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
     verified: "2026-12-24"
   - url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.together.ai/pricing
+    quote: "NVIDIA HGX H100 $5.49"
 facts:
   nebius:
     data_residency: contractual

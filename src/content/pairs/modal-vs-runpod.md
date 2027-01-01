@@ -7,17 +7,28 @@ verdict: >-
   the software themselves.
 sources:
   - url: https://modal.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://modal.com/docs/guide/endpoints
     verified: "2026-12-24"
   - url: https://www.runpod.io/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.runpod.io/pods/overview
     verified: "2026-12-24"
   - url: https://modal.com/legal/terms
     verified: "2026-12-24"
   - url: https://www.runpod.io/legal/data-processing-agreement
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://modal.com/pricing
+    quote: "Nvidia H100 SXM5 $ 0.001192"
+    gives: ["$4.29"]
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 PCIe at $2.89/hr on Secure Cloud"
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 SXM at $4.39/hr on Secure Cloud"
 facts:
   modal:
     data_residency: contractual

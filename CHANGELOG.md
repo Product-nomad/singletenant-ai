@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Azure break-even with cached input (branch `content/cached-breakeven`)
+
+- 2027-01-01: The Azure PTU, provisioned vs pay-per-token and cost guides said reserved units hardly ever save money. That holds only with little caching. They now show the break-even at 0%, 50%, 80%, 90% and 95% cached input, with the assumptions, and say that GPT-6 and later differ.
+- 2027-01-01: Those figures are worked out from the prices recorded in the guides (`src/lib/ptu.mjs`, `npm run build` stops if they don't match). After a price changes: `node scripts/ptu-figures.mjs --write`.
+- 2027-01-01: Written comparisons list their prices too (26 of them), show the day they were read, and are held to the same check.
+
 ## Every article and guide passes the quality check (branch `content/pass-the-gate`)
 
 - 2027-01-01: The Azure, Bedrock, UK public sector, UK buyer and sovereignty pages were read again against the vendors' and regulators' own pages and corrected, along with the two cost guides and six Bedrock comparisons. Prices show their source and the day they were read.

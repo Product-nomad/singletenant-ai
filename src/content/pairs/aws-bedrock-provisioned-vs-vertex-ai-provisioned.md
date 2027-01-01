@@ -6,6 +6,8 @@ verdict: >-
   hour with no commitment. Vertex AI (now the Gemini platform) suits teams that need Gemini models, or guaranteed
   capacity for a short event.
 sources:
+  - url: https://cloud.google.com/model-garden/pricing
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
     verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
@@ -13,11 +15,22 @@ sources:
   - url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
     verified: "2026-12-24"
   - url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
   - url: https://cloud.google.com/terms/service-terms
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://aws.amazon.com/bedrock/pricing/
+    quote: "Embed 3 English $7.12 $6.76 $6.41"
+  - as_of: "2027-01-01"
+    source: https://cloud.google.com/model-garden/pricing
+    quote: "1 week commit $7.14 $7.854"
+  - as_of: "2027-01-01"
+    source: https://cloud.google.com/model-garden/pricing
+    quote: "1 year commit $2.739726027 $3.01369863"
+    gives: ["$2.74"]
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual
@@ -64,7 +77,7 @@ terms](https://cloud.google.com/blog/products/ai-machine-learning/provisioned-th
 for some models, meant for events such as a product launch.
 
 AWS's [pricing page](https://aws.amazon.com/bedrock/pricing/) prices only a few models, such as
-Cohere Embed 3 English at $6.76 per unit per hour on a one-month term (1 January 2027). On 28 December 2026 Google's
+Cohere Embed 3 English at $6.76 per unit per hour on a one-month term (1 January 2027). On the same day Google's
 [pricing page](https://cloud.google.com/model-garden/pricing) had one scale unit at $7.14 per hour
 on a one-week term and about $2.74 on a one-year term, on the global endpoint. The two units hold
 different amounts of work, so compare them on your own traffic.

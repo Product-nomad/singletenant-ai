@@ -13,11 +13,15 @@ sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
   - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual

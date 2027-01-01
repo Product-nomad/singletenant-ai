@@ -7,9 +7,9 @@ verdict: >-
   model from its hub on a machine of their choice, starting small.
 sources:
   - url: https://huggingface.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-24"
   - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
@@ -18,6 +18,13 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.fireworks.ai/tools-sdks/firectl/commands/deployment-create
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
+  - as_of: "2027-01-01"
+    source: https://huggingface.co/pricing
+    quote: "Dedicated inference, starting at $0.033/hour"
 facts:
   fireworks-ai:
     data_residency: unknown

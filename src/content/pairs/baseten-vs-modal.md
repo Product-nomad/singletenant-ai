@@ -7,9 +7,9 @@ verdict: >-
   list prices per GPU, or a contract term on where data is processed.
 sources:
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://modal.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.baseten.co/hosting-options/single-tenant
     verified: "2026-12-24"
   - url: https://docs.baseten.co/hosting-options/self-hosted
@@ -24,6 +24,14 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.baseten.co/deployment/regional-environments
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://modal.com/pricing
+    quote: "Nvidia H100 SXM5 $ 0.001192"
+    gives: ["$4.29"]
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "H100 80 GiB VRAM $0.10833 $6.50"
 facts:
   baseten:
     data_residency: stated

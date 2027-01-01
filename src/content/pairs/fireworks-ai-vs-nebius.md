@@ -15,13 +15,17 @@ sources:
   - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
     verified: "2026-12-24"
   - url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-24"
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
 facts:
   fireworks-ai:
     data_residency: unknown

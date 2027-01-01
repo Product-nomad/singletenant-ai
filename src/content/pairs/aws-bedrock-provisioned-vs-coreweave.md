@@ -13,11 +13,15 @@ sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://www.coreweave.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.coreweave.com/security
     verified: "2026-12-24"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.coreweave.com/pricing
+    quote: "NVIDIA HGX H100 8 80 128 2,048 61.44 $64.56 $22.24 $8.07"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual

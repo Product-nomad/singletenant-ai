@@ -7,9 +7,9 @@ verdict: >-
   only need inference and want dedicated GPUs that switch off when idle.
 sources:
   - url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
     verified: "2026-12-24"
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
@@ -22,6 +22,20 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/security/privacy/fedramp
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
+  - as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "$0.070 / DBU Includes cloud instance cost"
+    gives: ["$7.00"]
+figures:
+  - name: Databricks units an H100 uses in an hour
+    value: 100
+    as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "H100 or equivalent 1GPU 100.00 8GPU 800.00"
 facts:
   databricks-model-serving:
     data_residency: stated
