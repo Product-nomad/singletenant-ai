@@ -11,11 +11,18 @@ sources:
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
     verified: "2026-12-24"
   - url: https://www.coreweave.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://fireworks.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.coreweave.com/pricing
+    quote: "NVIDIA HGX H100 8 80 128 2,048 61.44 $64.56 $22.24 $8.07"
+  - as_of: "2027-01-01"
+    source: https://fireworks.ai/pricing
+    quote: "H100 80 GB $0.134 $8.00"
 facts:
   coreweave:
     data_residency: unknown

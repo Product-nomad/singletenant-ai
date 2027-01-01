@@ -11,17 +11,30 @@ sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://aws.amazon.com/bedrock/pricing/
+    quote: "Embed 3 English $7.12 $6.76 $6.41"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Regional 15 $2 $286 $2,916"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual
@@ -68,7 +81,7 @@ Embed 3 English at $6.76 per unit per hour on a one-month term (1 January 2027).
 models. It is sold in provisioned throughput units (PTUs), [billed by the hour or through
 one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
-On 24 December 2026, [the price
+On 1 January 2027, [the price
 list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
 per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum.
 

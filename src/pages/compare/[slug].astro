@@ -91,6 +91,17 @@ const bOnly = b.data.deployment_models.filter(
 // Headline date: the older of the two profiles' last_verified, so the page
 // never looks fresher than its stalest side.
 const lastVerified = oldest([a.data.last_verified, b.data.last_verified]);
+// The day the analysis's prices were read: the oldest, like every other date on the site.
+const pricesRead = analysis?.data.prices.length
+  ? new Date(
+      oldest(analysis.data.prices.map((p) => p.as_of)),
+    ).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : undefined;
 
 // Data-derived key differences (thin-page mitigation), every line computed
 // from the two YAML records; unknowns say "not verified".
@@ -149,6 +160,11 @@ const noIndex = !pairIsIndexable(a.full, b.full);
         <div class="prose pair-analysis">
           <Analysis />
         </div>
+        {pricesRead && (
+          <p class="text-sm" style="color: var(--color-ink-soft);">
+            Prices last read on the vendors' own pages: {pricesRead}.
+          </p>
+        )}
         <VerifiedLine date={analysis.data.last_verified} note="(every source below)" />
         <details class="pair-sources">
           <summary>Sources ({analysis.data.sources.length})</summary>

@@ -7,9 +7,9 @@ verdict: >-
   price, with less to set up.
 sources:
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.together.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.together.ai/dedicated-inference
     verified: "2026-12-30"
   - url: https://docs.baseten.co/hosting-options/single-tenant
@@ -20,6 +20,13 @@ sources:
     verified: "2026-12-30"
   - url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.together.ai/pricing
+    quote: "NVIDIA HGX H100 $5.49"
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "H100 80 GiB VRAM $0.10833 $6.50"
 facts:
   baseten:
     data_residency: stated

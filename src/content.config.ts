@@ -6,6 +6,7 @@ import { isJurisdiction } from './schemas/jurisdictions.mjs';
 import { pairSchema } from './schemas/pair.mjs';
 import {
   datedFactsSchema,
+  figuresSchema,
   isoDate,
   pricesSchema,
   vendorSchema,
@@ -67,6 +68,7 @@ const articles = defineCollection({
     draft: z.boolean().default(false),
     dated_facts: datedFactsSchema,
     prices: pricesSchema,
+    figures: figuresSchema,
   }),
 });
 

@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · Advice on when reserved capacity saves money says what share of the input is cached, and how much output
+  there is. The Azure break-even figures are worked out in code from the recorded prices, so the three cost guides always
+  match. Prices in written comparisons are listed and looked for every 28 days, like those in guides. `src/lib/ptu.mjs`.
 - **2027-01-01** · Every published article and guide passes our own quality check, with prices, dates and claims read on the
   vendor's or regulator's page, not just linked. Each price shows its source and check date and is listed in the page's
   `prices`, so prices and dates are looked for again every 28 days, free. "Why Not verified" is merged into the

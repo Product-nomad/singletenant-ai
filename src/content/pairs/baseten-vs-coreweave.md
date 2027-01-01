@@ -9,15 +9,22 @@ sources:
   - url: https://www.coreweave.com/security
     verified: "2026-12-24"
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.coreweave.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.baseten.co/hosting-options/single-tenant
     verified: "2026-12-24"
   - url: https://docs.baseten.co/hosting-options/self-hosted
     verified: "2026-12-24"
   - url: https://docs.baseten.co/deployment/regional-environments
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.coreweave.com/pricing
+    quote: "NVIDIA HGX H100 8 80 128 2,048 61.44 $64.56 $22.24 $8.07"
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "H100 80 GiB VRAM $0.10833 $6.50"
 facts:
   baseten:
     data_residency: stated

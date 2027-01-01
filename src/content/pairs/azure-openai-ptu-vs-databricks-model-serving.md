@@ -9,17 +9,37 @@ sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
     verified: "2026-12-24"
   - url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/resources/databricks-geos
     verified: "2026-12-30"
   - url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "$0.070 / DBU Includes cloud instance cost"
+    gives: ["$7.00"]
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Regional 15 $2 $286 $2,916"
+figures:
+  - name: Databricks units an H100 uses in an hour
+    value: 100
+    as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "H100 or equivalent 1GPU 100.00 8GPU 800.00"
 facts:
   azure-openai-ptu:
     data_residency: contractual
@@ -56,7 +76,7 @@ and your own, inside a data platform. Databricks also runs on Azure, so some tea
 The Azure product has a published price per unit. It is sold in provisioned throughput units
 (PTUs), [billed by the hour or through one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
-On 24 December 2026, [the price
+On 1 January 2027, [the price
 list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
 per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Databricks
 sells its own [provisioned

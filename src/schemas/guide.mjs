@@ -9,6 +9,7 @@ import { z } from 'astro/zod';
 import { isJurisdiction } from './jurisdictions.mjs';
 import {
   datedFactsSchema,
+  figuresSchema,
   isoDate,
   pricesSchema,
   sourceUrl,
@@ -40,6 +41,7 @@ export const guideSchema = z
       .describe('Primary sources, each with the date it was checked'),
     dated_facts: datedFactsSchema,
     prices: pricesSchema,
+    figures: figuresSchema,
   })
   .strict()
   .superRefine((val, ctx) => {

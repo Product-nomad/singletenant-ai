@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { staleFacts } from '../src/lib/pair-facts.mjs';
+import { PTU_GUIDES, ptuIssues } from '../src/lib/ptu.mjs';
 import {
   checkArticle,
   existingPages,
@@ -51,6 +52,13 @@ const vendors = readdirSync('src/content/vendors')
   .filter((f) => f.endsWith('.yaml'))
   .map((f) => parse(readFileSync(`src/content/vendors/${f}`, 'utf8')));
 
+// The three cost guides hold figures worked out from their recorded prices (src/lib/ptu.mjs); they are checked together.
+const ptu = PTU_GUIDES.every((p) => existsSync(p))
+  ? ptuIssues(
+      Object.fromEntries(PTU_GUIDES.map((p) => [p, readFileSync(p, 'utf8')])),
+    )
+  : ['one of the three cost guides is missing (src/lib/ptu.mjs)'];
+
 let checked = 0;
 let failed = 0;
 for (const path of files) {
@@ -66,7 +74,12 @@ for (const path of files) {
   const r = checkArticle(text, vendors, {
     retrofit: retrofit || pair || existing.has(path),
     pair,
+    computed: PTU_GUIDES.includes(path),
   });
+  if (PTU_GUIDES.includes(path) && ptu.length) {
+    r.failures.push(...ptu);
+    r.ok = false;
+  }
   if (pair) {
     const front = parse(text.match(/^---\n([\s\S]*?)\n---/)[1]);
     for (const i of staleFacts(front, vendors))

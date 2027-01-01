@@ -235,6 +235,17 @@ hr {
   color: var(--color-ink-soft);
 }
 
+/* Space between the columns of a table in an article or guide. */
+.prose table {
+  margin-bottom: 1.5rem;
+}
+
+.prose :is(th, td) {
+  padding: 0.35rem 1rem 0.35rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
 /* Tables in articles and guides scroll inside themselves on a phone, so the page never scrolls sideways. */
 @media (max-width: 40rem) {
   .prose table {

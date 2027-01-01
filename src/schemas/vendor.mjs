@@ -104,6 +104,31 @@ export const pricesSchema = z
   .default([])
   .describe('Published prices the daily fact check looks for again');
 
+// A published figure that isn't a price but that a sum on the page rests on, such as what one unit carries (Simon, 1 Jan 2027).
+// Looked for again like a price.
+export const figuresSchema = z
+  .array(
+    z
+      .object({
+        name: z.string().min(1),
+        value: z.number(),
+        as_of: isoDate,
+        source: sourceUrl,
+        quote: z.string().min(20).describe('Verbatim from the source'),
+      })
+      .strict()
+      .refine(
+        (f) =>
+          f.value === 0 ||
+          (f.quote.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) ?? []).some(
+            (n) => Number(n) === f.value,
+          ),
+        'the quote must show the value',
+      ),
+  )
+  .default([])
+  .describe('Published figures the daily fact check looks for again');
+
 export const maxWords = (limit, label) =>
   z
     .string()

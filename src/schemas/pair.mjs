@@ -4,7 +4,13 @@
 // list and these files in step. Same evidence rule as vendor data: every
 // source carries the date it was checked, and last_verified is the oldest.
 import { z } from 'astro/zod';
-import { datedFactsSchema, isoDate, sourceUrl } from './vendor.mjs';
+import {
+  datedFactsSchema,
+  figuresSchema,
+  isoDate,
+  pricesSchema,
+  sourceUrl,
+} from './vendor.mjs';
 
 export const pairSchema = z
   .object({
@@ -38,6 +44,8 @@ export const pairSchema = z
       )
       .optional(),
     dated_facts: datedFactsSchema,
+    prices: pricesSchema,
+    figures: figuresSchema,
   })
   .strict()
   .refine(

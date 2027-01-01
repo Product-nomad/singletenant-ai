@@ -13,7 +13,7 @@ sources:
   - url: https://docs.nebius.com/legal/dpa
     verified: "2026-12-24"
   - url: https://www.baseten.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy
     verified: "2026-12-24"
   - url: https://nebius.com/services/token-factory/enterprise-grade-inference
@@ -24,6 +24,10 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.baseten.co/deployment/regional-environments
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.baseten.co/pricing
+    quote: "H100 80 GiB VRAM $0.10833 $6.50"
 facts:
   baseten:
     data_residency: stated

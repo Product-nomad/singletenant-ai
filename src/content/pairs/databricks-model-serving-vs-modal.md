@@ -7,9 +7,9 @@ verdict: >-
   code and models for less per GPU hour, with a contract term on where data is processed.
 sources:
   - url: https://modal.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.databricks.com/product/pricing/model-serving
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-24"
   - url: https://modal.com/legal/terms
@@ -24,6 +24,21 @@ sources:
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/security/privacy/fedramp
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://modal.com/pricing
+    quote: "Nvidia H100 SXM5 $ 0.001192"
+    gives: ["$4.29"]
+  - as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "$0.070 / DBU Includes cloud instance cost"
+    gives: ["$7.00"]
+figures:
+  - name: Databricks units an H100 uses in an hour
+    value: 100
+    as_of: "2027-01-01"
+    source: https://www.databricks.com/product/pricing/model-serving
+    quote: "H100 or equivalent 1GPU 100.00 8GPU 800.00"
 facts:
   databricks-model-serving:
     data_residency: stated

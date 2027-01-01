@@ -7,15 +7,25 @@ verdict: >-
   control.
 sources:
   - url: https://huggingface.co/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-24"
   - url: https://huggingface.co/privacy
     verified: "2026-12-24"
   - url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://huggingface.co/pricing
+    quote: "Dedicated inference, starting at $0.033/hour"
+  - as_of: "2027-01-01"
+    source: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
+    quote: "Subscription (Includes support²) 1 year $4,500 / GPU"
+  - as_of: "2027-01-01"
+    source: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
+    quote: "Consumption / Pay as you go $1 / hour / GPU + CSP Instance Cost(s)"
 facts:
   huggingface-inference-endpoints:
     data_residency: unknown

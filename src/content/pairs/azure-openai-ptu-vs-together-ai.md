@@ -9,9 +9,9 @@ sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.together.ai/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://www.together.ai/dedicated-inference
     verified: "2026-12-30"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
@@ -20,6 +20,19 @@ sources:
     verified: "2026-12-30"
   - url: https://support.together.ai/articles/8079447813-eu-data-centers-and-dedicated-model-deployment
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.together.ai/pricing
+    quote: "NVIDIA HGX H100 $5.49"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Regional 15 $2 $286 $2,916"
 facts:
   azure-openai-ptu:
     data_residency: contractual
@@ -54,7 +67,7 @@ also rents dedicated GPUs by the hour.
 The Azure product has a price per unit. It is sold in provisioned throughput units (PTUs), [billed
 by the hour or through one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
-On 24 December 2026, [the price
+On 1 January 2027, [the price
 list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
 per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. Together
 [publishes GPU prices](https://www.together.ai/pricing): $5.49 an hour for an H100.

@@ -11,15 +11,23 @@ sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://modal.com/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://modal.com/docs/guide/endpoints
     verified: "2026-12-24"
   - url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://aws.amazon.com/agreement/
     verified: "2026-12-24"
   - url: https://modal.com/legal/terms
     verified: "2026-12-24"
+prices:
+  - as_of: "2027-01-01"
+    source: https://modal.com/pricing
+    quote: "Nvidia H100 SXM5 $ 0.001192"
+    gives: ["$4.29"]
+  - as_of: "2027-01-01"
+    source: https://aws.amazon.com/bedrock/pricing/
+    quote: "Embed 3 English $7.12 $6.76 $6.41"
 facts:
   aws-bedrock-provisioned:
     data_residency: contractual

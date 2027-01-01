@@ -7,11 +7,11 @@ verdict: >-
   themselves.
 sources:
   - url: https://www.runpod.io/pricing
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-24"
   - url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - url: https://docs.runpod.io/pods/overview
     verified: "2026-12-24"
   - url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
@@ -20,6 +20,23 @@ sources:
     verified: "2026-12-30"
   - url: https://www.runpod.io/legal/data-processing-agreement
     verified: "2026-12-30"
+prices:
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 PCIe at $2.89/hr on Secure Cloud"
+  - as_of: "2027-01-01"
+    source: https://www.runpod.io/pricing
+    quote: "Runpod rents the H100 SXM at $4.39/hr on Secure Cloud"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+    gives: ["$15"]
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Data Zone 15 $1.10 $286 $2,916"
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Regional 15 $2 $286 $2,916"
 facts:
   azure-openai-ptu:
     data_residency: contractual
@@ -54,7 +71,7 @@ and the software.
 The Azure product has a minimum size. It is sold in provisioned throughput units (PTUs), [billed
 by the hour or through one-month or one-year
 reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing).
-On 24 December 2026, [the price
+On 1 January 2027, [the price
 list](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) had GPT-5.5 at $1 per PTU
 per hour on Global, $1.10 in a data zone and $2 in one region, with a 15-PTU minimum. On the same
 list, that makes $15 an hour the smallest Global deployment.
