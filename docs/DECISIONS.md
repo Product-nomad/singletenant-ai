@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · The box's meter counts Sonnet at its list price, $2 in and $10 out (was $6 and $22.50), so the fact check can read more answers a day and
+  aim for a full cycle of about three weeks, inside its $18.80 a month and 5% of Simon's weekly Claude limit. The pause at 80%, the evidence rules and the
+  number of new articles don't change. One fault that stops several jobs is one Telegram, and a repair is told as "Fixed, waiting for the next run to prove
+  it" with the time. vpc-config `platform/config.json`, `alerts.py`; `src/lib/verify-desk.mjs`.
 - **2027-01-01** · The automatic runs use Simon's Claude plan, so their limits follow what is useful, not a cap that isn't real money: $40 a
   month on the meter with a stop at $32 (was $20 and $16), and a separate $5 a month for real money such as DataForSEO. The extra goes to fact
   checks and corrections first; no more new articles. Sonnet is the second reader for every answer. The runs wait once 80% of the weekly

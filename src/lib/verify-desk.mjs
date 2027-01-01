@@ -137,10 +137,10 @@ export const pageCount = (units) => new Set(units.flatMap((u) => u.urls)).size;
 // A day reads whole pages up to DAY_CHARS of text, oldest check first. CANDIDATES pages are opened, which is free; what
 // doesn't fit stays oldest and is first tomorrow. The gate spreads the month's money, so a dear day means a day off.
 const STATED = 'yes';
-export const CANDIDATES = 10;
-// 300,000 characters are about 125,000 tokens: both readings are then about $0.90 on the box's meter (1 January 2027). A larger
-// day reads more answers for the same use, because answers share pages.
-export const DAY_CHARS = 300_000;
+export const CANDIDATES = 20;
+// 400,000 characters are about 170,000 tokens: both readings are then about $0.65 on the box's meter (1 January 2027). That is as much
+// as the second reader holds, and with the fact checks' share of the month it brings a full cycle to about three weeks.
+export const DAY_CHARS = 400_000;
 // One page may be longer than a day's share, up to what one reading can hold.
 export const PAGE_CHARS = 400_000;
 
