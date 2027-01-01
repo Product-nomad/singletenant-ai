@@ -13,6 +13,5 @@ answer agrees (`scripts/second-reader.mjs`). Never fill a field from memory, pre
 
 | Vendor | Field | Cited source | Why not confirmed | Since |
 |---|---|---|---|---|
-| vertex-ai-provisioned | renamed | https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput, https://cloud.google.com/security/compliance/services-in-scope | Google has renamed the platform again: https://cloud.google.com/terms/data-residency says "Gemini platform (formerly Gemini Enterprise Agent Platform)", and the product page now says "Gemini platform". The same old name is in `notes`. | 2027-01-01 |
 | fireworks-ai | sovereignty.parent_jurisdiction | https://fireworks.ai/terms-of-service | The page names Fireworks.ai, Inc. and Delaware law, not where the company is incorporated; nor do its privacy and data processing pages. No record in the GLEIF company register. | 2027-01-01 |
 | runpod | sovereignty.parent_jurisdiction | https://www.runpod.io/legal/terms-of-service | The page names Runpod, Inc. and Delaware law, not where the company is incorporated; nor do its privacy and data processing pages. No record in the GLEIF company register. | 2027-01-01 |

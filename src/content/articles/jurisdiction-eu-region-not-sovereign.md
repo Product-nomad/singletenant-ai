@@ -110,7 +110,8 @@ region. On our current data that is
 [Fireworks AI](/vendors/fireworks-ai/),
 [Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/),
 [Modal](/vendors/modal/), [RunPod](/vendors/runpod/) and
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/). Every one
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/)
+(Google now calls Vertex AI the Gemini platform). Every one
 has a US parent jurisdiction. Some go further on residency: AWS, Azure, Modal
 and Vertex AI commit in their contract terms to keeping data in a
 customer-chosen region, while Baseten and Databricks state it only on their own

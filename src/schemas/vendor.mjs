@@ -323,10 +323,16 @@ export const vendorSchema = z
       .optional()
       .describe('Name for search titles; display only, not a claim'),
     renamed: z
-      .object({ from: z.string().min(1), to: z.string().min(1) })
+      .object({
+        from: z.string().min(1),
+        to: z.string().min(1),
+        between: z.string().min(1).optional(),
+      })
       .strict()
       .optional()
-      .describe('Product renamed by the vendor; displayed "from (now to)"'),
+      .describe(
+        'Product renamed by the vendor; displayed "from (now to)". between: a name it carried in between, kept visible because buyers still search for it',
+      ),
     url: evidenceUrl.describe('Vendor homepage'),
     category: z.enum(CATEGORIES),
     tagline: maxWords(12, 'tagline').describe('Factual, no hype'),

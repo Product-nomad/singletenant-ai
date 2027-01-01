@@ -3,7 +3,7 @@ pair: aws-bedrock-provisioned-vs-vertex-ai-provisioned
 last_verified: "2026-12-24"
 verdict: >-
   Amazon Bedrock suits teams that serve a customised model, or that want to buy by the
-  hour with no commitment. Vertex AI suits teams that need Gemini models, or guaranteed
+  hour with no commitment. Vertex AI (now the Gemini platform) suits teams that need Gemini models, or guaranteed
   capacity for a short event.
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html

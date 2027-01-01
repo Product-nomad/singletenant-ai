@@ -77,7 +77,8 @@ which names Amazon Bedrock and excludes Bedrock Marketplace.
 
 Google's [services in scope](https://cloud.google.com/security/compliance/services-in-scope)
 list "Generative AI on Gemini Enterprise Agent Platform (formerly Generative AI
-on Vertex AI)". Microsoft publishes a
+on Vertex AI)", though Google has since [renamed it the Gemini
+platform](https://docs.cloud.google.com/gemini/platform/name-changes). Microsoft publishes a
 [list of audited services](https://servicetrust.microsoft.com/DocumentPage/7adf2d9e-d7b5-4e71-bad8-713e6a183cf3)
 that ticks Foundry Models, which include OpenAI's. None of the three lists says whether a provisioned or dedicated option
 inside the service is covered.

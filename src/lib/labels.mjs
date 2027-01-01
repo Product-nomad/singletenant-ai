@@ -125,13 +125,17 @@ export const displayName = (data) =>
 
 // Every name a reader might know the product by, for structured data
 // (alternateName) and on-site search. Excludes the primary `name`.
-/** @param {{ name: string, renamed?: { from: string, to: string } }} data */
+/** @param {{ name: string, renamed?: { from: string, to: string, between?: string } }} data */
 export const alternateNames = (data) =>
   data.renamed
-    ? [...new Set([data.renamed.to, data.renamed.from])].filter(
-        (n) => n !== data.name,
-      )
+    ? [
+        ...new Set([data.renamed.to, data.renamed.between, data.renamed.from]),
+      ].filter((n) => n && n !== data.name)
     : [];
+
+/** The rename in words, with any name in between. @param {{ from: string, to: string, between?: string }} r */
+export const renameLine = (r) =>
+  `${r.from} is now ${r.to}${r.between ? `. In between it was called ${r.between}` : ''}`;
 
 // Display names for the per-field keys in a vendor's sources[] (see
 // SOURCE_FIELDS in src/schemas/vendor.mjs); compliance.<CERT> reuses the cert
