@@ -34,6 +34,7 @@ import {
   fitItems,
   SECOND_LIMIT,
   secondAnswer,
+  secondCap,
   secondQuestions,
 } from '../src/lib/second-reader.mjs';
 
@@ -161,18 +162,7 @@ const commands = {
       }
       return cache.get(url);
     };
-    // The stronger model for a change that fits it; the cheaper one, with the same rules and whole pages, for long pages and
-    // for a second look at an answer the first reader left open.
-    const sonnet = fitItems(
-      items.filter((i) => i.change),
-      pageOf,
-      SECOND_LIMIT.sonnet,
-    );
-    const strong =
-      sonnet.items.length > 0 &&
-      !sonnet.waiting.length &&
-      process.env.SECOND_MODEL !== 'haiku';
-    const fit = strong ? sonnet : fitItems(items, pageOf, SECOND_LIMIT.haiku);
+    const fit = fitItems(items, pageOf, SECOND_LIMIT);
     save(ASKED, {
       items: fit.items.map(({ key, fact, field, urls, statement }) => ({
         key,
@@ -194,8 +184,8 @@ const commands = {
     );
     console.log(
       JSON.stringify({
-        model: strong ? 'sonnet' : 'haiku',
-        cap: strong || fit.chars > 120_000 ? 0.2 : 0.1,
+        model: 'sonnet', // for every answer (Simon, 1 Jan 2027)
+        cap: secondCap(fit.chars, fit.items.length),
         chars: fit.chars,
         items: fit.items.length,
         waiting: fit.waiting.length,

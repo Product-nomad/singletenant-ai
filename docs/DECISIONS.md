@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · The automatic runs use Simon's Claude plan, so their limits follow what is useful, not a cap that isn't real money: $40 a
+  month on the meter with a stop at $32 (was $20 and $16), and a separate $5 a month for real money such as DataForSEO. The extra goes to fact
+  checks and corrections first; no more new articles. Sonnet is the second reader for every answer. The runs wait once 80% of the weekly
+  Claude limit is used. They are called automatic runs, not paid runs. Replaces the $20 cap of 12 December and "leave Sonnet off" of 1 January.
+  vpc-config `platform/config.json`, `src/lib/second-reader.mjs`, `OWNERSHIP.md`.
 - **2027-01-01** · Advice on when reserved capacity saves money says what share of the input is cached, and how much output
   there is. The Azure break-even figures are worked out in code from the recorded prices, so the three cost guides always
   match. Prices in written comparisons are listed and looked for every 28 days, like those in guides. `src/lib/ptu.mjs`.

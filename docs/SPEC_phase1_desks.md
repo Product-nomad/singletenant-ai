@@ -60,7 +60,7 @@ So the site never had a recurring article job.
 |---|---|---|
 | Merge, deploy, live-commit, smoke and revert path (fixes A to F) | vpc-config `scripts/singletenant/deploy-lib.sh`, 16 tests | every desk |
 | `/version.txt` live-commit marker | `src/pages/version.txt.ts` | every desk |
-| Spend ledger and cap | vpc-config `scripts/singletenant/spend.py` (combined $20 since 12 Dec) | every desk |
+| Spend ledger and cap | vpc-config `scripts/singletenant/spend.py` (limits: `OWNERSHIP.md`) | every desk |
 | Claude run wrapper with deny list (no git, gh, curl, ops or charter edits) | `autopilot.sh` `run_claude` | every Claude desk |
 | Freshness check (warning at day 50, alarm at day 60) | `npm run freshness` | verification, escalation |
 | Source rendering and checks | `scripts/render-text.mjs`, `scripts/source-check.mjs`, `npm run validate`, `npm run linkcheck` | discovery, verification, articles |
@@ -257,6 +257,9 @@ week.
 
 ### 5.3 Spend cap
 
+**Replaced on 1 January 2027 by the limits in `OWNERSHIP.md`** ($40 and $32 on the Claude meter, $5 of real money, a pause at 80% of the
+weekly Claude limit). What follows is the December plan, kept for the record.
+
 The cap is $20 a month across all autonomous runs, Claude and DataForSEO together (decision 10.1, 12 Dec). It is
 enforced by `spend.py` since 12 Dec.
 
@@ -389,7 +392,7 @@ digest Doc append. It includes:
 (the submission form) is a Phase 2 item.
 
 **Defaults used** (each can be overridden by changing this spec):
-1. **The $20 cap includes DataForSEO.** "Across all autonomous runs" is read as one combined figure. Already
+1. **The $20 cap includes DataForSEO** (until 1 January 2027; see 5.3). "Across all autonomous runs" is read as one combined figure. Already
    implemented in `spend.py` and `WAYS_OF_WORKING.md`.
 2. **New vendor profiles keep the 48-hour window.** The Content Plan's desk table says new vendors auto-merge, but
    decision 10.2 covers articles only, and `OWNERSHIP.md` lists a new vendor as higher risk. A wrong inclusion is the

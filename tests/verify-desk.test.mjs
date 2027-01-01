@@ -673,7 +673,18 @@ test('pages that each back their own part confirm the answer together', () => {
   assert.deepEqual(r.confirmed, [N]);
   assert.deepEqual(r.backing[N].map((b) => b.url).sort(), [B, A].sort());
   assert.deepEqual(r.incomplete_units, []);
-  assert.deepEqual(secondItems(plan, r), [], 'nothing left to ask');
+  const asked = secondItems(plan, r);
+  assert.deepEqual(
+    asked.map((i) => [i.key, i.to, i.statement]),
+    [[N, 'yes', NOTE]],
+    'an answer the first reader confirmed is asked too',
+  );
+  plan.units[0].same = [{ id: N, verdict: 'confirmed', quotes }];
+  assert.deepEqual(
+    secondItems(plan, r),
+    [],
+    'two readers have confirmed these very words before',
+  );
   const both = applyConfirmations(
     JOINT,
     [{ ...plan.units[0].claims[0] }],
@@ -769,8 +780,13 @@ test('a source that backs nothing comes off only when both readers give the answ
   assert.deepEqual([used.dropped, used.idle], [{}, {}], 'one of them used it');
   for (const second of [{ answer: 'unknown' }, { why: 'no second reading' }]) {
     const r = after(second);
-    assert.deepEqual([r.dropped, r.confirmed], [{}, [P]]);
+    assert.deepEqual([r.dropped, r.confirmed], [{}, []], 'one reader only');
     assert.deepEqual(r.incomplete_units, ['acme#pricing'], 'read again');
+    assert.equal(
+      !!r.unconfirmed[0].ours,
+      !second.answer,
+      'a reading we lack is not the page’s fault',
+    );
   }
   const no = after({ answer: 'false' });
   assert.deepEqual([no.dropped, no.confirmed], [{}, []]);
@@ -949,4 +965,37 @@ test('a change in how many menu lines the reader left out is not a change on the
     '2027-01-02',
   );
   assert.deepEqual(unchanged(u, seen, page(12), '2027-01-20'), []);
+});
+
+test('an answer is dated only when the first reader and a blind second one both give it', () => {
+  const plan = joint('pricing');
+  const first = judge(
+    plan,
+    [
+      {
+        id: P,
+        verdict: 'confirmed',
+        quotes: ['One unit costs $5 an hour', 'Capacity is sold in units'],
+      },
+    ],
+    on(),
+  );
+  assert.deepEqual([first.confirmed, first.idle], [[P], {}]);
+  const items = secondItems(plan, first);
+  assert.deepEqual(
+    items.map((i) => i.key),
+    [P],
+  );
+  const after = (second) => withSecond(plan, first, items, () => second);
+  const q = { url: A, quote: 'One unit costs $5 an hour' };
+  const yes = after({ answer: 'true', quotes: [q] });
+  assert.deepEqual(
+    [yes.confirmed, yes.first_pass_confirmed, yes.second_pass_confirmed],
+    [[P], 1, 0],
+  );
+  const no = after({ answer: 'false', quotes: [q] });
+  assert.deepEqual([no.confirmed, no.first_pass_confirmed], [[], 0]);
+  assert.match(no.unconfirmed[0].reason, /two readers differ/);
+  assert.ok(!no.unconfirmed[0].ours, 'flagged for the discovery desk');
+  assert.deepEqual(no.incomplete_units, ['acme#pricing']);
 });

@@ -10,7 +10,17 @@ import {
 import { backedBy } from './quotes.mjs';
 
 /** Characters of page text one reading may hold. Past this, items wait: fewer answers, never part of a page. */
-export const SECOND_LIMIT = { sonnet: 90_000, haiku: 330_000 };
+// It is as much as one answer's own pages may hold (PAGE_CHARS in verify-desk.mjs), so a day the first reader read always fits.
+export const SECOND_LIMIT = 400_000;
+
+/** USD to set aside for one Sonnet reading, at the box's meter prices (vpc-config platform/config.json): $6 in, $22.50 out. */
+export function secondCap(chars, questions) {
+  const tokens = { in: chars / 2.3 + 3_000, out: 2_000 + questions * 650 };
+  const usd = (tokens.in * 6 + tokens.out * 22.5) / 1e6;
+  return Math.min(1.3, Math.max(0.1, Math.ceil(usd * 20) / 20));
+}
+
+export const NOT_STATED = "the pages don't state all of it";
 
 /**
  * What the second reader is asked. Items: { key, name, field, value, urls, statement? }. For an answer, nothing here says what
@@ -59,7 +69,7 @@ export function secondAnswer(item, row) {
   if (!row) return { why: 'the second reader gave no answer' };
   const quotes = backedBy(item.pages, row);
   if (item.statement) {
-    if (row.answer !== 'yes') return { why: "the pages don't state all of it" };
+    if (row.answer !== 'yes') return { why: NOT_STATED };
     return quotes.length
       ? { answer: 'yes', ...quotes[0], quotes }
       : { why: "the second reader's quote isn't on the page" };

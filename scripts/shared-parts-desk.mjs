@@ -199,7 +199,7 @@ const commands = {
       const { how } = settleFree(item, page, today);
       let decision = how === 'same' ? item.current : null;
       if (how === 'read') {
-        // The paid readings haven't happened (before their start date, or no money): not a failed try.
+        // The readings haven't happened (before their start date, or no money): not a failed try.
         if (!asked.some((a) => a.id === n + 1) || readings.some((r) => !r)) {
           report.waiting.push({ ...row, why: 'needs a reading' });
           continue;
