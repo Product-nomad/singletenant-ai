@@ -35,7 +35,7 @@ export function answerDates(v) {
 }
 
 // "Sovereign for X" is worked out from these, so it can't outlast them.
-const SOVEREIGN_RESTS_ON = [
+export const SOVEREIGN_RESTS_ON = [
   'regions',
   'sovereignty.parent_jurisdiction',
   'sovereignty.data_residency_guarantee',

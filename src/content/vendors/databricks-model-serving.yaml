@@ -69,8 +69,8 @@ sources:
     url: https://docs.databricks.com/aws/en/resources/databricks-geos
     verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.databricks.com/legal/privacynotice
-    verified: "2026-12-24"
+    url: https://search.gleif.org/#/record/984500FEDAC7FBD96273
+    verified: "2027-01-01"
   - field: notes
     url: https://docs.databricks.com/aws/en/resources/databricks-geos
     verified: "2026-12-30"

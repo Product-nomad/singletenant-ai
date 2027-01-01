@@ -10,7 +10,7 @@ import {
   setAnswer,
   wordsCarry,
 } from './answers.mjs';
-import { quoteOnPage } from './quotes.mjs';
+import { backedBy } from './quotes.mjs';
 import { TARGET } from './reports.mjs';
 import { PRIMARY_DOMAINS, registrable } from './substance-gate.mjs';
 import { applyConfirmations } from './verify-desk.mjs';
@@ -110,7 +110,7 @@ export function factsFor(target, { units, page, vendors }) {
     const own = units.flatMap((u) =>
       u.claims
         .filter((c) => c.vendor === slug)
-        .map((c) => ({ ...c, urls: c.url ? [c.url] : u.urls })),
+        .map((c) => ({ ...c, urls: c.urls ?? (c.url ? [c.url] : u.urls) })),
     );
     const facts = new Map();
     for (const c of own) {
@@ -183,11 +183,7 @@ export function reportPlan(facts, ids, source, today) {
           url,
           text_file: `.verify/pages/${i + 1}.txt`,
         })),
-        claims: picked.map(({ urls: _, ...f }) => ({
-          ...f,
-          url: null,
-          fieldSources: 1,
-        })),
+        claims: picked.map(({ urls: _, ...f }) => ({ ...f, url: null })),
       },
     ],
   };
@@ -210,18 +206,16 @@ export function decide(plan, results, pageOf) {
     const from = answerOf(claim.field, claim.value);
     const to =
       r.verdict === 'differs' ? readAnswer(claim.field, r.answer) : from;
-    const page = unit.pages.find(
-      (p) =>
-        pageOf(p).ok &&
-        quoteOnPage(pageOf(p).text, r.quote) &&
-        (!to || wordsCarry(claim.field, to, String(r.quote), p.url)),
-    );
-    if (page)
+    const hit = backedBy(
+      unit.pages.map((p) => ({ url: p.url, page: pageOf(p) })),
+      r,
+    ).find((b) => !to || wordsCarry(claim.field, to, b.quote, b.url));
+    if (hit)
       checked.push({
         claim,
         verdict: r.verdict,
-        quote: String(r.quote),
-        source: page.url,
+        quote: hit.quote,
+        source: hit.url,
         from,
         to,
       });
@@ -258,7 +252,7 @@ export function applyFix(text, { claim, to, source }, today) {
       kind: 'vendor',
       field: n.get('field'),
       url: n.get('url'),
-      sourceIndex,
+      dated: [sourceIndex],
       end: n.range[1],
     }));
   };

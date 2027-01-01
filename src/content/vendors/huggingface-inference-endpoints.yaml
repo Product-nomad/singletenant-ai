@@ -43,8 +43,8 @@ sources:
     url: https://huggingface.co/pricing
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
-    url: https://huggingface.co/privacy
-    verified: "2026-12-05"
+    url: https://huggingface.co/terms-of-service
+    verified: "2027-01-01"
   - field: notes
     url: https://huggingface.co/docs/inference-endpoints/security
     verified: "2026-12-30"
@@ -98,8 +98,8 @@ pricing:
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://huggingface.co/privacy
-  verified: "2026-12-05"
+  evidence_url: https://huggingface.co/terms-of-service
+  verified: "2027-01-01"
 
 # Isolation checked 2026-12-12: AWS PrivateLink gives "a private connection,
 # without exposing it to the internet".

@@ -45,8 +45,8 @@ sources:
     url: https://docs.nebius.com/legal/dpa
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
-    url: https://docs.nebius.com/legal/agreement
-    verified: "2026-12-05"
+    url: https://search.gleif.org/#/record/549300GGZHJ5Q1B18P93
+    verified: "2027-01-01"
   - field: notes
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"

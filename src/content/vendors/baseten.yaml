@@ -45,8 +45,8 @@ sources:
     url: https://docs.baseten.co/deployment/regional-environments
     verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.baseten.co/terms-and-conditions/
-    verified: "2026-12-12"
+    url: https://www.baseten.co/dpa/
+    verified: "2027-01-01"
   - field: notes
     url: https://docs.baseten.co/hosting-options/cloud
     verified: "2026-12-30"

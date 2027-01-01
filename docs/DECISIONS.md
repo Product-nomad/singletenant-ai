@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · The daily fact check judges each answer against all its sources together. Each source only has to back its own part;
+  facts like the parent company or category need a source that covers them. If part of an answer has no source, find one or flag that
+  part only. The evidence rules aren't loosened. Sonnet as the second reader for every answer is costed, not switched on.
+  `src/lib/verify-desk.mjs`, `ops/prompts/`.
+- **2027-01-01** · The spending meter counts Haiku at $0.50 per million tokens in and $2.50 out (was $2 and $10). The $20 cap and the $16
+  stop stay. `platform/config.json` in vpc-config.
 - **2026-12-31** · The 60-day limit applies to the late answer, not the whole site. The oldest answers are always checked first. A free
   check that finds a source page word for word unchanged counts as checked and sets the date, for 60 days after a paid reading, so
   every page gets a full paid reading at least every 120 days. At 60 days an answer reads "Being re-checked" and is left out of

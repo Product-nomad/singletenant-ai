@@ -9,5 +9,5 @@ How to read (the same for every reader, vendor and job; Simon, 30 and 31 Dec 202
 - A home page, blog, article, press, customer-story, solutions or other sales page can't prove a certificate, an agreement or where
   data is kept.
 - A page marked "could not be read" or "not read in full" can never show that something is missing.
-- `quote`: copied exactly from one page, 8 to 300 characters, in one piece. A script checks it. Choose words that name the thing
+- A quote is copied exactly from one page, 8 to 300 characters, in one piece. A script checks it. Choose words that name the thing
   asked about (the certificate or agreement by name; for data residency, the words about data).

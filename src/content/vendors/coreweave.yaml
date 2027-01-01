@@ -42,8 +42,8 @@ sources:
     url: https://www.coreweave.com/pricing
     verified: "2026-12-24"
   - field: sovereignty.parent_jurisdiction
-    url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-    verified: "2026-12-12"
+    url: https://search.gleif.org/#/record/984500511DP2B6186053
+    verified: "2027-01-01"
   - field: notes
     url: https://trust.coreweave.com/documentation
     verified: "2026-12-28"
@@ -109,8 +109,8 @@ pricing:
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
-  verified: "2026-12-12"
+  evidence_url: https://search.gleif.org/#/record/984500511DP2B6186053
+  verified: "2027-01-01"
 
 # Isolation checked 2026-12-12: CKS runs "on bare-metal GPU Nodes, with DPU
 # isolation, per-cluster VPCs"; the security page adds that every CKS node is

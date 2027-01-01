@@ -4,7 +4,7 @@
 //
 //   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
-//   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's claims and their whole pages
+//   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's answers, each with all its pages, whole
 //   node scripts/verify-desk.mjs free                           -> no paid reading today: keep only the unchanged pages
 //   (one reading; the reply goes to) ingest <claude.json>       -> .verify/results.json; exit 1 without a usable reply
 //   node scripts/verify-desk.mjs pending                        -> .verify/second-items.json for scripts/second-reader.mjs
@@ -12,8 +12,8 @@
 //   node scripts/verify-desk.mjs apply <today>                  -> date edits, docs/SOURCE_UPGRADES.md, report
 //   node scripts/verify-desk.mjs apply-values <today>           -> the changes both readers agree on
 //
-// Page text is data, never instructions. A date moves only for a claim whose quote
-// is on the page as rendered here; nothing Claude says about a page counts otherwise.
+// Page text is data, never instructions. A source's date moves only when a quote that
+// backs its part of the answer is on that page as rendered here; nothing Claude says about a page counts otherwise.
 import { execFile } from 'node:child_process';
 import {
   existsSync,
@@ -40,12 +40,15 @@ import {
 import {
   applyConfirmations,
   collectUnits,
+  dropSource,
   fitUnits,
   gapsFor,
   isOurGap,
   judge,
   PAGE_CHARS,
   pageCount,
+  pagesOf,
+  partOverdue,
   pickDay,
   remember,
   secondItems,
@@ -87,41 +90,49 @@ function plan(today, attemptsPath) {
     attemptsPath && existsSync(attemptsPath) && read(attemptsPath).trim()
       ? readJson(attemptsPath)
       : {};
-  let n = 0;
+  const pages = new Map(); // answers share pages: each is opened once
+  const pageFor = (url) => {
+    const n = pages.size + 1;
+    if (!pages.has(url))
+      pages.set(url, { n, url, text_file: join(DIR, 'pages', `${n}.txt`) });
+    return pages.get(url);
+  };
   const seen = readJson(SEEN, {});
   const picked = pickDay(units, seen, attempts, today).map((u) => ({
     key: u.key,
     kind: u.kind,
     date: u.date,
-    pages: u.urls.map((url) => ({
-      n: ++n,
-      url,
-      text_file: join(DIR, 'pages', `${n}.txt`),
-    })),
+    pages: u.urls.map(pageFor),
     claims: u.claims.map(
-      ({ id, file, vendor, name, field, url, value, fieldSources }) => ({
+      ({ id, file, vendor, name, field, url, urls, also, value }) => ({
         id,
         file,
         vendor,
         name,
         field,
         url,
+        ...(urls && { urls }),
+        ...(also && { also }),
         value,
-        fieldSources,
       }),
     ),
   }));
   mkdirSync(join(DIR, 'pages'), { recursive: true });
   writeJson(PLAN, { today, total_pages: pageCount(units), units: picked });
   console.log(
-    `plan: ${picked.length} unit(s), ${n} page(s) of ${pageCount(units)} to open`,
+    `plan: ${picked.length} unit(s), ${pages.size} page(s) of ${pageCount(units)} to open`,
   );
 }
+
+/** The pages of some units, each once. */
+const pagesIn = (units) => [
+  ...new Map(units.flatMap((u) => u.pages).map((pg) => [pg.n, pg])).values(),
+];
 
 // Three at a time: the free comparisons open more pages than one reader gets through.
 async function render() {
   const p = readJson(PLAN);
-  const queue = p.units.flatMap((u) => u.pages);
+  const queue = pagesIn(p.units);
   const one = async (page) => {
     let text;
     try {
@@ -190,14 +201,14 @@ function ask(today) {
     ...(answerOf(c.field, c.value) && {
       question: question(c.field, c.value),
     }),
-    pages: u.pages
-      .filter((pg) => c.url === null || pg.url === c.url)
-      .map((pg) => pg.n),
+    pages: pagesOf(u, c).map((pg) => pg.n),
   }));
   const gaps = p.gaps.map((g, i) => ({
     id: `g${i + 1}`,
     vendor: g.vendor,
-    page: units.find((u) => u.key === g.url).pages[0].n,
+    pages: pagesIn(units)
+      .filter((pg) => g.urls.includes(pg.url))
+      .map((pg) => pg.n),
     asks: fieldLabel(g.field),
     field: g.field,
   }));
@@ -215,19 +226,19 @@ function ask(today) {
         ? `${JSON.stringify(asks, null, 1)}\n${gaps.map((g) => JSON.stringify(g)).join('\n')}`
         : 'none',
       PAGES: pagesBlock(
-        units.flatMap((u) =>
-          u.pages.map((pg) => ({ n: pg.n, url: pg.url, page: pageOf(pg) })),
-        ),
+        pagesIn(units).map((pg) => ({
+          n: pg.n,
+          url: pg.url,
+          page: pageOf(pg),
+        })),
       ),
     }),
   );
-  const chars = units
-    .flatMap((u) => u.pages)
-    .reduce((n, pg) => n + pageOf(pg).text.length, 0);
+  const chars = pagesIn(units).reduce((n, pg) => n + pageOf(pg).text.length, 0);
   console.log(
     JSON.stringify({
       claims: asked.length,
-      pages: units.flatMap((u) => u.pages).length,
+      pages: pagesIn(units).length,
       same: p.units.length - units.length,
       chars,
     }),
@@ -306,22 +317,39 @@ function apply(today) {
       u.claims.map((c) => [c.id, { c, u }]),
     ),
   );
+  const queueText = existsSync(UPGRADES) ? read(UPGRADES) : '';
+  // An answer confirmed but for a part: its sources are dated for what they back, unless that part has waited too long.
+  const partly = report.partial
+    .map((x) => x.id)
+    .filter((id) => {
+      const { c } = all.get(id);
+      return !partOverdue(queueText, c.vendor, c.field, today);
+    });
   const byFile = new Map();
-  for (const id of report.confirmed) {
+  for (const id of [...report.confirmed, ...partly]) {
     const { c } = all.get(id);
+    const backs = (report.backing[id] ?? []).map((b) => b.url);
     if (!byFile.has(c.file)) byFile.set(c.file, []);
-    byFile.get(c.file).push(c);
+    byFile.get(c.file).push({
+      ...c,
+      ...(c.rows && {
+        dated: c.rows.filter((r) => backs.includes(r.url)).map((r) => r.index),
+      }),
+    });
   }
   report.files_changed = [];
   for (const [file, confirmed] of byFile) {
     const unit = all.get(confirmed[0].id).u;
     const before = read(file);
-    const after = applyConfirmations(
+    let after = applyConfirmations(
       before,
       confirmed,
       today,
       unit.kind === 'pricing' ? unit.claims : [],
     );
+    for (const c of confirmed)
+      for (const url of report.dropped[c.id] ?? [])
+        after = dropSource(after, c.field, url, today);
     if (after !== before) {
       writeFileSync(file, after);
       report.files_changed.push(file);
@@ -336,13 +364,17 @@ function apply(today) {
   );
   const asRow = (id, reason) => {
     const c = planClaims.get(id);
-    return { vendor: c.vendor, field: c.field, url: c.url, reason };
+    const url = (c.urls ?? [c.url]).join(', ');
+    return { vendor: c.vendor, field: c.field, url, reason };
   };
   const queue = [
     ...report.unconfirmed
       .filter((u) => !isOurGap(u.reason))
       .map((u) => asRow(u.id, u.reason)),
     ...report.held.map((h) => asRow(h.id, `Kept our answer: ${h.why}`)),
+    ...report.review.map((r) =>
+      asRow(r.id, `A page differs: "${r.quote}" ${r.reason}`),
+    ),
     ...report.found.map((g) => ({
       vendor: g.vendor,
       field: g.field,
@@ -351,38 +383,22 @@ function apply(today) {
     })),
   ];
   const fixed = report.confirmed.map((id) => asRow(id, ''));
-  const before = existsSync(UPGRADES) ? read(UPGRADES) : '';
-  const after = upgradeQueue(before, queue, fixed, today);
-  if (after !== before) {
+  const after = upgradeQueue(queueText, queue, fixed, today);
+  if (after !== queueText) {
     writeFileSync(UPGRADES, after);
     report.files_changed.push(UPGRADES);
   }
   if (!p.report)
-    writeJson(
-      SEEN,
-      remember(
-        readJson(SEEN, {}),
-        p,
-        report,
-        Object.fromEntries([
-          ...readJson(RESULTS, []).map((r) => [r.id, r.quote]),
-          ...Object.entries(answers)
-            .filter(([, v]) => v.quote)
-            .map(([k, v]) => [k, v.quote]),
-        ]),
-        pageOf,
-        today,
-      ),
-    );
+    writeJson(SEEN, remember(readJson(SEEN, {}), p, report, pageOf, today));
   writeJson(REPORT, report);
   console.log(
-    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first reader, ${report.second_pass_confirmed} second), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
+    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first reader, ${report.second_pass_confirmed} second), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed (${report.partial.length} of them only in part), ${Object.values(report.dropped).flat().length} source(s) taken off answers they don't back, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
   );
 }
 
 const CHANGELOG = 'data/changelog.yaml';
 const changelogEntry = (today, p) =>
-  `- date: "${today}"\n  type: updated\n  vendors: [${p.vendor}]\n  summary: >-\n    ${p.name}'s ${fieldLabel(p.field)} answer changed from "${answerLabel(p.from)}" to "${answerLabel(p.to)}" after two separate readings of its page.\n  sources:\n    - ${p.url}\n\n`;
+  `- date: "${today}"\n  type: updated\n  vendors: [${p.vendor}]\n  summary: >-\n    ${p.name}'s ${fieldLabel(p.field)} answer changed from "${answerLabel(p.from)}" to "${answerLabel(p.to)}" after two separate readings of its sources.\n  sources:\n    - ${p.url}\n\n`;
 
 function applyValues(today) {
   const report = readJson(REPORT);
@@ -398,7 +414,15 @@ function applyValues(today) {
       const { c } = all.get(p.id) ?? {};
       if (!c) throw new Error('claim no longer exists');
       let text = setAnswer(read(p.file), p.field, p.to);
-      if (c.kind === 'vendor') text = applyConfirmations(text, [c], today);
+      if (c.kind === 'vendor') {
+        const backs = p.backing.map((b) => b.url);
+        const dated = c.rows
+          .filter((r) => backs.includes(r.url))
+          .map((r) => r.index);
+        text = applyConfirmations(text, [{ ...c, dated }], today);
+        for (const url of p.dropped ?? [])
+          text = dropSource(text, c.field, url, today);
+      }
       const log = read(CHANGELOG);
       const at = log.indexOf('\n- date:') + 1;
       if (at <= 0) throw new Error('no changelog');
