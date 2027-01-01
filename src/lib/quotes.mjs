@@ -23,11 +23,12 @@ export const quotesOf = (r) =>
     .filter((q, i, a) => typeof q === 'string' && a.indexOf(q) === i);
 
 /**
- * Which pages those quotes are on: [{ url, quote }], one entry a page. pages: [{ url, page }], page from readPage().
- * A quote that is on none of them counts for nothing.
+ * Which pages those quotes are on: [{ url, quote }]. pages: [{ url, page }], page from readPage(). A page may
+ * carry two (a table's heading and the product's row). A quote that is on none of them counts for nothing.
  */
 export const backedBy = (pages, r) =>
-  pages.flatMap(({ url, page }) => {
-    const quote = page.ok && quotesOf(r).find((q) => quoteOnPage(page.text, q));
-    return quote ? [{ url, quote }] : [];
-  });
+  quotesOf(r).flatMap((quote) =>
+    pages
+      .filter(({ page }) => page.ok && quoteOnPage(page.text, quote))
+      .map(({ url }) => ({ url, quote })),
+  );

@@ -15,7 +15,8 @@ One verdict for each claim:
 
 `quotes` is required for `confirmed`, `partly` and `differs`: one quote from every listed page that backs the answer or a part of it,
 the one that carries the answer first. Leave out a page that backs no part: a quote that only mentions the vendor or the product isn't
-evidence. For `differs`, also give `answer`: the right answer in the form the claim's
+evidence. When one quote can't show it, give two from
+that page, such as the sentence or heading that names the certificate and the product's own row. For `differs`, also give `answer`: the right answer in the form the claim's
 `question` asks for. Leave `answer` out when the claim has no question. Give a short `reason` for `differs` and `not_found`.
 Matching meaning is enough: `dedicated-endpoints` matches "Dedicated Endpoints", `GB` matches "London", `SOC2_TYPE2` matches
 "SOC 2 Type II".

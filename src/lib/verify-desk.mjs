@@ -484,7 +484,7 @@ export const pagesOf = (unit, claim) =>
   );
 const merge = (a, b) => [
   ...a,
-  ...b.filter((x) => !a.some((y) => y.url === x.url)),
+  ...b.filter((x) => !a.some((y) => y.url === x.url && y.quote === x.quote)),
 ];
 
 // Check each result against the text of all the answer's pages and sort it into confirmed, partial, proposals, review, found
