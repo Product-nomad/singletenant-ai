@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · Every Telegram is at most four short sentences: no PR numbers, lists, file names or jargon. The Friday digest's four, in order:
+  is the site healthy and does Simon need to do anything; the one thing that got better for buyers; the number that moved most and the
+  likely reason ("we don't know why" when that is true); what is broken or at risk, left out when nothing is. The full report stays on the
+  box for Claude and the monthly review, and Simon sees it only when he asks. A PR that helps buyers says how in its description on a line
+  starting `Buyers:`, in one plain sentence; the digest uses it. vpc-config.
 - **2027-01-01** · A check date may move back without a new source, only when nothing else in the answer changes (`src/lib/source-check.mjs`).
   NVIDIA NIM's isolation level is back at 12 December. The 18 sources one of Simon's sessions dated on 1 January keep that date and go to
   the front of the queue for both readers (`plan <today> attempts.json again.json`).

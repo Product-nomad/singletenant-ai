@@ -14,7 +14,7 @@ dated_facts:
     source: https://digital.nhs.uk/services/digital-technology-assessment-criteria-dtac
     quote: "The previous version of the DTAC form should not be used from 6 April 2026 onwards."
   - date: "2026-12-31"
-    as_of: "2026-12-24"
+    as_of: "2027-01-01"
     source: https://www.dsptoolkit.nhs.uk/
     quote: "an Interim DSPT Assessment publication must be published by 31 December 2026"
   - date: "2027-06-30"
@@ -76,7 +76,7 @@ questions. It replaces none of these.
 
 **This is not legal or clinical safety advice.** Your information governance
 lead, Caldicott Guardian and clinical safety officer decide how the rules apply
-to you. Everything below was read on 24 December 2026.
+to you. Everything below was read on 24 December 2026, unless a later date is given.
 
 ## Who this guide is for
 
@@ -116,10 +116,11 @@ who can read prompts and outputs afterwards.
 **DSPT.** The [Data Security and Protection Toolkit](https://www.dsptoolkit.nhs.uk/)
 says "all organisations that have access to NHS patient data and systems must
 use the toolkit". Our reading is that a host able to read your prompts falls
-within that wording, so ask for its organisation code and latest status. The
-toolkit also says bodies on the version aligned to the Cyber Assessment
-Framework must publish an interim assessment by 31 December 2026 (as of
-24 December 2026). The [assessment guides](https://www.dsptoolkit.nhs.uk/Help/Independent-Assessment-Guides)
+within that wording, so ask for its organisation code and latest status. Bodies
+on the version aligned to the Cyber Assessment Framework had to publish an
+interim assessment by 31 December 2026 (as of 1 January 2027). That date has
+passed, so if your host is one of them, ask for the interim result too. The
+[assessment guides](https://www.dsptoolkit.nhs.uk/Help/Independent-Assessment-Guides)
 for IT suppliers give a toolkit deadline of 30 June 2027 (as of 24 December 2026).
 
 **DTAC.** The [Digital Technology Assessment Criteria](https://digital.nhs.uk/services/digital-technology-assessment-criteria-dtac)
