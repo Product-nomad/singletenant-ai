@@ -1,55 +1,69 @@
 ---
 title: "Buying single-tenant LLM hosting in the UK public sector"
 description: "What a UK public sector buyer has to settle before shortlisting a dedicated LLM host: data classification, procurement route, assurance, and jurisdiction."
-audience: "Central government, arm's-length bodies and local authorities (NHS bodies are covered by a separate guide in preparation)"
+audience: "Central government, arm's-length bodies and local authorities (NHS bodies have a separate guide)"
 status: published
 order: 1
 pub_date: "2026-12-14"
-last_verified: "2026-12-14"
+last_verified: "2027-01-01"
 jurisdiction:
   - GB
 vendors:
   - aws-bedrock-provisioned
+  - azure-openai-ptu
   - civo
   - coreweave
   - databricks-model-serving
   - modal
+  - nscale
+  - vertex-ai-provisioned
+dated_facts:
+  - date: "2026-08-06"
+    as_of: "2027-01-01"
+    source: https://www.gca.gov.uk/agreements/RM1557.15
+    quote: "G-Cloud 15 will run for 4 years from 6 August 2026 (reopening after 18 months and again after 36 months)."
+  - date: "2028-02-05"
+    as_of: "2027-01-01"
+    source: https://www.gca.gov.uk/agreements/RM1557.15
+    quote: "Start date: 06/08/2026 End date: 05/02/2028"
+  - date: "2025-02-24"
+    as_of: "2027-01-01"
+    source: https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html
+    quote: "applies to procurements commenced on or after 24 February 2025"
 sources:
   - url: https://www.gov.uk/government/publications/government-security-classifications/guidance-11-working-at-official-html
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.gov.uk/government/publications/government-security-classifications
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.gov.uk/guidance/government-cloud-first-policy
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles/principle-2-asset-protection-and-resilience
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles/principle-3-separation-between-customers
-    verified: "2026-12-14"
+    verified: "2027-01-01"
   - url: https://www.gca.gov.uk/agreements/RM1557.15
-    verified: "2026-12-14"
-  - url: https://www.legislation.gov.uk/ukpga/2023/54/section/41
-    verified: "2026-12-14"
-  - url: https://www.legislation.gov.uk/ukpga/2023/54/section/45
-    verified: "2026-12-14"
-  - url: https://www.legislation.gov.uk/ukpga/2023/54/section/47
-    verified: "2026-12-14"
-  - url: https://www.gov.uk/government/publications/procurement-policy-note-0914-cyber-essentials-scheme-certification
-    verified: "2026-12-14"
+    verified: "2027-01-01"
+  - url: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/direct-award-html
+    verified: "2027-01-01"
+  - url: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html
+    verified: "2027-01-01"
+  - url: https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html
+    verified: "2027-01-01"
   - url: https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub
-    verified: "2026-12-14"
-  - url: https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html
-    verified: "2026-12-14"
+    verified: "2027-01-01"
+  - url: https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government
+    verified: "2027-01-01"
   - url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/
-    verified: "2026-12-19"
+    verified: "2027-01-01"
 ---
 
 A UK public body that wants a large language model it does not share with
 other customers has four things to settle before it compares vendors: how its
 data is classified, which route it will buy through, what assurance it will
 accept, and which jurisdictions it can live with. This guide sets out what the
-government and NCSC sources say on each, read on 14 December 2026, and maps
+government and NCSC sources say on each, read on 1 January 2027, and maps
 each requirement to what the [vendor matrix](/vendors/) records and what it
 cannot. It is not legal or commercial advice; your commercial and security
 teams own the decision.
@@ -57,8 +71,8 @@ teams own the decision.
 ## Who this guide is for
 
 Central government departments, arm's-length bodies and local authorities.
-NHS bodies have extra rules on health data and are covered by a separate
-guide, still in preparation.
+NHS bodies have extra rules on health data: see
+[hosting LLMs on NHS and health data](/guides/nhs-health-data/).
 
 ## Questions to settle before shortlisting
 
@@ -98,26 +112,27 @@ LLM, that includes prompt logs, cached outputs and any fine-tuned weights.
 
 **G-Cloud 15.** Crown Commercial Service became the Government Commercial
 Agency on 1 April 2026, and [G-Cloud 15](https://www.gca.gov.uk/agreements/RM1557.15)
-is now listed there. It started on 6 August 2026, shows an end date of
-5 February 2028, and is "an open framework, let under the Procurement Act
-2023" that runs for four years, reopening after 18 and 36 months. Lot 1a
-covers infrastructure and platform services "for processing and storing
+is now listed there. As of 1 January 2027, the same page says it runs for
+four years from 6 August 2026, reopening after 18 and 36 months, and its current lots
+expire on 5 February 2028. It describes the agreement as "an open framework, let
+under the Procurement Act 2023". The page says Lot 1a covers infrastructure and platform services "for processing and storing
 data, running software"; Lot 1b is the same for workloads "above OFFICIAL";
 Lot 2b covers software as a service and Lot 3 cloud support. Check which lot
 a vendor's dedicated inference product is listed under before assuming it is
 on the framework at all.
 
-**What the Procurement Act 2023 says about call-offs.** Under
-[section 45](https://www.legislation.gov.uk/ukpga/2023/54/section/45), a
-contract awarded under a framework normally follows "a competitive selection
-process". The exceptions are a framework with a single supplier, or one that
-sets out the core contract terms and "an objective mechanism for supplier
-selection". [Section 47](https://www.legislation.gov.uk/ukpga/2023/54/section/47)
-caps a framework's term at four years (eight for defence and security or
-utilities frameworks). Outside frameworks,
-[section 41](https://www.legislation.gov.uk/ukpga/2023/54/section/41)
-allows a direct award only where a justification in Schedule 5 applies. All
-three sections came into force on 24 February 2025.
+**What the Procurement Act 2023 says about call-offs.** The government's
+[guidance on frameworks](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html)
+says a contract can be awarded from a framework without competition in two cases
+(section 45). Either the framework has only one supplier, or it sets out the core terms
+and "an objective mechanism for supplier selection". Otherwise the buyer runs a
+"competitive selection process". The same guidance says most frameworks can last up to
+four years (section 47), but that cap doesn't apply to open frameworks. Those last up to
+eight years in total if they reopen on time (section 49), and G-Cloud 15 is one of
+them. Outside frameworks, the
+[guidance on direct award](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/direct-award-html)
+says a contract can be awarded without competition only where a ground in the Act
+applies: section 41 with Schedule 5, section 42 or section 43.
 
 **Evidence to keep.** Whatever the route, record why the chosen tenancy model
 meets the requirement, which is what the Cloud First policy asks of any
@@ -138,15 +153,19 @@ hosting options" still rely on the provider's shared management plane, so a
 dedicated GPU does not remove the need to assess the provider's operational
 security.
 
-On certificates, [Procurement Policy Note 09/14](https://www.gov.uk/government/publications/procurement-policy-note-0914-cyber-essentials-scheme-certification)
-made Cyber Essentials mandatory for central government contracts advertised
-after 1 October 2014 that involve personal information and certain ICT
-products and services. The matrix does not record Cyber Essentials, so ask for
-the certificate. It does record ISO 27001 and SOC 2 Type II, each marked
+On certificates, [PPN 014](https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html)
+replaced Procurement Policy Notes 09/14 and 09/23 for procurements commenced from
+24 February 2025 (as of 1 January 2027). It applies to central government departments,
+their agencies and NHS bodies. Their suppliers must show they meet Cyber Essentials
+controls where a contract involves citizens' personal information, or ICT systems that
+store or process data at OFFICIAL. Cyber Essentials or Cyber Essentials Plus is the
+quickest way to show it, and equivalent evidence is allowed. G-Cloud doesn't require its
+suppliers to hold the certificate, so check at call-off. The matrix does not record
+Cyber Essentials, so ask for it. It does record ISO 27001 and SOC 2 Type II, each marked
 Contractual or Stated (see [methodology](/methodology/)).
 
 For AI specifically, the government's
-[AI Playbook](https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html),
+[AI Playbook](https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government),
 published on 10 February 2025, sets ten principles. Three apply to the hosting
 decision: using AI securely (principle 3), using the right tool for the job
 (principle 6) and working with commercial colleagues from the start
@@ -168,13 +187,17 @@ data leaves the UK, including by remote support access, the
 says every restricted transfer must be covered by UK adequacy regulations,
 appropriate safeguards or an exception.
 
-In the [matrix](/vendors/) on 14 December 2026, five vendors record a UK
+In the [matrix](/vendors/) on 1 January 2027, seven vendors record a UK
 region: [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/),
+[Azure OpenAI PTU](/vendors/azure-openai-ptu/),
 [Civo](/vendors/civo/), [CoreWeave](/vendors/coreweave/),
-[Databricks Model Serving](/vendors/databricks-model-serving/) and
-[Modal](/vendors/modal/). Only [Civo](/vendors/civo/) has a UK parent
+[Databricks Model Serving](/vendors/databricks-model-serving/),
+[Modal](/vendors/modal/) and
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) (now on the Gemini
+platform). Of these, only Civo has a UK parent
 jurisdiction and is recorded as sovereign for the United Kingdom; the other
-four have a US parent. The list is short because most providers of
+six have a US parent. [Nscale](/vendors/nscale/) also has a UK parent, but names no
+regions on the pages we read: it agrees the location with you. The list is short because most providers of
 dedicated inference in the matrix have a US or EU parent (see
 [jurisdictions](/jurisdictions/)), and a UK data centre does not change that.
 
@@ -190,9 +213,9 @@ for it, and what you will still need to ask the vendor.
 | Separation from other customers | [NCSC Principle 3](https://www.ncsc.gov.uk/collection/cloud/the-cloud-security-principles/principle-3-separation-between-customers) | Deployment models (dedicated endpoint, bare metal, self-hosted) | Hardware-backed or kernel-level separation; shared management plane |
 | Overseas access to OFFICIAL-SENSITIVE data approved | [Working at OFFICIAL](https://www.gov.uk/government/publications/government-security-classifications/guidance-11-working-at-official-html) | Not recorded | Where support and operations staff are based |
 | Public cloud by default, with evidence for exceptions | [Cloud First policy](https://www.gov.uk/guidance/government-cloud-first-policy) | Category and deployment models | Nothing: record your own decision and business case |
-| Cyber Essentials for in-scope central government contracts | [PPN 09/14](https://www.gov.uk/government/publications/procurement-policy-note-0914-cyber-essentials-scheme-certification) | Not recorded | Current certificate and its scope |
-| Competitive call-off unless the framework allows direct award | [Procurement Act 2023, s45](https://www.legislation.gov.uk/ukpga/2023/54/section/45) | Not recorded | Which framework and lot the product is listed under |
-| Framework term of four years at most | [Procurement Act 2023, s47](https://www.legislation.gov.uk/ukpga/2023/54/section/47) | Not recorded | Contract end date and exit terms |
+| Cyber Essentials or equivalent controls for in-scope contracts | [PPN 014](https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html) | Not recorded | Current certificate and its scope |
+| Competitive call-off unless the framework allows direct award | [Guidance on frameworks, s45](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html) | Not recorded | Which framework and lot the product is listed under |
+| Framework term: four years at most, or eight for an open framework | [Guidance on frameworks, s47 and s49](https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html) | Not recorded | Contract end date and exit terms |
 | Lawful basis for transfers outside the UK | [ICO: international transfers](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/) | Parent jurisdiction; regions | The transfer mechanism the vendor relies on |
 | Publish an algorithmic transparency record | [ATRS hub](https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub) | Not recorded | Model, version and hosting details for the record |
 
@@ -202,6 +225,6 @@ On the [vendor matrix](/vendors/), set "Parent jurisdiction" to United Kingdom
 or "Sovereign for" to United Kingdom, then open each profile to check its
 regions and the evidence behind them. A field marked "Not verified" means
 the vendor has not published evidence that we could find; treat it as a
-question to put to the vendor, not as a no (see
-[why this site says Not verified so often](/blog/why-not-verified/)). The full data is
+question to put to the vendor, not as a no (see the
+[methodology](/methodology/)). The full data is
 also available as an [open dataset](/data/).

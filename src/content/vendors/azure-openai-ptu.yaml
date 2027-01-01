@@ -70,8 +70,8 @@ sources:
     url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
     verified: "2026-12-30"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.microsoft.com/en-us/servicesagreement
-    verified: "2026-12-24"
+    url: https://search.gleif.org/#/record/INR2EJN1ERAN0W5ZP974
+    verified: "2027-01-01"
   - field: notes
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-30"

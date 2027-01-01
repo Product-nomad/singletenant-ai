@@ -6,6 +6,8 @@ verdict: >-
   contract term on where data is stored. Fireworks AI suits teams that want an open or
   custom model on dedicated GPUs, paid for only while it runs.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.fireworks.ai/guides/ondemand-deployments
     verified: "2026-12-24"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
@@ -52,8 +54,10 @@ GPUs](https://docs.fireworks.ai/guides/ondemand-deployments).
 
 **Traffic.** The Bedrock product suits steady demand. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way. Fireworks [bills dedicated deployments by the GPU
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions. Fireworks [bills dedicated deployments by the GPU
 second](https://fireworks.ai/pricing): an H100 is $8.00 an hour, and keeping it in a chosen region
 costs 1.5 times as much. The guide linked above says it scales to zero after an hour unused by
 default. Requests then fail until it is back up, so keep one copy running in production.

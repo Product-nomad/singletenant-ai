@@ -294,3 +294,42 @@ test('only a page that was already published is held to the bar for existing pag
   const got = existingPages(files, new Set(Object.keys(base)), (p) => base[p]);
   assert.deepEqual([...got], [`${d}/old.md`, `${d}/moved.md`]);
 });
+
+const priced = (front, body) => `---
+title: "T"
+status: published
+${front}---
+
+${body}
+`;
+const PRICE = `prices:
+  - as_of: "2027-01-01"
+    source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+    quote: "GPT-5.5 Global 15 $1 $260 $2,652"
+    gives: ["$3,900"]
+`;
+const priceProblems = (text) =>
+  checkArticle(text, vendors, { retrofit: true }).failures.filter((f) =>
+    /price/.test(f),
+  );
+
+test('a price must be listed with its source and the words it was read in (Simon, 1 Jan 2027)', () => {
+  const body =
+    'Read on 1 January 2027: $260 a unit a month, $2,652 a year, so $3,900 for 15.';
+  assert.deepEqual(priceProblems(priced(PRICE, body)), []);
+  assert.equal(priceProblems(priced('', body)).length, 3);
+  assert.match(
+    priceProblems(priced(PRICE, body.replace('$260', '$270')))[0],
+    /price \$270 not listed/,
+  );
+});
+
+test('the day a price was read must be in the text; written comparisons are not held to this', () => {
+  const body = 'It costs $260 a unit a month.';
+  assert.match(
+    priceProblems(priced(PRICE, body))[0],
+    /read on 1 January 2027, but the text doesn't show/,
+  );
+  const pair = checkArticle(priced('', body), vendors, { pair: true });
+  assert.ok(!pair.failures.some((f) => /price/.test(f)));
+});

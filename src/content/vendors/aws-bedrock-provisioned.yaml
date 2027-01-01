@@ -9,9 +9,6 @@ sources:
   - field: category
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-05"
-  - field: category
-    url: https://aws.amazon.com/agreement/
-    verified: "2026-12-05"
   - field: tagline
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-05"
@@ -56,16 +53,19 @@ sources:
     verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/agreement/
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/bedrock/faqs/
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
-    url: https://aws.amazon.com/agreement/
-    verified: "2026-12-05"
+    url: https://search.gleif.org/#/record/2549000I2PRQGGIGCA75
+    verified: "2027-01-01"
+  - field: sovereignty.parent_jurisdiction
+    url: https://search.gleif.org/#/record/ZXTILKJKG63JELOEG630
+    verified: "2027-01-01"
   - field: notes
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: notes
     url: https://aws.amazon.com/bedrock/faqs/
     verified: "2026-12-05"
@@ -75,6 +75,9 @@ sources:
   - field: isolation
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-12"
+  - field: notes
+    url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
 
 deployment_models:
   - provisioned-throughput
@@ -143,7 +146,7 @@ sovereignty:
   data_residency_guarantee: contractual
   parent_jurisdiction: US
   evidence_url: https://aws.amazon.com/agreement/
-  verified: "2026-12-05"
+  verified: "2027-01-01"
 
 # Isolation checked 2026-12-12: "provision a higher level of throughput for a
 # model at a fixed cost"; no hardware named.
@@ -154,8 +157,8 @@ isolation:
 
 notes: >-
   Provisioned Throughput reserves per-model capacity in Model Units (MUs),
-  billed hourly with no-commitment, 1-month, or 6-month terms; required for
-  serving customised models. AWS states Bedrock content is stored at rest in
+  billed hourly with no-commitment, 1-month, or 6-month terms; needed for
+  most customised models. AWS states Bedrock content is stored at rest in
   the Region of use and not shared with model providers. Example per-MU rates
   are published for some models; most quotes require an AWS account team.
 

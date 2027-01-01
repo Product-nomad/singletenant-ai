@@ -7,7 +7,7 @@ import {
   readAnswer,
   wordsCarry,
 } from './answers.mjs';
-import { quoteOnPage } from './quotes.mjs';
+import { backedBy } from './quotes.mjs';
 
 /** Characters of page text one reading may hold. Past this, items wait: fewer answers, never part of a page. */
 export const SECOND_LIMIT = { sonnet: 90_000, haiku: 330_000 };
@@ -21,7 +21,7 @@ export function secondQuestions(items) {
     id: n + 1,
     product: i.name,
     question: i.statement
-      ? `Do the pages state this (for a long note, all of the part they are the source for): ${JSON.stringify(i.statement)}? yes, no or unknown.`
+      ? `Do the pages, taken together, state every part of this: ${JSON.stringify(i.statement)}? yes, no or unknown.`
       : question(i.field, i.value),
     pages: i.pages.map((p) => p.n),
   }));
@@ -54,15 +54,14 @@ export function fitItems(items, pageOf, limit) {
   return { items: taken, pages: [...pages.values()], waiting, chars };
 }
 
-/** One answer of the second reader, checked: { answer, quote, url } or { why }. */
+/** One answer of the second reader, checked: { answer, quote, url, quotes: [{ url, quote }] } or { why }. */
 export function secondAnswer(item, row) {
   if (!row) return { why: 'the second reader gave no answer' };
+  const quotes = backedBy(item.pages, row);
   if (item.statement) {
     if (row.answer !== 'yes') return { why: "the pages don't state all of it" };
-    return item.pages.some(
-      (p) => p.page.ok && quoteOnPage(p.page.text, row.quote),
-    )
-      ? { answer: 'yes', quote: String(row.quote) }
+    return quotes.length
+      ? { answer: 'yes', ...quotes[0], quotes }
       : { why: "the second reader's quote isn't on the page" };
   }
   const answer = readAnswer(item.field, row.answer);
@@ -74,15 +73,13 @@ export function secondAnswer(item, row) {
       : {
           why: "a page couldn't be read in full, so nothing can be called missing",
         };
-  const on = item.pages.filter(
-    (p) => p.page.ok && quoteOnPage(p.page.text, row.quote),
+  if (!quotes.length)
+    return { why: "the second reader's quote isn't on the page" };
+  const main = quotes.find((q) =>
+    wordsCarry(item.field, answer, q.quote, q.url),
   );
-  if (!on.length) return { why: "the second reader's quote isn't on the page" };
-  const url = on.find((p) =>
-    wordsCarry(item.field, answer, String(row.quote), p.url),
-  )?.url;
-  return url
-    ? { answer, quote: String(row.quote), url }
+  return main
+    ? { answer, ...main, quotes }
     : { why: "the second reader's quote doesn't carry the answer" };
 }
 

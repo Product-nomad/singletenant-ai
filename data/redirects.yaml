@@ -1,0 +1,2 @@
+# Retired or merged pages and where they now lead (scripts/gen-redirects.mjs builds the 301s).
+- {from: "/blog/why-not-verified/", to: "/methodology/", date: "2027-01-01", reason: merged}

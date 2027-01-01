@@ -9,17 +9,17 @@ sources:
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-05"
   - field: category
-    url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-    verified: "2026-12-05"
+    url: https://docs.api.nvidia.com/nim/docs/run-anywhere
+    verified: "2027-01-01"
   - field: tagline
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: tagline
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-24"
+    verified: "2027-01-01"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-24"
@@ -30,14 +30,14 @@ sources:
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-    verified: "2026-12-05"
+    url: https://search.gleif.org/#/record/549300S4KLFTLO7GSQ80
+    verified: "2027-01-01"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-05"
   - field: notes
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: notes
     url: https://www.nvidia.com/en-us/ai-trust-center/security-compliance/
     verified: "2026-12-30"
@@ -46,7 +46,7 @@ sources:
     verified: "2026-12-30"
   - field: isolation
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-12"
+    verified: "2027-01-01"
 
 deployment_models:
   - self-hosted-containers
@@ -80,15 +80,15 @@ pricing:
 sovereignty:
   data_residency_guarantee: unknown
   parent_jurisdiction: US
-  evidence_url: https://www.nvidia.com/en-us/about-nvidia/privacy-policy/
-  verified: "2026-12-05"
+  evidence_url: https://search.gleif.org/#/record/549300S4KLFTLO7GSQ80
+  verified: "2027-01-01"
 
 # Isolation checked 2026-12-12: NIM deploys foundation models "on any cloud or
 # data center".
 isolation:
   level: on-premises
   evidence_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-  verified: "2026-12-12"
+  verified: "2027-01-01"
 
 notes: >-
   NIM containers self-host inference microservices, licensed for production

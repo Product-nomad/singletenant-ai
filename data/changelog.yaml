@@ -2,6 +2,26 @@
 # Drives /changelog/ and the homepage "Last data change" stat.
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
+- date: "2027-01-01"
+  type: corrected
+  vendors: [aws-bedrock-provisioned]
+  summary: >-
+    We said every customised Bedrock model needs Provisioned Throughput. AWS
+    now lets some run on demand, in two US regions. The profile, the Bedrock
+    guide and six comparisons are corrected.
+  sources:
+    - https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+
+- date: "2027-01-01"
+  type: updated
+  vendors: [vertex-ai-provisioned]
+  summary: >-
+    Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise
+    Agent Platform, is now the Gemini platform. The profile shows all three
+    names and keeps its address.
+  sources:
+    - https://docs.cloud.google.com/gemini/platform/name-changes
+
 - date: "2026-12-30"
   type: corrected
   vendors: [aws-bedrock-provisioned, azure-openai-ptu, baseten, civo, coreweave, databricks-model-serving, exoscale, fireworks-ai, huggingface-inference-endpoints, infercom, modal, nebius, nscale, nvidia-nim, ovhcloud, runpod, scaleway, together-ai, vertex-ai-provisioned]

@@ -65,6 +65,7 @@ for (const path of files) {
   const pair = path.startsWith(`${PAIRS}/`);
   const r = checkArticle(text, vendors, {
     retrofit: retrofit || pair || existing.has(path),
+    pair,
   });
   if (pair) {
     const front = parse(text.match(/^---\n([\s\S]*?)\n---/)[1]);

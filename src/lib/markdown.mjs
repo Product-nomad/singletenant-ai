@@ -15,6 +15,7 @@ import {
   jurisdictionName,
   NOT_VERIFIED,
   regionLabel,
+  renameLine,
   sourceFieldLabel,
 } from './labels.mjs';
 import {
@@ -202,9 +203,7 @@ export const vendorMarkdown = (
     `- HTML profile: ${SITE}/vendors/${d.slug}/`,
     `- Vendor site: ${d.url}`,
     `- Category: ${CATEGORY_LABELS[d.category] ?? RECHECKING}`,
-    ...(d.renamed
-      ? [`- Renamed by the vendor: ${d.renamed.from} is now ${d.renamed.to}`]
-      : []),
+    ...(d.renamed ? [`- Renamed by the vendor: ${renameLine(d.renamed)}`] : []),
     `- Last verified: ${d.last_verified} (the oldest check date among this record's current facts; ${SITE}/methodology/#last-verified)`,
     `- Data: ${SITE}/data/vendors.json (record "${d.slug}"), licence CC BY 4.0; changes: ${SITE}/data/changes.json`,
     '',

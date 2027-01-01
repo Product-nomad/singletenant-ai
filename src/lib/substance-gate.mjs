@@ -408,10 +408,50 @@ export function datedFacts(body) {
   return out;
 }
 
+// ---------- prices (Simon, 1 Jan 2027) ----------
+// Every amount of money on an article or guide is in the quote of a `prices` entry, or worked out from one (`gives`), and
+// the day it was read is shown in the text. The daily fact check then looks for each quote again.
+const AMOUNT = /[$£€]\s?\d[\d,]*(?:\.\d+)?/g;
+const amounts = (s) =>
+  [...String(s).matchAll(AMOUNT)].map((m) => ({
+    shown: m[0].replace(/,$/, ''),
+    key: m[0][0] + Number(m[0].slice(1).replace(/,/g, '')),
+  }));
+const inWords = (isoDay) => {
+  const [y, m, d] = String(isoDay).split('-');
+  return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
+};
+
+export function priceFailures(front, body) {
+  const entries = front.prices ?? [];
+  const known = new Set(
+    entries.flatMap((e) =>
+      [e.quote, ...(e.gives ?? [])].flatMap(amounts).map((a) => a.key),
+    ),
+  );
+  const missing = new Set(
+    amounts(body)
+      .filter((a) => !known.has(a.key))
+      .map((a) => a.shown),
+  );
+  return [
+    ...[...missing].map(
+      (a) =>
+        `price ${a} not listed in prices (as_of, source, quote, or gives for a worked figure), so it can't be re-checked`,
+    ),
+    ...[...new Set(entries.map((e) => inWords(e.as_of)))]
+      .filter((day) => !body.replace(/\s+/g, ' ').includes(day))
+      .map(
+        (day) => `prices read on ${day}, but the text doesn't show that date`,
+      ),
+  ];
+}
+
 /**
  * @param {string} text the article or guide file, frontmatter included
  * @param {{name: string, short_name?: string, url: string}[]} vendors
- * @param {{retrofit?: boolean}} [opts] retrofit: an existing page brought up to the rules needs
+ * @param {{retrofit?: boolean, pair?: boolean}} [opts] pair: a written comparison, whose prices aren't listed;
+ *   retrofit: an existing page brought up to the rules needs
  *   MIN_PRIMARY_RETROFIT sources and no mapping table (Simon, 20 Dec 2026)
  */
 export function checkArticle(text, vendors, opts = {}) {
@@ -472,6 +512,8 @@ export function checkArticle(text, vendors, opts = {}) {
       failures.push(
         `dated_facts entry ${d.date} needs as_of, source and quote`,
       );
+
+  if (!opts.pair) failures.push(...priceFailures(front, body));
 
   const testing = body.match(TESTING);
   if (testing && !/\]\(\/methods\//.test(body))

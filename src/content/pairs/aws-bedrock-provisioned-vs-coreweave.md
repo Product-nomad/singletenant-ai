@@ -6,6 +6,8 @@ verdict: >-
   contract term on where data is stored. CoreWeave suits teams that want isolated servers
   and will run the serving software themselves.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.coreweave.com/products/cks
     verified: "2026-12-24"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
@@ -48,8 +50,10 @@ software.
 
 The Bedrock product is sold by the unit and the term. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way. [CoreWeave's price
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions. [CoreWeave's price
 list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.07 an hour and an
 eight-GPU server at $64.56, with up to 60% off for committed use.
 

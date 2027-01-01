@@ -6,6 +6,8 @@ verdict: >-
   on where data is stored. Databricks suits teams whose data already lives there, or that
   want to serve their own models by GPU as well as foundation models.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
@@ -53,8 +55,10 @@ foundation models, and also serves your own models on GPUs.
 
 The Bedrock product is sold by the unit and the term. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way. Databricks [provisioned
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions. Databricks [provisioned
 throughput](https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis)
 can be changed or removed at any time on demand, or reserved. Its GPU serving is [priced in
 Databricks units](https://www.databricks.com/product/pricing/model-serving): an H100 uses 100 an

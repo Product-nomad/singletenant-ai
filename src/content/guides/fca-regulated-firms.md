@@ -207,5 +207,5 @@ pages. Then use the "Parent jurisdiction" and "Data residency evidence"
 filters, and check the regions on each profile. The
 matrix records no contract terms on audit rights, exit or subprocessors:
 ask the vendor, and treat a field marked "Not verified" as one more question
-(see [why this site says Not verified so often](/blog/why-not-verified/)). The full
+(see the [methodology](/methodology/)). The full
 data is in the [open dataset](/data/).

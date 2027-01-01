@@ -6,6 +6,8 @@ verdict: >-
   certifications behind it. Modal suits teams that want to choose their own model and pay
   for GPU time by the second.
 sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+    verified: "2027-01-01"
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
   - url: https://modal.com/pricing
@@ -48,14 +50,16 @@ manages.
 
 The Bedrock product is bought ahead. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
-commitment, or for one or six months. A committed term can't be deleted early, and a customised
-Bedrock model can only be served this way. Modal [bills by the second](https://modal.com/pricing):
+commitment, or for one or six months. A committed term can't be deleted early. Most
+customised Bedrock models can only be served this way; some can [run on
+demand](https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html) in two US
+regions. Modal [bills by the second](https://modal.com/pricing):
 an H100 is about $4.29 an hour, with processor and memory on top, and its
 [Endpoints](https://modal.com/docs/guide/endpoints) scale to zero when idle.
 
 You can't compare prices without knowing your volume. AWS's [pricing
-page](https://aws.amazon.com/bedrock/pricing/) gives examples per model unit, such as Titan Text
-Express at $18.40 an hour on a one-month term. See [how to work out the
+page](https://aws.amazon.com/bedrock/pricing/) prices only a few models, such as Cohere Embed 3
+English at $6.76 per unit per hour on a one-month term (1 January 2027). See [how to work out the
 break-even](/guides/tco-dedicated-vs-shared/).
 
 Both put location in the contract. The [AWS Customer Agreement](https://aws.amazon.com/agreement/)

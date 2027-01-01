@@ -2,7 +2,7 @@
 title: "The jurisdiction problem: why an EU region is not EU sovereign"
 description: "Data residency and data sovereignty are different claims. A US-parented vendor with an EU region is still reachable under US law, and the matrix keeps the two apart."
 pub_date: 2026-07-12
-updated: 2026-12-30
+updated: 2027-01-01
 category: "analysis"
 target_keyword: "eu data sovereignty"
 jurisdiction:
@@ -87,8 +87,8 @@ sufficient one.
 One vendor stands apart from all of these. [Civo](/vendors/civo/) is
 UK-parented: on the Companies House register its sole person with significant
 control is a UK-resident individual, with no foreign parent. The data records
-it as sovereign for the United Kingdom, and it is the only vendor here whose
-parent jurisdiction and residency point at the same country. Civo states that it keeps
+it as sovereign for the United Kingdom, the only vendor here recorded that way.
+([Nscale](/vendors/nscale/) also has a UK parent, but names no region.) Civo states that it keeps
 data in the UK under UK law, and there is no foreign parent to pull it into
 another jurisdiction. Its
 [data processing agreement](https://www.civo.com/legal/data-processing-agreement)
@@ -110,7 +110,8 @@ region. On our current data that is
 [Fireworks AI](/vendors/fireworks-ai/),
 [Hugging Face Inference Endpoints](/vendors/huggingface-inference-endpoints/),
 [Modal](/vendors/modal/), [RunPod](/vendors/runpod/) and
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/). Every one
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/)
+(Google now calls Vertex AI the Gemini platform). Every one
 has a US parent jurisdiction. Some go further on residency: AWS, Azure, Modal
 and Vertex AI commit in their contract terms to keeping data in a
 customer-chosen region, while Baseten and Databricks state it only on their own

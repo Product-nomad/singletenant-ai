@@ -54,7 +54,7 @@ function claimFor(v, field) {
     case 'isolation':
       return `${name} documents this isolation option: ${isolationLabel(v.isolation.level)}.`;
     case 'renamed':
-      return `${v.renamed.from} is now called ${v.renamed.to}.`;
+      return `${v.renamed.from} is now called ${v.renamed.to}${v.renamed.between ? `, and was called ${v.renamed.between} in between` : ''}.`;
     default:
       return null;
   }

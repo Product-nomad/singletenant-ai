@@ -9,12 +9,14 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 import {
+  alternateNames,
   CATEGORY_LABELS,
   CERT_LABELS,
   DEPLOYMENT_LABELS,
   displayName,
   EVIDENCE_LEVEL_LABELS,
   evidenceLevelLabel,
+  renameLine,
   sourceFieldLabel,
 } from '../src/lib/labels.mjs';
 import {
@@ -100,4 +102,20 @@ test('a renamed product displays as "Old (now New)"; others keep their name', ()
     'Old X (now New X)',
   );
   assert.equal(displayName({ name: 'Plain' }), 'Plain');
+});
+
+test('a name a product carried in between stays findable', () => {
+  const renamed = { from: 'Old X', to: 'New X', between: 'Middle X' };
+  assert.deepEqual(alternateNames({ name: 'Old X', renamed }), [
+    'New X',
+    'Middle X',
+  ]);
+  assert.equal(
+    renameLine(renamed),
+    'Old X is now New X. In between it was called Middle X',
+  );
+  assert.equal(
+    renameLine({ from: 'Old X', to: 'New X' }),
+    'Old X is now New X',
+  );
 });

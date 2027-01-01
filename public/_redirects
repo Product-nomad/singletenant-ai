@@ -385,3 +385,7 @@
 /compare/together-ai-vs-rightnow-ai/  /compare/  301
 /compare/rightnow-ai-vs-vertex-ai-provisioned/  /compare/  301
 /compare/vertex-ai-provisioned-vs-rightnow-ai/  /compare/  301
+
+# Retired or merged pages -> the page that replaces them (data/redirects.yaml).
+/blog/why-not-verified/  /methodology/  301
+/blog/why-not-verified  /methodology/  301

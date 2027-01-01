@@ -12,9 +12,11 @@ import {
   applyConfirmations,
   collectUnits,
   DAY_CHARS,
+  dropSource,
   fitUnits,
   gapsFor,
   judge,
+  partOverdue,
   pickDay,
   pickUnits,
   remember,
@@ -73,17 +75,26 @@ const files = () => [
   { path: 'src/content/vendors/acme.yaml', kind: 'vendor', text: VENDOR },
 ];
 
-test('every cited URL becomes one page dated by its oldest claim', () => {
-  const units = collectUnits(files());
+test('each answer is one unit with every page it cites, dated by its oldest source', () => {
+  const text = VENDOR.replace(
+    'sources:\n',
+    'sources:\n  - field: pricing\n    url: https://acme.example/terms\n    verified: "2026-11-15"\n',
+  );
+  const units = collectUnits([{ path: 'a.yaml', kind: 'vendor', text }]);
   assert.deepEqual(
     units.map((u) => [u.key, u.date, u.urls.length, u.claims.length]),
     [
-      ['https://acme.example/regions', '2026-11-01', 1, 1],
-      ['https://trust.acme.example/', '2026-11-10', 1, 1],
-      ['https://acme.example/pricing', '2026-11-20', 1, 1],
+      ['acme#regions', '2026-11-01', 1, 1],
+      ['acme#compliance.SOC2_TYPE2', '2026-11-10', 1, 1],
+      ['acme#pricing', '2026-11-15', 2, 1],
     ],
   );
   assert.deepEqual(units[0].claims[0].value, ['EU']);
+  assert.deepEqual(
+    units[1].claims[0].value,
+    { cert: 'SOC2_TYPE2', level: 'stated' },
+    'a new check date is not a new answer',
+  );
 });
 
 test('a pricing sheet is one unit dated by checked, with one claim per offer', () => {
@@ -101,12 +112,12 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
   const u = (key, n) => ({ key, pages: [{ size: n }] });
   const size = (pg) => ({ text: 'x'.repeat(pg.size) });
   const day = (...units) => fitUnits(units, size).map((x) => x.key);
-  assert.deepEqual(day(u('a', 60_000), u('b', 60_000), u('c', 60_000)), [
+  assert.deepEqual(day(u('a', 90_000), u('b', 90_000), u('c', 90_000)), [
     'a',
     'b',
   ]);
   assert.deepEqual(
-    day(u('a', 60_000), u('long', 90_000), u('c', 9_000)),
+    day(u('a', 90_000), u('long', 150_000), u('c', 9_000)),
     ['a', 'c'],
     'the long one is first tomorrow',
   );
@@ -115,6 +126,15 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
     ['long'],
     'and then read whole, by itself',
   );
+  const shared = { url: 's', size: 100_000 };
+  assert.deepEqual(
+    day(
+      { key: 'a', pages: [shared] },
+      { key: 'b', pages: [shared, { url: 't', size: 90_000 }] },
+    ),
+    ['a', 'b'],
+    'a page two answers share is read once',
+  );
 });
 
 test('the oldest pages are picked first, up to the day count', () => {
@@ -122,7 +142,7 @@ test('the oldest pages are picked first, up to the day count', () => {
   const picked = pickUnits(units, 2, {}, '2026-12-19');
   assert.deepEqual(
     picked.map((u) => u.key),
-    ['https://acme.example/regions', 'https://trust.acme.example/'],
+    ['acme#regions', 'acme#compliance.SOC2_TYPE2'],
   );
 });
 
@@ -131,20 +151,20 @@ test('a page that failed in the last 7 days waits, so it cannot pin the queue', 
   const picked = pickUnits(
     units,
     1,
-    { 'https://acme.example/regions': '2026-12-15' },
+    { 'acme#regions': '2026-12-15' },
     '2026-12-19',
   );
   assert.deepEqual(
     picked.map((u) => u.key),
-    ['https://trust.acme.example/'],
+    ['acme#compliance.SOC2_TYPE2'],
   );
   const later = pickUnits(
     units,
     1,
-    { 'https://acme.example/regions': '2026-12-11' },
+    { 'acme#regions': '2026-12-11' },
     '2026-12-19',
   );
-  assert.equal(later[0].key, 'https://acme.example/regions');
+  assert.equal(later[0].key, 'acme#regions');
 });
 
 test('a quote counts only if it is on the page, whitespace and quote marks aside', () => {
@@ -175,7 +195,7 @@ test('confirming a claim moves only that date, and last_verified follows the old
 
 test('a confirmed evidence URL also moves its block date', () => {
   const units = collectUnits(files());
-  const trust = units.find((u) => u.key === 'https://trust.acme.example/');
+  const trust = units.find((u) => u.key === 'acme#compliance.SOC2_TYPE2');
   const out = applyConfirmations(VENDOR, trust.claims, '2026-12-19');
   assert.match(
     out,
@@ -302,26 +322,31 @@ test('a missing or malformed results file confirms nothing', () => {
   );
 });
 
-test('a difference on a field with other sources goes to review, never to an edit', () => {
+test('with several sources, a difference counts only when every one of them was read in full', () => {
+  const r = [
+    {
+      id: 'a#0',
+      verdict: 'differs',
+      quotes: ['Paris and Amsterdam today'],
+      answer: ['GB'],
+    },
+  ];
   const plan = structuredClone(PLAN);
-  plan.units[0].claims[0].fieldSources = 2;
-  const r = judge(
-    plan,
-    [
-      {
-        id: 'a#0',
-        verdict: 'differs',
-        quote: 'Paris and Amsterdam today',
-        answer: ['GB'],
-      },
-    ],
-    text,
-  );
-  assert.deepEqual(r.proposals, []);
+  plan.units[0].claims[0].urls = [
+    'https://acme.example/regions',
+    'https://acme.example/blocked',
+  ];
+  plan.units[0].pages.push(PLAN.units[1].pages[0]);
+  const blocked = judge(plan, r, text);
+  assert.deepEqual(blocked.proposals, []);
   assert.deepEqual(
-    r.review.map((x) => x.id),
+    blocked.review.map((x) => x.id),
     ['a#0'],
   );
+  const open = judge(plan, r, (pg) =>
+    pg.text_file === 'p2' ? readPage('HTTP 200 x\nNothing here.') : text(pg),
+  );
+  assert.equal(open.proposals.length, 1);
 });
 
 test('a page cut short can confirm an answer but never show that something is missing', () => {
@@ -423,13 +448,20 @@ test('an open answer is confirmed only when a reader who does not know it gives 
   );
 });
 
-test('what we could not verify is asked again on every page we read for that vendor', () => {
-  const units = collectUnits(files()).slice(0, 1);
+test('what we could not verify is asked once a vendor, on all its pages open that day', () => {
+  const units = collectUnits(files()).slice(0, 2);
   const gaps = gapsFor(units, files());
-  assert.ok(gaps.some((g) => g.field === 'compliance.ISO27001'));
+  const iso = gaps.filter((g) => g.field === 'compliance.ISO27001');
+  assert.deepEqual(
+    iso.map((g) => g.urls),
+    [['https://acme.example/regions', 'https://trust.acme.example/']],
+  );
   assert.ok(!gaps.some((g) => g.field === 'compliance.SOC2_TYPE2'));
   const plan = {
-    units: [{ ...units[0], pages: [{ url: units[0].key, text_file: 'x' }] }],
+    units: units.map((u) => ({
+      ...u,
+      pages: u.urls.map((url) => ({ url, text_file: url })),
+    })),
     gaps,
   };
   const found = (body, quote) =>
@@ -437,28 +469,20 @@ test('what we could not verify is asked again on every page we read for that ven
       plan,
       [
         {
-          id: gaps.find((g) => g.field === 'compliance.ISO27001').id,
+          id: iso[0].id,
           verdict: 'found',
           answer: 'contractual/company',
-          quote,
+          quotes: [quote],
         },
       ],
-      () => readPage(`HTTP 200 x\n${body}`),
-    ).found.length;
-  assert.equal(
-    found(
-      'We hold ISO 27001; ask for the certificate.',
-      'We hold ISO 27001; ask for the certificate',
-    ),
-    1,
+      (pg) => readPage(`HTTP 200 x\n${/trust/.test(pg.url) ? body : 'Hi.'}`),
+    ).found;
+  const q = 'We hold ISO 27001; ask for the certificate';
+  assert.deepEqual(
+    found(`${q}.`, q).map((f) => f.url),
+    ['https://trust.acme.example/'],
   );
-  assert.equal(
-    found(
-      'We take security seriously.',
-      'We hold ISO 27001; ask for the certificate',
-    ),
-    0,
-  );
+  assert.equal(found('We take security seriously.', q).length, 0);
 });
 
 test('a changed answer moves that answer and nothing else', () => {
@@ -540,26 +564,34 @@ test('an empty or missing queue file gets its heading and table', () => {
   );
 });
 
-test('a page is paid for once: the same words are the same evidence, and one new word is not', () => {
+test('an answer is paid for once: the same words are the same evidence, and one new word is not', () => {
   const plan = structuredClone(PLAN);
   plan.units.pop();
+  plan.units[0].claims.pop();
   const [u] = plan.units;
-  const q = 'Paris and Amsterdam today';
-  const quotes = { 'a#0': q, 'a#1': q };
   const page =
     (t, more = '') =>
     () =>
       readPage(`HTTP 200 https://acme.example/regions${more}\n${t}`);
   const was = page('Available in Paris and Amsterdam today.');
-  const day = (confirmed, pageOf = was) =>
-    remember({}, plan, { confirmed }, quotes, pageOf, '2027-01-02');
-  const seen = day(['a#0', 'a#1']);
+  const day = (verdict) =>
+    remember(
+      {},
+      plan,
+      judge(
+        plan,
+        [{ id: 'a#0', verdict, quotes: ['Paris and Amsterdam today'] }],
+        was,
+      ),
+      was,
+      '2027-01-02',
+    );
+  const seen = day('confirmed');
   const again = (pageOf, on = '2027-02-20', unit = u) =>
     unchanged(unit, seen, pageOf, on);
-  assert.deepEqual(
-    again(page('Available  in Paris\nand Amsterdam today.')).map((r) => r.id),
-    ['a#0', 'a#1'],
-  );
+  assert.deepEqual(again(page('Available  in Paris\nand Amsterdam today.')), [
+    { id: 'a#0', verdict: 'confirmed', quotes: ['Paris and Amsterdam today'] },
+  ]);
   assert.equal(
     again(page('Available in Paris and Amsterdam today. Not Milan.')),
     null,
@@ -574,15 +606,243 @@ test('a page is paid for once: the same words are the same evidence, and one new
   const ours = structuredClone(u);
   ours.claims[0].value = ['EU', 'GB'];
   assert.equal(again(was, '2027-02-20', ours), null, 'our answer changed');
+  const moved = structuredClone(u);
+  moved.claims[0].urls = ['https://acme.example/other'];
+  assert.equal(again(was, '2027-02-20', moved), null, 'its sources changed');
+  assert.deepEqual(day('not_found'), {}, 'only what was confirmed in full');
+});
+
+// ---------- an answer on all its sources together (Simon, 1 Jan 2027) ----------
+const A = 'https://acme.example/terms';
+const B = 'https://acme.example/docs';
+const NOTE =
+  'Capacity is sold in units. Data stays in the region you choose. Support is 24/7.';
+const JOINT = `slug: acme
+name: Acme
+sources:
+  - field: notes
+    url: ${A}
+    verified: "2026-11-01"
+  - field: notes
+    url: ${B}
+    verified: "2026-11-02"
+  - field: pricing
+    url: ${B}
+    verified: "2026-11-03"
+  - field: pricing
+    url: ${A}
+    verified: "2026-11-04"
+pricing:
+  model: Per unit
+  public: true
+  evidence_url: ${B}
+  verified: "2026-11-03"
+notes: >-
+  Capacity is sold in units. Data stays
+  in the region you choose. Support is 24/7.
+`;
+const WORDS = {
+  [A]: 'Data stays in the region you choose. One unit costs $5 an hour.',
+  [B]: 'Capacity is sold in units. Support is 24/7. That is all.',
+};
+const joint = (only) => {
+  const units = collectUnits([
+    { path: 'acme.yaml', kind: 'vendor', text: JOINT },
+  ])
+    .filter((u) => u.key === `acme#${only}`)
+    .map((u) => ({
+      ...u,
+      pages: u.urls.map((url) => ({ url, text_file: url })),
+    }));
+  return { units };
+};
+const on =
+  (words = WORDS) =>
+  (pg) =>
+    readPage(words[pg.url] ? `HTTP 200 x\n${words[pg.url]}` : 'UNREADABLE 3');
+const N = 'acme.yaml#notes';
+const P = 'acme.yaml#pricing';
+
+test('pages that each back their own part confirm the answer together', () => {
+  const plan = joint('notes');
+  const quotes = [
+    'Capacity is sold in units. Support is 24/7',
+    'Data stays in the region you choose',
+  ];
+  const r = judge(plan, [{ id: N, verdict: 'confirmed', quotes }], on());
+  assert.deepEqual(r.confirmed, [N]);
+  assert.deepEqual(r.backing[N].map((b) => b.url).sort(), [B, A].sort());
+  assert.deepEqual(r.incomplete_units, []);
+  assert.deepEqual(secondItems(plan, r), [], 'nothing left to ask');
+  const both = applyConfirmations(
+    JOINT,
+    [{ ...plan.units[0].claims[0] }],
+    '2027-01-02',
+  );
+  assert.equal(both.match(/2027-01-02/g).length, 2);
+});
+
+test('a part no source backs is flagged by its own words; the sources that back the rest are dated', () => {
+  const plan = joint('notes');
+  const say = (missing, quotes = ['Data stays in the region you choose']) =>
+    judge(plan, [{ id: N, verdict: 'partly', quotes, missing }], on());
+  const r = say(['Support is 24/7.']);
+  assert.deepEqual(r.confirmed, []);
+  assert.deepEqual(r.partial, [{ id: N, parts: ['Support is 24/7.'] }]);
+  assert.equal(
+    r.unconfirmed[0].reason,
+    'No source for this part: "Support is 24/7."',
+  );
   assert.deepEqual(
-    day(['a#0']),
-    {},
-    'only a page confirmed in full is remembered',
+    r.backing[N].map((b) => b.url),
+    [A],
+  );
+  assert.deepEqual(r.incomplete_units, ['acme#notes']);
+  const items = secondItems(plan, r);
+  assert.equal(items.length, 1);
+  const found = withSecond(plan, r, items, () => ({
+    answer: 'yes',
+    quotes: [{ url: B, quote: 'Support is 24/7' }],
+  }));
+  assert.deepEqual([found.confirmed, found.partial], [[N], []]);
+  for (const bad of [[], undefined, ['We never said this'], [NOTE]])
+    assert.deepEqual(
+      say(bad).partial,
+      [],
+      'a part must be named, in our words',
+    );
+  assert.deepEqual(say(['Support is 24/7.'], ['made-up words']).partial, []);
+  const facts = judge(
+    joint('pricing'),
+    [
+      {
+        id: P,
+        verdict: 'partly',
+        quotes: ['One unit costs $5 an hour'],
+        missing: ['Per unit'],
+      },
+    ],
+    on(),
+  );
+  assert.deepEqual(facts.partial, [], 'a fact is right or open, never half');
+});
+
+test('a part missing from a page we could not read in full is our gap, not the answer’s', () => {
+  const r = judge(
+    joint('notes'),
+    [
+      {
+        id: N,
+        verdict: 'partly',
+        quotes: ['Data stays in the region you choose'],
+        missing: ['Support is 24/7.'],
+      },
+    ],
+    on({ [A]: WORDS[A] }),
+  );
+  assert.deepEqual(r.partial, []);
+  assert.equal(r.unconfirmed[0].reason, 'page not read in full');
+});
+
+test('a source that backs nothing comes off only when both readers give the answer without it', () => {
+  const plan = joint('pricing');
+  const first = judge(
+    plan,
+    [{ id: P, verdict: 'confirmed', quotes: ['One unit costs $5 an hour'] }],
+    on(),
+  );
+  assert.deepEqual([first.confirmed, first.idle], [[P], { [P]: [B] }]);
+  const items = secondItems(plan, first);
+  assert.deepEqual(
+    items.map((i) => [i.key, i.to, i.urls.length]),
+    [[P, 'true', 2]],
+  );
+  const after = (second) => withSecond(plan, first, items, () => second);
+  const q = { url: A, quote: 'One unit costs $5 an hour' };
+  const yes = after({ answer: 'true', quotes: [q] });
+  assert.deepEqual(yes.dropped, { [P]: [B] });
+  assert.deepEqual(yes.incomplete_units, []);
+  const used = after({
+    answer: 'true',
+    quotes: [q, { url: B, quote: 'Capacity is sold in units' }],
+  });
+  assert.deepEqual([used.dropped, used.idle], [{}, {}], 'one of them used it');
+  for (const second of [{ answer: 'unknown' }, { why: 'no second reading' }]) {
+    const r = after(second);
+    assert.deepEqual([r.dropped, r.confirmed], [{}, [P]]);
+    assert.deepEqual(r.incomplete_units, ['acme#pricing'], 'read again');
+  }
+  const no = after({ answer: 'false' });
+  assert.deepEqual([no.dropped, no.confirmed], [{}, []]);
+  assert.match(no.unconfirmed[0].reason, /two readers differ/);
+  const unread = judge(
+    plan,
+    [{ id: P, verdict: 'confirmed', quotes: ['One unit costs $5 an hour'] }],
+    on({ [A]: WORDS[A] }),
+  );
+  assert.deepEqual(unread.idle, {}, 'an unread page is never called useless');
+  assert.deepEqual(unread.incomplete_units, ['acme#pricing']);
+});
+
+test('taking a source off moves nothing else, and the shown link goes to one that backs the answer', () => {
+  const dated = applyConfirmations(
+    JOINT,
+    [{ ...joint('pricing').units[0].claims[0], dated: [3] }],
+    '2027-01-02',
+  );
+  const out = dropSource(dated, 'pricing', B, '2027-01-02');
+  assert.equal(
+    out,
+    JOINT.replace(
+      `  - field: pricing\n    url: ${B}\n    verified: "2026-11-03"\n`,
+      '',
+    )
+      .replace('"2026-11-04"', '"2027-01-02"')
+      .replace(
+        `evidence_url: ${B}\n  verified: "2026-11-03"`,
+        `evidence_url: ${A}\n  verified: "2027-01-02"`,
+      ),
+  );
+  assert.equal(
+    dropSource(out, 'pricing', A, '2027-01-02'),
+    out,
+    'an answer always keeps a source',
   );
 });
 
+test('a part without a source cannot keep an answer looking fresh for ever', () => {
+  const q = upgradeQueue(
+    '',
+    [row('acme', 'notes', A, 'No source for this part: "x y z"')],
+    [],
+    '2027-01-02',
+  );
+  const over = (day) => partOverdue(q, 'acme', 'notes', day);
+  assert.deepEqual([over('2027-03-02'), over('2027-03-03')], [false, true]);
+  assert.equal(partOverdue(q, 'acme', 'pricing', '2027-09-01'), false);
+  const later = upgradeQueue(
+    q,
+    [row('acme', 'notes', A, 'No source for this part: "z"')],
+    [],
+    '2027-02-01',
+  );
+  assert.match(later, /part: "z" \| 2027-01-02 \|/, 'its age is kept');
+});
+
+test('other answers on the pages opened today are checked too', () => {
+  const units = [
+    ...Array.from({ length: 12 }, (_, i) => unit(`p${i}`, '2026-12-01')),
+    { ...unit('rider', '2026-12-28'), urls: ['p0', 'p1'] },
+    { ...unit('not', '2026-12-28'), urls: ['p0', 'z'] },
+  ];
+  const picked = keys(units, {}, '2027-01-02');
+  assert.ok(picked.includes('rider') && !picked.includes('not'));
+});
+
 // ---------- which pages a day opens (Simon, 31 Dec 2026) ----------
-const unit = (key, date) => ({ key, date, urls: [key], claims: [] });
+function unit(key, date) {
+  return { key, date, urls: [key], claims: [] };
+}
 const read = (on, more = {}) => ({ mark: 'x', on, claims: {}, ...more });
 const keys = (units, seen, today) =>
   pickDay(units, seen, {}, today).map((u) => u.key);
@@ -603,6 +863,29 @@ test('the oldest answers come first, whatever else is waiting', () => {
   );
 });
 
+test('a page that stays unconfirmed never keeps the others from being read', () => {
+  // 1 January 2027: 5 of the first 6 pages couldn't confirm every answer. Each came back after a week with its old date and
+  // was paid for again, ahead of pages nobody had read.
+  const units = Array.from({ length: 60 }, (_, i) =>
+    unit(
+      `p${String(i).padStart(2, '0')}`,
+      i < 30 ? '2026-12-05' : '2026-12-30',
+    ),
+  );
+  const attempts = {};
+  const order = [];
+  for (let d = 1; order.length < 60; d++) {
+    assert.ok(d <= 10, `only ${order.length} of 60 pages read after 10 days`);
+    const today = `2027-01-${String(d).padStart(2, '0')}`;
+    for (const u of pickDay(units, {}, attempts, today).slice(0, 6)) {
+      assert.ok(!attempts[u.key], `${u.key} read twice before the rest`);
+      attempts[u.key] = today;
+      order.push(u.date);
+    }
+  }
+  assert.deepEqual(order, [...order].sort(), 'still the oldest first');
+});
+
 test('a settled page is compared free, on top of the paid pages', () => {
   const units = [
     ...Array.from({ length: 12 }, (_, i) => unit(`paid${i}`, '2026-12-20')),
@@ -618,8 +901,7 @@ test('a settled page that changed waits for a paid reading and stops being compa
   const seen = remember(
     { a: read('2026-12-20') },
     { units: [], moved: ['a'] },
-    { confirmed: [] },
-    {},
+    { incomplete_units: [], backing: {} },
     () => null,
     '2027-01-02',
   );
@@ -637,8 +919,7 @@ test('however often the words match, no answer is shown on a full reading older 
   const seen = remember(
     {},
     { units: [u] },
-    { confirmed: [] },
-    {},
+    { incomplete_units: [], backing: {} },
     page,
     '2027-01-02',
   );
@@ -663,8 +944,7 @@ test('a change in how many menu lines the reader left out is not a change on the
   const seen = remember(
     {},
     { units: [u] },
-    { confirmed: [] },
-    {},
+    { incomplete_units: [], backing: {} },
     page(10),
     '2027-01-02',
   );

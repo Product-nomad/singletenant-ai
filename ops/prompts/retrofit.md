@@ -21,6 +21,8 @@ How to retrofit:
   `dated_facts` with `as_of: "{{TODAY}}"`; add "(as of <today in words>)" to the sentence. If the source no longer
   says what the page says, don't silently change the fact: correct it only if the page you read today plainly states
   the new value, and say so in `.autopilot-summary.md`.
+- Prices: the same, with `prices` (see `ops/prompts/article.md`). When a price has changed, correct it, every figure worked
+  out from it and any conclusion that rested on it, and list old and new in `.autopilot-summary.md`.
 - Don't change `pub_date` or `last_verified`. Set `updated: "{{TODAY}}"` if the frontmatter has an `updated` field or
   the schema allows one.
 - A comparison (`src/content/pairs/*.md`) is written from the vendor data. When the gate says it is "out of date with our
