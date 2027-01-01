@@ -603,6 +603,29 @@ test('the oldest answers come first, whatever else is waiting', () => {
   );
 });
 
+test('a page that stays unconfirmed never keeps the others from being read', () => {
+  // 1 January 2027: 5 of the first 6 pages couldn't confirm every answer. Each came back after a week with its old date and
+  // was paid for again, ahead of pages nobody had read.
+  const units = Array.from({ length: 60 }, (_, i) =>
+    unit(
+      `p${String(i).padStart(2, '0')}`,
+      i < 30 ? '2026-12-05' : '2026-12-30',
+    ),
+  );
+  const attempts = {};
+  const order = [];
+  for (let d = 1; order.length < 60; d++) {
+    assert.ok(d <= 10, `only ${order.length} of 60 pages read after 10 days`);
+    const today = `2027-01-${String(d).padStart(2, '0')}`;
+    for (const u of pickDay(units, {}, attempts, today).slice(0, 6)) {
+      assert.ok(!attempts[u.key], `${u.key} read twice before the rest`);
+      attempts[u.key] = today;
+      order.push(u.date);
+    }
+  }
+  assert.deepEqual(order, [...order].sort(), 'still the oldest first');
+});
+
 test('a settled page is compared free, on top of the paid pages', () => {
   const units = [
     ...Array.from({ length: 12 }, (_, i) => unit(`paid${i}`, '2026-12-20')),

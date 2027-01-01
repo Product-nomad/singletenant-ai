@@ -225,15 +225,19 @@ const freeNow = (u, seen, today) => {
   const s = seen[u.key];
   return !!s && !s.moved && days(today) - days(s.on) <= SAME_DAYS;
 };
-/** Oldest first; of two as old, the one read by a paid reader longest ago. */
-const oldestFirst = (seen) => (a, b) =>
-  a.date.localeCompare(b.date) ||
+const lastRead = (u, attempts) => [u.date, attempts[u.key] ?? ''].sort().at(-1);
+/**
+ * Oldest first; of two as old, the one read by a paid reader longest ago. A page we read but couldn't confirm keeps its old
+ * date, so it counts from the day we read it: otherwise it would return every week ahead of pages nobody has read yet.
+ */
+const oldestFirst = (seen, attempts) => (a, b) =>
+  lastRead(a, attempts).localeCompare(lastRead(b, attempts)) ||
   (seen[a.key]?.on ?? '').localeCompare(seen[b.key]?.on ?? '') ||
   a.key.localeCompare(b.key);
 
 /** A day's pages: the oldest that need a reader, and the oldest that only need comparing (free). */
 export function pickDay(units, seen, attempts, today) {
-  const sorted = [...units].sort(oldestFirst(seen));
+  const sorted = [...units].sort(oldestFirst(seen, attempts));
   return [
     ...pickUnits(
       sorted.filter((u) => !freeNow(u, seen, today)),
@@ -247,7 +251,7 @@ export function pickDay(units, seen, attempts, today) {
       attempts,
       today,
     ),
-  ].sort(oldestFirst(seen));
+  ].sort(oldestFirst(seen, attempts));
 }
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.
