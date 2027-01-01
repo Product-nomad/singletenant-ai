@@ -20,7 +20,7 @@ sources:
     verified: "2026-12-05"
   - field: tagline
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2027-01-01"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.cloud.google.com/gemini/platform/name-changes
     verified: "2027-01-01"

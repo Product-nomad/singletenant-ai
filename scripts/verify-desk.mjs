@@ -52,6 +52,7 @@ import {
   pickDay,
   remember,
   secondItems,
+  sheetCovered,
   unchanged,
   upgradeQueue,
   withSecond,
@@ -318,6 +319,7 @@ function apply(today) {
     ),
   );
   const queueText = existsSync(UPGRADES) ? read(UPGRADES) : '';
+  // `backing` holds the sources both readers quoted; no other source is dated.
   // An answer confirmed but for a part: its sources are dated for what they back, unless that part has waited too long.
   const partly = report.partial
     .map((x) => x.id)
@@ -325,9 +327,13 @@ function apply(today) {
       const { c } = all.get(id);
       return !partOverdue(queueText, c.vendor, c.field, today);
     });
+  const open = new Set(
+    p.units.filter((u) => !sheetCovered(u, report)).map((u) => u.key),
+  );
   const byFile = new Map();
   for (const id of [...report.confirmed, ...partly]) {
-    const { c } = all.get(id);
+    const { c, u } = all.get(id);
+    if (open.has(u.key)) continue;
     const backs = (report.backing[id] ?? []).map((b) => b.url);
     if (!byFile.has(c.file)) byFile.set(c.file, []);
     byFile.get(c.file).push({

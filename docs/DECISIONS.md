@@ -9,9 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
-- **2027-01-01** · An answer gets a new date only when both readers say yes. One reader's yes, whichever reader it is, leaves the old date: the code
-  still let the second reader's yes through alone. NVIDIA NIM's note, dated that way this morning, has its date of 5 December back.
-  `src/lib/verify-desk.mjs`.
+- **2027-01-01** · No source gets a new date unless both readers quote it for the part it supports, in any job. If only part of an answer is
+  confirmed, and both readers leave the same part open, the sources of the rest are dated and that part is flagged. A price sheet is
+  dated only when both readers confirm every line and quote every page. A new date another job writes is taken back unless the second
+  reader quotes that page. Five of the six answers dated on one
+  reader's yes this morning have their earlier dates back; NVIDIA NIM's isolation level waits, because the source check refuses an earlier date.
+  `src/lib/verify-desk.mjs`, `scripts/second-reader.mjs`, `tests/both-readers.test.mjs`.
 - **2027-01-01** · The box's meter counts Sonnet at its list price, $2 in and $10 out (was $6 and $22.50), so the fact check can read more answers a day and
   aim for a full cycle of about three weeks, inside its $18.80 a month and 5% of Simon's weekly Claude limit. The pause at 80%, the evidence rules and the
   number of new articles don't change. One fault that stops several jobs is one Telegram, and a repair is told as "Fixed, waiting for the next run to prove
