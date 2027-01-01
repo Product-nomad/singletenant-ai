@@ -18,7 +18,7 @@ import {
 } from './answers.mjs';
 import { LATE_DAYS, SOVEREIGN_RESTS_ON } from './late.mjs';
 import { backedBy } from './quotes.mjs';
-import { disagreement } from './second-reader.mjs';
+import { disagreement, NOT_STATED } from './second-reader.mjs';
 
 const DATE = /\d{4}-\d{2}-\d{2}/;
 const RETRY_AFTER_DAYS = 7;
@@ -131,15 +131,16 @@ export function collectUnits(files) {
     .sort((a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key));
 }
 
-/** Different pages: answers share them, and a page is opened and paid for once a day. */
+/** Different pages: answers share them, and a page is opened and read once a day. */
 export const pageCount = (units) => new Set(units.flatMap((u) => u.urls)).size;
 
 // A day reads whole pages up to DAY_CHARS of text, oldest check first. CANDIDATES pages are opened, which is free; what
 // doesn't fit stays oldest and is first tomorrow. The gate spreads the month's money, so a dear day means a day off.
 const STATED = 'yes';
 export const CANDIDATES = 10;
-// 200,000 characters are about 85,000 tokens: one reading, at the meter's price of 1 January 2027, is then about $0.08.
-export const DAY_CHARS = 200_000;
+// 300,000 characters are about 125,000 tokens: both readings are then about $0.90 on the box's meter (1 January 2027). A larger
+// day reads more answers for the same use, because answers share pages.
+export const DAY_CHARS = 300_000;
 // One page may be longer than a day's share, up to what one reading can hold.
 export const PAGE_CHARS = 400_000;
 
@@ -161,18 +162,18 @@ export function fitUnits(units, pageOf, limit = DAY_CHARS) {
 }
 
 /**
- * An answer whose pages are word for word what a paid reading confirmed has the same evidence: the same words get the same
+ * An answer whose pages are word for word what two readers confirmed has the same evidence: the same words get the same
  * answer. So it is opened, compared and dated, and the money goes to pages that changed. Anything else is read again: one
  * new word, one changed answer of ours, a page not read in full, or a reading older than
  * SAME_DAYS.
  * seen: { unitKey: { mark, on, claims: { "file#field": { value, urls, quotes } }, moved? } }; `moved` marks a page that has changed
- * since, so it waits for a paid reading instead of being compared every day.
+ * since, so it waits for the readers instead of being compared every day.
  */
 export const FULL_DAYS = 120;
-// Comparing counts only this long after a paid reading. The answer then goes late by day 120 unless a reader has read the page
+// Comparing counts only this long after a reading. The answer then goes late by day 120 unless a reader has read the page
 // again, so nothing is ever shown as current on a reading older than FULL_DAYS.
 export const SAME_DAYS = FULL_DAYS - LATE_DAYS;
-// Compared free each day, on top of the paid pages: every settled page comes round about every ten days.
+// Compared free each day, on top of the pages being read: every settled page comes round about every ten days.
 export const FREE_PAGES = 20;
 // How much of a site's menu the reader left out: the menu's length, not the page's words (scripts/render-lib.mjs).
 const MENU_COUNT = /^\[\d+ lines of the site's menu[^\]]*\]$/m;
@@ -207,7 +208,7 @@ export function unchanged(u, seen, pageOf, today) {
   return out.every(Boolean) ? out : null;
 }
 
-/** What to remember of a day: units a paid reading confirmed in full, every source included. */
+/** What to remember of a day: units two readers confirmed in full, every source included. */
 export function remember(seen, planData, report, pageOf, today) {
   const open = new Set(report.incomplete_units);
   // Until 1 January 2027 a unit was one page, keyed by its address.
@@ -249,7 +250,7 @@ const freeNow = (u, seen, today) => {
 };
 const lastRead = (u, attempts) => [u.date, attempts[u.key] ?? ''].sort().at(-1);
 /**
- * Oldest first; of two as old, the one read by a paid reader longest ago. A page we read but couldn't confirm keeps its old
+ * Oldest first; of two as old, the one read longest ago. A page we read but couldn't confirm keeps its old
  * date, so it counts from the day we read it: otherwise it would return every week ahead of pages nobody has read yet.
  */
 const oldestFirst = (seen, attempts) => (a, b) =>
@@ -633,27 +634,30 @@ const finish = (planData, report) => {
 };
 
 /**
- * What the second reader gets: every proposed change, what the first reader left open, and the confirmed answers with a
- * source that seems to back none of it. For an answer it is told neither ours nor the first reader's. Our own words (a note,
- * a summary line) can only be confirmed, so there it is asked whether the pages state them.
+ * What the second reader gets: every proposed change, and every other answer of the day (Simon, 1 Jan 2027), except on pages we
+ * couldn't open and pages word for word as two readers last confirmed them. For an answer it is told neither ours nor the first
+ * reader's. Our own words (a note, a summary line) can only be confirmed, so there it is asked whether the pages state them.
  */
 export function secondItems(planData, report) {
   const open = new Map(report.unconfirmed.map((u) => [u.id, u.reason]));
+  const ok = new Set(report.confirmed);
   const ask = (wanted) =>
     planData.units.flatMap((u) =>
-      u.claims.filter(wanted).map((c) => {
-        const answer = answerOf(c.field, c.value);
-        return {
-          key: c.id,
-          name: c.name ?? c.vendor,
-          field: c.field,
-          value: c.value,
-          urls: pagesOf(u, c).map((pg) => pg.url),
-          to: answer ?? STATED,
-          change: false,
-          ...(answer ? {} : { statement: c.value }),
-        };
-      }),
+      u.claims
+        .filter((c) => wanted(c, u))
+        .map((c) => {
+          const answer = answerOf(c.field, c.value);
+          return {
+            key: c.id,
+            name: c.name ?? c.vendor,
+            field: c.field,
+            value: c.value,
+            urls: pagesOf(u, c).map((pg) => pg.url),
+            to: answer ?? STATED,
+            change: false,
+            ...(answer ? {} : { statement: c.value }),
+          };
+        }),
     );
   return [
     ...report.proposals.map((p) => ({
@@ -666,7 +670,7 @@ export function secondItems(planData, report) {
       change: true,
     })),
     ...ask((c) => open.has(c.id) && open.get(c.id) !== UNREAD),
-    ...ask((c) => report.idle[c.id]),
+    ...ask((c, u) => ok.has(c.id) && !u.same),
   ].filter((i) => i.change || i.statement || !isGap(i.to));
 }
 
@@ -696,15 +700,20 @@ export function withSecond(planData, report, items, answerFor) {
       }
       out.proposals = out.proposals.filter((x) => x !== p);
       out.held.push({ ...p, why });
-    } else if (report.idle[item.key]) {
+    } else if (report.confirmed.includes(item.key)) {
       if (!why) {
         out.backing[item.key] = merge(out.backing[item.key], theirs);
-        const gone = unused(report.idle[item.key], out.backing[item.key]);
+        const gone = unused(report.idle[item.key] ?? [], out.backing[item.key]);
         if (gone.length) out.dropped[item.key] = gone;
-      } else if (second.answer && !isGap(second.answer)) {
+      } else {
         out.confirmed = out.confirmed.filter((id) => id !== item.key);
         out.first_pass_confirmed--;
-        out.unconfirmed.push({ id: item.key, reason: why });
+        out.unconfirmed.push({
+          id: item.key,
+          reason: why,
+          // No usable second reading says nothing about the vendor's page: read again in a week, never queued.
+          ...(!second.answer && why !== NOT_STATED && { ours: true }),
+        });
       }
     } else if (!why) {
       out.confirmed.push(item.key);

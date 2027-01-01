@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Two readers for every answer (branch `feat/sonnet-second`)
+
+- 2027-01-01: The daily fact check dates an answer only when two readers give it: the first reader, and Sonnet, which sees neither our answer nor the first one's. Until now the second reader saw only changes and open answers, and was often the smaller model. If Sonnet can't read, the answer keeps its old date and is read again in a week.
+- 2027-01-01: New monthly limits for the automatic runs, a separate limit for real money, and a pause when the owner's weekly Claude limit is 80% used (`OWNERSHIP.md`).
+
 ## Azure break-even with cached input (branch `content/cached-breakeven`)
 
 - 2027-01-01: The Azure PTU, provisioned vs pay-per-token and cost guides said reserved units hardly ever save money. That holds only with little caching. They now show the break-even at 0%, 50%, 80%, 90% and 95% cached input, with the assumptions, and say that GPT-6 and later differ.

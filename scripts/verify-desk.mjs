@@ -5,7 +5,7 @@
 //   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
 //   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's answers, each with all its pages, whole
-//   node scripts/verify-desk.mjs free                           -> no paid reading today: keep only the unchanged pages
+//   node scripts/verify-desk.mjs free                           -> no Claude reading today: keep only the unchanged pages
 //   (one reading; the reply goes to) ingest <claude.json>       -> .verify/results.json; exit 1 without a usable reply
 //   node scripts/verify-desk.mjs pending                        -> .verify/second-items.json for scripts/second-reader.mjs
 //   (second-reader.mjs ask, one blind reading, second-reader.mjs ingest)
@@ -245,7 +245,7 @@ function ask(today) {
   );
 }
 
-// The paid reading can't run today (Claude, or the month's money): what the free comparison settled still counts.
+// The readers can't run today (Claude, or the month's limits): what the free comparison settled still counts.
 function free() {
   const p = readJson(PLAN);
   p.units = p.units.filter((u) => u.same);
@@ -369,7 +369,7 @@ function apply(today) {
   };
   const queue = [
     ...report.unconfirmed
-      .filter((u) => !isOurGap(u.reason))
+      .filter((u) => !u.ours && !isOurGap(u.reason))
       .map((u) => asRow(u.id, u.reason)),
     ...report.held.map((h) => asRow(h.id, `Kept our answer: ${h.why}`)),
     ...report.review.map((r) =>
@@ -392,7 +392,7 @@ function apply(today) {
     writeJson(SEEN, remember(readJson(SEEN, {}), p, report, pageOf, today));
   writeJson(REPORT, report);
   console.log(
-    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} first reader, ${report.second_pass_confirmed} second), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed (${report.partial.length} of them only in part), ${Object.values(report.dropped).flat().length} source(s) taken off answers they don't back, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
+    `apply: ${report.confirmed.length} confirmed (${report.first_pass_confirmed} by both readers, ${report.second_pass_confirmed} by the second alone), ${report.proposals.length} change(s) both readers agree on, ${report.held.length} held, ${report.review.length} for review, ${report.unconfirmed.length} unconfirmed (${report.partial.length} of them only in part), ${Object.values(report.dropped).flat().length} source(s) taken off answers they don't back, ${report.unreadable.length} unreadable page(s); ${report.files_changed.length} file(s) changed`,
   );
 }
 

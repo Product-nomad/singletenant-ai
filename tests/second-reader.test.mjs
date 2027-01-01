@@ -16,7 +16,13 @@ import { join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { parse } from 'yaml';
 import { pagesBlock, readPage } from '../src/lib/page-text.mjs';
-import { fitItems, secondAnswer } from '../src/lib/second-reader.mjs';
+import {
+  fitItems,
+  SECOND_LIMIT,
+  secondAnswer,
+  secondCap,
+} from '../src/lib/second-reader.mjs';
+import { DAY_CHARS, PAGE_CHARS } from '../src/lib/verify-desk.mjs';
 
 // Run from a commit hook, git's own settings point at the real repository; these throwaway ones must never touch it.
 for (const k of Object.keys(process.env))
@@ -294,4 +300,16 @@ test('a queue row that a blocked change had closed is open again', () => {
   s.second(PAGE, says('GB'));
   s.enforce();
   assert.ok(s.read(f).split('\n').includes(row));
+});
+
+test('the second reader is always Sonnet, and a whole day of pages fits its reading and its budget', () => {
+  assert.doesNotMatch(
+    readFileSync('scripts/second-reader.mjs', 'utf8'),
+    /haiku/i,
+  );
+  assert.ok(SECOND_LIMIT >= Math.max(DAY_CHARS, PAGE_CHARS));
+  assert.equal(secondCap(1_000, 1), 0.1);
+  assert.ok(secondCap(DAY_CHARS, 25) >= 0.9, 'about $0.5 in and $0.4 out');
+  // vpc-config platform/config.json: a reading may cost 1.5x its cap, and no single one is let above $2.
+  assert.ok(secondCap(SECOND_LIMIT, 60) * 1.5 <= 2);
 });
