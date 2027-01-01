@@ -56,7 +56,7 @@ sources:
     verified: "2026-12-24"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/agreement/
-    verified: "2026-12-05"
+    verified: "2027-01-01"
   - field: sovereignty.data_residency_guarantee
     url: https://aws.amazon.com/bedrock/faqs/
     verified: "2026-12-05"
