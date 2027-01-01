@@ -168,9 +168,9 @@ Over a 730-hour month, the same page's prices make 15 Global PTUs cost:
 
 | How you buy | A month | An hour | Prices from |
 | --- | --- | --- | --- |
-| By the hour | $10,950 | $15 | [Price page](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), checked 1 January 2027 |
-| Monthly reservation | $3,900 | $5.34 | [Price page](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), checked 1 January 2027 |
-| Yearly reservation | $3,315 | $4.54 | [Price page](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), checked 1 January 2027 |
+| By the hour | $10,950 | $15 | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| Monthly reservation | $3,900 | $5.34 | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
+| Yearly reservation | $3,315 | $4.54 | [Microsoft](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
 
 This is how busy those units must be, averaged over the whole month, before they cost
 less than Standard:

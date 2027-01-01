@@ -278,12 +278,7 @@ ${table(
     ['By the hour', c.hourly],
     ['Monthly reservation', c.monthly],
     ['Yearly reservation', c.yearly],
-  ].map(([n, x]) => [
-    n,
-    whole(x * HOURS),
-    usd(x),
-    `[Price page](${PRICE}), checked ${day(f.asOf)}`,
-  ]),
+  ].map(([n, x]) => [n, whole(x * HOURS), usd(x), `[Microsoft](${PRICE})`]),
 )}
 
 This is how busy those units must be, averaged over the whole month, before they cost
