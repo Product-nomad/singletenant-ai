@@ -2,7 +2,7 @@
 // The verification desk's steps, run by vpc-config autopilot.sh (mode `verify`).
 // Logic and tests: src/lib/verify-desk.mjs, tests/verify-desk.test.mjs.
 //
-//   node scripts/verify-desk.mjs plan <today> [attempts.json]   -> .verify/plan.json
+//   node scripts/verify-desk.mjs plan <today> [attempts.json] [again.json]   -> .verify/plan.json; again: ["vendor#field"] to read first
 //   node scripts/verify-desk.mjs render                         -> .verify/pages/<n>.txt
 //   node scripts/verify-desk.mjs ask <today>                    -> .verify/ask1.txt: today's answers, each with all its pages, whole
 //   node scripts/verify-desk.mjs free                           -> no Claude reading today: keep only the unchanged pages
@@ -85,7 +85,7 @@ function sourceFiles() {
   ];
 }
 
-function plan(today, attemptsPath) {
+function plan(today, attemptsPath, againPath) {
   const units = collectUnits(sourceFiles());
   const attempts =
     attemptsPath && existsSync(attemptsPath) && read(attemptsPath).trim()
@@ -99,7 +99,9 @@ function plan(today, attemptsPath) {
     return pages.get(url);
   };
   const seen = readJson(SEEN, {});
-  const picked = pickDay(units, seen, attempts, today).map((u) => ({
+  const again = againPath ? readJson(againPath, []) : [];
+  const picked = pickDay(units, seen, attempts, today, again).map((u) => ({
+    ...(again.includes(u.key) && { again: true }),
     key: u.key,
     kind: u.kind,
     date: u.date,
@@ -179,7 +181,7 @@ function ask(today) {
   const p = readJson(PLAN);
   const seen = p.report ? {} : readJson(SEEN, {});
   for (const u of p.units) {
-    const same = unchanged(u, seen, pageOf, today);
+    const same = u.again ? null : unchanged(u, seen, pageOf, today);
     if (same) Object.assign(u, { same, read: seen[u.key].on });
   }
   p.moved = p.units

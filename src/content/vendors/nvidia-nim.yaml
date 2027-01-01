@@ -46,7 +46,7 @@ sources:
     verified: "2026-12-30"
   - field: isolation
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2027-01-01"
+    verified: "2026-12-12"
 
 deployment_models:
   - self-hosted-containers
@@ -88,7 +88,7 @@ sovereignty:
 isolation:
   level: on-premises
   evidence_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-  verified: "2027-01-01"
+  verified: "2026-12-12"
 
 notes: >-
   NIM containers self-host inference microservices, licensed for production
