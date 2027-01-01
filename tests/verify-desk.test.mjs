@@ -126,11 +126,11 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
     ['long'],
     'and then read whole, by itself',
   );
-  const shared = { url: 's', size: 100_000 };
+  const shared = { url: 's', size: 150_000 };
   assert.deepEqual(
     day(
       { key: 'a', pages: [shared] },
-      { key: 'b', pages: [shared, { url: 't', size: 90_000 }] },
+      { key: 'b', pages: [shared, { url: 't', size: 140_000 }] },
     ),
     ['a', 'b'],
     'a page two answers share is read once',
