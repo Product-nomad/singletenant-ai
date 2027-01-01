@@ -13,13 +13,13 @@ sources:
     verified: "2027-01-01"
   - field: tagline
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2027-01-01"
+    verified: "2026-12-05"
   - field: tagline
     url: https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2027-01-01"
+    verified: "2026-12-24"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-24"

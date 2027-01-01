@@ -69,7 +69,11 @@ export function secondAnswer(item, row) {
   if (!row) return { why: 'the second reader gave no answer' };
   const quotes = backedBy(item.pages, row);
   if (item.statement) {
-    if (row.answer !== 'yes') return { why: NOT_STATED };
+    if (row.answer !== 'yes')
+      return {
+        why: NOT_STATED,
+        ...(row.answer === 'no' && { quotes, missing: row.missing }),
+      };
     return quotes.length
       ? { answer: 'yes', ...quotes[0], quotes }
       : { why: "the second reader's quote isn't on the page" };

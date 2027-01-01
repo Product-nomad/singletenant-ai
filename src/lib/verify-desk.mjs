@@ -325,7 +325,7 @@ const BLOCKS = {
 };
 
 // Moves the dates of the confirmed claims in one file's text. For a vendor
-// profile: each source date in the claim's `dated` rows (all its rows if it names none), then any evidence block (compliance entry,
+// profile: each source date in the claim's `dated` rows (none if it names none), then any evidence block (compliance entry,
 // pricing, sovereignty, isolation) whose evidence URL's sources are all newer,
 // then last_verified to the oldest source date. For a pricing sheet: `checked`,
 // only when every claim of the sheet (allClaims) is confirmed.
@@ -341,7 +341,7 @@ export function applyConfirmations(text, confirmed, today, allClaims = []) {
   }
   const sources = doc.get('sources');
   const dates = sources.items.map((n) => String(n.get('verified')));
-  const rows = confirmed.flatMap((c) => c.dated ?? c.rows.map((r) => r.index));
+  const rows = confirmed.flatMap((c) => c.dated ?? []);
   for (const i of new Set(rows)) {
     if (dates[i] === today) continue;
     dates[i] = today;
@@ -436,6 +436,81 @@ export function dropSource(text, field, url, today) {
   return applyConfirmations(out, [], today);
 }
 
+/** The sources of a profile with a newer date than before, or not there before: [{ field, url, old }]. */
+export function newDates(before, after) {
+  const rows = (text) =>
+    (text ? (parseDocument(text).toJS().sources ?? []) : []).map((s) => ({
+      field: s.field,
+      url: s.url,
+      date: String(s.verified),
+    }));
+  const old = new Map(rows(before).map((r) => [`${r.field} ${r.url}`, r.date]));
+  return rows(after)
+    .map((r) => ({ ...r, old: old.get(`${r.field} ${r.url}`) ?? null }))
+    .filter((r) => r.old === null || r.date > r.old);
+}
+
+/**
+ * Takes back every new date that two readers didn't earn: a source we had gets its old date, one we didn't have goes. Every
+ * job's edits pass here (scripts/second-reader.mjs enforce). backed(field, url): did the second reader quote that page too?
+ * Throws when the file can't stand without such a source.
+ */
+export function undoDates(before, after, backed) {
+  const bad = newDates(before, after).filter((r) => !backed(r.field, r.url));
+  let text = after;
+  for (const { field, url, old } of bad) {
+    if (old) {
+      const row = parseDocument(text)
+        .get('sources')
+        .items.find((n) => n.get('field') === field && n.get('url') === url);
+      text = spliceDates(text, [
+        { node: row.get('verified', true), date: old },
+      ]);
+      continue;
+    }
+    const out = dropSource(text, field, url, '');
+    if (out === text)
+      throw new Error(
+        `${field}: its only source wasn't confirmed by two readers`,
+      );
+    text = out;
+  }
+  return { text: capDates(before, text), undone: bad };
+}
+
+/** A block's date, and the profile's, never newer than the sources they stand for. */
+function capDates(before, text) {
+  const doc = parseDocument(text);
+  const was = before ? parseDocument(before).toJS() : {};
+  const rows = doc.toJS().sources ?? [];
+  const edits = [];
+  const cap = (block, matches, old) => {
+    if (!isMap(block) || !block.has('verified')) return;
+    const mine = rows.filter(
+      (r) => matches(r.field) && r.url === block.get('evidence_url'),
+    );
+    const top = mine.length
+      ? minDate(mine.map((r) => String(r.verified)))
+      : old && String(old);
+    if (top && String(block.get('verified')) > top)
+      edits.push({ node: block.get('verified', true), date: top });
+  };
+  const certs = doc.get('compliance');
+  if (isSeq(certs))
+    for (const n of certs.items)
+      cap(
+        n,
+        (f) => f === `compliance.${n.get('cert')}`,
+        was.compliance?.find((c) => c.cert === n.get('cert'))?.verified,
+      );
+  for (const [name, matches] of Object.entries(BLOCKS))
+    cap(doc.get(name), matches, was[name]?.verified);
+  const oldest = minDate(rows.map((r) => String(r.verified)));
+  if (doc.has('last_verified') && String(doc.get('last_verified')) > oldest)
+    edits.push({ node: doc.get('last_verified', true), date: oldest });
+  return spliceDates(text, edits);
+}
+
 const UNREAD = 'source page unreadable';
 const CUT = 'page not read in full';
 const NONE = 'no result';
@@ -488,6 +563,18 @@ const merge = (a, b) => [
   ...a,
   ...b.filter((x) => !a.some((y) => y.url === x.url && y.quote === x.quote)),
 ];
+/** What both readers took from the same pages. Only these sources may get a new date (Simon, 1 Jan 2027). */
+const shared = (a, b) =>
+  merge(
+    a.filter((x) => b.some((y) => y.url === x.url)),
+    b.filter((x) => a.some((y) => y.url === x.url)),
+  );
+const ELSEWHERE = 'the two readers quoted different pages';
+/** Both readers left the same parts of our words open, give or take a word at either end. */
+const sameParts = (a, b) => {
+  const near = (x, list) => list.some((y) => x.includes(y) || y.includes(x));
+  return a.every((x) => near(x, b)) && b.every((x) => near(x, a));
+};
 
 // Check each result against the text of all the answer's pages and sort it into confirmed, partial, proposals, review, found
 // and unconfirmed. Returns the report; does not write files. pageOf(page) -> readPage().
@@ -614,6 +701,15 @@ export function judge(planData, results, pageOf) {
   return report;
 }
 
+/** A price sheet has one date for all its pages, so each of them must back a line of it. */
+export const sheetCovered = (u, report) =>
+  u.kind !== 'pricing' ||
+  u.pages.every((pg) =>
+    u.claims.some((c) =>
+      (report.backing[c.id] ?? []).some((b) => b.url === pg.url),
+    ),
+  );
+
 /** idle: { claimId: urls }, pages read in full from which no reader took a word for a confirmed answer. */
 const finish = (planData, report) => {
   const ok = new Set(report.confirmed);
@@ -626,11 +722,19 @@ const finish = (planData, report) => {
     return (c.urls ?? []).filter((url) => !done.has(url));
   };
   for (const c of planData.units.flatMap((u) => u.claims)) {
-    const idle = left(c).filter((url) => report.whole.includes(url));
+    const idle = left(c).filter(
+      (url) =>
+        report.whole.includes(url) &&
+        !(report.used?.[c.id] ?? []).includes(url),
+    );
     if (ok.has(c.id) && idle.length) report.idle[c.id] = idle;
   }
   report.incomplete_units = planData.units
-    .filter((u) => !u.claims.every((c) => ok.has(c.id) && !left(c).length))
+    .filter(
+      (u) =>
+        !u.claims.every((c) => ok.has(c.id) && !left(c).length) ||
+        !sheetCovered(u, report),
+    )
     .map((u) => u.key);
 };
 
@@ -677,7 +781,8 @@ export function secondItems(planData, report) {
 
 /**
  * The report once the second reader has answered. An answer is confirmed only when both readers give it: one reader's yes,
- * whichever reader it is, leaves the old date (Simon, 1 Jan 2027). `split` lists where they differ.
+ * whichever reader it is, leaves the old date (Simon, 1 Jan 2027). `split` lists where they differ. `backing` then holds only the
+ * sources both readers quoted: of an answer with a part open, those of the rest, and only if both left the same part open.
  * A change the second doesn't agree with is held: our answer stays. A source comes
  * off an answer only when both readers gave the same answer, read that page in full and took nothing from it.
  */
@@ -685,6 +790,12 @@ export function withSecond(planData, report, items, answerFor) {
   const out = structuredClone(report);
   out.held = [];
   out.split = [];
+  out.used = {};
+  const agreed = new Set(
+    planData.units
+      .filter((u) => u.same)
+      .flatMap((u) => u.claims.map((c) => c.id)),
+  );
   const split = (item, first, other) =>
     out.split.push({
       name: item.name,
@@ -705,22 +816,26 @@ export function withSecond(planData, report, items, answerFor) {
     if (item.change) {
       const p = out.proposals.find((x) => x.id === item.key);
       if (!why) {
+        const used = merge(p.backing, theirs);
         p.second_quote = second.quote;
-        p.backing = merge(p.backing, theirs);
-        p.dropped = unused(p.urls, p.backing);
-        continue;
+        p.backing = shared(p.backing, theirs);
+        p.dropped = unused(p.urls, used);
+        if (p.backing.length) continue;
       }
       out.proposals = out.proposals.filter((x) => x !== p);
-      out.held.push({ ...p, why });
+      out.held.push({ ...p, why: why ?? ELSEWHERE });
+      if (!why) continue;
       if (answered) split(item, 'change', 'no');
     } else if (report.confirmed.includes(item.key)) {
       if (!why) {
-        out.backing[item.key] = merge(out.backing[item.key], theirs);
-        const gone = unused(report.idle[item.key] ?? [], out.backing[item.key]);
+        const used = merge(report.backing[item.key], theirs);
+        out.used[item.key] = used.map((b) => b.url);
+        out.backing[item.key] = shared(report.backing[item.key], theirs);
+        if (!out.backing[item.key].length) continue;
+        agreed.add(item.key);
+        const gone = unused(report.idle[item.key] ?? [], used);
         if (gone.length) out.dropped[item.key] = gone;
       } else {
-        out.confirmed = out.confirmed.filter((id) => id !== item.key);
-        out.first_pass_confirmed--;
         out.unconfirmed.push({
           id: item.key,
           reason: why,
@@ -730,7 +845,25 @@ export function withSecond(planData, report, items, answerFor) {
         if (answered) split(item, 'yes', 'no');
       }
     } else if (!why) split(item, 'no', 'yes');
+    const part = report.partial.find((x) => x.id === item.key);
+    if (!part) continue;
+    const open = openParts(item, second);
+    const both = open && sameParts(part.parts, open);
+    out.backing[item.key] = both
+      ? shared(report.backing[item.key], theirs)
+      : [];
+    if (both) agreed.add(item.key);
   }
+  for (const id of report.confirmed)
+    if (!agreed.has(id) && !out.unconfirmed.some((u) => u.id === id))
+      out.unconfirmed.push({
+        id,
+        reason: out.used[id] ? ELSEWHERE : 'no second reading this time',
+        ours: true,
+      });
+  out.confirmed = report.confirmed.filter((id) => agreed.has(id));
+  out.partial = report.partial.filter((x) => agreed.has(x.id));
+  out.first_pass_confirmed = out.confirmed.length;
   finish(planData, out);
   return out;
 }

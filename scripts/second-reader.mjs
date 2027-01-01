@@ -18,6 +18,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import {
   answerLabel,
+  answerOf,
   changedFacts,
   dropAnswer,
   fieldLabel,
@@ -37,6 +38,7 @@ import {
   secondCap,
   secondQuestions,
 } from '../src/lib/second-reader.mjs';
+import { collectUnits, newDates, undoDates } from '../src/lib/verify-desk.mjs';
 
 const DIR = '.verify';
 const at = (f) => join(DIR, f);
@@ -94,16 +96,85 @@ function changes(base) {
     return out;
   });
 }
+/**
+ * The answers whose sources carry a new date, or a new price sheet's lines, in the second reader's terms (Simon, 1 Jan 2027: one
+ * reader never dates a source). An empty answer has nothing to quote, so it isn't asked and its sources keep their dates.
+ */
+function datedItems(c) {
+  const claims = collectUnits([
+    { path: c.file, kind: c.kind, text: c.after },
+  ]).flatMap((u) => u.claims.map((x) => ({ ...x, pages: u.urls })));
+  const fresh = new Set(
+    c.kind === 'vendor' ? newDates(c.before, c.after).map((r) => r.field) : [],
+  );
+  return claims
+    .filter((x) => (c.kind === 'vendor' ? fresh.has(x.field) : !c.before))
+    .map((x) => {
+      const to = answerOf(x.field, x.value);
+      return {
+        key: x.id,
+        fact: x.id,
+        name: nameOf(c),
+        field: x.field,
+        value: x.value,
+        urls: x.pages,
+        to: to ?? 'yes',
+        change: false,
+        ...(to ? {} : { statement: x.value }),
+      };
+    })
+    .filter((i) => i.statement || !isGap(i.to));
+}
 const nameOf = (c) => {
   const d = parse(c.after);
   return d.name ?? d.vendor ?? c.file;
 };
 
+/** The file with only the dates that two readers earned; what was taken back goes in `undated`. */
+function earned(c, text, answers, undated) {
+  const claims = collectUnits([{ path: c.file, kind: c.kind, text }]).flatMap(
+    (u) => u.claims,
+  );
+  const quoted = (x) => {
+    const a = answers?.[x.id] ?? { why: 'no second reading this time' };
+    const to = answerOf(x.field, x.value);
+    return isGap(to) || disagreement(x, to ?? 'yes', a)
+      ? []
+      : (a.quotes ?? []).map((q) => q.url);
+  };
+  if (c.kind === 'vendor') {
+    const r = undoDates(c.before, text, (field, url) => {
+      const x = claims.find((y) => y.field === field);
+      return !!x && quoted(x).includes(url);
+    });
+    undated.push(
+      ...r.undone.map((u) => `${nameOf(c)}, ${fieldLabel(u.field)}: ${u.url}`),
+    );
+    return r.text;
+  }
+  const sheet = parse(text);
+  if (!c.before) {
+    const pages = new Set(claims.flatMap(quoted));
+    if (
+      !claims.every((x) => quoted(x).length) ||
+      !(sheet.sources ?? []).every((s) => pages.has(s.url))
+    )
+      throw new Error("two readers didn't confirm every line of the new sheet");
+    return text;
+  }
+  // Only the daily fact check, which reads a whole sheet twice, moves a sheet's date.
+  const old = String(parse(c.before).checked);
+  if (String(sheet.checked) <= old) return text;
+  undated.push(`${nameOf(c)}, price sheet`);
+  return text.replace(/^(checked:\s*"?)\d{4}-\d{2}-\d{2}/m, `$1${old}`);
+}
+
 const commands = {
   plan(base) {
     mkdirSync(at('pages'), { recursive: true });
     for (const f of [ITEMS, ASKED, ANSWERS]) rmSync(f, { force: true });
-    const items = changes(base).flatMap((c) =>
+    const all = changes(base);
+    const items = all.flatMap((c) =>
       c.whole
         ? []
         : c.changes
@@ -123,6 +194,10 @@ const commands = {
               change: true,
             })),
     );
+    const asked = new Set(items.map((i) => i.key));
+    for (const c of all)
+      if (!c.whole)
+        items.push(...datedItems(c).filter((i) => !asked.has(i.key)));
     const urls = [...new Set(items.flatMap((i) => i.urls))];
     save(ITEMS, {
       items,
@@ -227,6 +302,7 @@ const commands = {
     const held = [];
     const dropped = [];
     const undone = [];
+    const undated = [];
     const putBack = (c) => {
       if (c.before === null) rmSync(c.file, { force: true });
       else writeFileSync(c.file, c.before);
@@ -270,6 +346,13 @@ const commands = {
             why,
           });
       }
+      if (!bad.length) {
+        try {
+          text = earned(c, text, answers, undated);
+        } catch (e) {
+          bad.push({ key: c.file, what: nameOf(c), why: e.message });
+        }
+      }
       if (bad.length) {
         held.push(...bad);
         putBack(c);
@@ -277,7 +360,7 @@ const commands = {
     }
     if (undone.length) tidy(base, undone);
     trimCommits();
-    const report = { agreed, held, dropped, undone };
+    const report = { agreed, held, dropped, undone, undated };
     save(at('second-report.json'), report);
     if (held.length && today) logHeld(base, today, held);
     console.log(JSON.stringify(report));

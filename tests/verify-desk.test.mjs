@@ -180,9 +180,18 @@ test('a quote counts only if it is on the page, whitespace and quote marks aside
   assert.equal(quoteOnPage(page, ''), false);
 });
 
+/** As if two readers had quoted every source of these claims. */
+const every = (claims) =>
+  claims.map((c) => ({ ...c, dated: c.rows.map((r) => r.index) }));
+
 test('confirming a claim moves only that date, and last_verified follows the oldest', () => {
   const [regions] = collectUnits(files());
-  const out = applyConfirmations(VENDOR, [regions.claims[0]], '2026-12-19');
+  assert.equal(
+    applyConfirmations(VENDOR, regions.claims, '2026-12-19'),
+    VENDOR,
+    'no source named, no date',
+  );
+  const out = applyConfirmations(VENDOR, every(regions.claims), '2026-12-19');
   assert.match(
     out,
     /field: regions\n {4}url: https:\/\/acme.example\/regions\n {4}verified: "2026-12-19"/,
@@ -197,7 +206,7 @@ test('confirming a claim moves only that date, and last_verified follows the old
 test('a confirmed evidence URL also moves its block date', () => {
   const units = collectUnits(files());
   const trust = units.find((u) => u.key === 'acme#compliance.SOC2_TYPE2');
-  const out = applyConfirmations(VENDOR, trust.claims, '2026-12-19');
+  const out = applyConfirmations(VENDOR, every(trust.claims), '2026-12-19');
   assert.match(
     out,
     /evidence_url: https:\/\/trust.acme.example\/\n {4}verified: "2026-12-19"/,
@@ -407,7 +416,10 @@ const both = (second) => {
   return withSecond(PLAN, first, items, () => second);
 };
 test('a change stands only when the second reader gives the same answer; otherwise ours stays and is flagged', () => {
-  const yes = both({ answer: 'EU,GB', quote: 'q' });
+  const yes = both({
+    answer: 'EU,GB',
+    quotes: [{ url: 'https://acme.example/regions', quote: 'q' }],
+  });
   assert.deepEqual([yes.proposals.length, yes.held.length], [1, 0]);
   for (const other of [
     { answer: 'EU' },
@@ -690,7 +702,7 @@ test('pages that each back their own part confirm the answer together', () => {
   );
   const both = applyConfirmations(
     JOINT,
-    [{ ...plan.units[0].claims[0] }],
+    every(plan.units[0].claims),
     '2027-01-02',
   );
   assert.equal(both.match(/2027-01-02/g).length, 2);
@@ -720,8 +732,8 @@ test('a part no source backs is flagged by its own words; the sources that back 
   }));
   assert.deepEqual(
     [found.confirmed, found.partial],
-    [[], r.partial],
-    'one yes does not close the open part',
+    [[], []],
+    'one yes neither closes the open part nor dates the rest',
   );
   for (const bad of [[], undefined, ['We never said this'], [NOTE]])
     assert.deepEqual(
