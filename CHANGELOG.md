@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Dates may move back; answers both readers must see again come first (branch `fix/date-back-and-first`)
+
+- 2027-01-01: `source-check` accepts a check date that only moves back when nothing else in the answer changes. NVIDIA NIM's isolation level is dated 12 December again: one reader's yes had moved it.
+- 2027-01-01: The daily check takes a list of answers to read before any other, whatever their date.
+
 ## No date on one reader's word (branch `fix/both-readers-dates`)
 
 - 2027-01-01: A source gets a new date only when both readers quote it, in every job: the daily fact check, its half-confirmed answers, price sheets, and dates that other jobs write. `tests/both-readers.test.mjs` runs the real scripts on a copy of the site's data and compares every date.

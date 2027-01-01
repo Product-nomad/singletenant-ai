@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · A check date may move back without a new source, only when nothing else in the answer changes (`src/lib/source-check.mjs`).
+  NVIDIA NIM's isolation level is back at 12 December. The 18 sources one of Simon's sessions dated on 1 January keep that date and go to
+  the front of the queue for both readers (`plan <today> attempts.json again.json`).
+- **2027-01-01** · An agreed correction publishes after its 48 hours even if the change log or another answer changed while it waited. Both log
+  entries stay, and every check runs again on the combined version. If the answer itself changed, or was read again and confirmed
+  meanwhile, the correction isn't published and both readers look again. One still waiting a day after its hold ends is a Telegram.
 - **2027-01-01** · No source gets a new date unless both readers quote it for the part it supports, in any job. If only part of an answer is
   confirmed, and both readers leave the same part open, the sources of the rest are dated and that part is flagged. A price sheet is
   dated only when both readers confirm every line and quote every page. A new date another job writes is taken back unless the second

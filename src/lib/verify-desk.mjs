@@ -254,19 +254,27 @@ const lastRead = (u, attempts) => [u.date, attempts[u.key] ?? ''].sort().at(-1);
  * Oldest first; of two as old, the one read longest ago. A page we read but couldn't confirm keeps its old
  * date, so it counts from the day we read it: otherwise it would return every week ahead of pages nobody has read yet.
  */
-const oldestFirst = (seen, attempts) => (a, b) =>
+const oldestFirst = (seen, attempts, first) => (a, b) =>
+  Number(first.has(b.key)) - Number(first.has(a.key)) ||
   lastRead(a, attempts).localeCompare(lastRead(b, attempts)) ||
   (seen[a.key]?.on ?? '').localeCompare(seen[b.key]?.on ?? '') ||
   a.key.localeCompare(b.key);
 
 /**
  * A day's answers: the oldest that need a reader, every other answer that can be checked on the same pages, and the oldest
- * that only need comparing (free).
+ * that only need comparing (free). `again`: answers both readers must look at before any other, whatever their date: one reader
+ * dated them, or a waiting correction met a newer answer (Simon, 1 Jan 2027). Never compared free, never made to wait.
  */
-export function pickDay(units, seen, attempts, today) {
-  const sorted = [...units].sort(oldestFirst(seen, attempts));
-  const paid = sorted.filter((u) => !freeNow(u, seen, today));
-  const first = pickUnits(paid, CANDIDATES, attempts, today);
+export function pickDay(units, seen, attempts, today, again = []) {
+  const ahead = new Set(again);
+  const inOrder = oldestFirst(seen, attempts, ahead);
+  const sorted = [...units].sort(inOrder);
+  const tried = Object.fromEntries(
+    Object.entries(attempts).filter(([key]) => !ahead.has(key)),
+  );
+  const isFree = (u) => !ahead.has(u.key) && freeNow(u, seen, today);
+  const paid = sorted.filter((u) => !isFree(u));
+  const first = pickUnits(paid, CANDIDATES, tried, today);
   const open = new Set(first.flatMap((u) => u.urls));
   return [
     ...first,
@@ -274,16 +282,16 @@ export function pickDay(units, seen, attempts, today) {
       (u) =>
         !first.includes(u) &&
         u.date < today &&
-        !waits(u, attempts, today) &&
+        !waits(u, tried, today) &&
         u.urls.every((url) => open.has(url)),
     ),
     ...pickUnits(
-      sorted.filter((u) => freeNow(u, seen, today) && u.date < today),
+      sorted.filter((u) => isFree(u) && u.date < today),
       FREE_PAGES,
       attempts,
       today,
     ),
-  ].sort(oldestFirst(seen, attempts));
+  ].sort(inOrder);
 }
 
 // attempts: { unitKey: 'YYYY-MM-DD' } of runs that couldn't confirm the whole unit.

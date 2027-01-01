@@ -1027,3 +1027,28 @@ test('an answer is dated only when the first reader and a blind second one both 
   assert.ok(!no.unconfirmed[0].ours, 'flagged for the discovery desk');
   assert.deepEqual(no.incomplete_units, ['acme#pricing']);
 });
+
+test('an answer sent back to both readers comes first, whatever its date, and is never only compared', () => {
+  const units = [
+    ...Array.from({ length: CANDIDATES + 5 }, (_, i) =>
+      unit(`old${String(i).padStart(2, '0')}`, '2026-12-05'),
+    ),
+    unit('mine', '2027-01-01'),
+    unit('settled', '2026-12-30'),
+    unit('tried', '2026-12-30'),
+  ];
+  const seen = { settled: read('2026-12-30') };
+  const attempts = { tried: '2027-01-01' };
+  const again = ['mine', 'settled', 'tried', 'gone-from-the-site'];
+  const day = pickDay(units, seen, attempts, '2027-01-02', again);
+  assert.deepEqual(
+    day
+      .slice(0, 3)
+      .map((u) => u.key)
+      .sort(),
+    ['mine', 'settled', 'tried'],
+  );
+  assert.equal(day.length, CANDIDATES, 'the rest of the day is the oldest');
+  const before = pickDay(units, seen, attempts, '2027-01-02').map((u) => u.key);
+  assert.ok(!before.includes('mine') && !before.includes('tried'));
+});

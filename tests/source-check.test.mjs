@@ -101,3 +101,53 @@ test('a second change on the day its source was re-read passes; an older date st
     ['notes'],
   );
 });
+
+test('a check date may move back when nothing else in the answer changes', () => {
+  const answer = (level, date, source = date) => ({
+    ...clone(base),
+    isolation: {
+      level,
+      evidence_url: 'https://example.com/i',
+      verified: date,
+    },
+    sources: [
+      ...clone(base).sources,
+      { field: 'isolation', url: 'https://example.com/i', verified: source },
+    ],
+  });
+  const now = answer('on-premises', '2027-01-01');
+  const back = answer('on-premises', '2026-12-12');
+  assert.deepEqual(unsourcedChanges(now, back, '2027-01-02'), []);
+  // Anything else still needs a newly read source.
+  const refused = (head, from = now) =>
+    assert.deepEqual(unsourcedChanges(from, head, '2027-01-02'), ['isolation']);
+  refused(answer('dedicated-gpu', '2026-12-12'));
+  const link = answer('on-premises', '2026-12-12');
+  link.isolation.evidence_url = 'https://example.com/other';
+  refused(link);
+  const gone = answer('on-premises', '2026-12-12');
+  gone.sources.pop();
+  refused(gone);
+  const undatedNow = answer('on-premises', '2026-12-12');
+  delete undatedNow.isolation.verified;
+  refused(undatedNow);
+  refused(answer('on-premises', '2027-01-01', '2026-12-12'), back);
+});
+
+test('one date back does not carry another forward', () => {
+  const certs = (x, y) => ({
+    ...clone(base),
+    compliance: [
+      { cert: 'ISO27001', level: 'stated', verified: x },
+      { cert: 'SOC2_TYPE2', level: 'stated', verified: y },
+    ],
+  });
+  const now = certs('2026-12-20', '2026-12-20');
+  assert.deepEqual(
+    unsourcedChanges(now, certs('2026-12-10', '2026-12-20')),
+    [],
+  );
+  assert.deepEqual(unsourcedChanges(now, certs('2026-12-10', '2026-12-30')), [
+    'compliance',
+  ]);
+});
