@@ -1,8 +1,8 @@
 ---
 title: "The UK buyer's position: adequacy, the CLOUD Act, and what UK-sovereign actually exists"
-description: "EU-UK adequacy was renewed to 2031, but adequacy settles transfers, not sovereignty. What a UK regulated buyer should weigh, and the one UK-parented option in the matrix."
+description: "EU-UK adequacy was renewed to 2031, but adequacy settles transfers, not sovereignty. What a UK regulated buyer should weigh, and the two UK-parented hosts in the matrix."
 pub_date: 2026-07-19
-updated: 2026-10-17
+updated: 2027-01-01
 category: "analysis"
 target_keyword: "uk sovereign ai hosting"
 keywords:
@@ -19,6 +19,31 @@ tags:
   - jurisdiction
 featured: false
 draft: false
+dated_facts:
+  - date: "2025-12-19"
+    as_of: "2027-01-01"
+    source: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_3059
+    quote: "Today, the Commission renewed the two 2021 adequacy decisions for the free flow of personal data with the United Kingdom."
+  - date: "2031-12-27"
+    as_of: "2027-01-01"
+    source: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_3059
+    quote: "The new decisions are subject to a sunset clause of six years, running until 27 December 2031"
+  - date: "2025-08-20"
+    as_of: "2027-01-01"
+    source: https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement
+    quote: "These regulations bring into force specified provisions of the Data (Use and Access) Act 2025 on 20 August 2025."
+  - date: "2026-02-05"
+    as_of: "2027-01-01"
+    source: https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement
+    quote: "bring into force the majority of the data protection and privacy provisions in Part 5 of DUAA on 5 February 2026."
+  - date: "2026-05-15"
+    as_of: "2027-01-01"
+    source: https://www.fca.org.uk/news/statements/fca-boe-treasury-joint-statement-frontier-ai-models-cyber-resilience
+    quote: "Statements First published: 15/05/2026"
+  - date: "2026-07-13"
+    as_of: "2027-01-01"
+    source: https://www.fca.org.uk/firms/critical-third-parties-strengthening-uk-financial-services
+    quote: "Amazon Web Services EMEA SARL - Designated on 13 July 2026"
 ---
 
 A UK firm choosing where to run its models sits under a different set of rules
@@ -32,11 +57,11 @@ between the two is exactly where UK procurement goes wrong.
 On 19 December 2025 the European Commission
 [renewed](https://ec.europa.eu/commission/presscorner/detail/en/ip_25_3059) its
 two adequacy decisions for the United Kingdom, covering the GDPR and the Law
-Enforcement Directive, valid until 27 December 2031. The renewal rests on the
-UK's
-[Data (Use and Access) Act](https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement),
-whose first main provisions came into force on 20 August 2025 following Royal
-Assent on 19 June. For a UK business the practical effect is continuity:
+Enforcement Directive, valid until 27 December 2031 (as of 1 January 2027). The
+Commission first assessed UK law as amended by the
+[Data (Use and Access) Act](https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement).
+As of 1 January 2027, the same page says the Act's first regulations took effect on
+20 August 2025, and most of its data protection changes on 5 February 2026. For a UK business the practical effect is continuity:
 personal data keeps flowing from the EEA to the UK without additional
 safeguards.
 
@@ -63,13 +88,21 @@ Concentration is the sharper worry: when much of a sector depends on a handful
 of providers, disruption in one part of the sector "can spread to another, and
 to the wider economic system".
 
-Frontier AI has now been folded into that frame. On 15 May 2026 the FCA, Bank
-of England and HM Treasury issued a
+Three of the vendors in our matrix are now inside that regime. As of 1 January 2027,
+the FCA's [list of designated critical third parties](https://www.fca.org.uk/firms/critical-third-parties-strengthening-uk-financial-services)
+names Amazon Web Services EMEA SARL, Google Cloud EMEA Limited and Microsoft Ireland
+Operations Limited, each designated on 13 July 2026. Regulators oversee the services
+that matter to the whole financial system. The duty to manage your own supplier
+stays with you.
+
+Frontier AI has now been folded into that frame. On 15 May 2026 (as of 1 January
+2027) the FCA, Bank of England and HM Treasury issued a
 [joint statement](https://www.fca.org.uk/news/statements/fca-boe-treasury-joint-statement-frontier-ai-models-cyber-resilience)
 on frontier AI models and cyber resilience, telling firms to manage frontier AI
 cyber risks "from third parties and supply chains" and to keep boards able to
-oversee them. For a buyer choosing an AI host, the third-party and concentration
-lens is now explicit supervisory expectation, not background noise.
+oversee them. The statement says it "is not intended to introduce new expectations":
+it reinforces existing ones. So a buyer choosing an AI host is held to the
+third-party rules that already apply.
 
 ## The jurisdiction lens, UK-side
 
@@ -86,31 +119,39 @@ piece describe. [18 U.S.C. &sect; 2713](https://www.law.cornell.edu/uscode/text/
 reaches a US-controlled company's data regardless of where it sits, so a UK
 region from [AWS Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/),
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) or
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) places the
-bytes in Britain while the controlling law stays American. A UK region is a
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) (now on the Gemini
+platform) places the bytes in Britain while the controlling law stays American. A UK region is a
 residency fact. It is not a UK-jurisdiction fact.
 
 ## The honest inventory: what exists at UK-parented level
 
-So what exists at UK-parented level? On our inclusion bar, one vendor.
+So what exists at UK-parented level? On our inclusion bar, two vendors, and only
+one of them commits to the UK in public.
+
 [Civo](/vendors/civo/) is UK-registered (Companies House 09568551); its sole
 person with significant control is a UK-resident individual, with no foreign
-parent, so no foreign entity controls the data. It offers dedicated
-single-tenant GPU inference, and its UK Sovereign Cloud page states that data
-stays in the UK under UK law (a Stated commitment in our
-[evidence levels](/methodology/#evidence-levels): it is on Civo's own pages,
-not in its service terms). That makes it the only vendor in the matrix whose
-parent jurisdiction and stated residency point at the same place, and the only one
-where the CLOUD Act question does not arise as a matter of structure.
+parent on the register. It offers bare-metal GPU servers, and its UK Sovereign Cloud page
+states that data stays in the UK under UK law. Its
+[data processing agreement](https://www.civo.com/legal/data-processing-agreement)
+commits to processing personal data in the jurisdiction you select, so we record its
+residency as Contractual (see the
+[evidence levels](/methodology/#evidence-levels)). It is the only vendor we record as
+sovereign for the United Kingdom.
 
-That is a narrow finding, and stated narrowly on purpose. One qualifying vendor
-is not a market. The bar was the existing [methodology](/methodology/) inclusion
-criteria, applied without loosening to fill the list: UK-parented ownership
-verified on the register, a single-tenant GPU product, and primary-sourced
-compliance and residency claims. Civo cleared it. The marketing listicles that
+[Nscale](/vendors/nscale/) is the second. Its
+[privacy policy](https://www.nscale.com/policies/privacy-policy) names Nscale Limited,
+registered in England and Wales. The pages we read don't set out how the group is
+owned, and they name no regions: its
+[security page](https://www.nscale.com/security) says it agrees the location with
+you. It makes no UK sovereignty claim on those pages, so we don't record one. Ask it
+for the UK location in the contract, and for the group structure.
+
+That is a narrow finding, and stated narrowly on purpose. Two vendors are not a
+market. The bar was the existing [methodology](/methodology/) inclusion
+criteria, applied without loosening to fill the list. The marketing listicles that
 prompted the search did not count as evidence and were not cited. A UK buyer who
-needs a UK-jurisdiction host has one verified option here, not a shortlist, and
-should read that as the current state of a thin market rather than a
+needs UK jurisdiction and a UK location in writing has one verified option here and one
+to question, and should read that as the current state of a thin market rather than a
 recommendation.
 
 ## Buyer questions, UK edition
@@ -133,7 +174,7 @@ The questions that turn the matrix into a procurement decision, UK-side:
 
 Adequacy renewal is good news for data flows and no news at all for
 sovereignty. Read the [matrix](/vendors/) with the two kept apart: filter to UK
-sovereign for the one UK-parented option, and read the parent jurisdiction
+sovereign for the one vendor recorded that way, and read the parent jurisdiction
 against the region for everyone else.
 
 This piece is analysis, not legal advice. A specific procurement should be

@@ -38,6 +38,15 @@ The substance gate (spec 5.1) must pass, or the article is rejected and nothing 
       source: https://...       # the page that states it
       quote: "..."              # copied verbatim from that page
   ```
+- **Prices.** Put the source and the day you read it beside each price. List each one in the frontmatter, in the page's own
+  words, so the daily fact check can look for it again. Amounts you worked out from it go in `gives`:
+  ```yaml
+  prices:
+    - as_of: "{{TODAY}}"
+      source: https://...       # the page that states it
+      quote: "..."              # copied verbatim, at least 20 characters, with the price in it
+      gives: ["$10,950"]        # only if the text shows figures worked out from this price
+  ```
 - **Judgements.** An unsourced judgement is allowed only when it is labelled "our reading", at most 2 per article. Any
   other judgement needs a source. The gate counts them; the second reader rejects an unlabelled one.
 - **Unreadable sources.** If a key source won't load or comes back empty, read it again with

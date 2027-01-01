@@ -3,6 +3,16 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2027-01-01"
+  type: corrected
+  vendors: [aws-bedrock-provisioned]
+  summary: >-
+    We said every customised Bedrock model needs Provisioned Throughput. AWS
+    now lets some run on demand, in two US regions. The profile, the Bedrock
+    guide and six comparisons are corrected.
+  sources:
+    - https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+
+- date: "2027-01-01"
   type: updated
   vendors: [vertex-ai-provisioned]
   summary: >-

@@ -2,7 +2,7 @@
 title: "Sovereignty washing: reading hyperscaler sovereign cloud claims against the EU framework"
 description: "Sovereignty washing is sovereign cloud marketing that outruns the criteria. Here is how hyperscaler claims score against the EU Cloud Sovereignty Framework."
 pub_date: 2026-07-18
-updated: 2026-10-17
+updated: 2027-01-01
 category: "analysis"
 target_keyword: "sovereignty washing"
 keywords:
@@ -18,6 +18,15 @@ tags:
   - jurisdiction
 featured: false
 draft: false
+dated_facts:
+  - date: "2025-06-10"
+    as_of: "2027-01-01"
+    source: https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html
+    quote: "Non, je ne peux pas le garantir, mais, encore une fois, cela ne s'est encore jamais produit."
+  - date: "2026-04"
+    as_of: "2027-01-01"
+    source: https://commission.europa.eu/news-and-media/news/sovereign-cloud-framework-explained-2026-06-01_en
+    quote: "In April 2026, the Commission awarded an EUR 180 million contract to procure sovereign cloud"
 ---
 
 "Sovereign" has become a cloud marketing word. Every large US provider now
@@ -38,8 +47,8 @@ assessment.
 
 The framework defines eight sovereignty objectives, SOV-1 to SOV-8: strategic,
 legal and jurisdictional, data and AI, operational, supply chain, technology,
-security and compliance, and environmental sustainability. Each is scored on a
-Sovereignty Effectiveness Assurance Level, or SEAL, from 0 to 4. SEAL-0 is "no
+security and compliance, and environmental sustainability. The framework says each is
+scored on a Sovereignty Effectiveness Assurance Level, or SEAL, from 0 to 4. SEAL-0 is "no
 sovereignty": the service is under the exclusive control of non-EU third
 parties and governed in non-EU jurisdictions. SEAL-4 is "full digital
 sovereignty": technology and operations under complete EU control, "subject
@@ -83,13 +92,14 @@ controlling jurisdiction directly.
 
 ## The evidence is on the record
 
-This is not a hypothetical reading of the statute. In June 2025, asked under
-oath by a French Senate committee whether he could guarantee that French
-citizens' data would never be handed to US authorities, Microsoft France's
-director of public and legal affairs, Anton Carniaux,
-[answered](https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/)
-"No", adding "I cannot guarantee that", while noting that no such request had
-been received. The admission was about the structure, not a specific incident:
+This is not a hypothetical reading of the statute. On 10 June 2025 a French Senate
+inquiry questioned Anton Carniaux, Microsoft France's director of public and legal
+affairs, under oath. Could he guarantee that French citizens' data held by Microsoft
+under a public purchasing contract would never be passed on under a US order without
+the French authorities' agreement? The
+[Senate's own record](https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html)
+gives his answer (our translation, as of 1 January 2027): "No, I can't guarantee it, but,
+once again, it has never yet happened." The admission was about the structure, not a specific incident:
 a US-controlled provider cannot promise immunity from US legal process, whatever
 the data's location.
 
@@ -116,8 +126,8 @@ A vendor can score well on the second and still carry a foreign parent
 jurisdiction on the first.
 [AWS Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/),
 [Azure OpenAI Provisioned Throughput](/vendors/azure-openai-ptu/) and
-[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) each offer
-European regions, and all three commit to data residency in their contract
+[Vertex AI Provisioned Throughput](/vendors/vertex-ai-provisioned/) (now on the Gemini
+platform) each offer European regions, and all three commit to data residency in their contract
 terms, yet each has a
 US parent jurisdiction in the [matrix](/vendors/). That is not a mark against the
 products. It is the same distinction the EU framework draws with SOV-2:

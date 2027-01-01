@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-01** · Every published article and guide passes our own quality check, with prices, dates and claims read on the
+  vendor's or regulator's page, not just linked. Each price shows its source and check date and is listed in the page's
+  `prices`, so prices and dates are looked for again every 28 days, free. "Why Not verified" is merged into the
+  methodology page. The growth desk writes no promotion drafts: the site isn't promoted (replaces that part of the
+  2026-12-24 growth desk line). `src/lib/substance-gate.mjs`, vpc-config `scripts/singletenant/dated_facts.py`.
 - **2027-01-01** · Google's platform is called the Gemini platform everywhere on the site, as on Google's own name-changes page. "Vertex AI" and
   the name in between, Gemini Enterprise Agent Platform, stay visible, because buyers still search for them. `vertex-ai-provisioned.yaml`.
 - **2027-01-01** · No paid step without a readable spending ledger: if it is missing or empty, paid jobs stop and Simon is told once. The nightly
