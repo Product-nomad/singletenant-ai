@@ -13,10 +13,10 @@ import { backedBy } from './quotes.mjs';
 // It is as much as one answer's own pages may hold (PAGE_CHARS in verify-desk.mjs), so a day the first reader read always fits.
 export const SECOND_LIMIT = 400_000;
 
-/** USD to set aside for one Sonnet reading, at the box's meter prices (vpc-config platform/config.json): $6 in, $22.50 out. */
+/** USD to set aside for one Sonnet reading, at the box's meter prices (vpc-config platform/config.json): $2 in, $10 out. */
 export function secondCap(chars, questions) {
-  const tokens = { in: chars / 2.3 + 3_000, out: 2_000 + questions * 650 };
-  const usd = (tokens.in * 6 + tokens.out * 22.5) / 1e6;
+  const tokens = { in: chars / 2.3 + 3_000, out: 4_000 + questions * 650 };
+  const usd = (tokens.in * 2 + tokens.out * 10) / 1e6;
   return Math.min(1.3, Math.max(0.1, Math.ceil(usd * 20) / 20));
 }
 

@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## A full fact-check cycle in about three weeks (branch `feat/three-weeks`)
+
+- 2027-01-01: The daily fact check reads up to 20 pages and 400,000 characters a day (was 10 and 300,000). Both readers still read every page whole, and the evidence rules are the same.
+
 ## Two readers for every answer (branch `feat/sonnet-second`)
 
 - 2027-01-01: The daily fact check dates an answer only when two readers give it: the first reader, and Sonnet, which sees neither our answer nor the first one's. Until now the second reader saw only changes and open answers, and was often the smaller model. If Sonnet can't read, the answer keeps its old date and is read again in a week.

@@ -10,6 +10,7 @@ import { readPage } from '../src/lib/page-text.mjs';
 import { quoteOnPage } from '../src/lib/quotes.mjs';
 import {
   applyConfirmations,
+  CANDIDATES,
   collectUnits,
   DAY_CHARS,
   dropSource,
@@ -112,12 +113,12 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
   const u = (key, n) => ({ key, pages: [{ size: n }] });
   const size = (pg) => ({ text: 'x'.repeat(pg.size) });
   const day = (...units) => fitUnits(units, size).map((x) => x.key);
-  assert.deepEqual(day(u('a', 140_000), u('b', 140_000), u('c', 140_000)), [
+  assert.deepEqual(day(u('a', 190_000), u('b', 190_000), u('c', 190_000)), [
     'a',
     'b',
   ]);
   assert.deepEqual(
-    day(u('a', 140_000), u('long', 200_000), u('c', 9_000)),
+    day(u('a', 190_000), u('long', 250_000), u('c', 9_000)),
     ['a', 'c'],
     'the long one is first tomorrow',
   );
@@ -126,11 +127,11 @@ test('a day reads whole pages up to its limit, oldest first, and never part of o
     ['long'],
     'and then read whole, by itself',
   );
-  const shared = { url: 's', size: 150_000 };
+  const shared = { url: 's', size: 190_000 };
   assert.deepEqual(
     day(
       { key: 'a', pages: [shared] },
-      { key: 'b', pages: [shared, { url: 't', size: 140_000 }] },
+      { key: 'b', pages: [shared, { url: 't', size: 180_000 }] },
     ),
     ['a', 'b'],
     'a page two answers share is read once',
@@ -847,7 +848,9 @@ test('a part without a source cannot keep an answer looking fresh for ever', () 
 
 test('other answers on the pages opened today are checked too', () => {
   const units = [
-    ...Array.from({ length: 12 }, (_, i) => unit(`p${i}`, '2026-12-01')),
+    ...Array.from({ length: CANDIDATES + 2 }, (_, i) =>
+      unit(`p${i}`, '2026-12-01'),
+    ),
     { ...unit('rider', '2026-12-28'), urls: ['p0', 'p1'] },
     { ...unit('not', '2026-12-28'), urls: ['p0', 'z'] },
   ];
@@ -873,7 +876,7 @@ test('the oldest answers come first, whatever else is waiting', () => {
   assert.deepEqual(
     keys(units, {}, '2027-01-02'),
     units
-      .slice(-10)
+      .slice(-CANDIDATES)
       .reverse()
       .map((u) => u.key),
   );
@@ -881,7 +884,7 @@ test('the oldest answers come first, whatever else is waiting', () => {
 
 test('a page that stays unconfirmed never keeps the others from being read', () => {
   // 1 January 2027: 5 of the first 6 pages couldn't confirm every answer. Each came back after a week with its old date and
-  // was paid for again, ahead of pages nobody had read.
+  // was read again, ahead of pages nobody had read.
   const units = Array.from({ length: 60 }, (_, i) =>
     unit(
       `p${String(i).padStart(2, '0')}`,
@@ -902,17 +905,19 @@ test('a page that stays unconfirmed never keeps the others from being read', () 
   assert.deepEqual(order, [...order].sort(), 'still the oldest first');
 });
 
-test('a settled page is compared free, on top of the paid pages', () => {
+test('a settled page is compared free, on top of the pages being read', () => {
   const units = [
-    ...Array.from({ length: 12 }, (_, i) => unit(`paid${i}`, '2026-12-20')),
+    ...Array.from({ length: CANDIDATES + 2 }, (_, i) =>
+      unit(`read${i}`, '2026-12-20'),
+    ),
     unit('settled', '2026-12-30'),
   ];
   const picked = keys(units, { settled: read('2026-12-30') }, '2027-01-02');
-  assert.equal(picked.length, 11);
+  assert.equal(picked.length, CANDIDATES + 1);
   assert.ok(picked.includes('settled'));
 });
 
-test('a settled page that changed waits for a paid reading and stops being compared', () => {
+test('a settled page that changed waits for a reading and stops being compared', () => {
   const units = [unit('a', '2026-12-30')];
   const seen = remember(
     { a: read('2026-12-20') },
@@ -922,7 +927,7 @@ test('a settled page that changed waits for a paid reading and stops being compa
     '2027-01-02',
   );
   assert.equal(seen.a.moved, true);
-  const other = Array.from({ length: 10 }, (_, i) =>
+  const other = Array.from({ length: CANDIDATES }, (_, i) =>
     unit(`b${i}`, '2026-12-01'),
   );
   assert.ok(!keys([...units, ...other], seen, '2027-01-02').includes('a'));
@@ -944,7 +949,7 @@ test('however often the words match, no answer is shown on a full reading older 
   assert.equal(unchanged(u, seen, page, '2027-03-04'), null);
   assert.equal(lateOn(lastFree), '2027-05-02'); // day 120: hidden unless a reader has read it again
   // From then on it queues with the pages that need a reader, by age like any other.
-  const older = Array.from({ length: 10 }, (_, i) =>
+  const older = Array.from({ length: CANDIDATES }, (_, i) =>
     unit(`p${i}`, '2027-02-01'),
   );
   assert.ok(!keys([u, ...older], seen, '2027-03-04').includes('a'));

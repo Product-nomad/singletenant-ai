@@ -309,7 +309,7 @@ test('the second reader is always Sonnet, and a whole day of pages fits its read
   );
   assert.ok(SECOND_LIMIT >= Math.max(DAY_CHARS, PAGE_CHARS));
   assert.equal(secondCap(1_000, 1), 0.1);
-  assert.ok(secondCap(DAY_CHARS, 25) >= 0.9, 'about $0.5 in and $0.4 out');
+  assert.ok(secondCap(DAY_CHARS, 25) >= 0.5, 'about $0.35 in and $0.2 out');
   // vpc-config platform/config.json: a reading may cost 1.5x its cap, and no single one is let above $2.
   assert.ok(secondCap(SECOND_LIMIT, 60) * 1.5 <= 2);
 });
