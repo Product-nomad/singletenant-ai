@@ -24,7 +24,8 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
      `src/schemas/vendor.mjs`, using a current profile such as `src/content/vendors/scaleway.yaml` as the pattern. Every
      field cites the page it came from, dated today ({{TODAY}}), and only after you read it today. A fact you can't
      prove is `unknown` (rendered "Not verified"), and a certificate you can't prove is left out; never fill a field from memory, press or
-     a comparison site. Include the isolation level. Keep `tagline`, `deployment_models`, `pricing.model` and `notes` to what the cited pages say word for
+     a comparison site. Include the isolation level. `deployment_models` takes only the words
+     listed in `DEPLOYMENT_LABELS` (`src/lib/labels.mjs`). Keep `tagline`, `deployment_models`, `pricing.model` and `notes` to what the cited pages say word for
      word or nearly: a reader checks every part of each sentence against those pages, and one part they don't say stops the profile.
      Short is better; `notes` may be two sentences. If the vendor says nothing about whether others share the hardware, choose the
      lower isolation level.
