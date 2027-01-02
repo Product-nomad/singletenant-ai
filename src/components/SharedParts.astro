@@ -16,6 +16,7 @@ import EvidenceLink from './EvidenceLink.astro';
 import LastVerified from './LastVerified.astro';
 
 interface Part {
+  unsettled?: boolean;
   part: (typeof PARTS)[number];
   answer: string;
   read: string;
@@ -65,7 +66,10 @@ const all = views(Astro.props.data) as View[];
               <strong>{answerLabel(p)}</strong>
             </dt>
             <dd>
-              {p.flag && (
+              {p.flag && p.unsettled && (
+                <p><b>Not verified:</b> {FLAG_TEXT[p.flag.why]} (seen <time datetime={p.flag.since}>{formatVerified(p.flag.since)}</time>), and two readings didn't settle it. What follows is what we had last confirmed.</p>
+              )}
+              {p.flag && !p.unsettled && (
                 <p><b>Being re-checked:</b> {FLAG_TEXT[p.flag.why]} (seen <time datetime={p.flag.since}>{formatVerified(p.flag.since)}</time>).</p>
               )}
               {p.summary && <p>{p.summary}</p>}

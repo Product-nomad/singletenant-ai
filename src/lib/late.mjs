@@ -124,7 +124,31 @@ const without = (v, late) => {
 /** A vendor (src/schemas/vendor.mjs) as the site may show it on `today`. The input is never changed. */
 export function withoutLate(v, today) {
   const late = lateAnswers(v, today);
-  if (!late.length) return { ...v, being_rechecked: [] };
+  return late.length ? hide(v, late) : { ...v, being_rechecked: [] };
+}
+
+/**
+ * Answers the readers couldn't settle in two tries about a week apart (data/unsettled.yaml; Simon, 2 Jan 2027) read "Not verified",
+ * with the question to ask the vendor, until both readers agree. `rows`: [{ vendor, field }]. What rests on one goes with it.
+ */
+export function withoutUnsettled(v, rows) {
+  const fields = rows.filter((r) => r.vendor === v.slug).map((r) => r.field);
+  if (!fields.length) return v;
+  const resting = SOVEREIGN_RESTS_ON.some((f) => fields.includes(f))
+    ? (v.sovereign_for ?? []).map((j) => `sovereign_for.${j}`)
+    : [];
+  const gone = [...fields, ...resting];
+  const { being_rechecked: _, ...out } = hide(
+    v,
+    gone.map((field) => ({ field })),
+  );
+  return {
+    ...out,
+    sources: (v.sources ?? []).filter((s) => !gone.includes(s.field)),
+  };
+}
+
+function hide(v, late) {
   const { gone, shared } = without(v, late);
   const out = { ...v, ...shared };
   if (gone.has('pricing'))

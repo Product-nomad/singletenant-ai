@@ -49,7 +49,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
       <h1 class="m-0 mb-4">{o.headline}</h1>
       <p class="lead">{OVERVIEW_INTRO}</p>
       <p class="lead" data-basis>{o.basis}</p>
-      <p class="lead">{o.gaps} That means we found no public answer. <strong>It doesn't mean shared.</strong></p>
+      <p class="lead">{o.gaps} Neither is an answer from the vendor. <strong>It doesn't mean shared.</strong></p>
 
       <h2 id="key">What the words mean</h2>
       <dl class="key">
@@ -164,6 +164,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
   }
 
   [data-kind='not-stated'],
+  [data-kind='not-verified'],
   [data-kind='being-re-checked'] {
     color: var(--color-mute);
     font-weight: 400;

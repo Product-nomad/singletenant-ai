@@ -9,6 +9,12 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · We stop fixing answers one by one and make the readers measurably better: a frozen rulebook, a test set of real past cases
+  with some hidden, scores that keep missed, overclaimed, wrong kind and wrong-but-agreed apart, and one release a week at most. New mistakes become
+  test cases first, and nothing goes live if overclaims rise. Seriously misleading facts can go sooner. `ops/README.md`, "Better readers".
+- **2027-01-02** · "Not stated" only when every page where the vendor would say it was found and read in full. `data/must-read.yaml`.
+- **2027-01-02** · Simon's help with hard cases is one-off training: at most 20, each settling a rule for many answers. No job ever waits for Simon.
+  An answer the readers can't settle shows "Not verified" with the question to ask the vendor. Confirmed corrections become test cases by themselves.
 - **2027-01-02** · Every rewrite is given the reasons its last draft was turned down. The quality check stays just as strict. Box: `last_draft.py` (vpc-config #37).
 - **2027-01-02** · The group `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom belongs in it. Codes and addresses stay. `src/lib/labels.mjs`, PR #160.
 - **2027-01-02** · Amazon Bedrock is described in Amazon's own wording everywhere: you buy (provision) throughput. We don't say it is reserved, because its pages don't. Isolation level `provisioned-throughput`, PR #160.

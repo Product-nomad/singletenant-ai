@@ -16,7 +16,19 @@ export const loadChanges = () =>
     .map((r) => ({ ...r, cause: settledCause(r) }));
 
 /** Certificates looked for on a vendor's site and not found (data/no-evidence.yaml). */
-export const loadNoEvidence = () => read('data/no-evidence.yaml') ?? [];
+/** Answers two tries couldn't settle (data/unsettled.yaml, written by the daily check): shown as "Not verified". */
+export const loadUnsettled = () => read('data/unsettled.yaml') ?? [];
+
+/** What we looked for and couldn't confirm, each with the day its question opened. */
+export const loadNoEvidence = () => [
+  ...loadUnsettled().map((u) => ({
+    vendor: u.vendor,
+    field: u.field,
+    cert: u.field.startsWith('compliance.') ? u.field.slice(11) : undefined,
+    looked: u.since,
+  })),
+  ...(read('data/no-evidence.yaml') ?? []),
+];
 
 /** Pages we couldn't read (data/unread-pages.yaml): a gap of ours, never "Not stated". */
 export const loadUnreadPages = () => read('data/unread-pages.yaml') ?? [];

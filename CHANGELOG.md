@@ -2,6 +2,13 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Readers that are tested before they change (branch `feat/reader-score`)
+
+- 2027-01-02: The two readers are scored on real past cases, each kind of mistake counted apart. A new prompt, question or rulebook is a new version, and goes live only if it overclaims no more often. CI fails when the live readers have no score.
+- 2027-01-02: "Not stated" needs every page where the vendor would say it, found and read to the end. Otherwise the answer shows "Not verified".
+- 2027-01-02: An answer that two tries a week apart can't settle shows "Not verified", with the question to ask the vendor, instead of waiting for someone to settle it.
+- 2027-01-02: A correction report our readings can't settle ends with that reason in public. Before, it stayed open.
+
 ## The page reader waits for slow panels (branch `fix/reader-waits-for-panels`)
 
 - 2027-01-02: The reader clicked on after a fixed 120 ms. On a slow page it missed panels that answered later, and when a button led to another page it could blame and skip the wrong one, without saying so. It now waits until each panel has opened and its text has stopped coming, and knows which click left the page.
