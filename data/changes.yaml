@@ -11,18 +11,29 @@
   source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
   reason: We said every customised Bedrock model needs Provisioned Throughput. AWS now lets some run on demand, in two US regions. The profile, the Bedrock guide and six comparisons are corrected.
   cause: record
-  commit: null
-- id: 2027-01-01-vertex-ai-provisioned-notes
+  commit: 7599c9a
+- id: 2027-01-01-vertex-ai-provisioned-url
   date: 2027-01-01
   type: updated
   vendor: vertex-ai-provisioned
-  field: notes
-  old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select models. Google now brands the platform Gemini Enterprise Agent Platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Prices per GSU are published.
-  new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select models. Google now calls Vertex AI, later Gemini Enterprise Agent Platform, the Gemini platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Prices per GSU are published.
+  field: url
+  old: https://cloud.google.com/vertex-ai
+  new: https://cloud.google.com/gemini/platform
+  source_url: null
+  reason: "Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise Agent Platform, is now the Gemini platform. The profile shows all three names and keeps its address."
+  cause: vendor
+  commit: e76365c
+- id: 2027-01-01-vertex-ai-provisioned-tagline
+  date: 2027-01-01
+  type: updated
+  vendor: vertex-ai-provisioned
+  field: tagline
+  old: Reserved Vertex AI model throughput purchased in generative AI scale units
+  new: Reserved Gemini platform (Vertex AI) throughput bought in generative AI scale units
   source_url: https://docs.cloud.google.com/gemini/platform/name-changes
   reason: "Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise Agent Platform, is now the Gemini platform. The profile shows all three names and keeps its address."
   cause: vendor
-  commit: null
+  commit: e76365c
 - id: 2027-01-01-vertex-ai-provisioned-renamed
   date: 2027-01-01
   type: updated
@@ -38,29 +49,18 @@
   source_url: https://docs.cloud.google.com/gemini/platform/name-changes
   reason: "Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise Agent Platform, is now the Gemini platform. The profile shows all three names and keeps its address."
   cause: vendor
-  commit: null
-- id: 2027-01-01-vertex-ai-provisioned-tagline
+  commit: e76365c
+- id: 2027-01-01-vertex-ai-provisioned-notes
   date: 2027-01-01
   type: updated
   vendor: vertex-ai-provisioned
-  field: tagline
-  old: Reserved Vertex AI model throughput purchased in generative AI scale units
-  new: Reserved Gemini platform (Vertex AI) throughput bought in generative AI scale units
+  field: notes
+  old: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select models. Google now brands the platform Gemini Enterprise Agent Platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Prices per GSU are published.
+  new: Provisioned Throughput reserves Gemini and partner-model capacity in generative AI scale units (GSUs) on fixed-cost terms, from 1 week for select models. Google now calls Vertex AI, later Gemini Enterprise Agent Platform, the Gemini platform. Its Service Specific Terms commit to storing data and running ML processing in a customer-chosen multi-region. Prices per GSU are published.
   source_url: https://docs.cloud.google.com/gemini/platform/name-changes
   reason: "Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise Agent Platform, is now the Gemini platform. The profile shows all three names and keeps its address."
   cause: vendor
-  commit: null
-- id: 2027-01-01-vertex-ai-provisioned-url
-  date: 2027-01-01
-  type: updated
-  vendor: vertex-ai-provisioned
-  field: url
-  old: https://cloud.google.com/vertex-ai
-  new: https://cloud.google.com/gemini/platform
-  source_url: null
-  reason: "Google has renamed its AI platform again: Vertex AI, then Gemini Enterprise Agent Platform, is now the Gemini platform. The profile shows all three names and keeps its address."
-  cause: vendor
-  commit: null
+  commit: e76365c
 - id: 2026-12-30-vertex-ai-provisioned-regions
   date: 2026-12-30
   type: corrected
