@@ -2,6 +2,14 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Every tagline and category matches its sources (branch `fix/group-and-taglines`)
+
+- 2027-01-02: The group `hyperscaler-dedicated` is shown as "Hyperscaler provisioned throughput" and `managed-selfhost` as "Managed model hosting". New group `self-hosted-software`. Codes and addresses are unchanged. One set of meanings (`CATEGORY_MEANINGS`) is used by both readers, the data page and the MCP server.
+- 2027-01-02: NVIDIA NIM and OVHcloud change group; five taglines are corrected. A test stops reserved throughput being called dedicated, private or isolated.
+- 2027-01-02: `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom, on SambaNova chips, stays in it, and its page title no longer says GPU.
+- 2027-01-02: New lowest isolation level, `provisioned-throughput`, for Amazon Bedrock: its pages say you buy throughput, not that capacity is reserved. The profile, six comparisons, two guides and the data files agree, and a test keeps them so.
+- 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code; the isolation filter accepts `provisioned-throughput`.
+
 ## The page reader waits for slow panels (branch `fix/reader-waits-for-panels`)
 
 - 2027-01-02: The reader clicked on after a fixed 120 ms. On a slow page it missed panels that answered later, and when a button led to another page it could blame and skip the wrong one, without saying so. It now waits until each panel has opened and its text has stopped coming, and knows which click left the page.

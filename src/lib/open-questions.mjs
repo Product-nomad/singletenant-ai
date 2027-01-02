@@ -68,7 +68,8 @@ const FACTS = {
   isolation: {
     section: 'terms',
     open: (v) => none(v.isolation?.level),
-    ask: (n) => `Which hardware does ${n} reserve for one customer?`,
+    ask: (n) =>
+      `Which hardware serves ${n}, and is any of it for one customer only?`,
     send: (n) =>
       `With ${n}, which of these would no other customer use: the GPUs, the physical servers, the network, the storage?`,
   },

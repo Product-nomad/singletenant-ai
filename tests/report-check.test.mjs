@@ -65,7 +65,12 @@ test('official sites count for articles and guides only', () => {
 
 test('one fact per field, each with all its sources', () => {
   assert.equal(new Set(facts.map((f) => f.field)).size, facts.length);
-  assert.equal(facts.find((f) => f.field === 'category').urls.length, 2);
+  const cited = vendor.sources.filter((s) => s.field === 'category');
+  assert.ok(cited.length > 1);
+  assert.equal(
+    facts.find((f) => f.field === 'category').urls.length,
+    cited.length,
+  );
   assert.equal(factsFor('/vendors/nobody/', data), null);
   assert.equal(factsFor('/etc/passwd', data), null);
 });

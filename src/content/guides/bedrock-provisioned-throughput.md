@@ -1,7 +1,7 @@
 ---
 title: "Amazon Bedrock provisioned throughput: model units, pricing"
 description: "How Amazon Bedrock Provisioned Throughput works: what a model unit buys, the three commitment terms, how it is billed and what AWS publishes about price."
-audience: "Teams sizing or procuring reserved Bedrock capacity, including for customised models"
+audience: "Teams sizing or procuring Bedrock Provisioned Throughput, including for customised models"
 order: 11
 jurisdiction: []
 vendors:
@@ -36,8 +36,8 @@ sources:
 ---
 
 Amazon Bedrock serves most models on demand, priced per token. Provisioned
-Throughput reserves capacity for a specific model instead, sold in model units
-(MUs) and billed by the hour. This guide sets out the mechanics from AWS's own
+Throughput gives a specific model a higher level of throughput at a fixed cost
+instead, sold in model units (MUs) and billed by the hour. This guide sets out the mechanics from AWS's own
 documentation and pricing page, checked on 1 January 2027. The vendor profile
 is at [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/).
 
@@ -110,7 +110,7 @@ company remains US-based, which is a separate
 
 ## Provisioned or on-demand?
 
-The trade is the same as on other platforms: reserved, hourly-billed capacity
+The trade is the same as on other platforms: throughput billed by the hour
 against per-token prices on shared serving. See
 [provisioned throughput vs pay-per-token](/guides/provisioned-throughput-vs-pay-per-token/)
 for how to work out which is cheaper for your traffic, and the comparisons with

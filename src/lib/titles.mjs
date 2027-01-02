@@ -29,13 +29,19 @@ export const compareTitle = (a, b) => {
 // The deployment type, for vendors whose name does not already say it
 // (hyperscaler products are named for their provisioned unit).
 const TYPE_PHRASE = {
-  'dedicated-gpu': 'dedicated GPU',
-  'managed-selfhost': 'managed self-host',
+  'dedicated-gpu': 'dedicated GPU', // what buyers search for
+  'managed-selfhost': 'managed model hosting',
+  'self-hosted-software': 'self-hosted software',
 };
+
+// In the dedicated hardware group, on chips that aren't GPUs.
+const OTHER_CHIPS = new Set(['infercom']);
 
 /** @param {any} d */
 export const vendorTitle = (d) => {
-  const type = TYPE_PHRASE[d.category];
+  const type = OTHER_CHIPS.has(d.slug)
+    ? 'dedicated hardware'
+    : TYPE_PHRASE[d.category];
   return firstFitting([
     ...(type ? [`${shortName(d)}: ${type} pricing, regions & compliance`] : []),
     `${shortName(d)}: pricing, regions & compliance`,

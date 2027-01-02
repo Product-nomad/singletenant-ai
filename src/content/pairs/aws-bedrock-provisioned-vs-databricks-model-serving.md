@@ -35,7 +35,7 @@ facts:
   aws-bedrock-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
-    isolation: reserved-throughput
+    isolation: provisioned-throughput
     prices_public: "true"
     certifications:
       - C5 contractual
@@ -60,9 +60,9 @@ facts:
       - SOC3 contractual
 ---
 
-[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves capacity on
-models AWS runs. [Databricks Model Serving](/vendors/databricks-model-serving/) does the same for
-foundation models, and also serves your own models on GPUs.
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) sells a level of
+throughput on models AWS runs. [Databricks Model Serving](/vendors/databricks-model-serving/) sells
+provisioned throughput for foundation models, and also serves your own models on GPUs.
 
 The Bedrock product is sold by the unit and the term. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no

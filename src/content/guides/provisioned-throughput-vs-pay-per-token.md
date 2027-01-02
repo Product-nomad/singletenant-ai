@@ -59,8 +59,8 @@ sources:
 
 Every vendor in the [matrix](/vendors/) sells LLM serving in one of two ways,
 and several sell both. Pay-per-token charges for what you send and receive.
-Provisioned (or reserved, or dedicated) capacity charges for time, whether or
-not you use it. This guide compares the two on primary sources checked on
+Provisioned throughput, and reserved or dedicated capacity, charge for time,
+whether or not you use it. This guide compares the two on primary sources checked on
 1 January 2027.
 
 ## What each one buys
@@ -70,7 +70,7 @@ Microsoft's [comparison](https://learn.microsoft.com/en-us/azure/foundry/openai/
 SLA and recommends them for development, testing, low volume and variable
 traffic.
 
-**Provisioned capacity** reserves throughput for you. Microsoft charges for it
+**Provisioned capacity** is a level of throughput you buy. Microsoft charges for it
 [hourly whether or not the deployment is handling requests](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing), and
 AWS bills Provisioned Throughput
 [until you delete it](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html). In return you get a defined latency target
@@ -81,12 +81,12 @@ volume where per-token billing becomes expensive.
 Reserved capacity is not automatically single-tenant hardware. Some vendors
 say their dedicated capacity is single-tenant (Together AI states
 [every dedicated deployment runs on single-tenant, isolated GPUs](https://www.together.ai/dedicated-inference));
-others reserve throughput without describing the hardware. Check the
+others sell or reserve throughput without describing the hardware. Check the
 deployment and notes on each profile.
 
 ## Units and terms differ by vendor
 
-| Vendor | Reserved unit | Terms (from the vendor's documentation) |
+| Vendor | Unit you buy | Terms (from the vendor's documentation) |
 |---|---|---|
 | [Azure OpenAI](/vendors/azure-openai-ptu/) | Provisioned throughput unit (PTU) | [Hourly, or 1-month or 1-year reservations](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing) |
 | [Amazon Bedrock](/vendors/aws-bedrock-provisioned/) | Model unit (MU) | [No commitment, 1 month or 6 months](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) |

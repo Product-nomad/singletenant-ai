@@ -20,7 +20,7 @@ export const DATA_REGIONS = [
 ];
 // /editorial-policy/#what-qualifies: from the first level up, hardware is reserved for one customer.
 export const DEDICATED_LEVELS = ISOLATION_LEVELS.filter(
-  (l) => l !== 'reserved-throughput',
+  (l) => !['provisioned-throughput', 'reserved-throughput'].includes(l),
 );
 const CONTRACTS = ['HIPAA_BAA', 'GDPR_DPA'];
 

@@ -1,16 +1,16 @@
 slug: nvidia-nim
 name: NVIDIA NIM
 url: https://www.nvidia.com
-category: managed-selfhost
+category: self-hosted-software
 tagline: Self-hosted NIM inference microservices licensed per GPU via NVIDIA AI Enterprise
 
 sources:
   - field: category
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: category
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2027-01-01"
+    verified: "2027-01-02"
   - field: tagline
     url: https://docs.api.nvidia.com/nim/docs/product
     verified: "2026-12-05"
@@ -19,10 +19,10 @@ sources:
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/run-anywhere
-    verified: "2026-12-24"
+    verified: "2027-01-02"
   - field: deployment_models
     url: https://docs.api.nvidia.com/nim/docs/product
-    verified: "2026-12-24"
+    verified: "2027-01-02"
   - field: compliance.GDPR_DPA
     url: https://www.nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum/
     verified: "2026-12-30"
@@ -50,7 +50,6 @@ sources:
 
 deployment_models:
   - self-hosted-containers
-  - dedicated-endpoints
   - nvidia-hosted-api
 
 # Regions not applicable as a vendor list. NIM is "run anywhere" software:

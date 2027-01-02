@@ -1,6 +1,110 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2027-01-02-aws-bedrock-provisioned-isolation
+  date: 2027-01-02
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: isolation
+  old: reserved-throughput
+  new: provisioned-throughput
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  reason: "We said Amazon reserves this throughput for you. Its pages say you buy a higher level of throughput for a model at a fixed cost, and don't say any capacity is reserved."
+  cause: record
+  commit: null
+- id: 2027-01-02-aws-bedrock-provisioned-notes
+  date: 2027-01-02
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: notes
+  old: Provisioned Throughput reserves per-model capacity in Model Units (MUs), billed hourly with no-commitment, 1-month, or 6-month terms; needed for most customised models. AWS states Bedrock content is stored at rest in the Region of use and not shared with model providers. Example per-MU rates are published for some models; most quotes require an AWS account team.
+  new: Provisioned Throughput gives a model more throughput, bought in Model Units (MUs), billed hourly with no-commitment, 1-month, or 6-month terms; needed for most customised models. AWS states Bedrock content is stored at rest in the Region of use and not shared with model providers. Example per-MU rates are published for some models; most quotes require an AWS account team.
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  reason: We said Amazon reserves capacity for each model. Amazon's page says you buy a higher level of throughput for a model.
+  cause: record
+  commit: null
+- id: 2027-01-02-aws-bedrock-provisioned-tagline
+  date: 2027-01-02
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: tagline
+  old: Dedicated model capacity on Amazon Bedrock billed per Model Unit hourly
+  new: Higher model throughput at fixed cost, billed hourly in Model Units
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  reason: We called this dedicated model capacity. Amazon's pages don't. They say you provision a higher level of throughput for a model at a fixed cost.
+  cause: record
+  commit: null
+- id: 2027-01-02-azure-openai-ptu-tagline
+  date: 2027-01-02
+  type: corrected
+  vendor: azure-openai-ptu
+  field: tagline
+  old: Dedicated PTU capacity for Foundry Models with hourly or reserved billing
+  new: Reserved Foundry Models capacity in PTUs, billed hourly or by reservation
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+  reason: We called this dedicated capacity. Microsoft's page calls it reserved capacity and never says dedicated.
+  cause: record
+  commit: null
+- id: 2027-01-02-coreweave-tagline
+  date: 2027-01-02
+  type: corrected
+  vendor: coreweave
+  field: tagline
+  old: Bare-metal GPU cloud with single-tenant Kubernetes nodes, per-GPU-hour pricing
+  new: Bare-metal GPU cloud with single-tenant Kubernetes nodes, priced per instance-hour
+  source_url: https://www.coreweave.com/pricing
+  reason: We said prices are per GPU-hour. CoreWeave's price list is per instance, per hour.
+  cause: record
+  commit: null
+- id: 2027-01-02-nebius-tagline
+  date: 2027-01-02
+  type: corrected
+  vendor: nebius
+  field: tagline
+  old: Netherlands-based AI cloud with shared and dedicated inference endpoints
+  new: AI cloud with shared and dedicated inference endpoints
+  source_url: https://nebius.com/services/token-factory/inference-service
+  reason: The pages behind this line don't say where Nebius is based. The parent company's country is recorded separately, with its own source.
+  cause: record
+  commit: null
+- id: 2027-01-02-nvidia-nim-category
+  date: 2027-01-02
+  type: corrected
+  vendor: nvidia-nim
+  field: category
+  old: managed-selfhost
+  new: self-hosted-software
+  source_url: https://docs.api.nvidia.com/nim/docs/run-anywhere
+  reason: We said NVIDIA runs the models for you. Its pages describe containers you run yourself, on hardware or a cloud you choose.
+  cause: record
+  commit: null
+- id: 2027-01-02-nvidia-nim-deployment-models
+  date: 2027-01-02
+  type: corrected
+  vendor: nvidia-nim
+  field: deployment_models
+  old:
+    - dedicated-endpoints
+    - nvidia-hosted-api
+    - self-hosted-containers
+  new:
+    - nvidia-hosted-api
+    - self-hosted-containers
+  source_url: https://docs.api.nvidia.com/nim/docs/product
+  reason: "We listed dedicated endpoints. NVIDIA's pages don't describe such a product: they name containers you host yourself and hosted endpoints for trying models out."
+  cause: record
+  commit: null
+- id: 2027-01-02-ovhcloud-category
+  date: 2027-01-02
+  type: corrected
+  vendor: ovhcloud
+  field: category
+  old: managed-selfhost
+  new: dedicated-gpu
+  source_url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+  reason: OVHcloud's AI Deploy page says models are served on dedicated GPUs, so it belongs with the other hosts that offer them.
+  cause: record
+  commit: null
 - id: 2027-01-01-aws-bedrock-provisioned-notes
   date: 2027-01-01
   type: corrected

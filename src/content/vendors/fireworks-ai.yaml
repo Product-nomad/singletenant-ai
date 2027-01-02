@@ -5,6 +5,12 @@ category: dedicated-gpu
 tagline: Serverless and dedicated GPU inference billed per token or GPU-second
 
 sources:
+  - field: tagline
+    url: https://docs.fireworks.ai/guides/ondemand-deployments
+    verified: "2027-01-02"
+  - field: category
+    url: https://docs.fireworks.ai/guides/ondemand-deployments
+    verified: "2027-01-02"
   - field: category
     url: https://docs.fireworks.ai/guides/security_compliance/data_security
     verified: "2026-12-05"

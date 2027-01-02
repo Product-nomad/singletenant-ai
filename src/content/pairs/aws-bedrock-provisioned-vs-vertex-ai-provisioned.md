@@ -35,7 +35,7 @@ facts:
   aws-bedrock-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
-    isolation: reserved-throughput
+    isolation: provisioned-throughput
     prices_public: "true"
     certifications:
       - C5 contractual
@@ -60,11 +60,11 @@ facts:
       - SOC3 contractual
 ---
 
-Both reserve capacity on models the cloud provider runs, both parents are US companies, and both
+Both sell throughput on models the cloud provider runs, both parents are US companies, and both
 put a location commitment in their terms. So the choice comes down to models, term and price.
 
-[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
-tokens for one model. It is sold in model units, [billed
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) gives one model a
+higher level of throughput at a fixed cost. It is sold in model units, [billed
 hourly](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) with no
 commitment, or for one or six months. A committed term can't be deleted early. Most
 customised Bedrock models can only be served this way; some can [run on

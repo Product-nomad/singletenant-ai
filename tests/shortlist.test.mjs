@@ -109,6 +109,10 @@ test('reserved throughput is not dedicated hardware', () => {
   const r = { dedicated_hardware: true };
   assert.equal(one({}, r).group, 'met');
   assert.equal(
+    one({ isolation: { level: 'provisioned-throughput', ...E } }, r).group,
+    'not_met',
+  );
+  assert.equal(
     one({ isolation: { level: 'reserved-throughput', ...E } }, r).group,
     'not_met',
   );
