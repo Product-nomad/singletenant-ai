@@ -17,10 +17,10 @@ sources:
     verified: "2026-12-05"
   - field: tagline
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: tagline
     url: https://cloud.google.com/blog/products/ai-machine-learning/provisioned-throughput-on-vertex-ai
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: tagline
     url: https://docs.cloud.google.com/gemini/platform/name-changes
     verified: "2027-01-01"
@@ -29,7 +29,7 @@ sources:
     verified: "2027-01-01"
   - field: deployment_models
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: regions
     url: https://docs.cloud.google.com/gemini/platform/resources/locations
     verified: "2026-12-30"
@@ -41,13 +41,13 @@ sources:
     verified: "2026-12-24"
   - field: compliance.SOC3
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-12-24"
+    verified: "2027-01-02"
   - field: compliance.SOC3
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
     verified: "2027-01-01"
   - field: compliance.ISO27001
     url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-12-24"
+    verified: "2027-01-02"
   - field: compliance.ISO27001
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
     verified: "2027-01-01"
@@ -107,7 +107,7 @@ sources:
     verified: "2026-12-12"
   - field: isolation
     url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
-    verified: "2026-12-12"
+    verified: "2027-01-02"
 
 deployment_models:
   - provisioned-throughput
@@ -140,12 +140,12 @@ compliance:
   - cert: SOC3
     level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-12-24"
+    verified: "2027-01-02"
     scope: service
   - cert: ISO27001
     level: contractual
     evidence_url: https://cloud.google.com/security/compliance/services-in-scope
-    verified: "2026-12-24"
+    verified: "2027-01-02"
     scope: service
   - cert: GDPR_DPA
     level: contractual
@@ -191,7 +191,7 @@ sovereignty:
 isolation:
   level: reserved-throughput
   evidence_url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
-  verified: "2026-12-12"
+  verified: "2027-01-02"
 
 notes: >-
   Provisioned Throughput reserves Gemini and partner-model capacity in

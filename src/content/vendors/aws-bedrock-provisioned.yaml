@@ -8,7 +8,7 @@ tagline: Dedicated model capacity on Amazon Bedrock billed per Model Unit hourly
 sources:
   - field: category
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: tagline
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-05"
@@ -17,7 +17,7 @@ sources:
     verified: "2026-12-05"
   - field: deployment_models
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: regions
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-supported.html
     verified: "2026-12-30"
@@ -47,7 +47,7 @@ sources:
     verified: "2026-12-28"
   - field: pricing
     url: https://aws.amazon.com/bedrock/pricing/
-    verified: "2026-12-24"
+    verified: "2027-01-02"
   - field: pricing
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2026-12-24"
@@ -59,10 +59,10 @@ sources:
     verified: "2026-12-05"
   - field: sovereignty.parent_jurisdiction
     url: https://search.gleif.org/#/record/2549000I2PRQGGIGCA75
-    verified: "2027-01-01"
+    verified: "2027-01-02"
   - field: sovereignty.parent_jurisdiction
     url: https://search.gleif.org/#/record/ZXTILKJKG63JELOEG630
-    verified: "2027-01-01"
+    verified: "2027-01-02"
   - field: notes
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
     verified: "2027-01-01"
@@ -74,7 +74,7 @@ sources:
     verified: "2026-12-05"
   - field: isolation
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2026-12-12"
+    verified: "2027-01-02"
   - field: notes
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
     verified: "2027-01-01"
@@ -140,7 +140,7 @@ pricing:
   model: Per Model Unit (MU) per hour; no-commitment, 1-month, or 6-month terms
   public: true
   evidence_url: https://aws.amazon.com/bedrock/pricing/
-  verified: "2026-12-24"
+  verified: "2027-01-02"
 
 sovereignty:
   data_residency_guarantee: contractual
@@ -153,7 +153,7 @@ sovereignty:
 isolation:
   level: reserved-throughput
   evidence_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-  verified: "2026-12-12"
+  verified: "2027-01-02"
 
 notes: >-
   Provisioned Throughput reserves per-model capacity in Model Units (MUs),
