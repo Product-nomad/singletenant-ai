@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## The page reader waits for slow panels (branch `fix/reader-waits-for-panels`)
+
+- 2027-01-02: The reader clicked on after a fixed 120 ms. On a slow page it missed panels that answered later, and when a button led to another page it could blame and skip the wrong one, without saying so. It now waits until each panel has opened and its text has stopped coming, and knows which click left the page.
+- 2027-01-02: A panel that won't open, and whose text isn't in the page, marks the page "not read in full", so no job can record "not stated" from it. The first line names the panels.
+
 ## The fact check says why an answer isn't confirmed (branch `fix/say-why-not-confirmed`)
 
 - 2027-01-02: The daily report keeps two lists apart: `split`, where the two readers found different answers, and `unbacked`, where a source doesn't state our answer or some of our words.

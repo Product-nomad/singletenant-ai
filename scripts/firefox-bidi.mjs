@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readAllSource } from './open-page.mjs';
+import { afterLeaving, readAllSource } from './open-page.mjs';
 import { bidiEndpoint } from './render-lib.mjs';
 
 // The Ubuntu Firefox is a snap, which can only write under ~/snap/firefox/.
@@ -146,17 +146,21 @@ export async function readWithFirefox(url, { settleMs = 3000 } = {}) {
       );
     let got = await read(readAllSource([]));
     // Something here takes the visitor elsewhere: open the page again and leave it alone, as in chromium.mjs.
-    for (const skip = []; got.left !== undefined && skip.length < 4; ) {
-      skip.push(got.left);
+    const skip = [];
+    let suspects = [];
+    for (let i = 0; got.left !== undefined && i < 6; i++) {
+      const next = afterLeaving(got, skip, suspects);
+      if (!next) break;
+      suspects = next;
       await session.send(
         'browsingContext.navigate',
         { context, url, wait: 'complete' },
         60000,
       );
       await new Promise((r) => setTimeout(r, settleMs));
-      got = await read(readAllSource(skip));
+      got = await read(readAllSource(skip, suspects));
     }
-    const { visible = '', text = '' } = got;
+    const { visible = '', text = '', unopened = [] } = got;
     // Where the visitor ended up, after any redirect made by the page itself.
     const now = await session.send('browsingContext.getTree', {});
     return {
@@ -164,6 +168,8 @@ export async function readWithFirefox(url, { settleMs = 3000 } = {}) {
       finalUrl: now.contexts[0]?.url ?? nav?.url ?? url,
       visible,
       text,
+      partial: unopened.length > 0 || got.left !== undefined,
+      unopened,
     };
   } finally {
     try {

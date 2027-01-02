@@ -149,7 +149,7 @@ if (/pdf/.test(type) || /\.pdf(\?|$)/i.test(url)) {
     read = read ?? { reader: 'none', ...result };
   }
   if (read && read.reader !== 'none') {
-    header = `HTTP ${read.status ?? '?'} ${read.finalUrl} · read by ${read.reader}${read.partial ? ' · not read in full: nothing here shows that something is missing' : ''}`;
+    header = `HTTP ${read.status ?? '?'} ${read.finalUrl} · read by ${read.reader}${read.partial ? ' · not read in full: nothing here shows that something is missing' : ''}${read.unopened?.length ? ` · did not open: ${read.unopened.join('; ').slice(0, 200)}` : ''}`;
     text = read.text;
     const menu = text.indexOf(HIDDEN);
     if (menu >= 0 && text.length - menu > 4000)
