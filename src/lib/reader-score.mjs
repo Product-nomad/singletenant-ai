@@ -163,70 +163,104 @@ const BETTER = {
   type: 'gives the wrong kind of answer less often',
 };
 const CHANCE = 0.05;
+const ENOUGH = 4; // readings of each version: with three, nothing could be told from chance
 
-/** How often fewer mistakes than this would come from shuffling the readings of two equal versions (exact permutation test). */
-export function chance(was, now) {
-  const all = [...was, ...now];
-  const got = sum(now);
-  let n = 0;
-  let asLow = 0;
-  const pick = (from, left, total) => {
-    if (!left) {
-      n++;
-      if (total <= got) asLow++;
+/**
+ * Which of these counts are higher in the second group of readings by more than chance? Exact: every way to deal the same readings
+ * into two such groups is tried, and the clearest rise anywhere is compared with the clearest one each deal would show by luck. So
+ * however many counts are looked at, two equal versions look different in fewer than 5 in 100 comparisons (Westfall and Young's min-p).
+ * @param {number[][]} was one list of counts a row @param {number[][]} now the same rows
+ * @returns {boolean[]}
+ */
+export function rises(was, now) {
+  const all = was.map((w, r) => [...w, ...now[r]]);
+  const size = now[0].length;
+  const deals = [];
+  const deal = (from, picked) => {
+    if (picked.length === size) {
+      deals.push(picked);
       return;
     }
-    for (let i = from; i <= all.length - left; i++)
-      pick(i + 1, left - 1, total + all[i]);
+    for (let i = from; i <= all[0].length - (size - picked.length); i++)
+      deal(i + 1, [...picked, i]);
   };
-  pick(0, now.length, 0);
-  return asLow / n;
+  deal(0, []);
+  // share[r][d]: how many deals give row r a total at least as high as deal d does. The last deal is what really happened.
+  const share = all.map((row) => {
+    const totals = deals.map((d) => sum(d.map((i) => row[i])));
+    return totals.map(
+      (t) => totals.filter((x) => x >= t).length / totals.length,
+    );
+  });
+  const real = deals.length - 1;
+  const clearest = deals.map((_, d) => Math.min(...share.map((s) => s[d])));
+  return share.map(
+    (s) =>
+      clearest.filter((c) => c <= s[real] + 1e-9).length / deals.length <
+      CHANCE,
+  );
 }
 
 /**
- * May the weekly release switch to `next`? (Simon, 2 Jan 2027.) Both are scored on the same cases, several times each. No kind of
- * mistake may be more frequent, in either reader, on the shown cases or on the hidden ones; and one kind must be less frequent by
- * more than chance. Three kinds are looked at, so each has a third of the 5% for luck: five readings each can tell, three can't.
+ * May the weekly release switch to `next`? (Simon, 2 Jan 2027.) Both are scored on the same cases, several times each. Worse in any
+ * kind of mistake, in either reader, on the shown cases or on the hidden ones: no. Better in one kind, and worse in none: yes.
+ * Worse and better both mean by more than chance; anything else is no clear difference, and the old one stays. Today's version
+ * against itself must come out as no clear difference (tests/reader-score.test.mjs, with its real readings).
+ * @returns {{ ok: boolean, verdict: 'better' | 'worse' | 'same' | 'none', why: string }}
  */
 export function mayGoLive(live, next) {
-  const no = (why) => ({ ok: false, why });
+  const no = (verdict, why) => ({ ok: false, verdict, why });
   if (!live.set || live.set !== next.set)
-    return no('the two versions were not scored on the same cases');
-  const each = (s, part, who, kind) => s[part]?.[who]?.[kind]?.each ?? [];
-  for (const part of ['shown', 'hidden'])
-    for (const kind of KINDS)
-      for (const who of ['first', 'second']) {
-        const [was, now] = [live, next].map((s) => each(s, part, who, kind));
-        if (!was.length || !now.length) return no('a score is incomplete');
-        if (mean(now) > mean(was) + 1e-9)
-          return no(
-            `it ${WORSE[kind]} (${who} reader, ${part} cases: ${mean(now).toFixed(1)} a reading, was ${mean(was).toFixed(1)})`,
-          );
-      }
-  if (!live.agreed_over?.each || !next.agreed_over?.each)
-    return no('a score is incomplete');
-  if (mean(next.agreed_over.each) > mean(live.agreed_over.each) + 1e-9)
-    return no('both readers overclaim the same thing more often');
-  const total = (s, kind) =>
-    each(s, 'shown', 'first', kind).map((_, i) =>
-      sum(
-        ['shown', 'hidden'].flatMap((part) =>
-          ['first', 'second'].map((who) => each(s, part, who, kind)[i]),
-        ),
-      ),
+    return no('none', 'the two versions were not scored on the same cases');
+  const cells = ['shown', 'hidden'].flatMap((part) =>
+    KINDS.flatMap((kind) =>
+      ['first', 'second'].map((who) => ({
+        kind,
+        where: `${who} reader, ${part} cases`,
+        of: (s) => s[part]?.[who]?.[kind]?.each ?? [],
+      })),
+    ),
+  );
+  const rows = [
+    ...cells,
+    {
+      kind: 'over',
+      where: 'both readers alike',
+      of: (s) => s.agreed_over?.each ?? [],
+    },
+  ];
+  for (const s of [live, next]) {
+    const n = rows[0].of(s).length;
+    if (!n || rows.some((r) => r.of(s).length !== n))
+      return no('none', 'a score is incomplete');
+    if (n < ENOUGH) return no('none', 'too few readings to tell');
+  }
+  const up = rises(
+    rows.map((r) => r.of(live)),
+    rows.map((r) => r.of(next)),
+  );
+  const worse = rows.find((_, i) => up[i]);
+  if (worse)
+    return no(
+      'worse',
+      `it ${WORSE[worse.kind]} (${worse.where}: ${mean(worse.of(next)).toFixed(1)} a reading, was ${mean(worse.of(live)).toFixed(1)})`,
     );
-  const better = KINDS.filter((k) => {
-    const [was, now] = [total(live, k), total(next, k)];
-    return mean(now) < mean(was) && chance(was, now) <= CHANCE / KINDS.length;
-  });
-  if (better.length)
-    return {
-      ok: true,
-      why: `it ${better.map((k) => BETTER[k]).join(' and ')}, and nothing got worse`,
-    };
-  return KINDS.some((k) => mean(total(next, k)) < mean(total(live, k)))
-    ? no('it did a little better, but that could be chance')
-    : no('nothing got better');
+  const total = (s, kind) => {
+    const lists = cells.filter((c) => c.kind === kind).map((c) => c.of(s));
+    return lists[0].map((_, i) => sum(lists.map((l) => l[i])));
+  };
+  const down = rises(
+    KINDS.map((k) => total(next, k)),
+    KINDS.map((k) => total(live, k)),
+  );
+  const better = KINDS.filter((_, i) => down[i]);
+  return better.length
+    ? {
+        ok: true,
+        verdict: 'better',
+        why: `it ${better.map((k) => BETTER[k]).join(' and ')}, and nothing got worse`,
+      }
+    : no('same', 'no clear difference: what there is could be chance');
 }
 
 export const agreedOver = (cases, first, second) => ({

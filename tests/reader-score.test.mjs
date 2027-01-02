@@ -175,10 +175,13 @@ test('none of the three kinds may get worse, in either reader, on the shown case
 
 test('a difference that could be chance keeps the old version', () => {
   assert.equal(goes(LIVE).ok, false, 'no difference');
+  assert.equal(goes(LIVE).verdict, 'same');
   const live = { ...LIVE, missed: [5, 4, 5, 6, 5] };
   const luck = goes({ ...LIVE, missed: [5, 4, 5, 5, 5] }, live);
   assert.equal(luck.ok, false);
   assert.match(luck.why, /could be chance/);
+  const unlucky = goes({ ...LIVE, missed: [5, 4, 5, 7, 5] }, live);
+  assert.equal(unlucky.verdict, 'same', 'a little worse by luck is not worse');
   assert.equal(goes({ ...LIVE, missed: [3, 2, 3, 3, 4] }, live).ok, true);
   // three readings each are too few to tell, however clear they look
   const short = (c) =>
@@ -187,6 +190,97 @@ test('a difference that could be chance keeps the old version', () => {
     mayGoLive(short(card(LIVE)), short(card({ ...LIVE, missed: 0 }))).ok,
     false,
   );
+});
+
+// Ten real readings by each reader of the version that was live on 2 January 2027, in counts.
+const TODAY = {
+  shown: {
+    first: {
+      missed: [6, 4, 6, 7, 4, 5, 5, 4, 5, 4],
+      over: Array(10).fill(0),
+      type: [1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+    },
+    second: {
+      missed: [2, 3, 3, 3, 4, 2, 3, 2, 2, 2],
+      over: Array(10).fill(0),
+      type: Array(10).fill(0),
+    },
+  },
+  hidden: {
+    first: {
+      missed: [0, 3, 3, 4, 2, 3, 3, 2, 3, 3],
+      over: [0, 1, 1, 1, 1, 1, 0, 1, 1, 1],
+      type: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    },
+    second: {
+      missed: Array(10).fill(0),
+      over: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      type: Array(10).fill(0),
+    },
+  },
+  agreed_over: Array(10).fill(0),
+};
+const take = (runs, change = () => 0) => ({
+  set: 's',
+  ...Object.fromEntries(
+    ['shown', 'hidden'].map((p) => [
+      p,
+      Object.fromEntries(
+        ['first', 'second'].map((w) => [
+          w,
+          Object.fromEntries(
+            ['missed', 'over', 'type'].map((k) => [
+              k,
+              {
+                each: runs.map((i) =>
+                  Math.max(0, TODAY[p][w][k][i] + change(p, w, k)),
+                ),
+              },
+            ]),
+          ),
+        ]),
+      ),
+    ]),
+  ),
+  agreed_over: { each: runs.map((i) => TODAY.agreed_over[i]) },
+});
+const ONE = [0, 1, 2, 3, 4];
+const TWO = [5, 6, 7, 8, 9];
+
+test('today’s version against itself is neither better nor worse', () => {
+  assert.equal(mayGoLive(take(ONE), take(TWO)).verdict, 'same');
+  assert.equal(mayGoLive(take(TWO), take(ONE)).verdict, 'same');
+  // every other way to split its ten readings in two fives: luck may fool the rule in under 5 in 100
+  const said = { better: 0, worse: 0, same: 0 };
+  for (let bits = 0; bits < 1024; bits++) {
+    const a = [...Array(10).keys()].filter((i) => (bits >> i) & 1);
+    if (a.length !== 5) continue;
+    const b = [...Array(10).keys()].filter((i) => !a.includes(i));
+    said[mayGoLive(take(a), take(b)).verdict]++;
+  }
+  assert.equal(said.better + said.worse + said.same, 252);
+  assert.ok(
+    said.better / 252 < 0.05 && said.worse / 252 < 0.05,
+    JSON.stringify(said),
+  );
+});
+
+test('with today’s real scatter, a version that misses more, overclaims more or answers in the wrong kind is still caught', () => {
+  for (const p of ['shown', 'hidden'])
+    for (const w of ['first', 'second'])
+      for (const k of ['missed', 'over', 'type']) {
+        const by =
+          (n) =>
+          (...at) =>
+            at.join() === [p, w, k].join() ? n : 0;
+        const verdict = mayGoLive(
+          take(ONE),
+          take(TWO, by(k === 'missed' ? 3 : 2)),
+        ).verdict;
+        assert.equal(verdict, 'worse', `${p} ${w} ${k}`);
+      }
+  const fewer = (p, _w, k) => (k === 'missed' && p === 'shown' ? -2 : 0);
+  assert.equal(mayGoLive(take(ONE), take(TWO, fewer)).verdict, 'better');
 });
 
 test('only scores on the same cases are compared, and a score with a part missing never passes', () => {

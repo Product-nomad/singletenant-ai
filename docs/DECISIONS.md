@@ -11,7 +11,7 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 - **2027-01-02** · A new reader version goes live only if it makes fewer mistakes of at least one kind (missed, overclaimed, wrong kind) and no more of any
   other, on the same cases as the old one, several readings each, with the hidden cases checked apart. If the difference could be chance, the old one
-  stays. Replaces "nothing goes live if overclaims rise" below. `mayGoLive` in `src/lib/reader-score.mjs`.
+  stays. Today's version scored against itself must come out neither better nor worse. A reading that hits its cap is thrown away and made again. Replaces "nothing goes live if overclaims rise" below. `mayGoLive` in `src/lib/reader-score.mjs`.
 - **2027-01-02** · The automatic runs may use up to 30% of Simon's weekly Claude subscription. This replaces the $40 a month on the meter, its
   stop at $32, each desk's share and the fact check's 5%. Not asked to change, so kept: each step's own cap, the pause at 80% of the week, and $5 a month of real money.
 - **2027-01-02** · A repaired job stays quiet until its next scheduled run. Simon is told only if that run fails or doesn't start.
