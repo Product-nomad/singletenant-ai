@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { blogNote, blogStatementsSchema } from './blog-statements.mjs';
 import { changesSchema, settledCause } from './changes.mjs';
 
 const read = (name) => {
@@ -19,6 +20,10 @@ export const loadChanges = () =>
 /** Answers two tries couldn't settle (data/unsettled.yaml, written by the daily check): shown as "Not verified". */
 export const loadUnsettled = () => read('data/unsettled.yaml') ?? [];
 
+/** Agreements named only on a vendor's own blog (data/blog-statements.yaml): shown, never counted as an answer. */
+export const loadBlogStatements = () =>
+  blogStatementsSchema.parse(read('data/blog-statements.yaml') ?? []);
+
 /** What we looked for and couldn't confirm, each with the day its question opened. */
 export const loadNoEvidence = () => [
   ...loadUnsettled().map((u) => ({
@@ -27,7 +32,12 @@ export const loadNoEvidence = () => [
     cert: u.field.startsWith('compliance.') ? u.field.slice(11) : undefined,
     looked: u.since,
   })),
-  ...(read('data/no-evidence.yaml') ?? []),
+  ...(read('data/no-evidence.yaml') ?? []).map((l) => {
+    const blog = loadBlogStatements().find(
+      (b) => b.vendor === l.vendor && b.cert === l.cert,
+    );
+    return blog ? { ...l, note: blogNote(blog) } : l;
+  }),
 ];
 
 /** Pages we couldn't read (data/unread-pages.yaml): a gap of ours, never "Not stated". */

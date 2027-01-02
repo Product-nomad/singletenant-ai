@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## What a vendor says only on its blog (branch `feat/vendor-blog`)
+
+- 2027-01-02: A profile now shows an agreement that the vendor names only on its own blog, with the post's date, what the agreement leaves out, and the advice to get it in writing. It is never counted as an answer. First: Modal's HIPAA agreement.
+
 ## Two blind readings by the better reader (branch `feat/blind-pair`)
 
 - 2027-01-02: The daily fact check has the same questions read twice, separately, by the more careful of our two readers (Sonnet), and neither reading is told what we publish. On 35 settled cases both readings are right on 31.8, where the old pair was right on 25.6, and the two share no more mistakes than before (2.2).

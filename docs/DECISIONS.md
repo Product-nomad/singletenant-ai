@@ -9,6 +9,8 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · An agreement a vendor names only on its own blog is shown as "Stated on the vendor's blog", with the post's date, what it leaves out and
+  "get it in writing". It never counts as contractual, or as an answer anywhere (`data/blog-statements.yaml`; first: Modal, HIPAA).
 - **2027-01-02** · The second reader's model (Sonnet) sits in both seats of the daily fact check, as two separate blind readings: it passed the version
   rule on saved and on fresh runs. The rulebook's examples are tested apart from it. A version that passes goes live without asking Simon.
 - **2027-01-02** · A factual fix to what the readers are told needs no gain, only nothing worse beyond chance, and then publishes as planned
