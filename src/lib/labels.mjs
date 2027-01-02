@@ -3,7 +3,7 @@
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 
 export const CATEGORY_LABELS = {
-  'dedicated-gpu': 'Dedicated GPU',
+  'dedicated-gpu': 'Dedicated hardware',
   'hyperscaler-dedicated': 'Hyperscaler provisioned throughput',
   'managed-selfhost': 'Managed model hosting',
   'self-hosted-software': 'Self-hosted software',
@@ -14,9 +14,9 @@ export const CATEGORY_MEANINGS = {
   'hyperscaler-dedicated':
     "throughput you buy or reserve in a large cloud's AI service; the vendor doesn't say any hardware is yours alone",
   'dedicated-gpu':
-    "GPUs that no other customer shares, rented as machines or under a model endpoint; the pages must say it of the GPUs, servers or capacity (an endpoint or 'infrastructure' called dedicated isn't enough), and other kinds of chip don't count",
+    "GPUs or other AI chips that no other customer shares, rented as machines or under a model endpoint; the pages must say it of the chips, servers, hardware or capacity (an endpoint or 'infrastructure' called dedicated isn't enough)",
   'managed-selfhost':
-    "the vendor runs models for you as a managed service, and its pages don't say you get GPUs of your own",
+    "the vendor runs models for you as a managed service, and its pages don't say you get hardware of your own",
   'self-hosted-software':
     "software you run yourself, on hardware or a cloud you choose; the vendor doesn't run it for you",
 };
@@ -118,6 +118,7 @@ export const evidenceLevelLabel = (level) =>
 // Isolation levels (src/schemas/vendor.mjs ISOLATION_LEVELS), defined on
 // /editorial-policy/#what-qualifies. Covered by tests/isolation.test.mjs.
 export const ISOLATION_LABELS = {
+  'provisioned-throughput': 'Provisioned throughput',
   'reserved-throughput': 'Reserved throughput',
   'dedicated-gpus': 'Dedicated GPUs',
   'dedicated-nodes': 'Dedicated nodes',

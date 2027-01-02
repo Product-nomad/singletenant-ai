@@ -21,6 +21,7 @@ import {
   renameLine,
   sourceFieldLabel,
 } from '../src/lib/labels.mjs';
+import { vendorTitle } from '../src/lib/titles.mjs';
 import {
   CATEGORIES,
   CERTS,
@@ -128,8 +129,8 @@ const profiles = vendors.map((v) => v.data);
 
 test('reserved throughput is never called dedicated, private or isolated', () => {
   assert.doesNotMatch(CATEGORY_LABELS['hyperscaler-dedicated'], SEPARATE);
-  const reserved = profiles.filter(
-    (v) => v.isolation?.level === 'reserved-throughput',
+  const reserved = profiles.filter((v) =>
+    /-throughput$/.test(v.isolation?.level),
   );
   assert.ok(reserved.length > 2);
   for (const v of reserved) {
@@ -151,4 +152,38 @@ test('only software the customer runs is in the self-hosted group', () => {
   const nim = profiles.find((v) => v.slug === 'nvidia-nim');
   assert.equal(nim.category, 'self-hosted-software');
   assert.ok(!nim.deployment_models.includes('dedicated-endpoints'));
+});
+
+// Simon, 2 Jan 2027: the group is about the hardware, whatever the chip.
+test('dedicated hardware includes Infercom, and its title does not promise GPUs', () => {
+  assert.equal(CATEGORY_LABELS['dedicated-gpu'], 'Dedicated hardware');
+  const infercom = profiles.find((v) => v.slug === 'infercom');
+  assert.equal(infercom.category, 'dedicated-gpu');
+  assert.match(vendorTitle(infercom), /dedicated hardware/);
+  assert.doesNotMatch(vendorTitle(infercom), /GPU/);
+});
+
+test("Amazon's pages never say this capacity is reserved, so no page of ours does", () => {
+  const aws = profiles.find((v) => v.slug === 'aws-bedrock-provisioned');
+  assert.equal(aws.isolation.level, 'provisioned-throughput');
+  assert.doesNotMatch(
+    JSON.stringify([aws.tagline, aws.notes, aws.pricing]),
+    /reserv/i,
+  );
+  const files = [
+    'src/content/guides/bedrock-provisioned-throughput.md',
+    'data/search-overrides.yaml',
+    ...readdirSync('src/content/pairs')
+      .filter((f) => f.includes('aws-bedrock-provisioned'))
+      .map((f) => join('src/content/pairs', f)),
+  ];
+  assert.ok(files.length > 6);
+  for (const f of files)
+    for (const s of readFileSync(f, 'utf8').split(/(?<=\.)\s+|\n\n/))
+      if (/bedrock|aws|amazon|^both\b/i.test(s))
+        assert.doesNotMatch(
+          s,
+          /reserves? |reserved (capacity|bedrock|throughput)/i,
+          `${f}: ${s}`,
+        );
 });

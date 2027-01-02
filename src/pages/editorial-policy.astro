@@ -71,15 +71,18 @@ const LAST_UPDATED = '2026-12-31';
           inference capacity reserved for one customer rather than pooled.
           Most qualify at the first level or above. The hyperscalers'
           provisioned throughput products (the "Hyperscaler provisioned
-          throughput" category) are included because the capacity is reserved
-          for one customer, but they sit below the first level: they reserve
-          throughput, and the vendors do not say which hardware serves it.
+          throughput" category) are included because you buy a level of
+          throughput of your own, but they sit below the first level: the
+          vendors do not say which hardware serves it.
           Shared per-token APIs alone do not qualify. Each level is a claim
           the vendor has to document; the site does not infer a level from
           pricing, branding or a sales conversation. Every profile records
           the most isolated option the vendor documents, with the page that
           says so and the date it was read; the hyperscalers' provisioned
-          throughput products are shown as "Reserved throughput". A vendor's
+          throughput products are shown as "Reserved throughput" where the
+          vendor says capacity is reserved for you, and as "Provisioned
+          throughput" where it says only that you buy a level of throughput
+          (Amazon Bedrock). A vendor's
           cheaper options may sit at a lower level, so check which option a
           level belongs to before relying on it.
         </p>

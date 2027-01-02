@@ -5,8 +5,11 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 ## Every tagline and category matches its sources (branch `fix/group-and-taglines`)
 
 - 2027-01-02: The group `hyperscaler-dedicated` is shown as "Hyperscaler provisioned throughput" and `managed-selfhost` as "Managed model hosting". New group `self-hosted-software`. Codes and addresses are unchanged. One set of meanings (`CATEGORY_MEANINGS`) is used by both readers, the data page and the MCP server.
-- 2027-01-02: NVIDIA NIM, Infercom and OVHcloud change group; five taglines are corrected. A test stops reserved throughput being called dedicated, private or isolated.
-- 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code.
+- 2027-01-02: NVIDIA NIM and OVHcloud change group; five taglines are corrected. A test stops reserved throughput being called dedicated, private or isolated.
+- 2027-01-02: `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom, on SambaNova chips, stays in it, and its page title no longer says GPU.
+- 2027-01-02: New lowest isolation level, `provisioned-throughput`, for Amazon Bedrock: its pages say you buy throughput, not that capacity is reserved. The profile, six comparisons, two guides and the data files agree, and a test keeps them so.
+- 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code; the isolation filter accepts `provisioned-throughput`.
+
 ## The fact check says why an answer isn't confirmed (branch `fix/say-why-not-confirmed`)
 
 - 2027-01-02: The daily report keeps two lists apart: `split`, where the two readers found different answers, and `unbacked`, where a source doesn't state our answer or some of our words.

@@ -146,9 +146,10 @@ sovereignty:
   verified: "2026-12-05"
 
 # Isolation checked 2026-12-12: "provision a higher level of throughput for a
-# model at a fixed cost"; no hardware named.
+# model at a fixed cost"; no hardware named. Read again 2027-01-02: none of its pages says this capacity is
+# reserved ("Reserved" there is another product, a service tier).
 isolation:
-  level: reserved-throughput
+  level: provisioned-throughput
   evidence_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
   verified: "2027-01-02"
 

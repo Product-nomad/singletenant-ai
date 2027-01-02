@@ -1,6 +1,17 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2027-01-02-aws-bedrock-provisioned-isolation
+  date: 2027-01-02
+  type: corrected
+  vendor: aws-bedrock-provisioned
+  field: isolation
+  old: reserved-throughput
+  new: provisioned-throughput
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  reason: "We said Amazon reserves this throughput for you. Its pages say you buy a higher level of throughput for a model at a fixed cost, and don't say any capacity is reserved."
+  cause: record
+  commit: null
 - id: 2027-01-02-aws-bedrock-provisioned-notes
   date: 2027-01-02
   type: corrected
@@ -43,17 +54,6 @@
   new: Bare-metal GPU cloud with single-tenant Kubernetes nodes, priced per instance-hour
   source_url: https://www.coreweave.com/pricing
   reason: We said prices are per GPU-hour. CoreWeave's price list is per instance, per hour.
-  cause: record
-  commit: null
-- id: 2027-01-02-infercom-category
-  date: 2027-01-02
-  type: corrected
-  vendor: infercom
-  field: category
-  old: dedicated-gpu
-  new: managed-selfhost
-  source_url: https://infercom.ai/dedicated/
-  reason: We listed Infercom under Dedicated GPU. Its hardware serves one customer, but the chips are SambaNova's, not GPUs. Infercom runs the models for you.
   cause: record
   commit: null
 - id: 2027-01-02-nebius-tagline

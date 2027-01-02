@@ -30,9 +30,9 @@ Single source of truth for the site's vocabulary. Site copy, vendor YAML, spec w
 
 | Slug | Meaning |
 |---|---|
-| `dedicated-gpu` | GPUs that serve only one customer, rented or under an endpoint (Baseten, Modal, RunPod, …). Meanings: `CATEGORY_MEANINGS` in `src/lib/labels.mjs` |
-| `hyperscaler-dedicated` | Shown as "Hyperscaler provisioned throughput": reserved throughput, no hardware described as the customer's (Bedrock provisioned, Azure PTU, Vertex provisioned). The slug is an address, never a description. |
-| `managed-selfhost` | Shown as "Managed model hosting": the vendor runs the models and doesn't say GPUs serve one customer only (HF endpoints, Databricks; Infercom, whose chips aren't GPUs) |
+| `dedicated-gpu` | Shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares, rented or under an endpoint (Baseten, Modal, Infercom on SambaNova chips, …). Meanings: `CATEGORY_MEANINGS` in `src/lib/labels.mjs` |
+| `hyperscaler-dedicated` | Shown as "Hyperscaler provisioned throughput": throughput bought or reserved, no hardware described as the customer's (Bedrock provisioned, Azure PTU, Vertex provisioned). The slug is an address, never a description. |
+| `managed-selfhost` | Shown as "Managed model hosting": the vendor runs the models and doesn't say the hardware serves one customer only (HF endpoints, Databricks) |
 | `self-hosted-software` | Software the customer runs on its own infrastructure (NVIDIA NIM) |
 
 ## Evidence vocabulary

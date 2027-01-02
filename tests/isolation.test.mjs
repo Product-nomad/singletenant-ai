@@ -30,8 +30,9 @@ const ok = (v) => vendorSchema.safeParse(v).success;
 const messages = (v) =>
   vendorSchema.safeParse(v).error?.issues.map((i) => i.message) ?? [];
 
-test('the levels run from reserved throughput to on-premises', () => {
+test('the levels run from provisioned throughput to on-premises', () => {
   assert.deepEqual(ISOLATION_LEVELS, [
+    'provisioned-throughput',
     'reserved-throughput',
     'dedicated-gpus',
     'dedicated-nodes',

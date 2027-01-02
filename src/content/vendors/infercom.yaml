@@ -2,7 +2,7 @@ slug: infercom
 name: Infercom Dedicated Capacity
 short_name: Infercom
 url: https://infercom.ai
-category: managed-selfhost
+category: dedicated-gpu
 tagline: Single-tenant inference capacity on SambaNova hardware in Munich
 
 sources:

@@ -26,7 +26,7 @@ facts:
   aws-bedrock-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
-    isolation: reserved-throughput
+    isolation: provisioned-throughput
     prices_public: "true"
     certifications:
       - C5 contractual
@@ -48,7 +48,7 @@ facts:
 ---
 
 [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) is a hosted model with
-reserved capacity. [CoreWeave](/vendors/coreweave/) is GPU servers: its Kubernetes service runs on
+a level of throughput you buy. [CoreWeave](/vendors/coreweave/) is GPU servers: its Kubernetes service runs on
 [bare metal](https://docs.coreweave.com/products/cks), and you bring the model and the serving
 software.
 
@@ -62,8 +62,8 @@ list](https://www.coreweave.com/pricing) has a single H100 for inference at $8.0
 eight-GPU server at $64.56, with up to 60% off for committed use.
 
 CoreWeave has the stronger isolation: it says [every node](https://www.coreweave.com/security) in
-its Kubernetes service is single-tenant. Bedrock reserves throughput for you, which is not the
-same as dedicated hardware.
+its Kubernetes service is single-tenant. With Bedrock you buy throughput, and AWS doesn't say
+which hardware serves it.
 
 The [AWS Customer Agreement](https://aws.amazon.com/agreement/) lets you choose the regions where
 your content is stored, and AWS says it won't move content from them except as the law requires.

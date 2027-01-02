@@ -26,7 +26,7 @@ facts:
   aws-bedrock-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
-    isolation: reserved-throughput
+    isolation: provisioned-throughput
     prices_public: "true"
     certifications:
       - C5 contractual
@@ -51,8 +51,8 @@ facts:
 Which to choose for production depends on three things: the model, how steady your traffic is, and
 what you must prove about location.
 
-**Model.** [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves
-capacity on the models AWS offers, including ones you customise there. [Fireworks
+**Model.** [Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) gives
+you more throughput on the models AWS offers, including ones you customise there. [Fireworks
 AI](/vendors/fireworks-ai/) puts open or custom models on [dedicated
 GPUs](https://docs.fireworks.ai/guides/ondemand-deployments).
 

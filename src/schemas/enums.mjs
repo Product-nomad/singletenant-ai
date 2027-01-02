@@ -28,6 +28,7 @@ export const EVIDENCE_LEVELS = ['contractual', 'stated'];
 export const CERT_SCOPES = ['product', 'service', 'company', 'unclear'];
 
 export const ISOLATION_LEVELS = [
+  'provisioned-throughput',
   'reserved-throughput',
   'dedicated-gpus',
   'dedicated-nodes',

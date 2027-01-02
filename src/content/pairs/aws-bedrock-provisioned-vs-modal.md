@@ -32,7 +32,7 @@ facts:
   aws-bedrock-provisioned:
     data_residency: contractual
     parent_jurisdiction: US
-    isolation: reserved-throughput
+    isolation: provisioned-throughput
     prices_public: "true"
     certifications:
       - C5 contractual
@@ -52,8 +52,8 @@ facts:
       - SOC2_TYPE2 contractual
 ---
 
-[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) reserves a set rate of
-tokens on a model AWS runs. [Modal](/vendors/modal/) runs your own model and code on GPUs it
+[Amazon Bedrock Provisioned Throughput](/vendors/aws-bedrock-provisioned/) sells a level of
+throughput on a model AWS runs. [Modal](/vendors/modal/) runs your own model and code on GPUs it
 manages.
 
 The Bedrock product is bought ahead. It is sold in model units, [billed
