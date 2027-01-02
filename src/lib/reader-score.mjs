@@ -263,6 +263,17 @@ export function mayGoLive(live, next) {
     : no('same', 'no clear difference: what there is could be chance');
 }
 
+/**
+ * A factual correction (Simon, 2 Jan 2027): when the words the readers are given were wrong, putting them right needs no gain, only
+ * nothing worse beyond chance. Anything else still has to be better. correction: what was wrong, in words.
+ */
+export function mayPublish(live, next, correction = '') {
+  const verdict = mayGoLive(live, next);
+  return correction && verdict.verdict === 'same'
+    ? { ...verdict, ok: true, why: `a factual correction, and ${verdict.why}` }
+    : verdict;
+}
+
 export const agreedOver = (cases, first, second) => ({
   each: first.map(
     (a, i) =>

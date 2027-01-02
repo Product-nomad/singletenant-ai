@@ -6,6 +6,7 @@
 //   (several readings of each, saved as first-<n>.json and second-<n>.json in <out>)
 //   node scripts/reader-score.mjs grade <set> <version> <out>     -> card.json (counts only) and detail.json (open cases only)
 //   node scripts/reader-score.mjs record <out>/card.json [live card.json] -> data/reader-score.json; with a live card, may it go live?
+//     record <card> <live card> "<what was wrong>": a factual correction, which needs nothing worse instead of something better
 //   node scripts/reader-score.mjs release <version>               -> data/readers.json, when its recorded score allows it
 //   node scripts/reader-score.mjs fingerprint [version]
 //   node scripts/reader-score.mjs status <set>             -> which version is live, and which one waits to be tried
@@ -25,7 +26,7 @@ import {
   causes,
   firstAnswers,
   grade,
-  mayGoLive,
+  mayPublish,
   newCases,
   planOf,
   scorecard,
@@ -184,11 +185,11 @@ const commands = {
     console.log(JSON.stringify(card));
   },
 
-  record(file, liveFile) {
+  record(file, liveFile, correction) {
     const card = json(file);
     const all = json(SCORES);
     const live = liveFile ? json(liveFile) : null;
-    const verdict = live ? mayGoLive(live, card) : null;
+    const verdict = live ? mayPublish(live, card, correction) : null;
     const { fingerprint: id, ...rest } = card;
     all.scores[id] = {
       ...rest,
@@ -196,6 +197,7 @@ const commands = {
         against: live.fingerprint,
         passed: verdict.ok,
         why: verdict.why,
+        ...(correction && { correction }),
       }),
     };
     if (live) {

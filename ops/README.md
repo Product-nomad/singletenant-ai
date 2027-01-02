@@ -166,12 +166,14 @@ We don't fix answers one by one; we make the two readers better and measure it (
 4. **Once a week at most, a version goes live.** Both versions are read on the same cases, five times by each reader. The new one
    must make fewer mistakes of at least one kind (missed, overclaimed, wrong kind of answer), and no more of any other, in
    either reader, on the shown cases and on the hidden ones apart. Fewer and more both mean by more than chance; with no clear difference the old one stays.
+   Putting wrong words in a prompt or question right is a factual correction: it needs nothing worse, not something better (`mayPublish`); say what was wrong.
    Cases a rulebook shows as examples don't decide between versions (`taughtBy`).
    Checked on 2 January 2027: today's version against itself comes out as no clear difference (`mayGoLive`, and its test with the real readings). CI fails when the live readers have no score (`tests/reader-score.test.mjs`). Scores: `data/reader-score.json`.
    A seriously misleading fact on the site doesn't wait for this: it is corrected the usual way.
    Starting score, 2 January 2027 (35 cases, ten readings each, averages): the first reader misses 7.6 of 23, overclaims 0.8 of 35, wrong kind 0.9;
    the second misses 2.6, overclaims 0.1, wrong kind 0. Both give the same wrong answer on 2.2. Most common miss: how isolated the hardware is.
-   A third reader that looked for missed proof on all of a vendor's saved pages found nothing the second hadn't, so it was dropped.
+   A third reader that looks for missed proof is **not properly tested**: it was only asked about answers the second reader already had right.
+   It is tried again only on facts both readers missed.
 5. **"Not stated" has to be earned.** `data/must-read.yaml` lists the pages where each vendor would say it: terms, data agreement,
    trust centre, product documentation, regions, pricing. Only when all were found and read to the end may we say "Not stated".
 6. **Nothing waits for a person.** An answer that two tries a week apart can't settle shows as "Not verified", with the question to

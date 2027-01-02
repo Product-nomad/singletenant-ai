@@ -10,6 +10,7 @@ import {
   firstAnswers,
   grade,
   mayGoLive,
+  mayPublish,
   newCases,
   planOf,
   scorecard,
@@ -271,6 +272,30 @@ test('today’s version against itself is neither better nor worse', () => {
   );
 });
 
+test('a factual correction needs nothing worse; any other change needs something better', () => {
+  const same = mayPublish(
+    take(ONE),
+    take(TWO),
+    'the meaning of a group was wrong',
+  );
+  assert.ok(same.ok);
+  assert.match(same.why, /factual correction/);
+  assert.equal(mayPublish(take(ONE), take(TWO)).ok, false);
+  const more = (_p, w, k) => (w === 'second' && k === 'missed' ? 3 : 0);
+  const worse = mayPublish(
+    take(ONE),
+    take(TWO, more),
+    'the meaning of a group was wrong',
+  );
+  assert.equal(worse.ok, false);
+  assert.match(worse.why, /misses more/);
+  const other = { ...take(TWO), set: 'other' };
+  assert.equal(
+    mayPublish(take(ONE), other, 'the meaning of a group was wrong').ok,
+    false,
+  );
+});
+
 test('with today’s real scatter, a version that misses more, overclaims more or answers in the wrong kind is still caught', () => {
   for (const p of ['shown', 'hidden'])
     for (const w of ['first', 'second'])
@@ -308,7 +333,7 @@ test('what the live readers are told has been scored, and passed against what it
     `a prompt, question or rulebook the readers use has changed (${id}) and has no score. Put the change in a new version in data/readers.json, or score it: scripts/reader-score.mjs`,
   );
   if (s.against) {
-    const verdict = mayGoLive(scores.scores[s.against], s);
+    const verdict = mayPublish(scores.scores[s.against], s, s.correction);
     assert.ok(verdict.ok, verdict.why);
   }
 });
