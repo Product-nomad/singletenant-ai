@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Two blind readings by the better reader (branch `feat/blind-pair`)
+
+- 2027-01-02: The daily fact check has the same questions read twice, separately, by the more careful of our two readers (Sonnet), and neither reading is told what we publish. On 35 settled cases both readings are right on 31.8, where the old pair was right on 25.6, and the two share no more mistakes than before (2.2).
+- 2027-01-02: A factual correction to what the readers are told needs nothing worse beyond chance; every other change to them still has to be better.
+
 ## Readers that are tested before they change (branch `feat/reader-score`)
 
 - 2027-01-02: The two readers are scored on real past cases, each kind of mistake counted apart. A new prompt, question or rulebook is a new version, and goes live only if it makes fewer mistakes of one kind, beyond chance, and no more of any other, on shown and hidden cases. CI fails when the live readers have no score.

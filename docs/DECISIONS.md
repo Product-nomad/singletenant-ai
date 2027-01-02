@@ -9,6 +9,8 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · The second reader's model (Sonnet) sits in both seats of the daily fact check, as two separate blind readings: it passed the version
+  rule on saved and on fresh runs. The rulebook's examples are tested apart from it. A version that passes goes live without asking Simon.
 - **2027-01-02** · A factual fix to what the readers are told needs no gain, only nothing worse beyond chance, and then publishes as planned
   (#160 does). Every other reader change must still be better. The searcher is "not properly tested": retry it only on facts both readers missed.
 - **2027-01-02** · A new reader version goes live only if it makes fewer mistakes of at least one kind (missed, overclaimed, wrong kind) and no more of any
