@@ -9,7 +9,7 @@
     },
     "v2": {
       "what": "The live readers (v3), shown the rulebook's yes and no for each kind of answer. Only the rulebook differs, so its test shows what the rulebook does",
-      "rulebook": 2,
+      "rulebook": 3,
       "seats": "blind"
     },
     "v3": {
@@ -20,6 +20,7 @@
   },
   "rulebooks": {
     "1": "48af48f538cec2f14ddfd691ee9a8256b9bbbbd2a403f04dfbc44bdfd7f50a9d",
-    "2": "6df3d754d22c7ace8ac0b10ecf410af6562ce118f3815e9dcc450d51336c5b2f"
+    "2": "6df3d754d22c7ace8ac0b10ecf410af6562ce118f3815e9dcc450d51336c5b2f",
+    "3": "2f7a499a5d59997cf6c54623c9a526bda9593b0fe06f2d2928feb1731e63f25d"
   }
 }

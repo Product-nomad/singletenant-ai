@@ -9,6 +9,8 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · A certificate shows "Report on request, not seen by us" only when the vendor offers a way to get the report, with how, and the report's type and date
+  only if the vendor states them. If it only claims it: "Stated by the vendor". "Contractual" needs a report we opened or a public register. `data/cert-reports.yaml`, from PR #170.
 - **2027-01-02** · Clear the queue of vendors faster, at the same standard: from the first run that works (Tuesday 5 January is the test) the discovery desk runs every
   day, two vendors a day, until `docs/CANDIDATES.md` is empty, then weekly again. Order: those that passed the first check, most likely to be compared first; replaces UK and EU first.
   A new vendor needs its must-read pages read in full and two blind readings with the rulebook's definitions. Fact checks go first when the week is tight, and it drops to one a day when the audit's errors rise.

@@ -79,3 +79,27 @@ export function withoutSiteMenu(text, home) {
   if (!left) return text;
   return `${text.slice(0, at)}${HIDDEN}\n[${left} lines of the site's menu, the same on its home page, are left out]\n${kept.join('\n')}`;
 }
+
+const TELLS =
+  /terms|legal|dpa|data[- ]?processing|agreement|addend|trust|securit|complian|certif|pricing|price|region|location|data-?cent|sub-?processor|hipaa|baa|privacy|contract|\bsla\b|service.level|dedicated|provision|reserved|private|docs|documentation/i;
+const NOT_A_SOURCE =
+  /\/(blog|news|press|careers?|events?|webinars?|customers?)(\/|$)/i;
+
+/**
+ * The links of a page that may lead to a contract, a trust page, prices, regions or the product's documentation, each address once.
+ * @param {{ href: string, text: string }[]} links @returns {{ href: string, text: string }[]}
+ */
+export function usefulLinks(links) {
+  const out = new Map();
+  for (const { href, text } of links) {
+    if (!/^https:\/\//.test(href)) continue;
+    const u = new URL(href);
+    u.hash = '';
+    if (NOT_A_SOURCE.test(u.pathname)) continue;
+    if (!TELLS.test(u.hostname + u.pathname + u.search) && !TELLS.test(text))
+      continue;
+    const words = text.replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!out.get(u.href)) out.set(u.href, words);
+  }
+  return [...out].map(([href, text]) => ({ href, text })).slice(0, 80);
+}

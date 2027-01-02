@@ -161,3 +161,26 @@ export async function readWithChromium(url, shared, limit = READ_LIMIT) {
     if (!shared) await within(browser.close(), 10000);
   }
 }
+
+/** Every link on a page, as the same browser shows it. @param {string} url */
+export async function linksWithChromium(url) {
+  const browser = await openChromium();
+  try {
+    const page = await browser.newPage({
+      userAgent: desktopUserAgent(browser.version()),
+      locale: 'en-GB',
+    });
+    await page.goto(url, { waitUntil: 'commit', timeout: 30000 });
+    await page
+      .waitForLoadState('networkidle', { timeout: 10000 })
+      .catch(() => {});
+    return await page.evaluate(() =>
+      [...document.querySelectorAll('a[href]')].map((a) => ({
+        href: a.href,
+        text: a.textContent ?? '',
+      })),
+    );
+  } finally {
+    await within(browser.close(), 10000);
+  }
+}

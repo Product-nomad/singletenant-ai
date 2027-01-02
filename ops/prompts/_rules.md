@@ -56,7 +56,10 @@ The same words get the same answer for every vendor:
 - "Dedicated" counts only for the part it clearly covers. For the server, words must cover the server or all the hardware; if the
   product runs on virtual machines, something must cover the machine underneath.
 - A HIPAA or GDPR agreement is Contractual only if its text is public or the public terms bind the vendor to it. A certificate or
-  report offered on request is Contractual; a page that only describes the standard is nothing.
+  report offered on request is recorded as `contractual`; a page that only describes the standard is nothing.
+- When `data/cert-reports.yaml` exists, every `contractual` certificate has a row there, written from a page you read today: `access: seen` only if you opened
+  the report or certificate itself, or the public register of the body that grants it; `access: request` with `how` when the vendor offers a way to get it. `type`
+  and `dated` only in the vendor's own words. No way to get it: no row, and the record says `stated`. Without a row the site shows "Stated by the vendor".
 - A page that won't load goes in `data/unread-pages.yaml`. It is never "Not stated".
 
 Shell commands must be plain (`npm test`, `npm run build`, `node scripts/x.mjs`). Pipes, redirects, `&&`, git, gh,
