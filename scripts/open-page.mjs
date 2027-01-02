@@ -10,10 +10,16 @@ export const HIDDEN =
   '[Hidden text our clicks did not open. Quote it only if a visitor can open it]';
 
 /** Runs in the page, so it can use nothing from this file. */
-async function readAll([opened, hidden, clicking = true, skip = []]) {
-  const CLICKED = 'clicked: ';
+async function readAll([
+  opened,
+  hidden,
+  clicking = true,
+  skip = [],
+  suspects = [],
+]) {
+  const TELL = '__pageReaderClicked'; // the same name as in scripts/chromium.mjs
   const MAX_CLICKS = 250;
-  const DEADLINE = Date.now() + 30_000;
+  const DEADLINE = Date.now() + 60_000;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const here = location.href.split('#')[0];
   const moved = () => location.href.split('#')[0] !== here;
@@ -151,62 +157,271 @@ async function readAll([opened, hidden, clicking = true, skip = []]) {
         )
       : titleOf(el);
   };
+  // A panel can be slow (Simon, 2 Jan 2027): wait until it has opened and its text has stopped coming. One that never opens, and
+  // whose text isn't in the page either, makes the page "not read in full", so nothing can be called missing from it.
+  const LATE = 8000;
+  const isOpen = (el) =>
+    !el.isConnected ||
+    el.getAttribute('aria-expanded') === 'true' ||
+    el.getAttribute('aria-selected') === 'true' ||
+    (el.tagName === 'SUMMARY' && !!el.parentElement?.open);
+  const byId = (el, id) => el.getRootNode().getElementById?.(id);
+  const panelsOf = (el) => {
+    const ids = (el.getAttribute('aria-controls') ?? '').split(/\s+/);
+    const named = ids.map((id) => id && byId(el, id)).filter(Boolean);
+    const labelled = el.id
+      ? [
+          ...el
+            .getRootNode()
+            .querySelectorAll(
+              `[role="tabpanel"][aria-labelledby~="${CSS.escape(el.id)}"]`,
+            ),
+        ]
+      : [];
+    return [...new Set([...named, ...labelled])];
+  };
+  const words = (el) => (el?.textContent ?? '').trim();
+  // Requests the page makes after a click. One that never ends (a live feed, a tracker) is ignored from then on.
+  const pending = new Map();
+  const endless = new Set();
+  let asked = 0;
+  const begin = (address) => {
+    const url = String(address?.url ?? address).split('?')[0];
+    const id = ++asked;
+    if (!endless.has(url)) pending.set(id, url);
+    return () => pending.delete(id);
+  };
+  const realFetch = window.fetch;
+  const realSend = XMLHttpRequest.prototype.send;
+  if (clicking && realFetch) {
+    window.fetch = function (...a) {
+      const end = a[1]?.keepalive ? () => {} : begin(a[0]);
+      const answer = realFetch.apply(this, a);
+      answer.then(() => setTimeout(end, 60), end);
+      return answer;
+    };
+    XMLHttpRequest.prototype.send = function (...a) {
+      this.addEventListener('loadend', begin(this.responseURL || 'xhr'));
+      return realSend.apply(this, a);
+    };
+  }
+  const showing = (el) => !el.checkVisibility || el.checkVisibility();
+  const loading = (el) =>
+    pending.size > 0 ||
+    panelsOf(el).some(
+      (p) =>
+        p.getAttribute('aria-busy') === 'true' ||
+        !!p.querySelector('[aria-busy="true"]') ||
+        (isOpen(el) &&
+          showing(p) &&
+          !words(p) &&
+          !p.querySelector('img, svg, video, iframe, canvas, input')),
+    );
+  // The click that takes the visitor away is known at once, before the next page answers: on a slow site the address changes
+  // seconds later, when other buttons have been pressed and would be blamed.
+  let leaving = false;
+  const recent = [];
+  const during = { click: false, leave: false };
+  // Told to the reader as it happens, because what a page remembers can be lost when it goes (1 in 30 visits).
+  const tell = () => {
+    const clicked = JSON.stringify(recent.slice(-8));
+    window[TELL]?.(JSON.stringify({ clicked, sure: during.leave }));
+  };
+  const onLeave = () => {
+    leaving = true;
+    during.leave ||= during.click;
+    tell();
+  };
+  window.addEventListener('beforeunload', onLeave);
+  window.navigation?.addEventListener('navigate', (e) => {
+    if (!e.downloadRequest && e.destination.url.split('#')[0] !== here)
+      onLeave();
+  });
+  const gone = () => leaving || moved();
+  let changedAt = 0;
+  new MutationObserver(() => {
+    changedAt = Date.now();
+  }).observe(document, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+  });
+  let text = first;
+  const left = () => ({
+    left: recent.at(-1) ?? '',
+    sure: during.leave,
+    suspects: recent.slice(-8),
+  });
+  // What shows now that didn't, under the words of what was clicked. True when something did.
+  const note = (title) => {
+    const now = visible();
+    const more = now !== text;
+    text = now;
+    add(title, lines(now));
+    return more;
+  };
+  const press = async (el) => {
+    const name = nameOf(el);
+    recent.push(name);
+    during.leave = false;
+    tell();
+    pending.clear();
+    const start = Date.now();
+    during.click = true;
+    el.click();
+    during.click = false;
+    const least = suspects.includes(name) ? 1500 : 120;
+    for (;;) {
+      await wait(40);
+      if (gone()) return;
+      const t = Date.now() - start;
+      const busy = loading(el);
+      if (t >= least && !busy && Date.now() - changedAt >= 100) break;
+      if (t >= Math.max(least, busy ? LATE : 400)) break;
+    }
+  };
+  const titled = (el) =>
+    `${opened}${titleOf(el) || el.getAttribute('aria-label') || '?'}]`;
+  // Part of the page itself, not of the site's menu.
+  const ofPage = (el) =>
+    !el.hasAttribute('aria-haspopup') &&
+    !el.closest(`${MENU}, header, footer, [role="banner"]`);
+  // A panel with no name of its own: in the page, but folded away, in the box that holds only this button.
+  const folded = (el) => {
+    const TOGGLES = '[aria-expanded], [role="tab"], summary';
+    const box = (n) =>
+      [...n.querySelectorAll(TOGGLES)].every((x) => x === el) ? n : null;
+    for (let n = el.parentElement, i = 0; n && i < 4 && box(n); i++) {
+      for (const x of n.querySelectorAll('*'))
+        if (
+          !x.contains(el) &&
+          !el.contains(x) &&
+          words(x) &&
+          !SKIP.has(x.tagName.toUpperCase()) &&
+          (!showing(x) || (x.scrollHeight > 0 && x.clientHeight === 0))
+        )
+          return true;
+      n = n.parentElement;
+    }
+    return false;
+  };
+  // Says it is closed, and what it holds isn't anywhere in the page.
+  const unread = (el) =>
+    el.isConnected &&
+    canOpen(el) &&
+    ofPage(el) &&
+    (el.hasAttribute('aria-expanded') ||
+      el.hasAttribute('aria-controls') ||
+      el.getAttribute('role') === 'tab' ||
+      /^(show|load|view|see) (more|all)\b/i.test(words(el))) &&
+    !panelsOf(el).some(words) &&
+    !folded(el);
   const done = new Set();
+  const unopened = new Set();
   let clicks = 0;
   let cut = false;
-  let last = '';
   // Again after each round: a panel can hold more panels.
-  for (let round = 0; clicking && round < 3 && !moved(); round++) {
+  for (let round = 0; clicking && round < 3 && !gone(); round++) {
     const todo = elements(document).filter(
       (el) => !done.has(el) && canOpen(el),
     );
     if (!todo.length) break;
+    const unsure = [];
     for (const el of todo) {
       if (clicks >= MAX_CLICKS || Date.now() > DEADLINE) {
         cut = true;
+        for (const x of todo) if (!done.has(x) && unread(x)) unopened.add(x);
         break;
       }
       if (!el.isConnected || !canOpen(el)) continue;
       done.add(el);
-      const title = titleOf(el);
-      const name = nameOf(el);
-      if (skip.includes(name)) continue;
-      last = name;
+      const title = titled(el);
+      if (skip.includes(nameOf(el))) continue;
       clicks++;
-      window.name = CLICKED + name; // outlives the page, so the reader can tell which click left it
-      el.click();
-      await wait(120);
-      if (moved()) return { left: name };
-      window.name = '';
-      add(
-        `${opened}${title || el.getAttribute('aria-label') || '?'}]`,
-        lines(visible()),
-      );
+      await press(el);
+      if (gone()) return left();
+      const before = out.length;
+      const more = note(title);
+      if (loading(el)) {
+        for (const url of pending.values()) endless.add(url);
+        // Something came: a tracker may still be busy. Nothing, or a notice to wait, means the text never did.
+        const came = out.slice(before + 2).join(' ');
+        if (ofPage(el) && (!came || /^(loading|please wait)\b/i.test(came)))
+          unopened.add(el);
+      } else if (!more && !isOpen(el)) unsure.push([el, title]);
     }
-    if (cut) break;
     await wait(500); // text a panel fetches when it opens
-    if (moved()) return { left: last };
-    add(`${opened}loaded later]`, lines(visible()));
+    if (gone()) return left();
+    note(`${opened}loaded later]`);
+    // Nothing happened yet: some answer late, some weren't listening when we clicked. Look again, then press once more.
+    const shut = () =>
+      unsure.filter(([el]) => !isOpen(el) && unread(el) && !unopened.has(el));
+    for (const again of [false, true]) {
+      if (again)
+        for (const [el, title] of shut().slice(0, 12)) {
+          if (Date.now() > DEADLINE) break;
+          await press(el);
+          if (gone()) return left();
+          note(title);
+        }
+      const until = Math.min(Date.now() + 3000, DEADLINE + 3000);
+      while (shut().length && Date.now() < until) {
+        await wait(100);
+        if (gone()) return left();
+        note(`${opened}loaded later]`);
+      }
+    }
+    for (const [el] of shut()) unopened.add(el);
+    if (cut) break;
+  }
+  if (clicking && realFetch) {
+    window.fetch = realFetch;
+    XMLHttpRequest.prototype.send = realSend;
   }
   // Same text, other line breaks: hidden text counts as new only if its words haven't been read in any order of lines.
   const flat = (s) => s.replace(/\s+/g, '').toLowerCase();
   const read = flat(out.join(''));
   const rest = (found) => found.filter((l) => !read.includes(flat(l)));
-  add(hidden, rest([...atStart, ...(moved() ? [] : everything())]));
+  add(hidden, rest([...atStart, ...(gone() ? [] : everything())]));
   if (cut)
     out.push(
       '',
       '[Stopped clicking: too many panels. Hidden text above is still complete]',
     );
-  return { visible: first, text: out.join('\n') };
+  return {
+    visible: first,
+    text: out.join('\n'),
+    unopened: [...unopened]
+      .map((el) => titleOf(el) || el.getAttribute('aria-label') || '?')
+      .slice(0, 10),
+  };
+}
+
+/**
+ * After a visit that ended on another page: what to leave alone next time, or only to watch when it isn't certain which click
+ * did it. Changes skip and returns the new suspects, or null when trying again can't help.
+ * @param {{ left: string, sure?: boolean, suspects?: string[] }} got @param {string[]} skip @param {string[]} suspects
+ */
+export function afterLeaving(got, skip, suspects) {
+  if (!got.left || skip.includes(got.left)) return null;
+  if (!got.sure && !suspects.includes(got.left)) return got.suspects ?? [];
+  skip.push(got.left);
+  return suspects;
 }
 
 /** For Playwright: frame.evaluate(...readAllIn). */
 export const readAllIn = [readAll, [OPENED, HIDDEN]];
-/** The same, leaving alone what a first try showed takes the visitor to another page. @param {string[]} skip */
-export const readAllBut = (skip) => [readAll, [OPENED, HIDDEN, true, skip]];
+/**
+ * The same, leaving alone what a first try showed takes the visitor to another page, and giving a click that may have done it
+ * time to show whether it did. @param {string[]} skip @param {string[]} [suspects]
+ */
+export const readAllBut = (skip, suspects = []) => [
+  readAll,
+  [OPENED, HIDDEN, true, skip, suspects],
+];
 /** The same without clicking, for a page that hangs when something on it is clicked. */
 export const readAllUnclicked = [readAll, [OPENED, HIDDEN, false]];
-/** For WebDriver BiDi, which takes source text. @param {string[]} skip */
-export const readAllSource = (skip) =>
-  `(${readAll})(${JSON.stringify([OPENED, HIDDEN, true, skip])}).then(JSON.stringify)`;
+/** For WebDriver BiDi, which takes source text. @param {string[]} skip @param {string[]} [suspects] */
+export const readAllSource = (skip, suspects = []) =>
+  `(${readAll})(${JSON.stringify([OPENED, HIDDEN, true, skip, suspects])}).then(JSON.stringify)`;
