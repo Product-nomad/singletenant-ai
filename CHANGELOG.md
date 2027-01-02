@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## The fact check says why an answer isn't confirmed (branch `fix/say-why-not-confirmed`)
+
+- 2027-01-02: The daily report keeps two lists apart: `split`, where the two readers found different answers, and `unbacked`, where a source doesn't state our answer or some of our words.
+
 ## NHS guide: a deadline that has passed (branch `content/nhs-date`)
 
 - 2027-01-01: The NHS guide said some bodies "must" publish an interim security assessment by 31 December 2026. It now says they had to, and to ask for the result. The toolkit's page still states the date.
