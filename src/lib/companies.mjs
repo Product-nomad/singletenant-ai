@@ -13,17 +13,21 @@ export const companyFor = (rows, slug, parent) => {
 
 // Any country can sign a contract, so these names come from the standard list, not the site's filters.
 const NAMES = new Intl.DisplayNames(['en-GB'], { type: 'region' });
-const place = (c) => (c === 'not stated' ? 'country not stated' : NAMES.of(c));
+export const countryName = (c) =>
+  c === 'not stated' ? 'country not stated' : NAMES.of(c);
 export const SIGNS_WITH = 'You sign with';
 export const OWNED_BY = 'Owned by';
 export const NO_PARENT = 'No parent named';
 export const signsWords = (row) =>
   row.signs_with
-    .map((s) => `${s.for ? `${s.for}: ` : ''}${s.name} (${place(s.country)})`)
+    .map(
+      (s) =>
+        `${s.for ? `${s.for}: ` : ''}${s.name} (${countryName(s.country)})`,
+    )
     .join('; ');
 export const ownerWords = (row) =>
   row.owner
-    ? `${row.owner.name} (${place(row.owner.country)})${row.owner.through ? `, through ${row.owner.through}` : ''}`
+    ? `${row.owner.name} (${countryName(row.owner.country)})${row.owner.through ? `, through ${row.owner.through}` : ''}`
     : NO_PARENT;
 /** Where we looked for a parent, and what else a buyer should know. Same words on the page and in its text version. */
 export const lookedWords = (row) => {

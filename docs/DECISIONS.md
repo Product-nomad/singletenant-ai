@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · Clear the queue of vendors faster, at the same standard: from the first run that works (Tuesday 5 January is the test) the discovery desk runs every
+  day, two vendors a day, until `docs/CANDIDATES.md` is empty, then weekly again. Order: those that passed the first check, most likely to be compared first; replaces UK and EU first.
+  A new vendor needs its must-read pages read in full and two blind readings with the rulebook's definitions. Fact checks go first when the week is tight, and it drops to one a day when the audit's errors rise.
 - **2027-01-02** · Who a buyer signs with and who owns that company are two separate facts, for every vendor (`data/companies.yaml`). Where we looked and found no
   owner, the site says "No parent named" and where we looked. Hard cases go to Simon only when they set a rule for several vendors, with a middle option when both others lose something.
 - **2027-01-02** · What an AI tool or search engine reads must be what a visitor sees. Every page is read both ways before every publish (`npm run same-text`),

@@ -8,6 +8,7 @@ import {
   COUNTRIES,
   covers,
   jurisdictionName,
+  MORE_COUNTRIES,
 } from '../schemas/jurisdictions.mjs';
 
 // A bloc region (EU) says nothing about which member state, so it counts
@@ -21,7 +22,8 @@ const hasRegionIn = (code, v) => v.regions.some((r) => covers(code, r));
  */
 export const groupByJurisdiction = (vendors, articles) => {
   const byName = (a, b) => a.name.localeCompare(b.name);
-  return [...Object.keys(COUNTRIES), ...Object.keys(BLOCS)]
+  return [COUNTRIES, MORE_COUNTRIES, BLOCS]
+    .flatMap(Object.keys)
     .map((code) => {
       const parented = vendors
         .filter((v) => covers(code, v.sovereignty.parent_jurisdiction))

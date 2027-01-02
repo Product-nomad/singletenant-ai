@@ -1,6 +1,7 @@
 {
   "about": "Versions of the two readers (Simon, 2 Jan 2027). live is the one the jobs use. seats \"blind\": both readings are the second reader's, Sonnet, and neither is told what we publish. A prompt, question or rulebook change is a new version here; the weekly release scores it on the test set and only it changes live. Never edit a version that has been live.",
   "live": "v3",
+  "new_vendors": "v2",
   "versions": {
     "v1": {
       "what": "The readers as they were on 2 January 2027",
