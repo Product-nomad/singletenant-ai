@@ -20,6 +20,7 @@ import {
   readers,
   readingRules,
   rulebook,
+  taughtBy,
 } from '../src/lib/reading.mjs';
 import { firstAsk } from '../src/lib/verify-desk.mjs';
 
@@ -122,6 +123,11 @@ test('the first reader is graded by the daily check’s own rules', () => {
   assert.equal(card.agreed.each[0], 0);
   assert.equal(card.hidden.first.over.each[0], 1);
   assert.equal(card.shown.first.over.each[0], 0);
+  assert.equal(card.shown.first.missed.each[0], 1);
+  // a case the rulebook gives away is counted, but never decides between two versions
+  const told = scorecard(CASES, [answers], [new Map()], [CASES[2]]);
+  assert.equal(told.first.missed.each[0], 1);
+  assert.equal(told.shown.first.missed.each[0], 0);
   assert.ok(
     !JSON.stringify(causes(CASES, [answers])).includes('SOC2'),
     'hidden cases are never named',
@@ -324,6 +330,20 @@ test('released rulebooks are frozen, and docs/RULEBOOK.md shows the newest', asy
     ...readdirSync('data/rulebook').map((f) => Number.parseInt(f, 10)),
   );
   assert.equal(readFileSync('docs/RULEBOOK.md', 'utf8'), rulebookPage(newest));
+});
+
+test('a case whose vendor and answer a rulebook shows is known as given away', () => {
+  const c = (name, field) => ({ name, field });
+  const taught = taughtBy(rulebook(1), [
+    c('NScale', 'isolation'),
+    c('RunPod', 'compliance.HIPAA_BAA'),
+    c('RunPod', 'compliance.SOC3'),
+    c('Modal', 'isolation'),
+  ]);
+  assert.deepEqual(
+    taught.map((x) => `${x.name} ${x.field}`),
+    ['NScale isolation', 'RunPod compliance.HIPAA_BAA'],
+  );
 });
 
 test('every rule has a yes and a no, and only the kinds asked about reach a reader', () => {

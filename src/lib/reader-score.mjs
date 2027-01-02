@@ -277,8 +277,9 @@ export const agreedOver = (cases, first, second) => ({
   of: cases.length,
 });
 
-/** Everything in counts. Nothing here names a case, so it may be published. */
-export function scorecard(cases, first, second) {
+/** Everything in counts. Nothing here names a case, so it may be published. shown and hidden are what two versions are compared on;
+ * the cases a rulebook gives away (taught) are left out there, or a version would pass by having been told the answer. */
+export function scorecard(cases, first, second, taught = []) {
   const hidden = cases.filter((c) => c.hidden);
   const readers = (list) => ({
     first: tally(list, first),
@@ -292,7 +293,8 @@ export function scorecard(cases, first, second) {
     second: tally(cases, second),
     agreed: agreedWrong(cases, first, second),
     agreed_over: agreedOver(cases, first, second),
-    shown: readers(cases.filter((c) => !c.hidden)),
+    taught: taught.length,
+    shown: readers(cases.filter((c) => !c.hidden && !taught.includes(c))),
     hidden: readers(hidden),
   };
 }

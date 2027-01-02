@@ -22,6 +22,18 @@ export const rulebook = (n) => parse(read(`data/rulebook/${n}.yaml`));
 const example = (x) =>
   `${x.vendor}, ${x.page}: ${x.quote ? `"${x.quote}"` : x.says} -> ${x.answer}`;
 
+/** Cases a rulebook gives away: its example is that vendor's own answer. They are read and counted, but never decide between versions. */
+export const taughtBy = (book, cases) =>
+  cases.filter((c) =>
+    book.rules.some(
+      (r) =>
+        r.field === ruleOf(c.field) &&
+        [r.yes.vendor, r.no.vendor].some(
+          (v) => v?.toLowerCase() === c.name.toLowerCase(),
+        ),
+    ),
+  );
+
 /** The yes and no for the kinds of answer asked about, as a reader sees them. */
 export function rulesFor(book, fields) {
   const want = new Set(fields.map(ruleOf));

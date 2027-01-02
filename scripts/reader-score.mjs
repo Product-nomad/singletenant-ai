@@ -10,8 +10,6 @@
 //   node scripts/reader-score.mjs fingerprint [version]
 //   node scripts/reader-score.mjs status <set>             -> which version is live, and which one waits to be tried
 //   node scripts/reader-score.mjs new-cases <set> <since>  -> corrections that went live since then, as new cases
-//   node scripts/reader-score.mjs prepare-search <set> <version> <out> -> ask3.txt: the same questions, over every saved page of the vendor
-//   (readings saved as search-<n>.json) grade-search <set> <version> <out> -> search.json, beside the two readers on the same questions
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,9 +30,14 @@ import {
   planOf,
   scorecard,
   setId,
-  tally,
 } from '../src/lib/reader-score.mjs';
-import { fingerprint, readers, readingRules } from '../src/lib/reading.mjs';
+import {
+  fingerprint,
+  readers,
+  readingRules,
+  rulebook,
+  taughtBy,
+} from '../src/lib/reading.mjs';
 import {
   secondAnswer,
   secondCap,
@@ -68,24 +71,6 @@ function load(dir) {
   return { set, cases: set.cases, plan, items, pageAt };
 }
 
-/** The questions a searcher gets: those we had no right answer to, over every page of that vendor in the set, cited or not. */
-function searchItems({ items, cases, plan, pageAt }) {
-  const urls = (vendor) => [
-    ...new Set(cases.filter((c) => c.vendor === vendor).flatMap((c) => c.urls)),
-  ];
-  const n = new Map(plan.pages.map((p) => [p.url, p.n]));
-  return items
-    .filter((i) => isGap(i.truth) || i.published === null)
-    .map((i) => ({
-      ...i,
-      pages: urls(i.vendor).map((url) => ({
-        n: n.get(url),
-        url,
-        page: pageAt(url),
-      })),
-    }));
-}
-
 const readings = (out, who) =>
   readdirSync(out)
     .filter((f) => new RegExp(`^${who}-\\d+\\.json$`).test(f))
@@ -103,68 +88,6 @@ const blindAnswers = (items) => (rows) =>
   );
 
 const commands = {
-  'prepare-search'(dir, version, out) {
-    const set = load(dir);
-    const items = searchItems(set);
-    const used = new Map(items.flatMap((i) => i.pages.map((p) => [p.n, p])));
-    mkdirSync(out, { recursive: true });
-    const PAGES = pagesBlock([...used.values()]);
-    writeFileSync(
-      join(out, 'ask3.txt'),
-      fill(readFileSync('ops/prompts/search.md', 'utf8'), {
-        TODAY: set.set.saved,
-        READING: readingRules(
-          items.map((i) => i.field),
-          version,
-        ),
-        QUESTIONS: JSON.stringify(secondQuestions(items), null, 1),
-        PAGES,
-      }),
-    );
-    console.log(
-      JSON.stringify({
-        cases: items.length,
-        chars: PAGES.length,
-        cap: secondCap(PAGES.length, items.length),
-      }),
-    );
-  },
-
-  'grade-search'(dir, version, out) {
-    const set = load(dir);
-    const items = searchItems(set);
-    const runs = readings(out, 'search').filter(Boolean);
-    const answers = runs.map(blindAnswers(items));
-    const second = readings(out, 'second')
-      .filter(Boolean)
-      .map(blindAnswers(set.items));
-    const first = readings(out, 'first')
-      .filter(Boolean)
-      .map((rows) =>
-        firstAnswers(set.cases, set.plan, rows, (pg) => set.pageAt(pg.url)),
-      );
-    const result = {
-      version,
-      runs: runs.length,
-      searcher: tally(items, answers),
-      first: tally(items, first),
-      second: tally(items, second),
-    };
-    save(join(out, 'search.json'), result);
-    save(
-      join(out, 'search-detail.json'),
-      items
-        .filter((i) => !i.hidden)
-        .map((i) => ({
-          id: i.id,
-          truth: i.truth,
-          searcher: answers.map((a) => a.get(i.id) ?? '(none)'),
-          second: second.map((a) => a.get(i.id) ?? '(none)'),
-        })),
-    );
-    console.log(JSON.stringify(result));
-  },
-
   prepare(dir, version, out) {
     const { plan, items, pageAt, set } = load(dir);
     mkdirSync(out, { recursive: true });
@@ -219,12 +142,19 @@ const commands = {
       firstAnswers(cases, plan, a, (pg) => pageAt(pg.url)),
     );
     const second = pairs.map(([, rows]) => blindAnswers(items)(rows));
+    const taught = Object.keys(readers().rulebooks).flatMap((n) =>
+      taughtBy(rulebook(n), cases),
+    );
+    if (taught.some((c) => c.hidden)) {
+      console.error('a rulebook gives a hidden case away: no score');
+      process.exit(1);
+    }
     const card = {
       version,
       fingerprint: fingerprint(version),
       set: createHash('sha256').update(setId(cases)).digest('hex').slice(0, 12),
       on: set.saved,
-      ...scorecard(cases, first, second),
+      ...scorecard(cases, first, second, taught),
     };
     save(join(out, 'card.json'), card);
     save(join(out, 'detail.json'), {
