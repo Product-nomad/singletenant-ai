@@ -1,14 +1,20 @@
 {
-  "about": "Versions of the two readers (Simon, 2 Jan 2027). live is the one the jobs use. A prompt, question or rulebook change is a new version here; the weekly release scores it on the test set and only it changes live. Never edit a version that has been live.",
-  "live": "v1",
+  "about": "Versions of the two readers (Simon, 2 Jan 2027). live is the one the jobs use. seats \"blind\": both readings are the second reader's, Sonnet, and neither is told what we publish. A prompt, question or rulebook change is a new version here; the weekly release scores it on the test set and only it changes live. Never edit a version that has been live.",
+  "live": "v3",
   "versions": {
     "v1": {
       "what": "The readers as they were on 2 January 2027",
       "rulebook": null
     },
     "v2": {
-      "what": "The same readers, shown the rulebook's yes and no for each kind of answer",
-      "rulebook": 1
+      "what": "The live readers (v3), shown the rulebook's yes and no for each kind of answer. Only the rulebook differs, so its test shows what the rulebook does",
+      "rulebook": 1,
+      "seats": "blind"
+    },
+    "v3": {
+      "what": "Two separate blind readings by Sonnet: the second reader's model and questions in both seats",
+      "rulebook": null,
+      "seats": "blind"
     }
   },
   "rulebooks": {

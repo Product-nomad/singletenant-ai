@@ -26,6 +26,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { stringify } from 'yaml';
 import { answerLabel, fieldLabel, setAnswer } from '../src/lib/answers.mjs';
+import { asVerdicts, blindItems } from '../src/lib/blind-pair.mjs';
 import { loadUnsettled } from '../src/lib/change-log.mjs';
 import {
   fill,
@@ -33,7 +34,8 @@ import {
   readPage,
   replyRows,
 } from '../src/lib/page-text.mjs';
-import { readingRules } from '../src/lib/reading.mjs';
+import { blindSeats, readingRules } from '../src/lib/reading.mjs';
+import { secondCap, secondQuestions } from '../src/lib/second-reader.mjs';
 import {
   applyConfirmations,
   collectUnits,
@@ -201,29 +203,38 @@ function ask(today) {
     p.units.flatMap((u) => u.same ?? []),
   );
   const ask1 = firstAsk(units, p.gaps);
+  const chars = pagesIn(units).reduce((n, pg) => n + pageOf(pg).text.length, 0);
+  const PAGES = pagesBlock(
+    pagesIn(units).map((pg) => ({ n: pg.n, url: pg.url, page: pageOf(pg) })),
+  );
+  // A report's first reader has to say whether the page agrees with us, so it is never blind.
+  const blind = blindSeats() && !p.report;
+  const items = blind ? blindItems(units, p.gaps) : [];
+  writeJson(PLAN, { ...p, blind });
   writeFileSync(
     join(DIR, 'ask1.txt'),
-    fill(read('ops/prompts/verify.md'), {
-      TODAY: today,
-      READING: readingRules(ask1.fields),
-      CLAIMS: ask1.CLAIMS,
-      GAPS: ask1.GAPS,
-      PAGES: pagesBlock(
-        pagesIn(units).map((pg) => ({
-          n: pg.n,
-          url: pg.url,
-          page: pageOf(pg),
-        })),
-      ),
-    }),
+    blind
+      ? fill(read('ops/prompts/verify-second.md'), {
+          TODAY: today,
+          READING: readingRules(ask1.fields),
+          QUESTIONS: JSON.stringify(secondQuestions(items), null, 1),
+          PAGES,
+        })
+      : fill(read('ops/prompts/verify.md'), {
+          TODAY: today,
+          READING: readingRules(ask1.fields),
+          CLAIMS: ask1.CLAIMS,
+          GAPS: ask1.GAPS,
+          PAGES,
+        }),
   );
-  const chars = pagesIn(units).reduce((n, pg) => n + pageOf(pg).text.length, 0);
   console.log(
     JSON.stringify({
       claims: ask1.count,
       pages: pagesIn(units).length,
       same: p.units.length - units.length,
       chars,
+      ...(blind && { model: 'sonnet', cap: secondCap(chars, items.length) }),
     }),
   );
 }
@@ -248,12 +259,21 @@ function ingest(file) {
     process.exit(1);
   }
   const p = readJson(PLAN);
+  const first = p.blind
+    ? asVerdicts(
+        blindItems(
+          p.units.filter((u) => !u.same),
+          p.gaps,
+        ),
+        rows,
+      )
+    : rows;
   const ids = p.units
     .filter((u) => !u.same)
     .flatMap((u) => u.claims.map((c) => c.id));
   writeJson(RESULTS, [
     ...p.units.flatMap((u) => u.same ?? []),
-    ...rows.map((r) => ({
+    ...first.map((r) => ({
       ...r,
       id: /^g\d+$/.test(r?.id)
         ? p.gaps[Number(r.id.slice(1)) - 1]?.id
@@ -278,8 +298,22 @@ function pending() {
     ...i,
     ...(i.change && { fact: fact.get(i.key) }),
   }));
+  // Both seats blind: the second reading gets the very same questions, so it can't be steered by what the first one said.
+  const all = p.blind
+    ? blindItems(
+        p.units.filter((u) => !u.same),
+        p.gaps,
+      ).map(({ key, field, statement, pages: on }) => ({
+        key,
+        field,
+        statement,
+        urls: on.map((pg) => pg.url),
+        fact: items.find((i) => i.key === key)?.fact,
+      }))
+    : null;
   writeJson(ITEMS, {
     items,
+    ...(all && { all }),
     pages: [...files].map(([url, text_file]) => ({ url, text_file })),
   });
   console.log(items.length);

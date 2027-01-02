@@ -556,6 +556,465 @@
    "passed": true,
    "why": "a factual correction, and no clear difference: what there is could be chance",
    "correction": "The names and meanings of the product groups and isolation levels said more than the vendors' pages do"
+  },
+  "20fb81e5d93035b9": {
+   "version": "v3",
+   "set": "32e0de5a6538",
+   "on": "2027-01-02",
+   "cases": 35,
+   "hidden_cases": 11,
+   "runs": 5,
+   "first": {
+    "missed": {
+     "each": [
+      2,
+      3,
+      3,
+      3,
+      4
+     ],
+     "of": 23
+    },
+    "over": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "of": 35
+    },
+    "type": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "of": 35
+    }
+   },
+   "second": {
+    "missed": {
+     "each": [
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "of": 23
+    },
+    "over": {
+     "each": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "of": 35
+    },
+    "type": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "of": 35
+    }
+   },
+   "agreed": {
+    "each": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "of": 35
+   },
+   "agreed_over": {
+    "each": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "of": 35
+   },
+   "taught": 6,
+   "shown": {
+    "first": {
+     "missed": {
+      "each": [
+       1,
+       1,
+       2,
+       1,
+       2
+      ],
+      "of": 12
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     }
+    },
+    "second": {
+     "missed": {
+      "each": [
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 12
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     }
+    }
+   },
+   "hidden": {
+    "first": {
+     "missed": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 7
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 11
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 11
+     }
+    },
+    "second": {
+     "missed": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 7
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "of": 11
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 11
+     }
+    }
+   },
+   "at": "2027-01-02",
+   "against": "60e98b91d48d63a0",
+   "passed": true,
+   "why": "it misses fewer facts and gives the wrong kind of answer less often, and nothing got worse"
+  },
+  "82325ce242c5c95e": {
+   "version": "v3 with the group and isolation wording of change 160",
+   "set": "32e0de5a6538",
+   "on": "2027-01-02",
+   "cases": 35,
+   "hidden_cases": 11,
+   "runs": 5,
+   "first": {
+    "missed": {
+     "each": [
+      2,
+      3,
+      4,
+      1,
+      2
+     ],
+     "of": 23
+    },
+    "over": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "of": 35
+    },
+    "type": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "of": 35
+    }
+   },
+   "second": {
+    "missed": {
+     "each": [
+      2,
+      3,
+      1,
+      1,
+      2
+     ],
+     "of": 23
+    },
+    "over": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "of": 35
+    },
+    "type": {
+     "each": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "of": 35
+    }
+   },
+   "agreed": {
+    "each": [
+     2,
+     2,
+     1,
+     1,
+     3
+    ],
+    "of": 35
+   },
+   "agreed_over": {
+    "each": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "of": 35
+   },
+   "taught": 6,
+   "shown": {
+    "first": {
+     "missed": {
+      "each": [
+       1,
+       1,
+       3,
+       0,
+       1
+      ],
+      "of": 12
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     }
+    },
+    "second": {
+     "missed": {
+      "each": [
+       1,
+       1,
+       0,
+       0,
+       1
+      ],
+      "of": 12
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 18
+     }
+    }
+   },
+   "hidden": {
+    "first": {
+     "missed": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 7
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "of": 11
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 11
+     }
+    },
+    "second": {
+     "missed": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 7
+     },
+     "over": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "of": 11
+     },
+     "type": {
+      "each": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 11
+     }
+    }
+   },
+   "at": "2027-01-02",
+   "against": "20fb81e5d93035b9",
+   "passed": true,
+   "why": "a factual correction, and no clear difference: what there is could be chance",
+   "correction": "The names and meanings of the product groups and isolation levels said more than the vendors' pages do"
   }
  }
 }

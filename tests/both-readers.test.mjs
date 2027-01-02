@@ -73,14 +73,18 @@ function site() {
 const quoteFor = (url) =>
   `On ${url} the data stays put, SOC 2 Type II, SOC 3, ISO 27001, ISO 27017, ISO 27018, ISO 42001, DPA, HIPAA business associate, C5, dedicated servers`;
 const page = (url) => `HTTP 200 ${url}\n${quoteFor(url)}.`;
-const yes = (c) => ({ verdict: 'confirmed', quotes: c.urls.map(quoteFor) });
-const no = () => ({ verdict: 'not_found', reason: 'unsure' });
+// Both seats are blind: the first reading answers the questions too, and is never told what we publish.
+const yes = (c) => ({
+  answer: answerOf(c.field, c.value) ?? 'yes',
+  quotes: c.urls.map(quoteFor),
+});
+const no = () => ({ answer: 'unknown' });
 const same = (i) => ({ answer: i.to, quotes: i.urls.map(quoteFor) });
 /** A piece of our own words, as a reader copies it. */
 const piece = (v) => String(v).replace(/\s+/g, ' ').slice(0, 12);
 const own = (c) => typeof c.value === 'string' && !answerOf(c.field, c.value);
 const partly = (c) => ({
-  verdict: 'partly',
+  answer: 'no',
   quotes: c.urls.map(quoteFor),
   missing: [piece(c.value)],
 });
@@ -92,7 +96,9 @@ function day(s, first, second) {
   for (const u of s.json('.verify/plan.json').units)
     for (const pg of u.pages) files.set(pg.text_file, pg.url);
   for (const [f, url] of files) s.write(f, page(url));
-  s.node('verify-desk', 'ask', TODAY);
+  const asked = JSON.parse(s.node('verify-desk', 'ask', TODAY));
+  assert.equal(asked.model, 'sonnet');
+  assert.match(s.read('.verify/ask1.txt'), /^You answer questions about/);
   const claims = s.json('.verify/plan.json').units.flatMap((u) => u.claims);
   s.reply(
     '.verify/one.json',
@@ -103,9 +109,13 @@ function day(s, first, second) {
   const { items } = s.json('.verify/second-items.json');
   if (second) {
     s.node('second-reader', 'ask', TODAY);
+    assert.equal(s.read('.verify/ask2.txt'), s.read('.verify/ask1.txt'));
     s.reply(
       '.verify/two.json',
-      items.map((i, n) => ({ id: n + 1, ...second(i) })),
+      s.json('.verify/second-asked.json').items.flatMap((a, n) => {
+        const i = items.find((x) => x.key === a.key);
+        return i ? [{ id: n + 1, ...second(i) }] : [];
+      }),
     );
     s.node('second-reader', 'ingest', '.verify/two.json');
   }
