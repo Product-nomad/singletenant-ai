@@ -13,6 +13,7 @@ import {
   answerOf,
   fieldLabel,
   isGap,
+  question,
   readAnswer,
   vendorFacts,
   wordsCarry,
@@ -956,4 +957,93 @@ export function upgradeQueue(text, failed, confirmed, today) {
     kept.push({ ...r, line: line(today), since: today });
   }
   return `${head}${QUEUE_TABLE}${kept.map((r) => `${r.line}\n`).join('')}${tail}`;
+}
+
+/** The pages of some units, each once. */
+export const pagesIn = (units) => [
+  ...new Map(units.flatMap((u) => u.pages).map((pg) => [pg.n, pg])).values(),
+];
+
+/** What the first reader is asked, for its prompt (ops/prompts/verify.md). */
+export function firstAsk(units, gaps) {
+  const asked = units
+    .flatMap((u) => u.claims.map((c) => ({ c, u })))
+    .map(({ c, u }, i) => ({
+      id: i + 1,
+      vendor: c.name ?? c.vendor,
+      field: c.field,
+      value: c.value,
+      ...(answerOf(c.field, c.value) && {
+        question: question(c.field, c.value),
+      }),
+      pages: pagesOf(u, c).map((pg) => pg.n),
+    }));
+  const open = gaps.map((g, i) => ({
+    id: `g${i + 1}`,
+    vendor: g.vendor,
+    pages: pagesIn(units)
+      .filter((pg) => g.urls.includes(pg.url))
+      .map((pg) => pg.n),
+    asks: fieldLabel(g.field),
+    field: g.field,
+  }));
+  // Each kind of gap question once, not once per vendor.
+  const asks = Object.fromEntries(
+    [...new Set(gaps.map((g) => g.field))].map((f) => [f, question(f)]),
+  );
+  return {
+    count: asked.length,
+    fields: [...new Set([...asked, ...open].map((x) => x.field))],
+    CLAIMS: asked.map((a) => JSON.stringify(a)).join('\n'),
+    GAPS: gaps.length
+      ? `${JSON.stringify(asks, null, 1)}\n${open.map((g) => JSON.stringify(g)).join('\n')}`
+      : 'none',
+  };
+}
+
+// ---------- answers nobody can settle (Simon, 2 Jan 2027) ----------
+/** Days between the two tries. */
+export const SETTLE_AGAIN_DAYS = 7;
+// The kinds of answer that can be hidden on their own; the rest are our own words.
+const SETTLED_FIELDS =
+  /^(isolation|pricing|regions|sovereignty\.\w+|compliance\.\w+)$/;
+const openWhole = (text) =>
+  splitQueue(text).rows.filter(
+    (r) => r.kind === 'whole' && SETTLED_FIELDS.test(r.field),
+  );
+
+/** Unit keys whose open answer has waited a week: both readers look at them first. */
+export function secondTries(text, units, unsettled, today) {
+  const rows = openWhole(text).filter(
+    (r) =>
+      days(today) - days(r.since) >= SETTLE_AGAIN_DAYS &&
+      !unsettled.some((u) => u.vendor === r.vendor && u.field === r.field),
+  );
+  return units
+    .filter((u) =>
+      u.claims.some((c) =>
+        rows.some((r) => r.vendor === c.vendor && r.field === c.field),
+      ),
+    )
+    .map((u) => u.key);
+}
+
+/**
+ * data/unsettled.yaml after a day. failed: today's answers both readers looked at and couldn't confirm; confirmed: those they did.
+ * before: the queue as it stood this morning. An answer joins on its second failed try, a week or more after the first, and leaves
+ * as soon as both readers agree.
+ */
+export function settleOrHide(unsettled, before, failed, confirmed, today) {
+  const same = (a) => (b) => a.vendor === b.vendor && a.field === b.field;
+  const kept = unsettled.filter((u) => !confirmed.some(same(u)));
+  const waited = openWhole(before).filter(
+    (r) => days(today) - days(r.since) >= SETTLE_AGAIN_DAYS,
+  );
+  const fresh = failed
+    .filter((f) => waited.some(same(f)) && !kept.some(same(f)))
+    .map(({ vendor, field }) => ({ vendor, field, since: today }));
+  return [...kept, ...fresh].sort(
+    (a, b) =>
+      a.vendor.localeCompare(b.vendor) || a.field.localeCompare(b.field),
+  );
 }

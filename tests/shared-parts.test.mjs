@@ -310,7 +310,10 @@ test('"Not stated" never reads as shared: only a quoted answer can say Shared', 
     d.parts.forEach((p, i) => {
       const { word, more } = row.cells[i];
       if (p.answer === 'no-evidence')
-        assert.deepEqual([word, more], ['Not stated', undefined]);
+        assert.deepEqual(
+          [word, more],
+          [p.uncovered ? 'Not verified' : 'Not stated', undefined],
+        );
       if (word === 'Shared')
         assert.ok(
           p.answer.startsWith('shared') && p.sources.every((s) => s.quote),

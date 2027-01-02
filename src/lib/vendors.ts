@@ -2,7 +2,8 @@
 // collection, so a late answer can't slip through (src/lib/late.mjs; tests/late.test.mjs checks that nothing else reads it).
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { buildDay } from './build-day.mjs';
-import { withoutLate } from './late.mjs';
+import { loadUnsettled } from './change-log.mjs';
+import { withoutLate, withoutUnsettled } from './late.mjs';
 
 type Data = Omit<CollectionEntry<'vendors'>['data'], 'category'> & {
   category: CollectionEntry<'vendors'>['data']['category'] | 'unknown';
@@ -17,6 +18,9 @@ export type Vendor = Omit<CollectionEntry<'vendors'>, 'data'> & {
 export const getVendors = async (): Promise<Vendor[]> =>
   (await getCollection('vendors')).map((v) => ({
     ...v,
-    data: withoutLate(v.data, buildDay()) as Data,
+    data: withoutLate(
+      withoutUnsettled(v.data, loadUnsettled()),
+      buildDay(),
+    ) as Data,
     full: v.data,
   }));

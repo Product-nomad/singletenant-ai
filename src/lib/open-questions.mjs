@@ -149,7 +149,8 @@ export function openQuestions(vendors, changes, looked = []) {
           f.section,
           f.ask(v.name),
           NO_EVIDENCE,
-          recordedOn(v.slug, field, f.logged ?? none, changes),
+          looked.find((l) => l.vendor === v.slug && l.field === field)
+            ?.looked ?? recordedOn(v.slug, field, f.logged ?? none, changes),
           f.send(v.name),
         );
     const unnamed = notNamed(v);

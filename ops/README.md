@@ -19,6 +19,7 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 | Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | Off since 24 Dec 2026 (was first Saturday 09:40) | `monthly` | Timer disabled, code kept (Simon). Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
 | Wednesday 12:40 | `growth` | Growth desk (Simon, 24 Dec 2026; first run 6 January 2027). Weekly and free: Search Console and Bing figures from the Thursday snapshot's read-only copy, AI agent and MCP requests, corrections. Once a month it judges last month's actions, then one Sonnet call without tools ($0.40 cap) picks at most three from numbered lists: improve a published article or guide (`retrofit`, 48h PR), choose the next backlog topic (`article`), or assess a vendor sooner (`discovery`; timing only, never the outcome). An approach that failed twice is dropped. It writes no promotion (Simon, 1 January 2027). It edits nothing itself. Kill switch `.autopilot-paused-growth`. |
+| Sunday 12:40 | `score` | The weekly test of the readers (Simon, 2 Jan 2027; "Better readers" below). Opens the pages where vendors would say it, turns new corrections into test cases, and scores a waiting version (at most one a week), or the live one once a month, on the test set (Haiku $0.20 and Sonnet $1 caps a reading; one that is cut off is thrown away and made again, five readings each). It changes data files only, on the low route. Kill switch `.autopilot-paused-score`. |
 | 3rd of the month 08:10 (tried daily to the 10th until published) | `audit` | Accuracy audit (since 24 Dec 2026): 20 facts drawn with the month as seed; a fresh Haiku session sees only each claim and the whole text of its pages (at most three readings; facts whose pages don't fit are left out that month) and must quote the page; anything unsupported gets one Sonnet reading ($0.20 a reading, $0.30 for the second). Results go to `/accuracy/` on the low route; failures are listed for correction and in the digest. `scripts/accuracy-audit.mjs`. Target since 24 Dec 2026: under 5% of the month's facts need correcting (`errorRate`; wrong facts and wrong sources, not scope-only changes). `accuracy-audit.mjs settle` closes failures the desks have dealt with, daily and free. |
 | 4th of the month 08:40 | `ai-report` | Free AI-traffic report (private, since 24 Dec 2026; replaced the citation tracker the same day): Cloudflare requests by named AI user agent, the pages they fetch most, `.md` and markdown-negotiated responses, `llms.txt`, data files and `/mcp` traffic, as daily averages against the 17 to 23 Dec baseline (vpc-config `ai_report.py`, `baseline-ai-2026-12-24.json`; report in vpc-config `reports/singletenant-ai-traffic/`, headline in the digest). Bot visits are not citations, and the report says so. Search Console Generative AI data is not available through the API, so it is not included; the report reminds Simon to check Bing Webmaster Tools AI Performance and the Search Console Generative AI report by hand. No model calls, no cost. |
 | Mondays 04:17 (GitHub Actions) | `archive.yml` | Internet Archive copies of evidence pages (archive.org refuses this box). The daily health run merges the artifact into `data/archive.yaml` and reconciles `data/changes.yaml` with git history (vpc-config `data-sync.sh`), in one low-route PR. |
@@ -50,9 +51,9 @@ so changing one is a reviewed change.
 desk's commit (the box's `answers_gate`, and `corrections.py`): it lists the changed answers, asks a reader who sees neither value, and
 puts back whatever isn't confirmed. The owner log and the Friday digest name what was put back.
 
-**The month's money** (Simon, 24 Dec 2026): each desk has a share, and the shares add up to the $32 line, so facts, corrections
-and the audit can't be crowded out. The raise of 1 January 2027 went to fact checks and corrections; articles kept their share. A desk that has used its share waits for the 1st; the verification desk spreads its share
-over the month. vpc-config `platform/config.json` `month_plan`, enforced by the gate.
+**The runs' share of the week** (Simon, 2 Jan 2027): all automatic runs together may use 30% of the weekly Claude limit. There is no
+monthly amount and no share for each desk. vpc-config `platform/config.json` `week_budget_percent`, enforced by the gate; `month_plan`
+there is what each desk usually uses, for the digest to compare with.
 
 ## Citation tracker (paused)
 
@@ -122,9 +123,8 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 - The label `autopilot-hold` on a PR stops the autopilot touching that PR.
 - A file `.autopilot-paused-<desk>` (for example `.autopilot-paused-verify`), in the same places, pauses one desk or run
   only (vpc-config `desk-lib.sh`, `desk_paused`).
-- **Limits (Simon, 1 January 2027):** no Claude step starts if it could take the month past $32 on the meter ($40 is the cap) or
-  its desk past its share; real money has its own $5; and nothing starts from 80% of the weekly Claude limit until that
-  resets. Free checks carry on (`desk-lib.sh` `spend_paused`, vpc-config `platform/README.md`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
+- **Limits (Simon, 2 January 2027):** no Claude step starts if it could take the automatic runs past 30% of the weekly Claude limit, or
+  from 80% of the week until it resets; real money has its own $5 a month. Free checks carry on (`desk-lib.sh` `spend_paused`, vpc-config `platform/README.md`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
 
 ## Guardrails on the headless run
 
@@ -152,6 +152,31 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 New fields (for example an isolation level) only by PR on the `autopilot-48h` route, with the migration, validation and
 sourced back-filled values for every vendor in the same PR. A field is never half-populated.
 
+## Better readers
+
+We don't fix answers one by one; we make the two readers better and measure it (Simon, 2 January 2027).
+
+1. **A mistake becomes a test case first.** Every correction of our own record that goes live joins the test set by itself, with the
+   pages as they were and the answer we had (vpc-config `scripts/singletenant/testset/`, plus the box's own additions). Every third case
+   is hidden: it is only ever counted, never shown or used to write a rule.
+2. **A change is a new version.** What the readers are told is a prompt, the questions and a rulebook. `data/readers.json` names the live
+   version and the ones that wait. The rulebook (`docs/RULEBOOK.md`, made from `data/rulebook/`) is frozen: its hash is checked.
+3. **It is scored before it is used.** `scripts/reader-score.mjs` has both readers read the whole test set several times and counts
+   four kinds of mistake apart: missed, overclaimed, wrong kind of answer, and wrong but agreed by both. They are never averaged.
+4. **Once a week at most, a version goes live.** Both versions are read on the same cases, five times by each reader. The new one
+   must make fewer mistakes of at least one kind (missed, overclaimed, wrong kind of answer), and no more of any other, in
+   either reader, on the shown cases and on the hidden ones apart. Fewer and more both mean by more than chance; with no clear difference the old one stays.
+   Cases a rulebook shows as examples don't decide between versions (`taughtBy`).
+   Checked on 2 January 2027: today's version against itself comes out as no clear difference (`mayGoLive`, and its test with the real readings). CI fails when the live readers have no score (`tests/reader-score.test.mjs`). Scores: `data/reader-score.json`.
+   A seriously misleading fact on the site doesn't wait for this: it is corrected the usual way.
+   Starting score, 2 January 2027 (35 cases, ten readings each, averages): the first reader misses 7.6 of 23, overclaims 0.8 of 35, wrong kind 0.9;
+   the second misses 2.6, overclaims 0.1, wrong kind 0. Both give the same wrong answer on 2.2. Most common miss: how isolated the hardware is.
+   A third reader that looked for missed proof on all of a vendor's saved pages found nothing the second hadn't, so it was dropped.
+5. **"Not stated" has to be earned.** `data/must-read.yaml` lists the pages where each vendor would say it: terms, data agreement,
+   trust centre, product documentation, regions, pricing. Only when all were found and read to the end may we say "Not stated".
+6. **Nothing waits for a person.** An answer that two tries a week apart can't settle shows as "Not verified", with the question to
+   ask the vendor (`data/unsettled.yaml`), and is tried again. A rule Simon settles becomes an example in the next rulebook.
+
 ## Correction reports
 
 The form on `/corrections/` posts to the Worker (`worker/reports.mjs`), which keeps reports in a private KV namespace
@@ -165,4 +190,5 @@ reach them. Limits (size, per sender, per day, 90 days for raw text) are in `src
   sees the report, reads the vendor's page against those facts, and its quote must be on the page. A correction is a
   normal 48-hour pull request with a change-log entry; the report becomes "corrected" when that merges.
 - **Published:** fixed wording, our field name, the page's own quote and its address. Never the sender's text.
-- Telegram only for a report open more than 7 days or a possible legal threat.
+- A report the readers can't settle ends as "needs a source" with the reason, and its answer goes first at the next fact check.
+- Telegram only for a possible legal threat.

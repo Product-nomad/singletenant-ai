@@ -89,6 +89,12 @@ function finish(today) {
     quote: (d.quote ?? '').replace(/\s+/g, ' ').trim().slice(0, 240),
     source: d.source ?? '',
     file: d.claim?.file ?? '',
+    // as the daily check names it, so both readers can look at it first
+    key: !d.claim?.vendor
+      ? ''
+      : d.claim.kind === 'pricing'
+        ? `pricing:${d.claim.vendor}`
+        : `${d.claim.vendor}#${d.claim.field}`,
   };
 }
 

@@ -1,0 +1,17 @@
+{
+  "about": "Versions of the two readers (Simon, 2 Jan 2027). live is the one the jobs use. A prompt, question or rulebook change is a new version here; the weekly release scores it on the test set and only it changes live. Never edit a version that has been live.",
+  "live": "v1",
+  "versions": {
+    "v1": {
+      "what": "The readers as they were on 2 January 2027",
+      "rulebook": null
+    },
+    "v2": {
+      "what": "The same readers, shown the rulebook's yes and no for each kind of answer",
+      "rulebook": 1
+    }
+  },
+  "rulebooks": {
+    "1": "48af48f538cec2f14ddfd691ee9a8256b9bbbbd2a403f04dfbc44bdfd7f50a9d"
+  }
+}

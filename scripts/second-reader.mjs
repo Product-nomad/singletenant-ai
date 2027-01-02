@@ -30,6 +30,7 @@ import {
   readPage,
   replyRows,
 } from '../src/lib/page-text.mjs';
+import { readingRules } from '../src/lib/reading.mjs';
 import {
   disagreement,
   fitItems,
@@ -252,7 +253,7 @@ const commands = {
       at('ask2.txt'),
       fill(read('ops/prompts/verify-second.md'), {
         TODAY: today,
-        READING: read('ops/prompts/_reading.md').trim(),
+        READING: readingRules([...new Set(fit.items.map((i) => i.field))]),
         QUESTIONS: JSON.stringify(secondQuestions(fit.items), null, 1),
         PAGES: pagesBlock(fit.pages),
       }),

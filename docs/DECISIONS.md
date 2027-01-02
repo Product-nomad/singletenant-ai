@@ -9,6 +9,18 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · A new reader version goes live only if it makes fewer mistakes of at least one kind (missed, overclaimed, wrong kind) and no more of any
+  other, on the same cases as the old one, several readings each, with the hidden cases checked apart. If the difference could be chance, the old one
+  stays. Today's version scored against itself must come out neither better nor worse. A reading that hits its cap is thrown away and made again. Replaces "nothing goes live if overclaims rise" below. `mayGoLive` in `src/lib/reader-score.mjs`.
+- **2027-01-02** · The automatic runs may use up to 30% of Simon's weekly Claude subscription. This replaces the $40 a month on the meter, its
+  stop at $32, each desk's share and the fact check's 5%. Not asked to change, so kept: each step's own cap, the pause at 80% of the week, and $5 a month of real money.
+- **2027-01-02** · A repaired job stays quiet until its next scheduled run. Simon is told only if that run fails or doesn't start.
+- **2027-01-02** · We stop fixing answers one by one and make the readers measurably better: a frozen rulebook, a test set of real past cases
+  with some hidden, scores that keep missed, overclaimed, wrong kind and wrong-but-agreed apart, and one release a week at most. New mistakes become
+  test cases first, and nothing goes live if overclaims rise. Seriously misleading facts can go sooner. `ops/README.md`, "Better readers".
+- **2027-01-02** · "Not stated" only when every page where the vendor would say it was found and read in full. `data/must-read.yaml`.
+- **2027-01-02** · Simon's help with hard cases is one-off training: at most 20, each settling a rule for many answers. No job ever waits for Simon.
+  An answer the readers can't settle shows "Not verified" with the question to ask the vendor. Confirmed corrections become test cases by themselves.
 - **2027-01-02** · Every rewrite is given the reasons its last draft was turned down. The quality check stays just as strict. Box: `last_draft.py` (vpc-config #37).
 - **2027-01-02** · The group `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom belongs in it. Codes and addresses stay. `src/lib/labels.mjs`, PR #160.
 - **2027-01-02** · Amazon Bedrock is described in Amazon's own wording everywhere: you buy (provision) throughput. We don't say it is reserved, because its pages don't. Isolation level `provisioned-throughput`, PR #160.

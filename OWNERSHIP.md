@@ -35,10 +35,10 @@ independence.
   smoke-tested live and reverted automatically if the test fails.
 - **Kill switch:** `.autopilot-paused` in the repo root pauses every write action; the label `autopilot-hold` freezes
   one PR.
-- **Limits per calendar month (UTC), Simon, 1 Jan 2027:** $40 of Claude use on the box's meter, with no new run past $32, and
-  $5 of real money (DataForSEO, other model APIs). Claude runs on Simon's own plan, so the meter measures use and isn't a
-  bill. The automatic runs also wait once 80% of that plan's weekly limit is used. Enforced by the gate (vpc-config
-  `platform/config.json`); the ledger is `/var/lib/st-gate/spend.jsonl`.
+- **Limits (Simon, 2 Jan 2027):** the automatic runs together may use 30% of Simon's weekly Claude limit, counted from its last
+  reset, and wait once 80% of the week is used, whoever used it. There is no monthly amount for Claude: it runs on Simon's own
+  plan, so the box's meter measures use and isn't a bill. Real money (DataForSEO, other model APIs) has $5 a calendar month.
+  Enforced by the gate (vpc-config `platform/config.json`); the ledger is `/var/lib/st-gate/spend.jsonl`.
 - **Decide and log (Simon, 14 Dec 2026).** Everything not in the list below is decided by the owner runs and logged
   (`DECISIONS.md` for policy, `docs/owner-log.md` for actions), using the methodology, the editorial policy and this
   charter. That includes DNS and Cloudflare settings, redirects, deleting pages (redirect anything with search
