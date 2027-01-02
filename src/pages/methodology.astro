@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-24';
+const LAST_UPDATED = '2027-01-01';
 ---
 
 <BaseLayout
@@ -46,6 +46,24 @@ const LAST_UPDATED = '2026-12-24';
           more useful to a procurement decision than a guess.
         </p>
 
+        <h2 id="not-verified">What "Not verified" means for you</h2>
+        <p>
+          It doesn't mean the vendor lacks the certificate, the region or the
+          guarantee. It means we couldn't tie that claim to a primary source
+          we can show you. Sometimes the fact is real but not public, or only
+          shared by the sales team. Treat it as a question to ask the vendor.
+          Each profile gives the words to send, and
+          <a href="/open-questions/">open questions</a> lists them all.
+        </p>
+        <p>
+          A working link isn't proof either. In our first audit, the
+          <a href="/vendors/databricks-model-serving/">Databricks</a> profile
+          cited a live page for its SOC 2 report, but that page was about
+          HIPAA. A link checker would have passed it. That is why every source
+          is shown: you can open it and see whether it says what we say it
+          does.
+        </p>
+
         <h2 id="evidence-levels">Evidence levels</h2>
         <p>
           Certifications and data residency are graded on one rule, applied
@@ -73,13 +91,71 @@ const LAST_UPDATED = '2026-12-24';
         <p>
           For data residency, Contractual means the agreement lets the customer
           choose where data is stored or processed and commits the vendor to
-          it. Stated means the vendor's pages say data stays in a region, or
-          document a product control that keeps it there. A HIPAA BAA or GDPR
+          it. Stated means the vendor's pages say the data itself is stored,
+          processed or kept in a region. Being able to choose where a workload
+          runs is not enough (<a href="#wording">why</a>). A HIPAA BAA or GDPR
           DPA counts only when a BAA or DPA is named: "HIPAA compliant" or a
           HIPAA programme alone does not. A certification held only for an
           unrelated product line is not listed. Equivalent wording always gets
           the same level, whichever vendor uses it.
         </p>
+
+        <h2 id="wording">How we read a vendor's wording</h2>
+        <p>
+          The same words get the same answer, whichever vendor uses them.
+          These are the rules that change an answer most often, each with a
+          real case.
+        </p>
+        <ul>
+          <li>
+            <strong>Choosing where a workload runs is not a promise about
+            data.</strong> We need words about the data. RunPod lets customers
+            pick a region, but its
+            <a href="https://www.runpod.io/legal/data-processing-agreement" rel="noopener">data processing agreement</a>
+            says its deployment restrictions "do not, by themselves, specify the
+            locations of backups, logs, support access or other Processing". So
+            its data residency is "Not verified". Databricks says "Customer
+            content is only processed in the same Geo as your workspace", with
+            named exceptions
+            (<a href="https://docs.databricks.com/aws/en/resources/databricks-geos" rel="noopener">source</a>).
+            That is about the data, so it is Stated.
+          </li>
+          <li>
+            <strong>A home page is a sales page.</strong> Home pages, blogs,
+            press releases and sales pages can't be the evidence for a
+            certificate, a contract or where data is kept. RunPod's home page
+            offers HIPAA agreements, but its terms, docs and trust centre don't
+            mention one, so we don't list it. We give buyers the question to
+            ask instead.
+          </li>
+          <li>
+            <strong>"Dedicated" counts only for the part it clearly
+            covers.</strong> Scaleway says "the hardware is dedicated to your
+            usage"
+            (<a href="https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx" rel="noopener">source</a>),
+            and sells the service by the GPU. That covers the GPUs. The service
+            runs on virtual machines, and nothing says other customers' machines
+            aren't on the same physical server, so the server is "Not stated".
+          </li>
+          <li>
+            <strong>"We offer an agreement" is not the agreement.</strong> A
+            HIPAA or GDPR agreement is Contractual only if we can read its
+            text, or public terms commit the vendor to it. If the vendor only
+            says it will sign one, it is Stated.
+          </li>
+          <li>
+            <strong>Not found is different from not read.</strong> We read pages
+            in full in a real browser, with panels and menus opened. "Not stated"
+            and "Not verified" mean we read the pages and they don't say. If a
+            page wouldn't load for us, we say we couldn't read it. We don't sign
+            in, fill in forms or get round blocks.
+          </li>
+          <li>
+            <strong>Two readings.</strong> When we re-read a vendor in full, a
+            second reader who can't see our answers reads the same sources. Where
+            the two differ, we go back to the source to settle it.
+          </li>
+        </ul>
 
         <h2 id="cert-scope">Certification scope</h2>
         <p>
@@ -215,10 +291,12 @@ const LAST_UPDATED = '2026-12-24';
         </p>
         <p>
           The build refuses to publish if a fact has no source, if any check
-          date is in the future, or if any fact is more than 60 days past its
-          last check. An overdue fact is resolved by reading its source again
-          or, if the source no longer supports it, by marking it Not verified.
-          Its date is never moved forward without a fresh check.
+          date is in the future, or if more than a third of all facts were last
+          checked 60 days ago or more. A single fact that old is hidden: it
+          reads "Being re-checked" and is left out of counts, headlines and the
+          shortlist until its source has been read again. That is a gap of
+          ours, not the vendor's. Its date is never moved forward without a
+          fresh check.
         </p>
         <p id="accuracy-audit">
           Once a month an AI reader checks 20 randomly sampled facts against
@@ -242,8 +320,8 @@ const LAST_UPDATED = '2026-12-24';
           Nobody reviews or approves individual changes before they go live;
           automated checks decide. From 1 January 2027 a daily run re-reads
           the source pages with the oldest check dates, so each fact is
-          re-read about every six weeks. The site can't be updated while any
-          fact is more than 60 days past its last check (see
+          re-read about every six weeks. A fact last checked 60 days ago or
+          more reads "Being re-checked" until it has been (see
           <a href="/editorial-policy/#cadence">how often things are checked</a>).
           The same rules as above apply: a fact is published only after its primary
           source has been read, with the source link and the date it was
