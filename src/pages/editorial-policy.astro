@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const LAST_UPDATED = '2026-12-24';
+const LAST_UPDATED = '2026-12-31';
 ---
 
 <BaseLayout
@@ -52,7 +52,8 @@ const LAST_UPDATED = '2026-12-24';
           <li>
             <strong>Isolated network.</strong> Your deployment sits in its own
             network segment, with traffic to and from it controlled, for
-            example by private endpoints or egress allow-lists.
+            example by private endpoints or egress allow-lists. A private
+            connection to a service other customers also use doesn't count.
           </li>
           <li>
             <strong>Customer VPC.</strong> The service runs inside a cloud
@@ -69,16 +70,19 @@ const LAST_UPDATED = '2026-12-24';
           A vendor qualifies for the database when it publicly documents
           inference capacity reserved for one customer rather than pooled.
           Most qualify at the first level or above. The hyperscalers'
-          provisioned throughput products (the "hyperscaler dedicated
-          capacity" category) are included because the capacity is reserved
-          for one customer, but they sit below the first level: they reserve
-          throughput, and the vendors do not say which hardware serves it.
+          provisioned throughput products (the "Hyperscaler provisioned
+          throughput" category) are included because you buy a level of
+          throughput of your own, but they sit below the first level: the
+          vendors do not say which hardware serves it.
           Shared per-token APIs alone do not qualify. Each level is a claim
           the vendor has to document; the site does not infer a level from
           pricing, branding or a sales conversation. Every profile records
           the most isolated option the vendor documents, with the page that
           says so and the date it was read; the hyperscalers' provisioned
-          throughput products are shown as "Reserved throughput". A vendor's
+          throughput products are shown as "Reserved throughput" where the
+          vendor says capacity is reserved for you, and as "Provisioned
+          throughput" where it says only that you buy a level of throughput
+          (Amazon Bedrock). A vendor's
           cheaper options may sit at a lower level, so check which option a
           level belongs to before relying on it.
         </p>
@@ -118,10 +122,13 @@ const LAST_UPDATED = '2026-12-24';
         <p>
           From 1 January 2027 an automated run re-reads a few source pages
           every day, oldest check first, and re-checks every vendor fact that
-          cites them. At that pace each fact is re-read about every six
-          weeks. The limit is 60 days: the site can't be updated while any
-          fact is past it. A vendor's change therefore shows here when its
-          page is next re-read, not on the day it happens. A profile's "Last
+          cites them. A page that is word for word what we last read in full
+          counts as checked, but no fact is shown on a full reading more than
+          120 days old. The limit is 60 days: a fact that old reads "Being
+          re-checked" and is left out of counts, headlines and the shortlist
+          until it has been checked. If more than a third of all facts are
+          that old, nothing new is published until checking has caught up. A
+          vendor's change therefore shows here when its page is next re-read, not on the day it happens. A profile's "Last
           verified" date moves only when every field on it has been
           re-checked, so a partial check never makes a profile look fresher
           than it is.

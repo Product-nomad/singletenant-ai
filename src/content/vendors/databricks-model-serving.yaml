@@ -8,6 +8,9 @@ category: managed-selfhost
 tagline: Serverless serving of custom and foundation models with provisioned throughput
 
 sources:
+  - field: tagline
+    url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/deploy-prov-throughput-foundation-model-apis
+    verified: "2027-01-02"
   - field: category
     url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
     verified: "2026-12-05"

@@ -49,6 +49,7 @@ export const datasetRecords = (vendors, archives = new Map()) =>
         scope: c.scope,
         ...(c.scope_note && { scope_note: c.scope_note }),
         ...(c.condition && { condition: c.condition }),
+        ...(c.report && { report: c.report }),
         ...(archives.has(c.evidence_url) && {
           archive_url: archives.get(c.evidence_url),
         }),

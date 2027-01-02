@@ -165,7 +165,8 @@ const pricingLabel = (model: string) =>
 
     <p class="matrix-legend">
       Evidence levels: {EVIDENCE_LEVEL_LABELS.contractual} = contract terms, or a
-      certificate or audit report; {EVIDENCE_LEVEL_LABELS.stated} = the vendor's
+      certificate or audit report we opened; report on request = the vendor offers
+      it and we haven't seen it; {EVIDENCE_LEVEL_LABELS.stated} = the vendor's
       own pages. <a href="/methodology/#evidence-levels">How levels are set</a>.
     </p>
 
@@ -237,6 +238,11 @@ const pricingLabel = (model: string) =>
                     <>
                       {i > 0 && ', '}
                       {CERT_LABELS[e.cert as keyof typeof CERT_LABELS]}
+                      {e.level === 'on_request' && (
+                        <span class="level-mark" title="The vendor offers the report on request; we haven't seen it">
+                          {' '}(report on request)
+                        </span>
+                      )}
                       {e.level === 'stated' && (
                         <span class="level-mark" title="Stated on the vendor's own pages, not contractual">
                           {' '}(stated)

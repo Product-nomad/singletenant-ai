@@ -3,9 +3,22 @@
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 
 export const CATEGORY_LABELS = {
-  'dedicated-gpu': 'Dedicated GPU',
-  'hyperscaler-dedicated': 'Hyperscaler dedicated',
-  'managed-selfhost': 'Managed self-host',
+  'dedicated-gpu': 'Dedicated hardware',
+  'hyperscaler-dedicated': 'Hyperscaler provisioned throughput',
+  'managed-selfhost': 'Managed model hosting',
+  'self-hosted-software': 'Self-hosted software',
+};
+
+// What puts a product in a group. Both readers of the fact check, the data page and the MCP server use these words.
+export const CATEGORY_MEANINGS = {
+  'hyperscaler-dedicated':
+    "throughput you buy or reserve in a large cloud's AI service; the vendor doesn't say any hardware is yours alone",
+  'dedicated-gpu':
+    "GPUs or other AI chips that no other customer shares, rented as machines or under a model endpoint; the pages must say it of the chips, servers, hardware or capacity (an endpoint or 'infrastructure' called dedicated isn't enough)",
+  'managed-selfhost':
+    "the vendor runs models for you as a managed service, and its pages don't say you get hardware of your own",
+  'self-hosted-software':
+    "software you run yourself, on hardware or a cloud you choose; the vendor doesn't run it for you",
 };
 
 export const CERT_LABELS = {
@@ -85,10 +98,35 @@ export const CERT_SCOPE_LABELS = {
 /** @param {string} scope */
 export const certScopeLabel = (scope) => CERT_SCOPE_LABELS[scope] ?? scope;
 
+/** A certification's level in words: its claim is the vendor's, its report may be one we haven't seen (src/lib/cert-reports.mjs). */
+export const CERT_LEVEL_LABELS = {
+  contractual: 'Contractual',
+  on_request: 'Report on request, not seen by us',
+  stated: 'Stated by the vendor',
+};
+/** @param {string} level */
+export const certLevelLabel = (level) =>
+  CERT_LEVEL_LABELS[level] ?? NOT_VERIFIED;
+
+/** What we know of the report, in a sentence or two; '' when there is nothing to add. Only the vendor's or the document's own facts. */
+export function reportWords(c) {
+  const r = c.report;
+  if (!r) return '';
+  const facts = [r.type, r.dated].filter(Boolean).join(', ');
+  return [
+    r.access === 'seen'
+      ? `${c.cert === 'FEDRAMP' ? "We found it in FedRAMP's public register" : 'We opened it'}${facts ? `: ${facts}` : ''}.`
+      : `How to get it: ${r.how}.${facts ? ` The vendor says: ${facts}.` : ''}`,
+    r.note && `${r.note[0].toUpperCase()}${r.note.slice(1)}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /** A certification's value as the profile, its twin and the change log state it: level, condition, scope. */
 export const certValue = (c) =>
   [
-    evidenceLevelLabel(c.level),
+    certLevelLabel(c.level),
     c.condition,
     c.scope && `scope: ${certScopeLabel(c.scope)}`,
   ]
@@ -107,6 +145,7 @@ export const evidenceLevelLabel = (level) =>
 // Isolation levels (src/schemas/vendor.mjs ISOLATION_LEVELS), defined on
 // /editorial-policy/#what-qualifies. Covered by tests/isolation.test.mjs.
 export const ISOLATION_LABELS = {
+  'provisioned-throughput': 'Provisioned throughput',
   'reserved-throughput': 'Reserved throughput',
   'dedicated-gpus': 'Dedicated GPUs',
   'dedicated-nodes': 'Dedicated nodes',

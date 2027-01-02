@@ -67,8 +67,8 @@
     - How it differs from managed dedicated hosting and from fully self-hosted open-source serving.
     - Questions to ask, such as who operates it, what telemetry leaves the account, and which control-plane components stay with the vendor.
   see_also:
-    - label: Managed self-host vendors in the matrix
-      href: /vendors/?category=managed-selfhost
+    - label: Self-hosted software in the matrix
+      href: /vendors/?category=self-hosted-software
 
 - id: zero-retention
   term: Zero (data) retention

@@ -88,7 +88,7 @@ test('a certification row gives its level, condition and scope, and an unclear s
     md,
     /\| FedRAMP \| Contractual, for serverless models, scope: unclear \|/,
   );
-  assert.match(md, /\| SOC 3 \| Stated, scope: company-wide \|/);
+  assert.match(md, /\| SOC 3 \| Stated by the vendor, scope: company-wide \|/);
   assert.ok(md.includes('Footnote limits it to serverless models.'));
 });
 

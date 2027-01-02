@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadChangelog } from '../../lib/changelog.mjs';
 import { ATTRIBUTION, datasetRecords } from '../../lib/dataset.mjs';
+import { CATEGORY_LABELS, CATEGORY_MEANINGS } from '../../lib/labels.mjs';
 import { dataPageSchema } from '../../lib/schema.mjs';
 import { getVendors } from '../../lib/vendors';
 
@@ -75,11 +76,12 @@ const description = `Every vendor in the singletenant.ai database as CSV and JSO
 
         <h2 id="fields">What's in it</h2>
         <ul>
-          <li><strong>category</strong>: how the service is delivered (dedicated GPU cloud, hyperscaler dedicated capacity, managed self-host).</li>
+          <li><strong>category</strong>: how the service is delivered. The values are fixed codes, kept so that links and downloads don't break; go by what each one means:
+            {Object.entries(CATEGORY_MEANINGS).map(([slug, means], i) => (<>{i > 0 && '; '}<code>{slug}</code> ({CATEGORY_LABELS[slug as keyof typeof CATEGORY_LABELS]}): {means}</>))}.</li>
           <li><strong>deployment_models</strong> and <strong>regions</strong>: as documented by the vendor; regions are coarse codes (US, GB, EU, APAC, GLOBAL).</li>
           <li><strong>parent_jurisdiction</strong> and <strong>sovereign_for</strong>: where the vendor's parent is based, and where it is sovereign under the <a href="/methodology/#sovereign-for">site's test</a>.</li>
           <li><strong>isolation</strong>: the most isolated option the vendor documents (<a href="/editorial-policy/#what-qualifies">levels</a>), with its evidence URL and the date checked.</li>
-          <li><strong>data_residency</strong> and <strong>compliance</strong>: each with an evidence level (<a href="/methodology/#evidence-levels">contractual or stated</a>), the evidence URL and the date checked.</li>
+          <li><strong>data_residency</strong> and <strong>compliance</strong>: each with an evidence level (<a href="/methodology/#evidence-levels">contractual or stated</a>, and for a certificate also <code>on_request</code>: the vendor offers the report and we haven't seen it), the evidence URL and the date checked.</li>
           <li><strong>pricing</strong>: the pricing model, whether prices are public, and the source.</li>
           <li><strong>last_verified</strong>: the oldest check date among the record's current facts, worked out at build, so it never overstates freshness (<a href="/methodology/#last-verified">definition</a>).</li>
           <li><strong>archive_url</strong> (on sources and certifications, where saved): an Internet Archive copy of the evidence page as it was around the check date.</li>

@@ -23,16 +23,17 @@ Single source of truth for the site's vocabulary. Site copy, vendor YAML, spec w
 | **Parent jurisdiction** | The country (ISO 3166-1 alpha-2, e.g. `GB`, never `UK`) where the vendor's parent company is incorporated. The law that can compel the company. |
 | **Sovereign for** | A sourced per-vendor field naming jurisdictions (country or bloc) the vendor is sovereign for: parent there, capacity there, residency at least Stated, and the vendor's own sovereignty claim. Never inferred; never a category. Avoid "EU sovereign"/"UK sovereign" as category names. |
 | **Region code** | Where compute can run: a country code, a bloc (`EU` = EU/EEA) or an area (`APAC`, `GLOBAL`). Vocabulary in `src/schemas/jurisdictions.mjs`, extended by hand. |
-| **PTU (provisioned throughput unit)** | Azure OpenAI's unit of dedicated capacity. Hyperscaler terms rename constantly — always record the vendor's current term + the date. |
+| **PTU (provisioned throughput unit)** | Azure OpenAI's unit of reserved capacity (Microsoft's pages don't call it dedicated). Hyperscaler terms rename constantly — always record the vendor's current term + the date. |
 | **Data residency** | Where data can be pinned geographically. A verifiable fact with an evidence URL, not a marketing adjective. |
 
 ## Category tags (schema enum — exact slugs; functional only, never geographic)
 
 | Slug | Meaning |
 |---|---|
-| `dedicated-gpu` | Dedicated GPU / inference clouds (Baseten, Modal, RunPod, …) |
-| `hyperscaler-dedicated` | Hyperscaler dedicated capacity (Bedrock provisioned, Azure PTU, Vertex provisioned) |
-| `managed-selfhost` | Managed self-host platforms (HF dedicated endpoints, NVIDIA NIM/DGX) |
+| `dedicated-gpu` | Shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares, rented or under an endpoint (Baseten, Modal, Infercom on SambaNova chips, …). Meanings: `CATEGORY_MEANINGS` in `src/lib/labels.mjs` |
+| `hyperscaler-dedicated` | Shown as "Hyperscaler provisioned throughput": throughput bought or reserved, no hardware described as the customer's (Bedrock provisioned, Azure PTU, Vertex provisioned). The slug is an address, never a description. |
+| `managed-selfhost` | Shown as "Managed model hosting": the vendor runs the models and doesn't say the hardware serves one customer only (HF endpoints, Databricks) |
+| `self-hosted-software` | Software the customer runs on its own infrastructure (NVIDIA NIM) |
 
 ## Evidence vocabulary
 

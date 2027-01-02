@@ -3,6 +3,16 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2027-01-02"
+  type: updated
+  vendors: []
+  summary: >-
+    Certificates now say whether we have seen the report. "Contractual" means we
+    opened it or found it in a public register. "Report on request, not seen by
+    us" means the vendor offers it, and the profile says how to get it. "Stated
+    by the vendor" means it only claims it. No vendor gained or lost a
+    certificate.
+
+- date: "2027-01-02"
   type: corrected
   vendors: [exoscale]
   summary: >-
@@ -13,6 +23,24 @@
   sources:
     - https://search.gleif.org/#/record/506700B1MXWJD847T776
     - https://search.gleif.org/#/record/529900KCNFQU5OJH7L33
+
+- date: "2027-01-02"
+  type: corrected
+  vendors: [aws-bedrock-provisioned, azure-openai-ptu, coreweave, nebius, nvidia-nim, ovhcloud]
+  summary: >-
+    We checked every vendor's summary line and category against its own pages.
+    Amazon and Microsoft don't call this capacity dedicated, so we no longer do,
+    and Amazon doesn't say it is reserved. NVIDIA NIM is software you run
+    yourself. OVHcloud offers dedicated GPUs. "Dedicated hardware" is the new
+    name for the group that includes AI chips like Infercom's.
+  sources:
+    - https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+    - https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
+    - https://docs.api.nvidia.com/nim/docs/run-anywhere
+    - https://infercom.ai/dedicated/
+    - https://www.ovhcloud.com/en/public-cloud/ai-deploy/
+    - https://www.coreweave.com/pricing
+    - https://nebius.com/services/token-factory/enterprise-grade-inference
 
 - date: "2027-01-01"
   type: corrected

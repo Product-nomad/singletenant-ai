@@ -57,9 +57,10 @@ const jurisdictionCode = z
 // (rendered "Not verified"): a cert is then omitted, residency is 'unknown'.
 
 // Isolation levels (/editorial-policy/#what-qualifies), least to most
-// isolated. reserved-throughput sits below the first level: capacity is held
-// for one customer, but the vendor doesn't say which hardware serves it. A
-// profile records the most isolated level the vendor documents.
+// isolated. Two sit below the first level, with no hardware named: with
+// provisioned-throughput you buy a level of throughput, and the vendor doesn't
+// say anything is held for you (Amazon Bedrock); with reserved-throughput it
+// says capacity is. A profile records the most isolated level the vendor documents.
 
 export const isoDate = z
   .string()

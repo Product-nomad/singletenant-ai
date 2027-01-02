@@ -4,11 +4,16 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 ## New vendors faster, at the same standard (branch `feat/catch-up`)
 
+- 2027-01-02: The methodology page describes the readers as they are now: two separate readings by the same model, neither shown our answer, and what that can't catch.
 - 2027-01-02: A new vendor no longer needs anyone to add it to the dedicated-or-shared page or to two tests by hand; that page says we haven't read its pages for the table yet. Found by building the whole site with a rehearsed vendor in it.
 - 2027-01-02: The page reader no longer marks a page "not read in full" because of the cookie settings box of CookieYes, which several waiting vendors use.
 - 2027-01-02: The page reader can list a page's links to contracts, security, prices and regions (`render-text.mjs --links`), so the desk finds a vendor's pages instead of guessing them. Two private rehearsals had given up too early. Oracle and IBM go last of the first twelve, because their own pages don't all open for us.
 - 2027-01-02: Vendors waiting to be assessed are taken in the order buyers are most likely to compare them, two a day until the list is clear. Seven well-known hosts we had missed are on it.
 - 2027-01-02: A new vendor is published only when the pages where it would say each thing were found and read to the end, and two separate blind readings gave the same answers. Anything else shows "Not verified".
+
+## A report we have not seen says so (branch `feat/report-on-request`)
+
+- 2027-01-02: Every certificate now shows one of three things: "Contractual" when we opened the report or certificate, or a public register lists it; "Report on request, not seen by us" with how to get it; or "Stated by the vendor" when it only claims it. The report type and date appear only where the vendor states them. The methodology, comparison pages, shortlist, dataset and MCP server say the same.
 
 ## Who you sign with, and who owns them (branch `feat/company-and-owner`)
 
@@ -36,6 +41,14 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 - 2027-01-02: "Not stated" needs every page where the vendor would say it, found and read to the end. Otherwise the answer shows "Not verified".
 - 2027-01-02: An answer that two tries a week apart can't settle shows "Not verified", with the question to ask the vendor, instead of waiting for someone to settle it.
 - 2027-01-02: A correction report our readings can't settle ends with that reason in public. Before, it stayed open.
+
+## Every tagline and category matches its sources (branch `fix/group-and-taglines`)
+
+- 2027-01-02: The group `hyperscaler-dedicated` is shown as "Hyperscaler provisioned throughput" and `managed-selfhost` as "Managed model hosting". New group `self-hosted-software`. Codes and addresses are unchanged. One set of meanings (`CATEGORY_MEANINGS`) is used by both readers, the data page and the MCP server.
+- 2027-01-02: NVIDIA NIM and OVHcloud change group; five taglines are corrected. A test stops reserved throughput being called dedicated, private or isolated.
+- 2027-01-02: `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom, on SambaNova chips, stays in it, and its page title no longer says GPU.
+- 2027-01-02: New lowest isolation level, `provisioned-throughput`, for Amazon Bedrock: its pages say you buy throughput, not that capacity is reserved. The profile, six comparisons, two guides and the data files agree, and a test keeps them so.
+- 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code; the isolation filter accepts `provisioned-throughput`.
 
 ## The page reader waits for slow panels (branch `fix/reader-waits-for-panels`)
 

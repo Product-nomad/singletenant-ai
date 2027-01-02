@@ -2,18 +2,21 @@ slug: nebius
 name: Nebius
 url: https://nebius.com
 category: dedicated-gpu
-tagline: Netherlands-based AI cloud with shared and dedicated inference endpoints
+tagline: AI cloud with shared and dedicated inference endpoints
 
 sources:
+  - field: category
+    url: https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview
+    verified: "2027-01-02"
   - field: category
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"
   - field: tagline
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: tagline
     url: https://nebius.com/services/token-factory/inference-service
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: deployment_models
     url: https://nebius.com/services/token-factory/enterprise-grade-inference
     verified: "2026-12-05"

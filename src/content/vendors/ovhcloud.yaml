@@ -1,13 +1,13 @@
 slug: ovhcloud
 name: OVHcloud
 url: https://www.ovhcloud.com
-category: managed-selfhost
+category: dedicated-gpu
 tagline: French cloud with per-token AI Endpoints and managed model deployment
 
 sources:
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-deploy/
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: category
     url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
     verified: "2026-12-05"

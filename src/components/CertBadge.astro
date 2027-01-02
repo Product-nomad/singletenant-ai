@@ -4,8 +4,9 @@
 // (spec §4); the level follows /methodology/#evidence-levels.
 import {
   CERT_LABELS,
+  certLevelLabel,
   certScopeLabel,
-  evidenceLevelLabel,
+  reportWords,
 } from '../lib/labels.mjs';
 import EvidenceLink from './EvidenceLink.astro';
 import LastVerified from './LastVerified.astro';
@@ -18,16 +19,26 @@ interface Props {
   condition?: string;
   scope: string;
   scopeNote?: string;
+  report?: { access: string; url: string };
 }
 
-const { cert, level, evidenceUrl, verified, condition, scope, scopeNote } =
-  Astro.props;
+const {
+  cert,
+  level,
+  evidenceUrl,
+  verified,
+  condition,
+  scope,
+  scopeNote,
+  report,
+} = Astro.props;
 const label = CERT_LABELS[cert as keyof typeof CERT_LABELS] ?? cert;
+const words = reportWords({ cert, report });
 ---
 
 <span class="cert-badge">
   <span class="cert-name">{label}</span>
-  <span class={`evidence-level level-${level}`}>{evidenceLevelLabel(level)}</span>{condition && <span class="cert-condition">, {condition}</span>}<span class={`cert-scope scope-${scope}`}>, scope: {certScopeLabel(scope)}</span>
+  <span class={`evidence-level level-${level}`}>{certLevelLabel(level)}</span>{condition && <span class="cert-condition">, {condition}</span>}<span class={`cert-scope scope-${scope}`}>, scope: {certScopeLabel(scope)}{words && "."}</span>{words && <span class="cert-condition"> {words} {report?.url !== evidenceUrl && <a href={report?.url}>{report?.access === 'seen' ? 'The document' : 'Where the vendor says so'}</a>}</span>}
   <EvidenceLink url={evidenceUrl} />
   <LastVerified date={verified} />
   {scopeNote && <span class="scope-note">{scopeNote}</span>}

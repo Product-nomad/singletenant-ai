@@ -28,6 +28,8 @@
   --color-cat-hyperscaler-dedicated-soft:#f0e8f8;
   --color-cat-managed-selfhost:          #92600d;
   --color-cat-managed-selfhost-soft:     #f6eddd;
+  --color-cat-self-hosted-software:      #155e63;
+  --color-cat-self-hosted-software-soft: #e0f0f1;
 
   /* Typography: display/body kept as aliases until the piece 3–5
      template rebuild removes their last usages */

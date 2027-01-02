@@ -24,6 +24,7 @@ import {
   NOT_VERIFIED,
   regionLabel,
   renameLine,
+  reportWords,
   sourceFieldLabel,
 } from './labels.mjs';
 import {
@@ -120,7 +121,7 @@ export const vendorFacts = (d) => {
     ...d.compliance.map((c) => ({
       section: 'Compliance',
       label: CERT_LABELS[c.cert] ?? c.cert,
-      value: certValue(c),
+      value: [certValue(c), reportWords(c)].filter(Boolean).join('. '),
       url: c.evidence_url,
       verified: c.verified,
     })),
@@ -278,7 +279,7 @@ export const vendorMarkdown = (
     '',
     '## Compliance',
     '',
-    "Evidence levels: Contractual (contract terms, or a certificate or audit report) or Stated (the vendor's own pages).",
+    "Evidence levels: Contractual (contract terms, or a certificate or audit report we opened), Report on request (the vendor offers it and we haven't seen it) or Stated by the vendor (its own pages, nothing more).",
     '',
     bySection('Compliance').length
       ? factTable(bySection('Compliance'))

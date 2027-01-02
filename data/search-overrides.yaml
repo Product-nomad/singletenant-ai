@@ -12,7 +12,7 @@
 
 - path: /guides/bedrock-provisioned-throughput/
   title: "Amazon Bedrock Provisioned Throughput: model units, terms"
-  description: "Bedrock Provisioned Throughput reserves model units (MUs) for one model, billed hourly with no commitment, a 1-month or a 6-month term. How MUs work."
+  description: "Bedrock Provisioned Throughput: more throughput for one model, in model units (MUs), billed hourly with no commitment or a 1- or 6-month term. How MUs work."
   queries: [amazon bedrock provisioned throughput, bedrock provisioned throughput, model unit]
 
 - path: /vendors/fireworks-ai/

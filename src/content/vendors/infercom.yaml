@@ -8,7 +8,7 @@ tagline: Single-tenant inference capacity on SambaNova hardware in Munich
 sources:
   - field: category
     url: https://infercom.ai/dedicated/
-    verified: "2026-12-19"
+    verified: "2027-01-02"
   - field: tagline
     url: https://infercom.ai/dedicated/
     verified: "2026-12-19"

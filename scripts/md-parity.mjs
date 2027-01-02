@@ -3,7 +3,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { buildDay } from '../src/lib/build-day.mjs';
-import { loadCompanies, loadUnsettled } from '../src/lib/change-log.mjs';
+import { withReports } from '../src/lib/cert-reports.mjs';
+import {
+  loadCompanies,
+  loadReports,
+  loadUnsettled,
+} from '../src/lib/change-log.mjs';
 import { companyFor } from '../src/lib/companies.mjs';
 import { withoutLate, withoutUnsettled } from '../src/lib/late.mjs';
 import {
@@ -21,9 +26,9 @@ const check = (name, list) => {
 };
 let n = 0;
 for (const file of readVendors('src/content/vendors')) {
-  const shown = withoutLate(
-    withoutUnsettled(file, loadUnsettled()),
-    buildDay(),
+  const shown = withReports(
+    withoutLate(withoutUnsettled(file, loadUnsettled()), buildDay()),
+    loadReports(),
   );
   const top = shown.sovereignty.parent_jurisdiction;
   const v = { ...shown, company: companyFor(loadCompanies(), shown.slug, top) };

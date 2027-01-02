@@ -162,7 +162,7 @@ store or process data at OFFICIAL. Cyber Essentials or Cyber Essentials Plus is 
 quickest way to show it, and equivalent evidence is allowed. G-Cloud doesn't require its
 suppliers to hold the certificate, so check at call-off. The matrix does not record
 Cyber Essentials, so ask for it. It does record ISO 27001 and SOC 2 Type II, each marked
-Contractual or Stated (see [methodology](/methodology/)).
+Contractual, report on request, or stated by the vendor (see [methodology](/methodology/)).
 
 For AI specifically, the government's
 [AI Playbook](https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government),
