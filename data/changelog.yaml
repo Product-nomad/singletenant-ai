@@ -4,6 +4,17 @@
 
 - date: "2027-01-02"
   type: corrected
+  vendors: [fireworks-ai]
+  summary: >-
+    Our note said Fireworks AI gives eligible customers a HIPAA agreement on
+    request. That is what its trust centre says. Its security page says one is
+    available to all customers, so the note now gives both.
+  sources:
+    - https://fireworks.ai/security
+    - https://trust.fireworks.ai/faqs
+
+- date: "2027-01-02"
+  type: corrected
   vendors: [exoscale]
   summary: >-
     We said Exoscale's parent company is in Austria. Its parent, Telekom
