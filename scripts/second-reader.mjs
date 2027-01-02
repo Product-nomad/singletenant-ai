@@ -570,7 +570,13 @@ function tidy(base, files) {
   for (const f of [
     'data/no-evidence.yaml',
     ...(profileGone
-      ? ['docs/CANDIDATES.md', COMPANIES, MUST_READ, COVERAGE]
+      ? [
+          'docs/CANDIDATES.md',
+          'data/cert-reports.yaml',
+          COMPANIES,
+          MUST_READ,
+          COVERAGE,
+        ]
       : []),
   ]) {
     const t = was(base, f);

@@ -12,15 +12,20 @@ You find and assess vendors for the database. Follow `docs/CANDIDATES.md` (its r
    a real no.
    - **First find the pages where it would say each thing** and add its row to `data/must-read.yaml`, in the form of the others: `terms`
      (the contract a customer signs), `agreement` (data processing), `trust` (certificates and security), `docs` (this product),
-     `regions` (where it runs), `pricing`. Look in the site's footer, its legal, trust and documentation pages. Use the page that holds the
+     `regions` (where it runs), `pricing`. Never guess an address: `node scripts/render-text.mjs --links <url>` lists a page's
+     links to contracts, security, prices, regions and documentation. Run it on the home page, the legal page and the product's documentation, and
+     search the vendor's own site for what is still missing. Use the page that holds the
      words, not an index of links. Read every one of them. An empty list means you looked and the vendor has no such page; `terms` and
      `docs` can't be empty. A page that can't be read to the end stops the profile, so if another page of the vendor's says the same and
-     reads in full, list that one instead.
+     reads in full, list that one instead. Before you park a vendor for a page that won't open, try the same document at another address of the
+     vendor's (a PDF, its documentation, its trust centre), found through those links or a search, and name what you tried. Most of the
+     budget is there for this: don't stop after one or two addresses.
    - **Qualifies:** write `src/content/vendors/<slug>.yaml` to the schema in
      `src/schemas/vendor.mjs`, using a current profile such as `src/content/vendors/scaleway.yaml` as the pattern. Every
      field cites the page it came from, dated today ({{TODAY}}), and only after you read it today. A fact you can't
      prove is `unknown` (rendered "Not verified"), and a certificate you can't prove is left out; never fill a field from memory, press or
-     a comparison site. Include the isolation level. Keep `tagline`, `deployment_models`, `pricing.model` and `notes` to what the cited pages say word for
+     a comparison site. Include the isolation level. `deployment_models` takes only the words
+     listed in `DEPLOYMENT_LABELS` (`src/lib/labels.mjs`). Keep `tagline`, `deployment_models`, `pricing.model` and `notes` to what the cited pages say word for
      word or nearly: a reader checks every part of each sentence against those pages, and one part they don't say stops the profile.
      Short is better; `notes` may be two sentences. If the vendor says nothing about whether others share the hardware, choose the
      lower isolation level.

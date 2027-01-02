@@ -40,6 +40,7 @@ export const CERT_LABELS = {
 export const DEPLOYMENT_LABELS = {
   'bare-metal': 'Bare metal',
   'community-cloud': 'Community Cloud',
+  'customer-vpc': "Customer's own cloud (VPC)",
   'custom-model-provisioned': 'Custom model (provisioned)',
   'custom-model-serving': 'Custom model serving',
   'data-zone-provisioned': 'Data-zone provisioned',
@@ -56,6 +57,7 @@ export const DEPLOYMENT_LABELS = {
   'nvidia-hosted-api': 'NVIDIA-hosted API',
   'on-demand': 'On-demand',
   'on-demand-dedicated': 'On-demand dedicated',
+  'on-premises': 'On-premises',
   'pay-per-token-endpoints': 'Pay-per-token endpoints',
   'private-endpoint-privatelink': 'Private endpoint (PrivateLink)',
   'protected-endpoint': 'Protected endpoint',
