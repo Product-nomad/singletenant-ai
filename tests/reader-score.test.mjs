@@ -1,5 +1,5 @@
 // The readers' score (Simon, 2 Jan 2027): mistakes are counted by kind and never averaged, and no change to what the readers are told
-// goes live unless it was scored and says too much no more often than the one before it.
+// goes live unless it makes fewer mistakes of one kind than the version before it, beyond chance, and no more of any other.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -12,7 +12,6 @@ import {
   mayGoLive,
   newCases,
   planOf,
-  saysMore,
   scorecard,
   tally,
 } from '../src/lib/reader-score.mjs';
@@ -121,47 +120,97 @@ test('the first reader is graded by the daily check’s own rules', () => {
   assert.deepEqual(agreedWrong(CASES, [answers], [answers]).each, [2]);
   const card = scorecard(CASES, [answers], [new Map()]);
   assert.equal(card.agreed.each[0], 0);
-  assert.equal(card.hidden.over.each[0], 1);
+  assert.equal(card.hidden.first.over.each[0], 1);
+  assert.equal(card.shown.first.over.each[0], 0);
   assert.ok(
     !JSON.stringify(causes(CASES, [answers])).includes('SOC2'),
     'hidden cases are never named',
   );
 });
 
-const card = (over, missed, hidden = 0) => {
-  const s = {
-    missed: { each: [missed] },
-    over: { each: [over] },
-    type: { each: [0] },
-  };
+/** Five readings by each reader; every count is the same in each reading unless a list is given. */
+const five = (n) => (Array.isArray(n) ? n : Array(5).fill(n));
+const card = ({ hidden = {}, agreed = 0, set = 's', ...shown } = {}) => {
+  const part = (n = {}) =>
+    Object.fromEntries(
+      ['missed', 'over', 'type'].map((k) => [k, { each: five(n[k] ?? 0) }]),
+    );
+  const readers = (p) => ({ first: part(p.first), second: part(p.second) });
   return {
-    first: s,
-    second: s,
-    agreed: { each: [0] },
-    agreed_over: { each: [0] },
-    hidden: { over: { each: [hidden] } },
+    set,
+    shown: readers({ first: shown, second: shown.second ?? shown }),
+    hidden: readers({ first: hidden, second: hidden.second ?? hidden }),
+    agreed_over: { each: five(agreed) },
   };
 };
-test('a version that says too much more often never goes live, however much it finds', () => {
-  assert.equal(mayGoLive(card(1, 5), card(2, 0)).ok, false);
-  assert.equal(mayGoLive(card(1, 5), card(1, 4)).ok, true);
-  assert.equal(mayGoLive(card(1, 5), card(1, 5)).ok, false);
-  assert.equal(mayGoLive(card(1, 5, 0), card(0, 1, 1)).ok, false); // worse on the cases nobody tunes to
+const LIVE = { missed: 5, over: 2, type: 1, hidden: { missed: 2, over: 1 } };
+const goes = (next, live = LIVE) => mayGoLive(card(live), card(next));
+
+test('a version that misses more facts is refused, even though it overclaims no more', () => {
+  const more = goes({ ...LIVE, missed: 6 });
+  assert.equal(more.ok, false);
+  assert.match(more.why, /misses more/);
+  // also when it overclaims less, and makes fewer mistakes in all
+  const fewer = goes({ ...LIVE, missed: 6, over: 0, type: 0 });
+  assert.equal(fewer.ok, false);
+  assert.match(fewer.why, /misses more/);
+});
+
+test('none of the three kinds may get worse, in either reader, on the shown cases or on the hidden ones', () => {
+  for (const kind of ['missed', 'over', 'type']) {
+    const better = { missed: 2, over: 1, type: 0 };
+    const worse = { ...better, [kind]: LIVE[kind] + 1 };
+    const same = LIVE.hidden;
+    assert.equal(goes({ ...better, hidden: same }).ok, true);
+    for (const [what, next] of [
+      ['first reader', { ...worse, second: better, hidden: same }],
+      ['second reader', { ...better, second: worse, hidden: same }],
+      ['hidden', { ...better, hidden: { ...same, [kind]: 3 } }],
+    ])
+      assert.equal(goes(next).ok, false, `${kind}, ${what}`);
+  }
+  const agreed = mayGoLive(card(LIVE), card({ ...LIVE, missed: 2, agreed: 1 }));
+  assert.equal(agreed.ok, false, 'both saying the same thing too much');
+});
+
+test('a difference that could be chance keeps the old version', () => {
+  assert.equal(goes(LIVE).ok, false, 'no difference');
+  const live = { ...LIVE, missed: [5, 4, 5, 6, 5] };
+  const luck = goes({ ...LIVE, missed: [5, 4, 5, 5, 5] }, live);
+  assert.equal(luck.ok, false);
+  assert.match(luck.why, /could be chance/);
+  assert.equal(goes({ ...LIVE, missed: [3, 2, 3, 3, 4] }, live).ok, true);
+  // three readings each are too few to tell, however clear they look
+  const short = (c) =>
+    JSON.parse(JSON.stringify(c), (k, v) => (k === 'each' ? v.slice(0, 3) : v));
+  assert.equal(
+    mayGoLive(short(card(LIVE)), short(card({ ...LIVE, missed: 0 }))).ok,
+    false,
+  );
+});
+
+test('only scores on the same cases are compared, and a score with a part missing never passes', () => {
+  const better = { ...LIVE, missed: 2 };
+  assert.match(
+    mayGoLive(card(LIVE), card({ ...better, set: 'x' })).why,
+    /same cases/,
+  );
+  const { hidden: _, ...without } = card(better);
+  assert.equal(mayGoLive(card(LIVE), without).ok, false);
 });
 
 const scores = JSON.parse(readFileSync('data/reader-score.json', 'utf8'));
-test('what the live readers are told has been scored, and says too much no more often than what it replaced', () => {
+test('what the live readers are told has been scored, and passed against what it replaced', () => {
   const id = fingerprint();
   const s = scores.scores[id];
   assert.ok(
     s,
     `a prompt, question or rulebook the readers use has changed (${id}) and has no score. Put the change in a new version in data/readers.json, or score it: scripts/reader-score.mjs`,
   );
-  if (s.against)
-    assert.ok(
-      !saysMore(scores.scores[s.against], s),
-      'it says too much more often than the version before it',
-    );
+  if (s.against) {
+    const verdict = mayGoLive(scores.scores[s.against], s);
+    assert.ok(verdict.ok, verdict.why);
+  }
 });
 
 test('released rulebooks are frozen, and docs/RULEBOOK.md shows the newest', async () => {

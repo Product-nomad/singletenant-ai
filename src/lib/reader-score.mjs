@@ -152,27 +152,81 @@ export const agreedWrong = (cases, first, second) => ({
 const sum = (l) => l.reduce((a, b) => a + b, 0);
 export const mean = (l) => (l.length ? sum(l) / l.length : 0);
 
-/** Does `next` say too much more often: in either reader, in what both agree on, or in the hidden cases alone? */
-export function saysMore(live, next) {
-  const over = (s) =>
-    [s.first.over, s.second.over, s.agreed_over, s.hidden?.over].map((x) =>
-      mean(x?.each ?? []),
-    );
-  const was = over(live);
-  return over(next).some((x, i) => x > was[i] + 1e-9);
+const WORSE = {
+  missed: 'misses more',
+  over: 'overclaims more',
+  type: 'gives the wrong kind of answer more often',
+};
+const BETTER = {
+  missed: 'misses fewer facts',
+  over: 'overclaims less',
+  type: 'gives the wrong kind of answer less often',
+};
+const CHANCE = 0.05;
+
+/** How often fewer mistakes than this would come from shuffling the readings of two equal versions (exact permutation test). */
+export function chance(was, now) {
+  const all = [...was, ...now];
+  const got = sum(now);
+  let n = 0;
+  let asLow = 0;
+  const pick = (from, left, total) => {
+    if (!left) {
+      n++;
+      if (total <= got) asLow++;
+      return;
+    }
+    for (let i = from; i <= all.length - left; i++)
+      pick(i + 1, left - 1, total + all[i]);
+  };
+  pick(0, now.length, 0);
+  return asLow / n;
 }
 
-/** May the weekly release switch to `next`? Both are scored on the same cases. Never when it says too much more often, and only
- * when something got better. */
+/**
+ * May the weekly release switch to `next`? (Simon, 2 Jan 2027.) Both are scored on the same cases, several times each. No kind of
+ * mistake may be more frequent, in either reader, on the shown cases or on the hidden ones; and one kind must be less frequent by
+ * more than chance. Three kinds are looked at, so each has a third of the 5% for luck: five readings each can tell, three can't.
+ */
 export function mayGoLive(live, next) {
-  if (saysMore(live, next))
-    return { ok: false, why: 'it says too much more often' };
-  const rest = (s) =>
-    sum([s.first, s.second].flatMap((r) => KINDS.map((k) => mean(r[k].each)))) +
-    mean(s.agreed.each);
-  return rest(next) < rest(live) - 1e-9
-    ? { ok: true, why: 'fewer mistakes, and it says too much no more often' }
-    : { ok: false, why: 'nothing got better' };
+  const no = (why) => ({ ok: false, why });
+  if (!live.set || live.set !== next.set)
+    return no('the two versions were not scored on the same cases');
+  const each = (s, part, who, kind) => s[part]?.[who]?.[kind]?.each ?? [];
+  for (const part of ['shown', 'hidden'])
+    for (const kind of KINDS)
+      for (const who of ['first', 'second']) {
+        const [was, now] = [live, next].map((s) => each(s, part, who, kind));
+        if (!was.length || !now.length) return no('a score is incomplete');
+        if (mean(now) > mean(was) + 1e-9)
+          return no(
+            `it ${WORSE[kind]} (${who} reader, ${part} cases: ${mean(now).toFixed(1)} a reading, was ${mean(was).toFixed(1)})`,
+          );
+      }
+  if (!live.agreed_over?.each || !next.agreed_over?.each)
+    return no('a score is incomplete');
+  if (mean(next.agreed_over.each) > mean(live.agreed_over.each) + 1e-9)
+    return no('both readers overclaim the same thing more often');
+  const total = (s, kind) =>
+    each(s, 'shown', 'first', kind).map((_, i) =>
+      sum(
+        ['shown', 'hidden'].flatMap((part) =>
+          ['first', 'second'].map((who) => each(s, part, who, kind)[i]),
+        ),
+      ),
+    );
+  const better = KINDS.filter((k) => {
+    const [was, now] = [total(live, k), total(next, k)];
+    return mean(now) < mean(was) && chance(was, now) <= CHANCE / KINDS.length;
+  });
+  if (better.length)
+    return {
+      ok: true,
+      why: `it ${better.map((k) => BETTER[k]).join(' and ')}, and nothing got worse`,
+    };
+  return KINDS.some((k) => mean(total(next, k)) < mean(total(live, k)))
+    ? no('it did a little better, but that could be chance')
+    : no('nothing got better');
 }
 
 export const agreedOver = (cases, first, second) => ({
@@ -192,17 +246,10 @@ export const agreedOver = (cases, first, second) => ({
 /** Everything in counts. Nothing here names a case, so it may be published. */
 export function scorecard(cases, first, second) {
   const hidden = cases.filter((c) => c.hidden);
-  const both = (list) =>
-    Object.fromEntries(
-      KINDS.map((k) => {
-        const a = tally(list, first)[k];
-        const b = tally(list, second)[k];
-        return [
-          k,
-          { each: a.each.map((n, i) => n + (b.each[i] ?? 0)), of: a.of + b.of },
-        ];
-      }),
-    );
+  const readers = (list) => ({
+    first: tally(list, first),
+    second: tally(list, second),
+  });
   return {
     cases: cases.length,
     hidden_cases: hidden.length,
@@ -211,7 +258,8 @@ export function scorecard(cases, first, second) {
     second: tally(cases, second),
     agreed: agreedWrong(cases, first, second),
     agreed_over: agreedOver(cases, first, second),
-    ...(hidden.length && { hidden: both(hidden) }),
+    shown: readers(cases.filter((c) => !c.hidden)),
+    hidden: readers(hidden),
   };
 }
 

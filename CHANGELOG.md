@@ -4,7 +4,7 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 ## Readers that are tested before they change (branch `feat/reader-score`)
 
-- 2027-01-02: The two readers are scored on real past cases, each kind of mistake counted apart. A new prompt, question or rulebook is a new version, and goes live only if it overclaims no more often. CI fails when the live readers have no score.
+- 2027-01-02: The two readers are scored on real past cases, each kind of mistake counted apart. A new prompt, question or rulebook is a new version, and goes live only if it makes fewer mistakes of one kind, beyond chance, and no more of any other, on shown and hidden cases. CI fails when the live readers have no score.
 - 2027-01-02: "Not stated" needs every page where the vendor would say it, found and read to the end. Otherwise the answer shows "Not verified".
 - 2027-01-02: An answer that two tries a week apart can't settle shows "Not verified", with the question to ask the vendor, instead of waiting for someone to settle it.
 - 2027-01-02: A correction report our readings can't settle ends with that reason in public. Before, it stayed open.
