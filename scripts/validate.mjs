@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
+import { DEPLOYMENT_LABELS } from '../src/lib/labels.mjs';
 import { loadRetired, retiredProblems } from '../src/lib/retired.mjs';
 import { changelogSchema } from '../src/schemas/changelog.mjs';
 import { vendorSchema } from '../src/schemas/vendor.mjs';
@@ -27,6 +28,16 @@ for (const file of files) {
       continue;
     }
     slugs.add(slug);
+    const unknown = result.data.deployment_models.filter(
+      (t) => !DEPLOYMENT_LABELS[t],
+    );
+    if (unknown.length) {
+      failed++;
+      console.error(
+        `✗ ${file}: deployment_models "${unknown.join('", "')}" not in the list. Use the closest of: ${Object.keys(DEPLOYMENT_LABELS).join(', ')}`,
+      );
+      continue;
+    }
     console.log(`✓ ${file}`);
   } else {
     failed++;

@@ -9,7 +9,7 @@ import {
   answerLabel,
   CELL_KEY,
   evidenceCount,
-  LEFT_OUT,
+  leftOut,
   loadSharedParts,
   overview,
   overviewMarkdown,
@@ -327,11 +327,15 @@ test('"Not stated" never reads as shared: only a quoted answer can say Shared', 
 });
 
 test('every vendor is either in the table or left out with a reason, never both', () => {
-  const left = LEFT_OUT.flatMap((g) => g.vendors);
+  const o = overview(all(), names);
+  const left = leftOut(o, names).flatMap((g) => g.vendors);
   assert.deepEqual(
     [...left, ...files].sort(),
     vendors.map((v) => v.slug).sort(),
   );
+  // A vendor added by the desk needs nobody to put it on a list (Simon, 2 Jan 2027).
+  const more = new Map([...names, ['new-host', 'New Host']]);
+  assert.match(overviewMarkdown(o, more), /New Host: New to this site\./);
 });
 
 test('the headline follows the data: the count moves by itself, and one answer in doubt takes the claim away', () => {

@@ -160,15 +160,17 @@ test('a certificate whose scope is unclear is a question until the scope is know
   );
 });
 
+// Software the customer runs has no region or residency of the vendor's.
+const runsIt = (v) => v.isolation.level === 'on-premises' && !v.regions.length;
+
 test('real data: every unknown is a question, with a unique id and a date in the past', () => {
   const qs = openQuestions(vendors, changes, looked);
   assert.equal(new Set(qs.map((q) => q.id)).size, qs.length);
   const count = (f) => qs.filter((q) => q.field === f).length;
   assert.equal(
     count(RES),
-    vendors.filter(
-      (v) => v.data_residency.level === 'unknown' && v.slug !== 'nvidia-nim',
-    ).length,
+    vendors.filter((v) => v.data_residency.level === 'unknown' && !runsIt(v))
+      .length,
   );
   assert.equal(
     count('pricing'),
@@ -176,7 +178,7 @@ test('real data: every unknown is a question, with a unique id and a date in the
   );
   assert.equal(
     count('regions'),
-    vendors.filter((v) => !v.regions.length && v.slug !== 'nvidia-nim').length,
+    vendors.filter((v) => !v.regions.length && !runsIt(v)).length,
   );
   // One question per vendor for documents that don't name the product, however many there are.
   const covers = qs.filter((q) => q.field === 'compliance');
@@ -221,7 +223,12 @@ test('the clock starts when we first recorded no evidence, not when the vendor w
   const v = full({ compliance: full().compliance.slice(1) });
   const search = [{ vendor: 'a', cert: 'SOC2_TYPE2', looked: '2026-12-28' }];
   assert.equal(openQuestions([v], [ADDED], search)[0].since, '2026-12-28');
-  // Every certificate we list as missing has a recorded search, so no vendor carries days we never looked.
+  // Every certificate we list as missing has a recorded search, or belongs to a vendor whose pages were all read the day it was
+  // added (src/lib/new-vendor.mjs, since 2 Jan 2027), so no vendor carries days we never looked.
+  const readWhenAdded = (slug) =>
+    changes.some(
+      (c) => c.vendor === slug && c.type === 'added' && c.date >= '2027-01-02',
+    );
   const missing = openQuestions(vendors, changes, looked).filter((q) =>
     q.field.startsWith('compliance.'),
   );
@@ -229,7 +236,7 @@ test('the clock starts when we first recorded no evidence, not when the vendor w
     assert.ok(
       looked.some(
         (l) => l.vendor === q.vendor && `compliance.${l.cert}` === q.field,
-      ),
+      ) || readWhenAdded(q.vendor),
       q.id,
     );
   for (const l of looked) {

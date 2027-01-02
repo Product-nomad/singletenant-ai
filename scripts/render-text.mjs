@@ -28,19 +28,34 @@ import {
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { aiGeneratedNotice } from '../src/lib/source-kind.mjs';
-import { readWithChromium } from './chromium.mjs';
+import { linksWithChromium, readWithChromium } from './chromium.mjs';
 import { readWithFirefox } from './firefox-bidi.mjs';
 import { HIDDEN } from './open-page.mjs';
-import { blockedReason, readRecord, withoutSiteMenu } from './render-lib.mjs';
+import {
+  blockedReason,
+  readRecord,
+  usefulLinks,
+  withoutSiteMenu,
+} from './render-lib.mjs';
 
 const argv = process.argv.slice(2);
+const links = argv[0] === '--links' && !!argv.shift();
 const save = argv[0] === '--save' && !!argv.shift();
 const [url, ...terms] = argv;
 if (!url || !/^https?:\/\//.test(url)) {
   console.error(
-    'usage: node scripts/render-text.mjs [--save] <https-url> [term ...]',
+    'usage: node scripts/render-text.mjs [--save] <https-url> [term ...], or --links <https-url>',
   );
   process.exit(2);
+}
+if (links) {
+  // Where to look, not what was read: nothing here is a source.
+  const found = usefulLinks(await linksWithChromium(url).catch(() => []));
+  console.log(
+    found.map((l) => `${l.href} | ${l.text}`).join('\n') ||
+      `no links found on ${url}`,
+  );
+  process.exit(found.length ? 0 : 3);
 }
 const LIMIT = Number(process.env.RENDER_TEXT_LIMIT) || 60000; // the verification desk reads whole pages
 

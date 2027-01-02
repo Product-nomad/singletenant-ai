@@ -36,7 +36,7 @@ before(async () => {
     else if (req.url === '/frame.html') html(file('frame.html'));
     else if (req.url === '/cookies')
       html(
-        '<p>MARK-PAGE</p><div id="onetrust-consent-sdk"><button aria-expanded="false" onclick="this.nextSibling.hidden=false">More</button><p hidden>MARK-COOKIES</p></div>',
+        '<p>MARK-PAGE</p><div id="onetrust-consent-sdk"><button aria-expanded="false" onclick="this.nextSibling.hidden=false">More</button><p hidden>MARK-COOKIES</p></div><div class="cky-modal"><button aria-expanded="false">Necessary</button><p hidden>MARK-COOKIES</p></div>',
       );
     else if (req.url === '/leaves')
       html(

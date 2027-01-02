@@ -9,8 +9,8 @@ import {
   CELL_KEY,
   COREWEAVE_LEFT_OUT,
   GAPS_MEAN,
-  LEFT_OUT,
   LEFT_OUT_WHY,
+  leftOut,
   loadSharedParts,
   NOT_SHARED,
   OVERVIEW_INTRO,
@@ -99,7 +99,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
       <h2 id="left-out">Vendors left out</h2>
       <p>{LEFT_OUT_WHY}</p>
       <ul>
-        {LEFT_OUT.map((g) => (
+        {leftOut(o, names).map((g) => (
           <li>
             {g.vendors.map((v, i) => (
               <>{i > 0 && (i === g.vendors.length - 1 ? ' and ' : ', ')}<a href={`/vendors/${v}/`}>{names.get(v)}</a></>

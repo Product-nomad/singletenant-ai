@@ -335,6 +335,28 @@ export const LEFT_OUT = [
   },
 ];
 
+/** The same list with the vendors added since, which no one has read for this table yet. @param {{ rows: { vendor: string }[] }} o @param {Map<string, string>} names */
+export function leftOut(o, names) {
+  const known = new Set([
+    ...o.rows.map((r) => r.vendor),
+    ...LEFT_OUT.flatMap((g) => g.vendors),
+  ]);
+  const since = [...names.keys()].filter((v) => !known.has(v));
+  return [
+    ...LEFT_OUT,
+    ...(since.length
+      ? [
+          {
+            why: 'New to this site. We have not read its pages for this table yet.',
+            vendors: since.sort((a, b) =>
+              names.get(a).localeCompare(names.get(b), 'en'),
+            ),
+          },
+        ]
+      : []),
+  ];
+}
+
 const sorted = (ds, names) =>
   [...ds].sort((a, b) =>
     names.get(a.vendor).localeCompare(names.get(b.vendor), 'en'),
@@ -407,7 +429,7 @@ export const OVERVIEW_NOTES = [
 export const GAPS_MEAN = 'Neither is an answer from the vendor.';
 export const NOT_SHARED = "It doesn't mean shared.";
 export const LEFT_OUT_WHY =
-  'This page compares one kind of product: the vendor runs a model for you, on capacity set aside for you. These vendors sell something else.';
+  'This page compares one kind of product: the vendor runs a model for you, on capacity set aside for you. Most of these vendors sell something else.';
 export const COREWEAVE_LEFT_OUT =
   "a different product, so its answers are on CoreWeave's own page only.";
 
@@ -441,7 +463,7 @@ export const overviewMarkdown = (o, names) =>
     '',
     LEFT_OUT_WHY,
     '',
-    ...LEFT_OUT.map(
+    ...leftOut(o, names).map(
       (g) => `- ${listNames(g.vendors.map((v) => names.get(v)))}: ${g.why}`,
     ),
     `- CoreWeave's Kubernetes service: ${COREWEAVE_LEFT_OUT}`,

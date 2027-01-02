@@ -9,6 +9,7 @@ import {
   blockedReason,
   desktopUserAgent,
   readRecord,
+  usefulLinks,
   withoutSiteMenu,
 } from '../scripts/render-lib.mjs';
 
@@ -129,4 +130,22 @@ test('the hidden site menu is left out once the home page has it, and nothing el
     page(menu),
     'no home page: everything stays',
   );
+});
+
+test('the links view keeps where a contract, price or certificate could be, once each, and no news', () => {
+  const at = (href, text = '') => ({ href, text });
+  const got = usefulLinks([
+    at('https://a.example/terms-of-service', ''),
+    at('https://a.example/terms-of-service#s2', 'Terms'),
+    at('https://trust.a.example/', 'Certificates'),
+    at('https://a.example/x9', ' Data\n  processing agreement '),
+    at('https://a.example/blog/our-pricing', 'Pricing news'),
+    at('https://a.example/team', 'Team'),
+    at('mailto:legal@a.example', 'Legal'),
+  ]);
+  assert.deepEqual(got, [
+    at('https://a.example/terms-of-service', 'Terms'),
+    at('https://trust.a.example/', 'Certificates'),
+    at('https://a.example/x9', 'Data processing agreement'),
+  ]);
 });
