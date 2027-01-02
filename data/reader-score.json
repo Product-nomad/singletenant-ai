@@ -553,8 +553,9 @@
    },
    "at": "2027-01-02",
    "against": "60e98b91d48d63a0",
-   "passed": false,
-   "why": "no clear difference: what there is could be chance"
+   "passed": true,
+   "why": "a factual correction, and no clear difference: what there is could be chance",
+   "correction": "The names and meanings of the product groups and isolation levels said more than the vendors' pages do"
   }
  }
 }
