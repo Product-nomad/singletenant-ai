@@ -3,6 +3,16 @@
 # Validated by npm run validate against src/schemas/changelog.mjs.
 
 - date: "2027-01-02"
+  type: updated
+  vendors: []
+  summary: >-
+    Certificates now say whether we have seen the report. "Contractual" means we
+    opened it or found it in a public register. "Report on request, not seen by
+    us" means the vendor offers it, and the profile says how to get it. "Stated
+    by the vendor" means it only claims it. No vendor gained or lost a
+    certificate.
+
+- date: "2027-01-02"
   type: corrected
   vendors: [exoscale]
   summary: >-

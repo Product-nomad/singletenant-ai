@@ -96,10 +96,35 @@ export const CERT_SCOPE_LABELS = {
 /** @param {string} scope */
 export const certScopeLabel = (scope) => CERT_SCOPE_LABELS[scope] ?? scope;
 
+/** A certification's level in words: its claim is the vendor's, its report may be one we haven't seen (src/lib/cert-reports.mjs). */
+export const CERT_LEVEL_LABELS = {
+  contractual: 'Contractual',
+  on_request: 'Report on request, not seen by us',
+  stated: 'Stated by the vendor',
+};
+/** @param {string} level */
+export const certLevelLabel = (level) =>
+  CERT_LEVEL_LABELS[level] ?? NOT_VERIFIED;
+
+/** What we know of the report, in a sentence or two; '' when there is nothing to add. Only the vendor's or the document's own facts. */
+export function reportWords(c) {
+  const r = c.report;
+  if (!r) return '';
+  const facts = [r.type, r.dated].filter(Boolean).join(', ');
+  return [
+    r.access === 'seen'
+      ? `${c.cert === 'FEDRAMP' ? "We found it in FedRAMP's public register" : 'We opened it'}${facts ? `: ${facts}` : ''}.`
+      : `How to get it: ${r.how}.${facts ? ` The vendor says: ${facts}.` : ''}`,
+    r.note && `${r.note[0].toUpperCase()}${r.note.slice(1)}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /** A certification's value as the profile, its twin and the change log state it: level, condition, scope. */
 export const certValue = (c) =>
   [
-    evidenceLevelLabel(c.level),
+    certLevelLabel(c.level),
     c.condition,
     c.scope && `scope: ${certScopeLabel(c.scope)}`,
   ]

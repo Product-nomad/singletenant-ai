@@ -98,7 +98,26 @@ export const datasetVendorSchema = z
       z
         .object({
           cert: z.enum(CERTS),
-          level: z.enum(EVIDENCE_LEVELS),
+          level: z
+            .enum([...EVIDENCE_LEVELS, 'on_request'])
+            .describe(
+              'contractual (the agreement, or a certificate or report we opened), on_request (the vendor offers the report on request and we have not seen it) or stated (the vendor says so, nothing more)',
+            ),
+          report: z
+            .object({
+              access: z.enum(['seen', 'request']),
+              how: z.string().optional(),
+              note: z.string().optional(),
+              type: z.string().optional(),
+              dated: z.string().optional(),
+              url,
+              checked: date,
+            })
+            .loose()
+            .optional()
+            .describe(
+              'The report or certificate behind it: whether we opened it or how to get it, with its type and date where stated',
+            ),
           evidence_url: url,
           verified: date,
           scope: z

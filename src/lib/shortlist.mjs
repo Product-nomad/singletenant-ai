@@ -12,7 +12,12 @@ import {
   jurisdictionName,
 } from '../schemas/jurisdictions.mjs';
 import { companyWords } from './companies.mjs';
-import { CERT_LABELS, evidenceLevelLabel, isolationLabel } from './labels.mjs';
+import {
+  CERT_LABELS,
+  certLevelLabel,
+  isolationLabel,
+  reportWords,
+} from './labels.mjs';
 import { isRechecking, RECHECKING_NOTE, recordWithoutLate } from './late.mjs';
 
 export const PLACES = [...Object.keys(COUNTRIES), ...Object.keys(BLOCS)];
@@ -209,7 +214,7 @@ function certification(v, cert, contractOnly) {
       ...(c.scope_note && { scope_note: c.scope_note }),
     }),
   ];
-  const found = `${evidenceLevelLabel(c.level)}${c.condition ? `, ${c.condition}` : ''}. ${
+  const found = `${certLevelLabel(c.level)}${c.condition ? `, ${c.condition}` : ''}. ${
     {
       product: 'The source names this product.',
       service:
@@ -217,7 +222,7 @@ function certification(v, cert, contractOnly) {
       company: "The source covers the company; it doesn't name this product.",
       unclear: 'The source leaves it unclear whether this product is covered.',
     }[c.scope]
-  }`;
+  }${c.report ? ` ${reportWords(c)}` : ''}`;
   const ask = contract
     ? `Does your ${name} cover ${v.name}${c.condition ? `, and does this condition apply to us: ${c.condition}` : ''}?`
     : `Is ${v.name} inside the scope of your ${name} ${doc}? Please send the scope statement.`;
@@ -487,7 +492,9 @@ const factBehind = (v, fields, r) => {
   if (f === 'sovereignty.parent_jurisdiction') return v.parent_jurisdiction;
   if (f.startsWith('compliance.')) {
     const c = v.compliance.find((x) => x.cert === f.slice(11));
-    return c ? [c.level, c.scope, c.condition ?? ''] : null;
+    // Whether we have seen its report is our own reading, not news from the vendor.
+    const level = c?.level === 'on_request' ? 'contractual' : c?.level;
+    return c ? [level, c.scope, c.condition ?? ''] : null;
   }
   return [
     v.data_residency.level,

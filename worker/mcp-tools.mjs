@@ -6,6 +6,7 @@
 // order and are never ranked, scored or recommended.
 import { companyWords } from '../src/lib/companies.mjs';
 import { isRechecking, recheckedCerts } from '../src/lib/late.mjs';
+import { reportWords } from '../src/lib/labels.mjs';
 import { buildShortlist, UNKNOWN_NOTE } from '../src/lib/shortlist.mjs';
 import { covers, isRegionCode } from '../src/schemas/jurisdictions.mjs';
 
@@ -13,7 +14,7 @@ export const ORDER_NOTE =
   'Alphabetical by vendor name. singletenant.ai never ranks or recommends vendors; "unknown" means unconfirmed, not "no".';
 export const UNGRADED =
   'not graded (only certifications and data residency carry an evidence level; see https://singletenant.ai/methodology/#evidence-levels)';
-export const LEVEL_RANK = { stated: 1, contractual: 2 };
+export const LEVEL_RANK = { stated: 1, on_request: 1.5, contractual: 2 };
 
 /** What a caller sent, short enough to repeat in an error. */
 export const quote = (v) => {
@@ -82,7 +83,7 @@ export const vendorFacts = (v) => [
     ({
       ...fact(v, `compliance.${c.cert}`, true, c.level, { source_url: c.evidence_url, checked: c.verified }),
       scope: c.scope,
-      ...(c.scope_note && { scope_note: c.scope_note }),
+      ...((c.scope_note || c.report) && { scope_note: [c.scope_note, reportWords(c)].filter(Boolean).join(' ') }),
       ...(c.condition && { condition: c.condition }),
     }),
   ),

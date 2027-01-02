@@ -208,8 +208,9 @@ const fmtUnknown = (val: string | boolean) => {
         <p class="m-0 mb-3 text-sm" style="color: var(--color-mute);">
           Each certification shows its
           <a href="/methodology/#evidence-levels">evidence level</a>:
-          Contractual (contract terms, or a certificate or audit report) or
-          Stated (the vendor's own pages), and its
+          Contractual (contract terms, or a certificate or audit report we
+          opened), Report on request (the vendor offers it and we haven't seen
+          it) or Stated by the vendor (its own pages, nothing more), and its
           <a href="/methodology/#cert-scope">scope</a>: whether the source
           names this product, its parent service, the whole company, or
           leaves it unclear.
@@ -233,6 +234,7 @@ const fmtUnknown = (val: string | boolean) => {
                         condition={c.condition}
                         scope={c.scope}
                         scopeNote={c.scope_note}
+                        report={c.report}
                       />
                     </td>
                   </tr>

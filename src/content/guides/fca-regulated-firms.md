@@ -188,7 +188,7 @@ for it, and what you will still need to ask the vendor.
 | Requirement | Source clause | What the matrix records | Ask the vendor |
 |---|---|---|---|
 | Outsourcing must not impair internal control or FCA oversight | [SYSC 8.1.1R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Not recorded | How you will monitor the service and its changes |
-| Access to data and premises for the firm, its auditors and the FCA | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | SOC 2 Type II and ISO 27001, each Contractual or Stated | An audit and access clause that names the FCA, and the PRA for dual-regulated firms |
+| Access to data and premises for the firm, its auditors and the FCA | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | SOC 2 Type II and ISO 27001, each marked Contractual, report on request, or stated by the vendor | An audit and access clause that names the FCA, and the PRA for dual-regulated firms |
 | Termination with immediate effect, without loss of continuity | [SYSC 8.1.8R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Deployment models, including self-hosted options | Notice periods, data return and model portability |
 | Written agreement; sub-outsourcing only with written consent | [SYSC 8.1.9R](https://www.handbook.fca.org.uk/handbook/SYSC/8/1.html) | Not recorded | Subprocessor list, including the GPU or data centre provider |
 | Notify a material outsourcing arrangement | [SUP 15.3.8G](https://www.handbook.fca.org.uk/handbook/SUP/15/3.html) | Not recorded | Information you will need for the notification |
@@ -203,7 +203,7 @@ for it, and what you will still need to ask the vendor.
 
 On the [vendor matrix](/vendors/), tick the certificates you need and
 select "Contractual evidence only" to drop claims that rest on the vendor's own
-pages. Then use the "Parent jurisdiction" and "Data residency evidence"
+pages, and reports it offers on request that we haven't seen. Then use the "Parent jurisdiction" and "Data residency evidence"
 filters, and check the regions on each profile. The
 matrix records no contract terms on audit rights, exit or subprocessors:
 ask the vendor, and treat a field marked "Not verified" as one more question

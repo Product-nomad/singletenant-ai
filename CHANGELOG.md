@@ -2,6 +2,10 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## A report we have not seen says so (branch `feat/report-on-request`)
+
+- 2027-01-02: Every certificate now shows one of three things: "Contractual" when we opened the report or certificate, or a public register lists it; "Report on request, not seen by us" with how to get it; or "Stated by the vendor" when it only claims it. The report type and date appear only where the vendor states them. The methodology, comparison pages, shortlist, dataset and MCP server say the same.
+
 ## New vendors faster, at the same standard (branch `feat/catch-up`)
 
 - 2027-01-02: Vendors waiting to be assessed are taken in the order buyers are most likely to compare them, two a day until the list is clear. Seven well-known hosts we had missed are on it.

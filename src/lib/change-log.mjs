@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { companiesSchema } from '../schemas/company.mjs';
 import { blogNote, blogStatementsSchema } from './blog-statements.mjs';
+import { reportsSchema } from './cert-reports.mjs';
 import { changesSchema, settledCause } from './changes.mjs';
 
 const read = (name) => {
@@ -28,6 +29,10 @@ export const loadBlogStatements = () =>
 /** Who a customer signs with and who owns that company, for every vendor (data/companies.yaml). */
 export const loadCompanies = () =>
   companiesSchema.parse(read('data/companies.yaml') ?? []);
+
+/** Where each certificate's report can be seen (data/cert-reports.yaml). */
+export const loadReports = () =>
+  reportsSchema.parse(read('data/cert-reports.yaml') ?? []);
 
 /** What we looked for and couldn't confirm, each with the day its question opened. */
 export const loadNoEvidence = () => [

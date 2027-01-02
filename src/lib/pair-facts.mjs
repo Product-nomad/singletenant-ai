@@ -2,14 +2,16 @@
 // the vendor data changes the page can hide analysis that no longer matches it, and the substance gate can ask for a
 // rewrite. scripts/pair-facts.mjs writes the block; nothing here judges the prose itself.
 
-/** What a comparison leans on, from one vendor record. */
+/** What a comparison leans on, from one vendor record. A report we haven't seen is still the same certificate to the prose. */
 export const pairFacts = (v) => ({
   data_residency: v.sovereignty.data_residency_guarantee,
   parent_jurisdiction: v.sovereignty.parent_jurisdiction,
   isolation: v.isolation?.level ?? 'unknown',
   prices_public: String(v.pricing?.public ?? 'unknown'),
   certifications: (v.compliance ?? [])
-    .map((c) => `${c.cert} ${c.level}`)
+    .map(
+      (c) => `${c.cert} ${c.level === 'on_request' ? 'contractual' : c.level}`,
+    )
     .sort(),
 });
 
