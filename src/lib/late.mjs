@@ -13,6 +13,7 @@ export const WARN_DAYS = 14;
 export const LATE_LIMIT = 1 / 3;
 export const RECHECKING = 'Being re-checked';
 export const RECHECKING_NOTE = `${RECHECKING}: our last check is ${LATE_DAYS} days old or more.`;
+export const LATE_NOTICE = `This site's daily update is overdue. Some answers and counts here may rest on checks more than ${LATE_DAYS} days old, so confirm them with the vendor.`;
 /** For a reader, above a list of late answers. */
 export const RECHECKING_WHY = `We last checked these answers ${LATE_DAYS} days ago or more, so they aren't shown until we have read their sources again. The wait is ours, not the vendor's.`;
 

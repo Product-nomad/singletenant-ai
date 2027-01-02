@@ -67,9 +67,7 @@ const options = vendors.map((v) => ({
           </label>
         </div>
         <button type="submit" class="btn-primary">Compare</button>
-        <p class="compare-error" data-compare-error role="alert" hidden>
-          Choose two different vendors.
-        </p>
+        <p class="compare-error" data-compare-error role="alert" hidden></p>
       </form>
     </div>
   </section>
@@ -92,7 +90,10 @@ const options = vendors.map((v) => ({
       const first = a.value;
       const second = b.value;
       if (first === second) {
-        if (error) error.hidden = false;
+        if (error) {
+          error.textContent = 'Choose two different vendors.';
+          error.hidden = false;
+        }
         return;
       }
       if (error) error.hidden = true;

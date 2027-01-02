@@ -416,6 +416,3 @@ hr {
   color: var(--color-ink);
   font-size: 0.875rem;
 }
-.late-bar[hidden] {
-  display: none;
-}
