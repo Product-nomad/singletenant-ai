@@ -1,0 +1,15 @@
+# Agreements a vendor names only on its own blog (Simon, 2 Jan 2027). The profile shows each one as "Stated on the vendor's blog", with
+# the post's date, what the agreement leaves out, and advice to get it in writing. It is never an answer: it isn't "contractual" or
+# "stated", it isn't counted, and no filter or comparison uses it. Checked by src/lib/blog-statements.mjs. A row goes, by the schema,
+# as soon as the vendor's record has the agreement from a page that can prove it.
+- vendor: modal
+  cert: HIPAA_BAA
+  url: https://modal.com/blog/hipaa
+  dated: "2024-09-04"
+  looked: "2027-01-02"
+  quote: Note that Modal only enters into BAAs with customers on our Enterprise plan.
+  condition: Enterprise plan only
+  leaves_out: [Volumes, "Images (filesystem and directory snapshots are covered)", memory snapshots, user code]
+  since:
+    url: https://modal.com/docs/guide/security
+    says: "Modal's security page still leaves out images, memory snapshots and user code today, but of Volumes only version 1. It points to version 2 instead."

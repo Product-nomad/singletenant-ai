@@ -119,7 +119,7 @@ const notNamed = (v) =>
 /**
  * @param {any[]} vendors records as published in vendors.json
  * @param {any[]} changes rows as published in changes.json, newest first
- * @param {{ vendor: string, cert: string, looked: string }[]} looked data/no-evidence.yaml: certificates looked for and not found
+ * @param {{ vendor: string, cert: string, looked: string, note?: string }[]} looked data/no-evidence.yaml: certificates looked for and not found
  */
 export function openQuestions(vendors, changes, looked = []) {
   const out = [];
@@ -190,7 +190,7 @@ export function openQuestions(vendors, changes, looked = []) {
         field,
         'documents',
         askCert(cert, v.name),
-        NO_EVIDENCE,
+        search?.note ?? NO_EVIDENCE,
         search?.looked ?? dropped?.date ?? addedOn(v.slug, changes),
         sendCert(cert, v.name),
       );

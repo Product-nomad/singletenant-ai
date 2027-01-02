@@ -176,8 +176,9 @@ We don't fix answers one by one; we make the two readers better and measure it (
    they differ (7.2 before), the same 2.2 wrong but agreed. With the wording of #160, both overclaimed the same case once in five runs: within chance, and
    worth watching, because two readings by one model can share a mistake.
    One thing changes at a time: the rulebook's examples (v2) are tested on top of v3, on their own.
-   A third reader that looks for missed proof is **not properly tested**: it was only asked about answers the second reader already had right.
-   It is tried again only on facts both readers missed.
+   A third reader that looks for missed proof: its first trial only asked about answers the second reader already had right. Retried on 2 January 2027 on the
+   two facts both readers always miss (Together AI's and Nscale's isolation), five times: it found neither. It quoted the right pages and judged them as the
+   readers do, so what is missing there is a clearer rule, not another search. Two facts is a small test: try it again when there are more.
 5. **"Not stated" has to be earned.** `data/must-read.yaml` lists the pages where each vendor would say it: terms, data agreement,
    trust centre, product documentation, regions, pricing. Only when all were found and read to the end may we say "Not stated".
 6. **Nothing waits for a person.** An answer that two tries a week apart can't settle shows as "Not verified", with the question to

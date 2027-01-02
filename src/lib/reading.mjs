@@ -28,8 +28,8 @@ export const taughtBy = (book, cases) =>
     book.rules.some(
       (r) =>
         r.field === ruleOf(c.field) &&
-        [r.yes.vendor, r.no.vendor].some(
-          (v) => v?.toLowerCase() === c.name.toLowerCase(),
+        [r.yes, r.no, ...(r.more ?? [])].some(
+          ({ vendor: v }) => v?.toLowerCase() === c.name.toLowerCase(),
         ),
     ),
   );
@@ -45,6 +45,7 @@ export function rulesFor(book, fields) {
       `- ${r.title}. ${r.means}`,
       `  Yes: ${example(r.yes)}`,
       `  No: ${example(r.no)}`,
+      ...(r.more ?? []).map((x) => `  Also: ${example(x)}`),
     ]),
   ].join('\n');
 }
@@ -93,7 +94,7 @@ export function fingerprint(version = readers().live) {
 export function rulebookPage(n) {
   const b = rulebook(n);
   const row = (r) =>
-    `| **${r.title}** | ${r.means} | ${example(r.yes)} | ${example(r.no)} |`;
+    `| **${r.title}** | ${r.means} | ${example(r.yes)} | ${[r.no, ...(r.more ?? [])].map(example).join('<br>')} |`;
   return `# Rulebook
 
 Version ${n}, frozen ${b.frozen}. One line for each kind of answer: what it means, a real yes and a real no. Made from

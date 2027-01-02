@@ -13,6 +13,12 @@ import SourcesList from '../../components/SourcesList.astro';
 import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  BLOG_ONLY,
+  blogDate,
+  blogStatementsFor,
+} from '../../lib/blog-statements.mjs';
+import { loadBlogStatements } from '../../lib/change-log.mjs';
 import { comparePath } from '../../lib/compare.mjs';
 import { formatVerified } from '../../lib/dates.mjs';
 import { guidesCovering } from '../../lib/guides.mjs';
@@ -84,6 +90,10 @@ const or = (field: string, text: string) =>
 const RES = 'sovereignty.data_residency_guarantee';
 const PARENT = 'sovereignty.parent_jurisdiction';
 const lateCerts = recheckedCerts(data);
+const onBlog = blogStatementsFor(loadBlogStatements(), data.slug, [
+  ...data.compliance,
+  ...lateCerts.map((cert: string) => ({ cert })),
+]);
 const fmtUnknown = (val: string | boolean) => {
   if (val === 'unknown') return NOT_VERIFIED;
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
@@ -235,6 +245,20 @@ const fmtUnknown = (val: string | boolean) => {
             </table>
           )
         }
+        {onBlog.map((b: ReturnType<typeof loadBlogStatements>[number]) => (
+          <div class="mt-4 text-sm" id={`blog-${b.cert.toLowerCase().replace(/_/g, '-')}`}>
+            <p class="m-0">
+              <strong>{CERT_LABELS[b.cert as keyof typeof CERT_LABELS]}: {BLOG_ONLY}</strong>, {blogDate(b)}. Not a contract term, and not counted as an answer on this site.
+              <EvidenceLink url={b.url} />
+            </p>
+            <blockquote class="my-2 pl-3" style="border-left: 2px solid var(--color-rule); color: var(--color-ink-soft);">{b.quote}</blockquote>
+            <p class="m-0">
+              The post says the agreement leaves out: {b.leaves_out.join('; ')}.
+              {b.since && <Fragment> <a href={b.since.url} rel="noopener">{b.since.says}</a></Fragment>}
+            </p>
+            <p class="m-0 mt-2"><strong>Get it in writing:</strong> ask for the agreement's text, and what it covers today, before you send any health data.</p>
+          </div>
+        ))}
       </div>
 
       <div>
