@@ -174,8 +174,10 @@ export function recordWithoutLate(r, today) {
     out.pricing = { model: 'unknown', public: 'unknown', ...NO_EVIDENCE };
   if (gone.has('isolation'))
     out.isolation = { level: 'unknown', ...NO_EVIDENCE };
-  if (gone.has('sovereignty.parent_jurisdiction'))
+  if (gone.has('sovereignty.parent_jurisdiction')) {
     out.parent_jurisdiction = 'unknown';
+    delete out.company;
+  }
   if (gone.has('sovereignty.data_residency_guarantee'))
     out.data_residency = { level: 'unknown', ...NO_EVIDENCE };
   if (gone.has('renamed')) delete out.renamed;

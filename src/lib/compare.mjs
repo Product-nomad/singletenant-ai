@@ -1,6 +1,7 @@
 // Compare-page helpers: canonical pair routing and the data-derived
 // differences summary (thin-page mitigation, SPEC §9): every sentence is
 // computed from the two vendor YAML records. No invented prose.
+import { ownerWords, signsWords } from './companies.mjs';
 import { KEPT_OUT, REVIEWED } from './compare-search.mjs';
 import {
   CATEGORY_LABELS,
@@ -132,12 +133,20 @@ export const differencesSummary = (a, b) => {
         ? rechecking
         : NOT_VERIFIED.toLowerCase()
       : jurisdictionName(v.sovereignty.parent_jurisdiction);
+  const top = (v) =>
+    v.company.owner
+      ? `owned by ${ownerWords(v.company)}`
+      : `you sign with ${signsWords(v.company)}, and no parent is named`;
   lines.push({
     topic: 'Jurisdiction',
     text:
       jur(a) === jur(b) && a.sovereignty.parent_jurisdiction !== 'unknown'
-        ? `Both parent companies are under ${jur(a)} jurisdiction.`
-        : `Parent jurisdiction: ${a.name} ${jur(a)}, ${b.name} ${jur(b)}.`,
+        ? a.company && b.company
+          ? `${a.name}: ${top(a)}. ${b.name}: ${top(b)}. Both come under the law of the same country: ${jur(a)}.`
+          : `Both parent companies are under ${jur(a)} jurisdiction.`
+        : a.company && b.company
+          ? `${a.name}: ${top(a)}. ${b.name}: ${top(b)}.`
+          : `Parent jurisdiction: ${a.name} ${jur(a)}, ${b.name} ${jur(b)}.`,
   });
 
   const pricing = (v) => {

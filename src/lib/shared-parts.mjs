@@ -402,7 +402,14 @@ export const OVERVIEW_NOTES = [
   "Each answer is what the vendor's pages say you get by default. We didn't test any of it.",
   "Vendors are in alphabetical order. This is not a ranking, and we give no scores: a vendor that says less isn't necessarily sharing more.",
   'Infercom runs on SambaNova chips instead of GPUs; its GPU answer is about those chips.',
+  'We re-read the sources every month. If one has changed, the answer says "Being re-checked" until it is settled.',
 ];
+export const GAPS_MEAN = 'Neither is an answer from the vendor.';
+export const NOT_SHARED = "It doesn't mean shared.";
+export const LEFT_OUT_WHY =
+  'This page compares one kind of product: the vendor runs a model for you, on capacity set aside for you. These vendors sell something else.';
+export const COREWEAVE_LEFT_OUT =
+  "a different product, so its answers are on CoreWeave's own page only.";
 
 /** @param {ReturnType<typeof overview>} o @param {Map<string, string>} names */
 export const overviewMarkdown = (o, names) =>
@@ -413,7 +420,7 @@ export const overviewMarkdown = (o, names) =>
     '',
     o.basis,
     '',
-    o.gaps,
+    `${o.gaps} ${GAPS_MEAN} **${NOT_SHARED}**`,
     '',
     '## What the words mean',
     '',
@@ -432,9 +439,12 @@ export const overviewMarkdown = (o, names) =>
     '',
     '## Vendors left out',
     '',
+    LEFT_OUT_WHY,
+    '',
     ...LEFT_OUT.map(
       (g) => `- ${listNames(g.vendors.map((v) => names.get(v)))}: ${g.why}`,
     ),
+    `- CoreWeave's Kubernetes service: ${COREWEAVE_LEFT_OUT}`,
     '',
     `The quotes, sources and check dates behind each answer are on the vendor pages. HTML: https://singletenant.ai${OVERVIEW_PATH}`,
     '',

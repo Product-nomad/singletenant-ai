@@ -42,9 +42,12 @@ rules:
     "no": { vendor: Any vendor, says: 'a "from" or "up to" figure, or the same GPU on another commitment', page: on its pricing page, answer: absent }
   - field: sovereignty.parent_jurisdiction
     title: Parent company's country
-    means: The country where the company at the top is registered. A page has to say it.
+    means: The country of the company at the top. Who signs the contract and who owns that company are two facts. Where no page or register names a parent, it is the country of the company that signs, and the note says no parent is named.
     "yes": { vendor: Amazon, says: a company register entry with the legal name and country, page: search.gleif.org, answer: US }
     "no": { vendor: Any vendor, says: the company's name with no country beside it, page: on any page, answer: unknown }
+    more:
+      - { vendor: Modal, quote: "Modal Labs, Inc., a Delaware corporation", page: "its terms; its other pages and the company register name no parent", answer: "US, with \"no parent named\" in the note" }
+      - { vendor: Exoscale, says: "a contract signed by a Swiss company, whose register entry names a Mexican ultimate parent", page: search.gleif.org, answer: MX }
   - field: category
     title: Kind of product
     means: What the customer rents, in the words of this product's own pages.

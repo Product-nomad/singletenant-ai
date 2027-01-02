@@ -9,6 +9,7 @@ import { LATE_NOTICE } from '../src/lib/late.mjs';
 import {
   differences,
   figuresNotShown,
+  missingFromTwin,
   statements,
   twinDifferences,
 } from '../src/lib/same-text.mjs';
@@ -77,11 +78,13 @@ async function one(path) {
   ];
   problems.push(...figuresNotShown(path, head, all));
   const twin = read.twin && join(DIST, read.twin);
-  // Vendor twins are tables of facts, compared answer by answer in md-parity.mjs.
-  if (twin && !path.startsWith('/vendors/'))
-    problems.push(
-      ...twinDifferences(read.twin, readFileSync(twin, 'utf8'), all),
-    );
+  if (twin) {
+    const md = readFileSync(twin, 'utf8');
+    problems.push(...missingFromTwin(read.twin, md, read.blocks));
+    // Vendor twins are tables of facts, compared answer by answer in md-parity.mjs.
+    if (!path.startsWith('/vendors/'))
+      problems.push(...twinDifferences(read.twin, md, all));
+  }
 }
 
 /** On the day the update is overdue: on the screen, and still not in the HTML. */

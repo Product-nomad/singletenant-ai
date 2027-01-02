@@ -19,8 +19,15 @@ export function htmlWords(html) {
       });
   }
   const meta = (sel) => doc.querySelector(sel)?.getAttribute('content') ?? '';
+  // Paragraphs, cells and list items of the page itself, whole, without what is nested in them as its own block.
+  const BLOCK =
+    'p, li, td, th, dd, dt, blockquote, h1, h2, h3, summary, .scope-note';
+  const blocks = [...(doc.querySelector('main')?.querySelectorAll(BLOCK) ?? [])]
+    .filter((el) => !el.querySelector(BLOCK) && !el.closest('noscript, form'))
+    .map((el) => el.textContent.replace(/\s+/g, ' ').trim());
   return {
     words,
+    blocks,
     head: [
       { from: 'the title', text: doc.title },
       { from: 'the description', text: meta('meta[name="description"]') },

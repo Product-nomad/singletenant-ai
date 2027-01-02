@@ -57,6 +57,41 @@ export const datasetVendorSchema = z
     parent_jurisdiction: z
       .string()
       .describe("ISO 3166-1 alpha-2 code, or 'unknown'"),
+    company: z
+      .object({
+        checked: date,
+        signs_with: z
+          .array(
+            z
+              .object({
+                for: z
+                  .string()
+                  .optional()
+                  .describe(
+                    'Which customers, when it depends on where they are',
+                  ),
+                name: z.string(),
+                country: z
+                  .string()
+                  .describe("ISO 3166-1 alpha-2 code, or 'not stated'"),
+                url,
+              })
+              .loose(),
+          )
+          .describe('The company a customer signs the contract with'),
+        owner: z
+          .object({ name: z.string(), country: z.string(), url })
+          .loose()
+          .nullable()
+          .describe(
+            'The parent company named highest up; null when we looked (see looked) and no parent is named',
+          ),
+      })
+      .loose()
+      .optional()
+      .describe(
+        'Who you sign with and who owns that company, as two separate facts. parent_jurisdiction is the country of the owner, or of the company you sign with when no parent is named',
+      ),
     sovereign_for: z.array(z.string()),
     data_residency: evidence(z.enum([...EVIDENCE_LEVELS, 'unknown'])),
     compliance: z.array(
@@ -92,6 +127,16 @@ export const datasetVendorSchema = z
         })
         .loose(),
     ),
+    on_blog_only: z
+      .array(
+        z
+          .object({ cert: z.enum(CERTS), url, dated: date, note: z.string() })
+          .loose(),
+      )
+      .optional()
+      .describe(
+        'Agreements the vendor names only on its own blog. Not evidence of an agreement, and not in compliance: get it in writing',
+      ),
     pricing: z
       .object({
         model: z.string(),

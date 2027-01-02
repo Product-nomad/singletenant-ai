@@ -52,7 +52,7 @@ const sovereign = (d: VendorData) =>
   Of the {s.total} hosts in this database, {s.contractual} commit to data residency in a contract, {s.stated}{' '}
   state it without a contractual commitment, and {s.unknown} have no verified residency position.{' '}
   {s.rechecking > 0 && `${s.rechecking} more ${s.rechecking === 1 ? 'is' : 'are'} being re-checked and left out of these figures. `}
-  {s.contractualUsParent} of the {s.contractual} with contractual residency have a US parent company, so their
+  {s.contractualUsParent} of the {s.contractual} with contractual residency are US companies or have a US parent, so their
   residency guarantee still sits under US law. {s.gbRegion} offer a UK region, but only {list(s.sovereignFor.GB)}{' '}
   {s.sovereignFor.GB.length === 1 ? 'is' : 'are'} recorded as sovereign for the UK, and {list(s.sovereignFor.EU)}{' '}
   for the EU.
@@ -63,7 +63,7 @@ const sovereign = (d: VendorData) =>
     <thead>
       <tr>
         <th scope="col">Host</th>
-        <th scope="col">Parent company</th>
+        <th scope="col">Parent, or company if none is named</th>
         <th scope="col">Data residency</th>
         <th scope="col">UK region</th>
         <th scope="col">Sovereign for</th>

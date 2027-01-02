@@ -9,6 +9,8 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · Who a buyer signs with and who owns that company are two separate facts, for every vendor (`data/companies.yaml`). Where we looked and found no
+  owner, the site says "No parent named" and where we looked. Hard cases go to Simon only when they set a rule for several vendors, with a middle option when both others lose something.
 - **2027-01-02** · What an AI tool or search engine reads must be what a visitor sees. Every page is read both ways before every publish (`npm run same-text`),
   and a difference not allowed by name, with its reason, in `src/lib/same-text.mjs` stops it. A notice is written into a page only when it is true.
 - **2027-01-02** · An agreement a vendor names only on its own blog is shown as "Stated on the vendor's blog", with the post's date, what it leaves out and
