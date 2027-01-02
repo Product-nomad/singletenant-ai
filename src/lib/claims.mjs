@@ -3,7 +3,9 @@
 // a guess. It runs in the reader's browser: the pasted text is never sent, stored or put in the address. What it says
 // about a named vendor comes from the same rules as the shortlist, so the two can't disagree. It explains wording; it
 // never says a vendor is wrong.
+
 import { jurisdictionName } from '../schemas/jurisdictions.mjs';
+import { companyWords } from './companies.mjs';
 import { datasetWithoutLate, isRechecking, RECHECKING_NOTE } from './late.mjs';
 import { questionId } from './open-questions.mjs';
 import { buildShortlist, placesIn } from './shortlist.mjs';
@@ -463,7 +465,7 @@ function record(dataset, v, topic, place, today, open) {
             ? isRechecking(v, 'sovereignty.parent_jurisdiction')
               ? RECHECKING_NOTE
               : 'Parent company not confirmed.'
-            : `Parent company: ${jurisdictionName(p)}. That shows ownership, not whether the claim is true.`,
+            : `${v.company ? companyWords(v.company) : `Parent company: ${jurisdictionName(p)}.`} That shows ownership, not whether the claim is true.`,
         evidence:
           s && p !== 'unknown'
             ? [{ source_url: s.url, checked: s.verified }]

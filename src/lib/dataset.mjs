@@ -26,6 +26,15 @@ export const datasetRecords = (vendors, archives = new Map()) =>
       deployment_models: v.deployment_models ?? [],
       regions: v.regions ?? [],
       parent_jurisdiction: v.sovereignty?.parent_jurisdiction ?? 'unknown',
+      ...(v.company && {
+        company: {
+          checked: v.company.checked,
+          signs_with: v.company.signs_with,
+          owner: v.company.owner,
+          ...(v.company.looked && { looked: v.company.looked }),
+          ...(v.company.note && { note: v.company.note }),
+        },
+      }),
       sovereign_for: v.sovereign_for ?? [],
       data_residency: {
         level: v.sovereignty?.data_residency_guarantee ?? 'unknown',
@@ -44,6 +53,7 @@ export const datasetRecords = (vendors, archives = new Map()) =>
           archive_url: archives.get(c.evidence_url),
         }),
       })),
+      ...(v.on_blog_only?.length && { on_blog_only: v.on_blog_only }),
       pricing: {
         model: v.pricing?.model ?? 'unknown',
         public: v.pricing?.public ?? 'unknown',

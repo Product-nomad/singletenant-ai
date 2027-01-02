@@ -24,34 +24,36 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import {
-  answerLabel,
-  answerOf,
-  fieldLabel,
-  question,
-  setAnswer,
-} from '../src/lib/answers.mjs';
+import { stringify } from 'yaml';
+import { answerLabel, fieldLabel, setAnswer } from '../src/lib/answers.mjs';
+import { asVerdicts, blindItems } from '../src/lib/blind-pair.mjs';
+import { loadUnsettled } from '../src/lib/change-log.mjs';
 import {
   fill,
   pagesBlock,
   readPage,
   replyRows,
 } from '../src/lib/page-text.mjs';
+import { blindSeats, readingRules } from '../src/lib/reading.mjs';
+import { secondCap, secondQuestions } from '../src/lib/second-reader.mjs';
 import {
   applyConfirmations,
   collectUnits,
   dropSource,
+  firstAsk,
   fitUnits,
   gapsFor,
   isOurGap,
   judge,
   PAGE_CHARS,
   pageCount,
-  pagesOf,
+  pagesIn,
   partOverdue,
   pickDay,
   remember,
   secondItems,
+  secondTries,
+  settleOrHide,
   sheetCovered,
   unchanged,
   upgradeQueue,
@@ -99,7 +101,17 @@ function plan(today, attemptsPath, againPath) {
     return pages.get(url);
   };
   const seen = readJson(SEEN, {});
-  const again = againPath ? readJson(againPath, []) : [];
+  const again = [
+    ...new Set([
+      ...(againPath ? readJson(againPath, []) : []),
+      ...secondTries(
+        existsSync(UPGRADES) ? read(UPGRADES) : '',
+        units,
+        loadUnsettled(),
+        today,
+      ),
+    ]),
+  ];
   const picked = pickDay(units, seen, attempts, today, again).map((u) => ({
     ...(again.includes(u.key) && { again: true }),
     key: u.key,
@@ -126,11 +138,6 @@ function plan(today, attemptsPath, againPath) {
     `plan: ${picked.length} unit(s), ${pages.size} page(s) of ${pageCount(units)} to open`,
   );
 }
-
-/** The pages of some units, each once. */
-const pagesIn = (units) => [
-  ...new Map(units.flatMap((u) => u.pages).map((pg) => [pg.n, pg])).values(),
-];
 
 // Three at a time: the free comparisons open more pages than one reader gets through.
 async function render() {
@@ -195,55 +202,39 @@ function ask(today) {
     RESULTS,
     p.units.flatMap((u) => u.same ?? []),
   );
-  const claims = units.flatMap((u) => u.claims.map((c) => ({ c, u })));
-  const asked = claims.map(({ c, u }, i) => ({
-    id: i + 1,
-    vendor: c.name ?? c.vendor,
-    field: c.field,
-    value: c.value,
-    ...(answerOf(c.field, c.value) && {
-      question: question(c.field, c.value),
-    }),
-    pages: pagesOf(u, c).map((pg) => pg.n),
-  }));
-  const gaps = p.gaps.map((g, i) => ({
-    id: `g${i + 1}`,
-    vendor: g.vendor,
-    pages: pagesIn(units)
-      .filter((pg) => g.urls.includes(pg.url))
-      .map((pg) => pg.n),
-    asks: fieldLabel(g.field),
-    field: g.field,
-  }));
-  // Each kind of gap question once, not once per vendor.
-  const asks = Object.fromEntries(
-    [...new Set(p.gaps.map((g) => g.field))].map((f) => [f, question(f)]),
+  const ask1 = firstAsk(units, p.gaps);
+  const chars = pagesIn(units).reduce((n, pg) => n + pageOf(pg).text.length, 0);
+  const PAGES = pagesBlock(
+    pagesIn(units).map((pg) => ({ n: pg.n, url: pg.url, page: pageOf(pg) })),
   );
+  // A report's first reader has to say whether the page agrees with us, so it is never blind.
+  const blind = blindSeats() && !p.report;
+  const items = blind ? blindItems(units, p.gaps) : [];
+  writeJson(PLAN, { ...p, blind });
   writeFileSync(
     join(DIR, 'ask1.txt'),
-    fill(read('ops/prompts/verify.md'), {
-      TODAY: today,
-      READING: read('ops/prompts/_reading.md').trim(),
-      CLAIMS: asked.map((a) => JSON.stringify(a)).join('\n'),
-      GAPS: gaps.length
-        ? `${JSON.stringify(asks, null, 1)}\n${gaps.map((g) => JSON.stringify(g)).join('\n')}`
-        : 'none',
-      PAGES: pagesBlock(
-        pagesIn(units).map((pg) => ({
-          n: pg.n,
-          url: pg.url,
-          page: pageOf(pg),
-        })),
-      ),
-    }),
+    blind
+      ? fill(read('ops/prompts/verify-second.md'), {
+          TODAY: today,
+          READING: readingRules(ask1.fields),
+          QUESTIONS: JSON.stringify(secondQuestions(items), null, 1),
+          PAGES,
+        })
+      : fill(read('ops/prompts/verify.md'), {
+          TODAY: today,
+          READING: readingRules(ask1.fields),
+          CLAIMS: ask1.CLAIMS,
+          GAPS: ask1.GAPS,
+          PAGES,
+        }),
   );
-  const chars = pagesIn(units).reduce((n, pg) => n + pageOf(pg).text.length, 0);
   console.log(
     JSON.stringify({
-      claims: asked.length,
+      claims: ask1.count,
       pages: pagesIn(units).length,
       same: p.units.length - units.length,
       chars,
+      ...(blind && { model: 'sonnet', cap: secondCap(chars, items.length) }),
     }),
   );
 }
@@ -268,12 +259,21 @@ function ingest(file) {
     process.exit(1);
   }
   const p = readJson(PLAN);
+  const first = p.blind
+    ? asVerdicts(
+        blindItems(
+          p.units.filter((u) => !u.same),
+          p.gaps,
+        ),
+        rows,
+      )
+    : rows;
   const ids = p.units
     .filter((u) => !u.same)
     .flatMap((u) => u.claims.map((c) => c.id));
   writeJson(RESULTS, [
     ...p.units.flatMap((u) => u.same ?? []),
-    ...rows.map((r) => ({
+    ...first.map((r) => ({
       ...r,
       id: /^g\d+$/.test(r?.id)
         ? p.gaps[Number(r.id.slice(1)) - 1]?.id
@@ -298,11 +298,34 @@ function pending() {
     ...i,
     ...(i.change && { fact: fact.get(i.key) }),
   }));
+  // Both seats blind: the second reading gets the very same questions, so it can't be steered by what the first one said.
+  const all = p.blind
+    ? blindItems(
+        p.units.filter((u) => !u.same),
+        p.gaps,
+      ).map(({ key, field, statement, pages: on }) => ({
+        key,
+        field,
+        statement,
+        urls: on.map((pg) => pg.url),
+        fact: items.find((i) => i.key === key)?.fact,
+      }))
+    : null;
   writeJson(ITEMS, {
     items,
+    ...(all && { all }),
     pages: [...files].map(([url, text_file]) => ({ url, text_file })),
   });
   console.log(items.length);
+}
+
+const UNSETTLED = 'data/unsettled.yaml';
+function writeUnsettled(rows) {
+  writeFileSync(
+    UNSETTLED,
+    `# Answers two readings a week apart couldn't settle: the site shows "Not verified" and the question to ask the vendor. Written by\n# scripts/verify-desk.mjs; a row goes as soon as both readers agree.\n${stringify(rows)}`,
+  );
+  return UNSETTLED;
 }
 
 function apply(today) {
@@ -391,6 +414,16 @@ function apply(today) {
     })),
   ];
   const fixed = report.confirmed.map((id) => asRow(id, ''));
+  const hidden = loadUnsettled();
+  const open2 = settleOrHide(
+    hidden,
+    queueText,
+    queue.filter((q) => !q.reason.startsWith('May now be published')),
+    fixed,
+    today,
+  );
+  if (JSON.stringify(open2) !== JSON.stringify(hidden))
+    report.files_changed.push(writeUnsettled(open2));
   const after = upgradeQueue(queueText, queue, fixed, today);
   if (after !== queueText) {
     writeFileSync(UPGRADES, after);
@@ -435,6 +468,10 @@ function applyValues(today) {
       const at = log.indexOf('\n- date:') + 1;
       if (at <= 0) throw new Error('no changelog');
       writeFileSync(p.file, text);
+      const left = loadUnsettled().filter(
+        (u) => u.vendor !== p.vendor || u.field !== p.field,
+      );
+      if (left.length !== loadUnsettled().length) writeUnsettled(left);
       writeFileSync(
         CHANGELOG,
         log.slice(0, at) + changelogEntry(today, p) + log.slice(at),

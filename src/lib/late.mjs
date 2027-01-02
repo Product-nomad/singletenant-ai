@@ -13,6 +13,7 @@ export const WARN_DAYS = 14;
 export const LATE_LIMIT = 1 / 3;
 export const RECHECKING = 'Being re-checked';
 export const RECHECKING_NOTE = `${RECHECKING}: our last check is ${LATE_DAYS} days old or more.`;
+export const LATE_NOTICE = `This site's daily update is overdue. Some answers and counts here may rest on checks more than ${LATE_DAYS} days old, so confirm them with the vendor.`;
 /** For a reader, above a list of late answers. */
 export const RECHECKING_WHY = `We last checked these answers ${LATE_DAYS} days ago or more, so they aren't shown until we have read their sources again. The wait is ours, not the vendor's.`;
 
@@ -124,7 +125,31 @@ const without = (v, late) => {
 /** A vendor (src/schemas/vendor.mjs) as the site may show it on `today`. The input is never changed. */
 export function withoutLate(v, today) {
   const late = lateAnswers(v, today);
-  if (!late.length) return { ...v, being_rechecked: [] };
+  return late.length ? hide(v, late) : { ...v, being_rechecked: [] };
+}
+
+/**
+ * Answers the readers couldn't settle in two tries about a week apart (data/unsettled.yaml; Simon, 2 Jan 2027) read "Not verified",
+ * with the question to ask the vendor, until both readers agree. `rows`: [{ vendor, field }]. What rests on one goes with it.
+ */
+export function withoutUnsettled(v, rows) {
+  const fields = rows.filter((r) => r.vendor === v.slug).map((r) => r.field);
+  if (!fields.length) return v;
+  const resting = SOVEREIGN_RESTS_ON.some((f) => fields.includes(f))
+    ? (v.sovereign_for ?? []).map((j) => `sovereign_for.${j}`)
+    : [];
+  const gone = [...fields, ...resting];
+  const { being_rechecked: _, ...out } = hide(
+    v,
+    gone.map((field) => ({ field })),
+  );
+  return {
+    ...out,
+    sources: (v.sources ?? []).filter((s) => !gone.includes(s.field)),
+  };
+}
+
+function hide(v, late) {
   const { gone, shared } = without(v, late);
   const out = { ...v, ...shared };
   if (gone.has('pricing'))
@@ -149,8 +174,10 @@ export function recordWithoutLate(r, today) {
     out.pricing = { model: 'unknown', public: 'unknown', ...NO_EVIDENCE };
   if (gone.has('isolation'))
     out.isolation = { level: 'unknown', ...NO_EVIDENCE };
-  if (gone.has('sovereignty.parent_jurisdiction'))
+  if (gone.has('sovereignty.parent_jurisdiction')) {
     out.parent_jurisdiction = 'unknown';
+    delete out.company;
+  }
   if (gone.has('sovereignty.data_residency_guarantee'))
     out.data_residency = { level: 'unknown', ...NO_EVIDENCE };
   if (gone.has('renamed')) delete out.renamed;

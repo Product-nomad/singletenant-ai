@@ -25,7 +25,8 @@
     "freshness": "node scripts/freshness.mjs",
     "data-gates": "node scripts/data-gates.mjs",
     "changes": "node scripts/changes.mjs",
-    "md-parity": "node scripts/md-parity.mjs"
+    "md-parity": "node scripts/md-parity.mjs",
+    "same-text": "node scripts/same-text.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",

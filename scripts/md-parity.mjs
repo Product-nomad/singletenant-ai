@@ -3,7 +3,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { buildDay } from '../src/lib/build-day.mjs';
-import { withoutLate } from '../src/lib/late.mjs';
+import { loadCompanies, loadUnsettled } from '../src/lib/change-log.mjs';
+import { companyFor } from '../src/lib/companies.mjs';
+import { withoutLate, withoutUnsettled } from '../src/lib/late.mjs';
 import {
   guideParity,
   textParity,
@@ -19,7 +21,12 @@ const check = (name, list) => {
 };
 let n = 0;
 for (const file of readVendors('src/content/vendors')) {
-  const v = withoutLate(file, buildDay());
+  const shown = withoutLate(
+    withoutUnsettled(file, loadUnsettled()),
+    buildDay(),
+  );
+  const top = shown.sovereignty.parent_jurisdiction;
+  const v = { ...shown, company: companyFor(loadCompanies(), shown.slug, top) };
   check(
     `vendors/${v.slug}.md`,
     vendorParity(

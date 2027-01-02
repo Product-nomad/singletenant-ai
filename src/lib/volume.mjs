@@ -3,7 +3,9 @@
 // and a qualified PR that would exceed it waits for the next week.
 import { isoWeek } from './brief.mjs';
 
-export const LIMITS = { article: 1, brief: 1, vendor: 3, review: 2 };
+// Vendors: 14 while the queue of docs/CANDIDATES.md is cleared, two a day (Simon, 2 Jan 2027). Afterwards the desk runs once a week
+// again, so it can't come near this.
+export const LIMITS = { article: 1, brief: 1, vendor: 14, review: 2 };
 
 const labelNames = (labels) =>
   (labels ?? []).map((l) => (typeof l === 'string' ? l : l.name));

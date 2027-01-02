@@ -3,7 +3,15 @@
 // every fact's source URL and check date, and gaps written as "Not verified" (unconfirmed, never "no").
 // Served as /<path>.md with X-Robots-Tag: noindex (public/_headers, worker/index.mjs).
 
+import { blogMarkdown } from './blog-statements.mjs';
 import { buildDay } from './build-day.mjs';
+import {
+  lookedWords,
+  OWNED_BY,
+  ownerWords,
+  SIGNS_WITH,
+  signsWords,
+} from './companies.mjs';
 import {
   CATEGORY_LABELS,
   CERT_LABELS,
@@ -131,18 +139,37 @@ export const vendorFacts = (d) => {
       url: s.evidence_url,
       verified: s.verified,
     },
-    {
-      section: 'Sovereignty',
-      label: 'Parent jurisdiction',
-      value: or(
-        'sovereignty.parent_jurisdiction',
-        s.parent_jurisdiction === 'unknown'
-          ? NOT_VERIFIED
-          : `${jurisdictionName(s.parent_jurisdiction)} (${s.parent_jurisdiction})`,
-      ),
-      url: s.evidence_url,
-      verified: s.verified,
-    },
+    ...(d.company
+      ? [
+          {
+            section: 'Sovereignty',
+            label: SIGNS_WITH,
+            value: signsWords(d.company),
+            url: d.company.signs_with[0].url,
+            verified: d.company.checked,
+          },
+          {
+            section: 'Sovereignty',
+            label: OWNED_BY,
+            value: ownerWords(d.company),
+            url: d.company.owner?.url ?? d.company.looked[0].url,
+            verified: d.company.checked,
+          },
+        ]
+      : [
+          {
+            section: 'Sovereignty',
+            label: 'Parent jurisdiction',
+            value: or(
+              'sovereignty.parent_jurisdiction',
+              s.parent_jurisdiction === 'unknown'
+                ? NOT_VERIFIED
+                : `${jurisdictionName(s.parent_jurisdiction)} (${s.parent_jurisdiction})`,
+            ),
+            url: s.evidence_url,
+            verified: s.verified,
+          },
+        ]),
     {
       section: 'Sovereignty',
       label: 'Sovereign for',
@@ -180,7 +207,7 @@ const factTable = (facts) =>
 
 /**
  * @param {any} d vendor data after the schema (last_verified derived)
- * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any, questions?: { send: string }[], today?: string, unread?: { what: string, reason: string, tried: string, url: string }[] }} [extra]
+ * @param {{ sheet?: any, archives?: Map<string, string>, sharedParts?: any, questions?: { send: string }[], today?: string, unread?: { what: string, reason: string, tried: string, url: string }[], onBlog?: any[] }} [extra]
  */
 export const vendorMarkdown = (
   d,
@@ -190,6 +217,7 @@ export const vendorMarkdown = (
     sharedParts,
     questions = [],
     unread = [],
+    onBlog = [],
     today = buildDay(),
   } = {},
 ) => {
@@ -239,6 +267,8 @@ export const vendorMarkdown = (
         ]),
       ),
       ...(sheet.notes ?? []).flatMap((n) => ['', `- ${n}`]),
+      '',
+      '- List prices as published, before tax, discounts or commitments. Per GPU-hour is our conversion of the published unit.',
     );
   }
   out.push('', '## Isolation', '', factTable(bySection('Isolation')));
@@ -264,7 +294,13 @@ export const vendorMarkdown = (
         (c) => `- ${CERT_LABELS[c.cert] ?? c.cert}: ${c.scope_note}`,
       ),
     );
+  for (const b of onBlog)
+    out.push('', ...blogMarkdown(b, CERT_LABELS[b.cert] ?? b.cert));
   out.push('', '## Sovereignty', '', factTable(bySection('Sovereignty')));
+  const basis = d.company
+    ? [lookedWords(d.company), d.company.note].filter(Boolean)
+    : [];
+  if (basis.length) out.push('', `${OWNED_BY}: ${basis.join(' ')}`);
   if (d.notes) out.push('', '## Analyst note', '', d.notes.trim());
   if (d.being_rechecked?.length)
     out.push(
@@ -336,7 +372,7 @@ export const jurisdictionsMarkdown = (groups) => {
   const out = [
     '# By jurisdiction',
     '',
-    `Which vendors answer to which law, which are sovereign for a jurisdiction, and who can run workloads there. A jurisdiction appears only when verified data puts a vendor or article in it. Definitions: ${SITE}/methodology/#jurisdiction. HTML: ${SITE}/jurisdictions/`,
+    `Which vendors answer to which law, which are sovereign for a jurisdiction, and who can run workloads there. A jurisdiction appears only when verified data puts a vendor or article in it; parent jurisdiction, regions and sovereign for are defined on the methodology page: ${SITE}/methodology/#jurisdiction. HTML: ${SITE}/jurisdictions/`,
     '',
     'Each vendor link goes to its profile, where every fact carries its source URL and check date.',
   ];
@@ -345,7 +381,7 @@ export const jurisdictionsMarkdown = (groups) => {
     if (g.sovereign.length)
       out.push(`- Sovereign for ${g.name}: ${names(g.sovereign)}`);
     out.push(
-      `- ${g.isBloc ? `Parent in a ${g.name} member state` : `Parent company in ${g.name}`}: ${names(g.parented)}`,
+      `- ${g.isBloc ? `Parent, or company where no parent is named, in a ${g.name} member state` : `Parent company, or company where no parent is named, in ${g.name}`}: ${names(g.parented)}`,
       `- Documented capacity in ${g.name}: ${names(g.capacity)}`,
     );
     for (const a of g.articles)

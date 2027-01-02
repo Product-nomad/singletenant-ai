@@ -69,14 +69,14 @@ const schema = toolSchema({ path: '/shortlist/', name: title, description });
             </select>
           </label>
           <label class="sl-field">
-            <span class="sl-label">Parent company in</span>
+            <span class="sl-label">Company and any parent in</span>
             <select data-f="parent_jurisdiction">
               <option value="">Any country</option>
               {[...PLACES].sort(byName).map((c) => <option value={c}>{jurisdictionName(c)}</option>)}
             </select>
           </label>
           <label class="sl-field">
-            <span class="sl-label">No parent company in</span>
+            <span class="sl-label">No company or parent in</span>
             <select data-f="avoid_parent_jurisdiction">
               <option value="">No limit</option>
               {[...PLACES].sort(byName).map((c) => <option value={c}>{jurisdictionName(c)}</option>)}

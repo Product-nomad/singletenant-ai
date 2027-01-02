@@ -22,6 +22,8 @@ import {
   pickUnits,
   remember,
   secondItems,
+  secondTries,
+  settleOrHide,
   unchanged,
   upgradeQueue,
   withSecond,
@@ -1060,4 +1062,39 @@ test('an answer sent back to both readers comes first, whatever its date, and is
   assert.equal(day.length, CANDIDATES, 'the rest of the day is the oldest');
   const before = pickDay(units, seen, attempts, '2027-01-02').map((u) => u.key);
   assert.ok(!before.includes('mine') && !before.includes('tried'));
+});
+
+test('an answer two tries a week apart can’t settle is hidden, and comes back when both readers agree', () => {
+  const row = (reason, since, field = 'isolation') =>
+    upgradeQueue('', [{ vendor: 'acme', field, url: 'u', reason }], [], since);
+  const open = row('two readers differ', '2027-01-02');
+  const failed = [{ vendor: 'acme', field: 'isolation' }];
+  const units = [
+    { key: 'k', claims: [{ vendor: 'acme', field: 'isolation' }] },
+  ];
+  assert.deepEqual(secondTries(open, units, [], '2027-01-08'), []);
+  assert.deepEqual(secondTries(open, units, [], '2027-01-09'), ['k']);
+  assert.deepEqual(settleOrHide([], open, failed, [], '2027-01-05'), []); // too soon to be a second try
+  const hidden = settleOrHide([], open, failed, [], '2027-01-09');
+  assert.deepEqual(hidden, [
+    { vendor: 'acme', field: 'isolation', since: '2027-01-09' },
+  ]);
+  assert.deepEqual(secondTries(open, units, hidden, '2027-01-10'), []);
+  assert.deepEqual(settleOrHide(hidden, open, [], failed, '2027-02-01'), []);
+  // A part of our own words, or a gap a page may fill, hides nothing.
+  for (const r of ['No source for this part: "x"', 'May now be published: "x"'])
+    assert.deepEqual(
+      settleOrHide([], row(r, '2027-01-02'), failed, [], '2027-01-12'),
+      [],
+    );
+  assert.deepEqual(
+    settleOrHide(
+      [],
+      row('no', '2027-01-02', 'tagline'),
+      [{ vendor: 'acme', field: 'tagline' }],
+      [],
+      '2027-01-12',
+    ),
+    [],
+  );
 });

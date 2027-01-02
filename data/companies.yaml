@@ -1,0 +1,329 @@
+# Who a customer signs with, and who owns that company: two separate facts for every vendor (Simon, 2 Jan 2027). A contract shows
+# where the company you sign with is registered, not who owns it. owner null = we looked in every place under `looked` and no page names
+# a parent company; a person or an investor is not one. basis: what the country rests on (registered = the page says so; register = the
+# company register; address = the address it gives). Every quote is the page's own words, read by two readers on `checked`.
+# Checked by src/schemas/company.mjs. A row is shown only while it agrees with sovereignty.parent_jurisdiction in the vendor's file.
+- vendor: aws-bedrock-provisioned
+  checked: '2027-01-02'
+  signs_with:
+  - for: UK and EU
+    name: Amazon Web Services EMEA SARL
+    country: LU
+    basis: address
+    url: https://aws.amazon.com/agreement/
+    quote: 38 Avenue John F. Kennedy, L-1855, Luxembourg
+  - for: US
+    name: Amazon Web Services, Inc.
+    country: US
+    basis: address
+    url: https://aws.amazon.com/agreement/
+    quote: 410 Terry Avenue North, Seattle, WA 98109-5210 U.S.A.
+  owner:
+    name: Amazon.com, Inc.
+    country: US
+    url: https://aws.amazon.com/legal/aws-emea/
+    quote: Both AWS and AWS Europe are wholly owned subsidiaries of Amazon.com, Inc.
+    register: https://search.gleif.org/#/record/ZXTILKJKG63JELOEG630
+- vendor: azure-openai-ptu
+  checked: '2027-01-02'
+  signs_with:
+  - name: Microsoft Corporation
+    country: US
+    basis: registered
+    url: https://azure.microsoft.com/en-gb/support/legal/subscription-agreement/
+    quote: Microsoft Corporation ("Microsoft", "we", "us", or "our")
+  owner: null
+  looked:
+  - what: its subscription agreement
+    url: https://azure.microsoft.com/en-gb/support/legal/subscription-agreement/
+  - what: the global company register
+    url: https://search.gleif.org/#/record/INR2EJN1ERAN0W5ZP974
+- vendor: baseten
+  checked: '2027-01-02'
+  signs_with:
+  - name: Baseten Labs, Inc.
+    country: US
+    basis: registered
+    url: https://www.baseten.co/dpa/
+    quote: Baseten Labs, Inc., a Delaware corporation
+  owner: null
+  looked:
+  - what: its terms
+    url: https://www.baseten.co/terms-and-conditions/
+  - what: its data processing agreement
+    url: https://www.baseten.co/dpa/
+  - &id001
+    what: the global company register, which has no entry for it
+    url: https://search.gleif.org/
+- vendor: civo
+  checked: '2027-01-02'
+  signs_with:
+  - name: Civo Limited
+    country: GB
+    basis: registered
+    url: https://www.civo.com/legal/terms
+    quote: Civo Limited, a company registered in England and Wales under company number 09568551
+  owner: null
+  looked:
+  - what: its terms
+    url: https://www.civo.com/legal/terms
+  - what: its company page
+    url: https://www.civo.com/about
+  - what: the UK company register
+    url: https://find-and-update.company-information.service.gov.uk/company/09568551/persons-with-significant-control
+  note: The UK register lists one person, not a company, as having control.
+- vendor: coreweave
+  checked: '2027-01-02'
+  signs_with:
+  - name: CoreWeave, Inc.
+    country: US
+    basis: register
+    url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
+    quote: entered into between CoreWeave, Inc. (“CoreWeave”) and the customer
+  owner: null
+  looked:
+  - what: its terms
+    url: https://docs.coreweave.com/policies/terms-of-service/terms-of-use
+  - what: its data processing agreement
+    url: https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement
+  - what: the global company register
+    url: https://search.gleif.org/#/record/984500511DP2B6186053
+- vendor: databricks-model-serving
+  checked: '2027-01-02'
+  signs_with:
+  - name: Databricks, Inc.
+    country: US
+    basis: register
+    url: https://www.databricks.com/legal/mcsa
+    quote: is entered into between Databricks, Inc. (“Databricks”) and Customer
+  owner: null
+  looked:
+  - what: its services agreement
+    url: https://www.databricks.com/legal/mcsa
+  - what: its privacy notice
+    url: https://www.databricks.com/legal/privacynotice
+  - what: the global company register
+    url: https://search.gleif.org/#/record/984500FEDAC7FBD96273
+- vendor: exoscale
+  checked: '2027-01-02'
+  signs_with:
+  - name: Akenes SA
+    country: CH
+    basis: registered
+    url: https://www.exoscale.com/terms/
+    quote: “Supplier” means Akenes SA, Boulevard de Grancy 19A, 1006 Lausanne, Switzerland.
+  owner:
+    name: América Móvil, S.A.B. de C.V.
+    country: MX
+    through: Telekom Austria AG (Austria)
+    url: https://search.gleif.org/#/record/506700B1MXWJD847T776
+    quote: AMERICA MOVIL S A B DE C V (Ultimate Parent)
+    register: https://search.gleif.org/#/record/529900KCNFQU5OJH7L33
+- vendor: fireworks-ai
+  checked: '2027-01-02'
+  signs_with:
+  - name: Fireworks.ai, Inc.
+    country: US
+    basis: address
+    url: https://fireworks.ai/terms-of-service
+    quote: Fireworks.ai, Inc. (including its successors and assigns
+  owner: null
+  looked:
+  - what: its terms
+    url: https://fireworks.ai/terms-of-service
+  - what: its privacy notice
+    url: https://fireworks.ai/privacy-policy
+  - *id001
+- vendor: huggingface-inference-endpoints
+  checked: '2027-01-02'
+  signs_with:
+  - name: Hugging Face, Inc.
+    country: US
+    basis: registered
+    url: https://huggingface.co/terms-of-service
+    quote: Hugging Face, Inc. a Delaware corporation
+  owner: null
+  looked:
+  - what: its terms
+    url: https://huggingface.co/terms-of-service
+  - what: its privacy policy
+    url: https://huggingface.co/privacy
+  - *id001
+- vendor: infercom
+  checked: '2027-01-02'
+  signs_with:
+  - name: Infercom SCS
+    country: LU
+    basis: registered
+    url: https://infercom.ai/legal/
+    quote: 'Registered Office: 29 Boulevard Grande-Duchesse Charlotte, 1331 Luxembourg'
+  owner: null
+  looked:
+  - what: its legal notice
+    url: https://infercom.ai/legal/
+  - what: its company page
+    url: https://infercom.ai/about/
+  - *id001
+  note: Its company page says it is controlled in Europe, with no US parent company, and names its main investors.
+- vendor: modal
+  checked: '2027-01-02'
+  signs_with:
+  - name: Modal Labs, Inc.
+    country: US
+    basis: registered
+    url: https://modal.com/legal/terms
+    quote: Modal Labs, Inc., a Delaware corporation
+  owner: null
+  looked:
+  - what: its terms
+    url: https://modal.com/legal/terms
+  - what: its privacy policy
+    url: https://modal.com/legal/privacy-policy
+  - what: its company page
+    url: https://modal.com/company
+  - what: its record at the US regulator (SEC), which also says Delaware
+    url: https://data.sec.gov/submissions/CIK0002088132.json
+  - *id001
+- vendor: nebius
+  checked: '2027-01-02'
+  signs_with:
+  - for: UK and EU
+    name: Nebius B.V.
+    country: NL
+    basis: register
+    url: https://docs.nebius.com/legal/agreement
+    quote: the contracting entity under this Agreement is Nebius B.V.
+  - for: US
+    name: Nebius Inc.
+    country: not stated
+    basis: not stated
+    url: https://docs.nebius.com/legal/agreement
+    quote: the contracting entity under this Agreement is Nebius Inc.
+  owner:
+    name: Nebius Group N.V.
+    country: NL
+    url: https://search.gleif.org/#/record/7245007BJVUC2IS8OG74
+    quote: Nebius Group N.V. (Ultimate Parent)
+    register: https://search.gleif.org/#/record/549300GGZHJ5Q1B18P93
+- vendor: nscale
+  checked: '2027-01-02'
+  signs_with:
+  - name: Nscale Limited
+    country: GB
+    basis: registered
+    url: https://www.nscale.com/policies/privacy-policy
+    quote: 'Company number: 16925886 (England and Wales)'
+  owner: null
+  looked:
+  - what: its privacy policy
+    url: https://www.nscale.com/policies/privacy-policy
+  - what: its company page
+    url: https://www.nscale.com/about
+  - what: the global company register
+    url: https://search.gleif.org/#/record/529900OXO42KU2FDBO50
+  note: We couldn’t open its customer terms, so this is the company its privacy policy names. The register now calls it Nscale PLC.
+- vendor: nvidia-nim
+  checked: '2027-01-02'
+  signs_with:
+  - name: NVIDIA Corporation
+    country: US
+    basis: register
+    url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/
+    quote: NVIDIA Corporation (“NVIDIA”)
+  owner: null
+  looked:
+  - what: its software licence
+    url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/
+  - what: the global company register
+    url: https://search.gleif.org/#/record/549300S4KLFTLO7GSQ80
+- vendor: ovhcloud
+  checked: '2027-01-02'
+  signs_with:
+  - for: UK and EU
+    name: OVH SAS
+    country: FR
+    basis: registered
+    url: https://www.ovhcloud.com/en-gb/terms-and-conditions/
+    quote: 'Registered office: 2 rue Kellermann, 59100 Roubaix, France'
+  - for: US
+    name: OVH US LLC
+    country: US
+    basis: registered
+    url: https://us.ovhcloud.com/legal/terms-of-service/
+    quote: OVH US LLC dba OVHcloud®, a Delaware limited liability company
+  owner:
+    name: OVH Groupe SA
+    country: FR
+    url: https://www.ovhcloud.com/en-gb/terms-and-conditions/
+    quote: OVH SAS is a subsidiary of OVH Groupe SA
+    register: https://search.gleif.org/#/record/9695001J8OSOVX4TP939
+- vendor: runpod
+  checked: '2027-01-02'
+  signs_with:
+  - name: Runpod, Inc.
+    country: US
+    basis: address
+    url: https://www.runpod.io/legal/terms-of-service
+    quote: Runpod, Inc., 1351 Fairview Blvd Ste A 1134, Delran, NJ 08075
+  owner: null
+  looked:
+  - what: its terms
+    url: https://www.runpod.io/legal/terms-of-service
+  - what: its privacy policy
+    url: https://www.runpod.io/legal/privacy-policy
+  - what: its company page
+    url: https://www.runpod.io/about
+  - *id001
+  note: Its privacy policy mentions “our corporate parent” without naming it. Ask who that is.
+- vendor: scaleway
+  checked: '2027-01-02'
+  signs_with:
+  - name: Scaleway SAS
+    country: FR
+    basis: registered
+    url: https://www.scaleway.com/en/legal-notice/
+    quote: 'SIREN: 433 115 904 RCS Paris'
+  owner:
+    name: iliad Group
+    country: FR
+    url: https://www.scaleway.com/en/about-us/
+    quote: A subsidiary of the iliad Group
+    register: https://search.gleif.org/#/record/969500FZ9BTRZS3JNB97
+- vendor: together-ai
+  checked: '2027-01-02'
+  signs_with:
+  - name: Together Computer, Inc.
+    country: US
+    basis: registered
+    url: https://www.together.ai/terms-of-service
+    quote: Together Computer, Inc., a Delaware corporation
+  owner: null
+  looked:
+  - what: its terms
+    url: https://www.together.ai/terms-of-service
+  - what: its privacy policy
+    url: https://www.together.ai/privacy
+  - what: its company page
+    url: https://www.together.ai/about-us
+  - *id001
+- vendor: vertex-ai-provisioned
+  checked: '2027-01-02'
+  signs_with:
+  - for: UK and most of the EU
+    name: Google Cloud EMEA Limited
+    country: IE
+    basis: address
+    url: https://cloud.google.com/terms/google-entity
+    quote: EMEA except France, Italy and Poland Google Cloud EMEA Limited
+  - for: US
+    name: Google LLC
+    country: US
+    basis: registered
+    url: https://policies.google.com/terms
+    quote: Google LLC organized under the laws of the State of Delaware, USA
+  owner:
+    name: Alphabet Inc.
+    country: US
+    url: https://search.gleif.org/#/record/7ZW8QJWVPR4P1J1KQY45
+    quote: ALPHABET INC. (Ultimate Parent)
+    register: https://search.gleif.org/#/record/5493006MHB84DD0ZWV18

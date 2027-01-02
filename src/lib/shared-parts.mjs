@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { sharedPartsSchema } from '../schemas/shared-parts.mjs';
 import { buildDay } from './build-day.mjs';
-import { isLate, RECHECKING } from './late.mjs';
+import { mayNotState } from './coverage.mjs';
+import { NOT_VERIFIED } from './labels.mjs';
+import { ageOn, isLate, RECHECKING } from './late.mjs';
 import { answerKey } from './shared-parts-check.mjs';
 
 export const CHECKS_FILE = 'data/shared-parts-checks.yaml';
@@ -31,11 +33,21 @@ const ANSWER_LABELS = {
   'no-evidence': 'Not stated',
   withdrawn: RECHECKING,
 };
+/** Two readings a week apart didn't settle a changed page: from here on it is a question for the vendor (Simon, 2 Jan 2027). */
+export const SETTLE_DAYS = 10;
+// Ours to settle, so never "Not stated": the readers couldn't, or a page where the vendor might say it wasn't read.
+const isUnsure = (p) =>
+  !!p.unsettled || (SILENT.has(p.answer) && !!p.uncovered);
+const SILENT = new Set(['no-evidence', 'default-not-stated']);
 export const answerLabel = (p) =>
-  p.limit ? `${ANSWER_LABELS[p.answer]}: ${p.limit}` : ANSWER_LABELS[p.answer];
+  isUnsure(p)
+    ? NOT_VERIFIED
+    : p.limit
+      ? `${ANSWER_LABELS[p.answer]}: ${p.limit}`
+      : ANSWER_LABELS[p.answer];
 
-const isOpen = (p) => p.answer === 'no-evidence';
-const inDoubt = (p) => !!p.flag || p.answer === 'withdrawn';
+const isOpen = (p) => p.answer === 'no-evidence' || !!p.unsettled;
+const inDoubt = (p) => (!!p.flag && !p.unsettled) || p.answer === 'withdrawn';
 /** Parts answered, for our own use: never shown on a public page. */
 export const evidenceCount = (d) =>
   d.parts.filter((p) => !isOpen(p) && !inDoubt(p)).length;
@@ -63,7 +75,7 @@ export const partLists = (d) =>
     .map(([h, ps]) => [h, list(ps)]);
 
 export const SHARED_INTRO =
-  'Pilot. Each answer is what you get by default, taken from the vendor\'s own pages; none is an independent check. "Not stated" means we found no public evidence on the pages listed; it doesn\'t mean the part is shared.';
+  'Pilot. Each answer is what you get by default, taken from the vendor\'s own pages; none is an independent check. "Not stated" means we found no public evidence on the pages listed; it doesn\'t mean the part is shared. "Not verified" means we haven\'t read every page where the vendor might say it, or couldn\'t settle what it says.';
 
 /** The main product, then the second view when there is one. */
 export const views = (d) => [
@@ -122,7 +134,7 @@ export const sharedPartQuestions = (d, vendorName) =>
       section: 'shared',
       question: QUESTIONS[p.part](productName(view, vendorName)),
       note: 'No public evidence found.',
-      since: p.first_looked,
+      since: p.first_looked ?? p.flag?.since,
       send: SEND[p.part](productName(view, vendorName)),
     })),
   );
@@ -159,9 +171,11 @@ export function loadSharedParts(
   today = buildDay(),
   checks = readChecks(),
   files = readSharedParts(),
+  covered = (vendor) => mayNotState(vendor, today),
 ) {
   const out = new Map();
   for (const d of files) {
+    const uncovered = !covered(d.vendor);
     const apply = (viewId, ps) =>
       ps.map((p) => {
         const written = p.checked ?? d.checked;
@@ -170,7 +184,13 @@ export function loadSharedParts(
         const c = checks[answerKey(d.vendor, viewId, p.part)];
         const own = c?.checked === written ? c : null; // a result for an older reading of the page says nothing
         const read = own && own.read > written ? own.read : written;
-        const part = { ...p, read, flag: own?.flag };
+        const part = {
+          ...p,
+          read,
+          flag: own?.flag,
+          uncovered,
+          unsettled: !!own?.flag && ageOn(own.flag.since, today) >= SETTLE_DAYS,
+        };
         return !isLate(read, today)
           ? part
           : { part: p.part, answer: 'withdrawn', read, sources: [], notes: [] };
@@ -197,7 +217,9 @@ const partMarkdown = (view, level) => (p) => [
   '',
   ...(p.flag
     ? [
-        `**Being re-checked:** ${FLAG_TEXT[p.flag.why]} (seen ${p.flag.since}). Last confirmed ${p.read}.`,
+        p.unsettled
+          ? `**Not verified:** ${FLAG_TEXT[p.flag.why]} (seen ${p.flag.since}), and two readings didn't settle it. What follows is what we had last confirmed, on ${p.read}.`
+          : `**Being re-checked:** ${FLAG_TEXT[p.flag.why]} (seen ${p.flag.since}). Last confirmed ${p.read}.`,
         '',
       ]
     : []),
@@ -268,7 +290,11 @@ const CELLS = {
 };
 const DOUBT = 'Being re-checked';
 export const cell = (p) => {
-  const [word, more] = inDoubt(p) ? [DOUBT] : CELLS[p.answer];
+  const [word, more] = inDoubt(p)
+    ? [DOUBT]
+    : isUnsure(p)
+      ? [NOT_VERIFIED]
+      : CELLS[p.answer];
   return { word, more };
 };
 export const CELL_KEY = [
@@ -281,6 +307,10 @@ export const CELL_KEY = [
   [
     'Not stated',
     "We found no public answer. It doesn't mean shared. Ask the vendor.",
+  ],
+  [
+    NOT_VERIFIED,
+    "We couldn't read every page where the vendor might say it, or couldn't settle what it says. Ask the vendor.",
   ],
 ];
 
@@ -338,6 +368,7 @@ export function overview(data, names) {
   );
   const all = rows.flatMap((r) => r.cells);
   const silent = all.filter((c) => c.word === 'Not stated').length;
+  const unsure = all.filter((c) => c.word === NOT_VERIFIED).length;
   const doubt = rows.some((r) => around(r).some((c) => c.word === DOUBT));
   const n = rows.length;
   const k = promise.length;
@@ -354,13 +385,14 @@ export function overview(data, names) {
       only: only.length,
       answers: all.length,
       silent,
+      unsure,
     },
     holds,
     headline: holds
       ? `${who}, by default, that the network, storage or control plane is yours alone`
       : 'What AI hosts publicly promise is yours alone',
     basis: `${gpu.length} of the ${n} do promise GPUs, or other AI chips, that only you use.${only.length ? ` For ${only.length} of those ${gpu.length}, it is the only one of the eight parts they promise is yours alone: ${listNames(only.map((r) => r.name))}.` : ''}`,
-    gaps: `Across all vendors, ${silent} of the ${all.length} answers are "Not stated".`,
+    gaps: `Across all vendors, ${silent} of the ${all.length} answers are "Not stated" and ${unsure} are "Not verified".`,
   };
 }
 
@@ -370,7 +402,14 @@ export const OVERVIEW_NOTES = [
   "Each answer is what the vendor's pages say you get by default. We didn't test any of it.",
   "Vendors are in alphabetical order. This is not a ranking, and we give no scores: a vendor that says less isn't necessarily sharing more.",
   'Infercom runs on SambaNova chips instead of GPUs; its GPU answer is about those chips.',
+  'We re-read the sources every month. If one has changed, the answer says "Being re-checked" until it is settled.',
 ];
+export const GAPS_MEAN = 'Neither is an answer from the vendor.';
+export const NOT_SHARED = "It doesn't mean shared.";
+export const LEFT_OUT_WHY =
+  'This page compares one kind of product: the vendor runs a model for you, on capacity set aside for you. These vendors sell something else.';
+export const COREWEAVE_LEFT_OUT =
+  "a different product, so its answers are on CoreWeave's own page only.";
 
 /** @param {ReturnType<typeof overview>} o @param {Map<string, string>} names */
 export const overviewMarkdown = (o, names) =>
@@ -381,7 +420,7 @@ export const overviewMarkdown = (o, names) =>
     '',
     o.basis,
     '',
-    o.gaps,
+    `${o.gaps} ${GAPS_MEAN} **${NOT_SHARED}**`,
     '',
     '## What the words mean',
     '',
@@ -400,9 +439,12 @@ export const overviewMarkdown = (o, names) =>
     '',
     '## Vendors left out',
     '',
+    LEFT_OUT_WHY,
+    '',
     ...LEFT_OUT.map(
       (g) => `- ${listNames(g.vendors.map((v) => names.get(v)))}: ${g.why}`,
     ),
+    `- CoreWeave's Kubernetes service: ${COREWEAVE_LEFT_OUT}`,
     '',
     `The quotes, sources and check dates behind each answer are on the vendor pages. HTML: https://singletenant.ai${OVERVIEW_PATH}`,
     '',

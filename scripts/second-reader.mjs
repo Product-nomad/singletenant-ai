@@ -4,7 +4,7 @@
 //   plan <base>          what this worktree changes against <base> -> .verify/second-items.json; prints how many need a reader
 //   render               the pages in full -> .verify/pages/second-<n>.txt (the reader, no keys)
 //   ask <today>          -> .verify/ask2.txt; prints {"model","cap","items","waiting"}
-//   ingest <claude.json> -> .verify/second-answers.json
+//   ingest <claude.json> [again] -> .verify/second-answers.json; for a new vendor the same questions are read twice ("readings": 2)
 //   enforce <base> <today>  puts back every change without a second reader's agreement; prints {"agreed","held","dropped"}
 import { execFileSync } from 'node:child_process';
 import {
@@ -15,7 +15,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 import {
   answerLabel,
   answerOf,
@@ -25,11 +25,24 @@ import {
   isGap,
 } from '../src/lib/answers.mjs';
 import {
+  howRead,
+  loadMustRead,
+  mayNotState,
+  record,
+} from '../src/lib/coverage.mjs';
+import {
+  bothReadings,
+  companyStatements,
+  pagesMissing,
+  withoutVendor,
+} from '../src/lib/new-vendor.mjs';
+import {
   fill,
   pagesBlock,
   readPage,
   replyRows,
 } from '../src/lib/page-text.mjs';
+import { newVendorReaders, readingRules } from '../src/lib/reading.mjs';
 import {
   disagreement,
   fitItems,
@@ -45,6 +58,11 @@ const at = (f) => join(DIR, f);
 const ITEMS = at('second-items.json');
 const ASKED = at('second-asked.json');
 const ANSWERS = at('second-answers.json');
+const FIRST = at('second-answers-1.json');
+const COMPANIES = 'data/companies.yaml';
+const MUST_READ = 'data/must-read.yaml';
+const COVERAGE = 'data/coverage.yaml';
+const NO_EVIDENCE = 'data/no-evidence.yaml';
 const FACTS =
   /^(src\/content\/vendors|data\/pricing|data\/shared-parts)\/[^/]+\.yaml$/;
 const read = (p) => readFileSync(p, 'utf8');
@@ -125,6 +143,34 @@ function datedItems(c) {
     })
     .filter((i) => i.statement || !isGap(i.to));
 }
+/** A new vendor: the pages it must have and who a buyer signs with, for the same two readings. Null for anything else. */
+function newVendor(c) {
+  if (c.kind !== 'vendor' || c.before !== null || c.whole || !c.after)
+    return null;
+  const { slug } = parse(c.after);
+  const rows = existsSync(COMPANIES) ? (parse(read(COMPANIES)) ?? []) : [];
+  const list = loadMustRead()[slug];
+  return {
+    slug,
+    list,
+    pages: [...new Set(Object.values(list ?? {}).flat())].filter((u) =>
+      /^https:\/\//.test(u),
+    ),
+    company: companyStatements(rows.find((r) => r.vendor === slug)).map(
+      ({ statement, urls }, n) => ({
+        key: `${COMPANIES}#${slug}.${n}`,
+        fact: `${COMPANIES}#${slug}.${n}`,
+        name: nameOf(c),
+        field: 'company',
+        value: statement,
+        urls,
+        to: 'yes',
+        change: false,
+        statement,
+      }),
+    ),
+  };
+}
 const nameOf = (c) => {
   const d = parse(c.after);
   return d.name ?? d.vendor ?? c.file;
@@ -172,7 +218,7 @@ function earned(c, text, answers, undated) {
 const commands = {
   plan(base) {
     mkdirSync(at('pages'), { recursive: true });
-    for (const f of [ITEMS, ASKED, ANSWERS]) rmSync(f, { force: true });
+    for (const f of [ITEMS, ASKED, ANSWERS, FIRST]) rmSync(f, { force: true });
     const all = changes(base);
     const items = all.flatMap((c) =>
       c.whole
@@ -198,9 +244,23 @@ const commands = {
     for (const c of all)
       if (!c.whole)
         items.push(...datedItems(c).filter((i) => !asked.has(i.key)));
-    const urls = [...new Set(items.flatMap((i) => i.urls))];
+    const fresh = all.map(newVendor).filter(Boolean);
+    items.push(...fresh.flatMap((v) => v.company));
+    const urls = [
+      ...new Set([
+        ...items.flatMap((i) => i.urls),
+        ...fresh.flatMap((v) => v.pages),
+      ]),
+    ];
     save(ITEMS, {
       items,
+      fresh: fresh.length,
+      // The rulebook isn't in the live readers yet, so it never helps to change an answer that is already published.
+      only_new: items.every((i) =>
+        fresh.some(
+          (v) => i.key.includes(`/${v.slug}.yaml`) || v.company.includes(i),
+        ),
+      ),
       pages: urls.map((url, n) => ({
         url,
         text_file: at(`pages/second-${n + 1}.txt`),
@@ -227,7 +287,23 @@ const commands = {
   },
 
   ask(today) {
-    const { items, pages } = json(ITEMS);
+    const { items, pages, all, fresh, only_new } = json(ITEMS);
+    // Both seats blind (src/lib/blind-pair.mjs): the same prompt, read a second time.
+    if (all) {
+      const ask = read(at('ask1.txt'));
+      save(ASKED, { items: all, waiting: [] });
+      writeFileSync(at('ask2.txt'), ask);
+      console.log(
+        JSON.stringify({
+          model: 'sonnet',
+          cap: secondCap(ask.length, all.length),
+          chars: ask.length,
+          items: all.length,
+          waiting: 0,
+        }),
+      );
+      return;
+    }
     const files = new Map(pages.map((p) => [p.url, p.text_file]));
     const cache = new Map();
     const pageOf = (url) => {
@@ -252,7 +328,10 @@ const commands = {
       at('ask2.txt'),
       fill(read('ops/prompts/verify-second.md'), {
         TODAY: today,
-        READING: read('ops/prompts/_reading.md').trim(),
+        READING: readingRules(
+          [...new Set(fit.items.map((i) => i.field))],
+          fresh && only_new ? newVendorReaders() : undefined,
+        ),
         QUESTIONS: JSON.stringify(secondQuestions(fit.items), null, 1),
         PAGES: pagesBlock(fit.pages),
       }),
@@ -264,11 +343,12 @@ const commands = {
         chars: fit.chars,
         items: fit.items.length,
         waiting: fit.waiting.length,
+        readings: fresh ? 2 : 1,
       }),
     );
   },
 
-  ingest(file) {
+  ingest(file, again) {
     const rows = replyRows(json(file, null));
     if (!rows) {
       console.log('second reader: no usable reply; nothing counts as agreed');
@@ -291,7 +371,20 @@ const commands = {
       answers[item.key] = a;
       if (item.fact) answers[item.fact] = a;
     });
-    save(ANSWERS, answers);
+    if (!json(ITEMS).fresh) save(ANSWERS, answers);
+    else if (!again) save(FIRST, answers);
+    else {
+      const first = json(FIRST, {});
+      save(
+        ANSWERS,
+        Object.fromEntries(
+          Object.entries(answers).map(([k, a]) => [
+            k,
+            bothReadings(first[k], a),
+          ]),
+        ),
+      );
+    }
     console.log(`second reader: ${items.length} question(s) answered`);
   },
 
@@ -303,6 +396,13 @@ const commands = {
     const dropped = [];
     const undone = [];
     const undated = [];
+    const files = new Map(
+      json(ITEMS, { pages: [] }).pages.map((pg) => [pg.url, pg.text_file]),
+    );
+    const how = (url) => {
+      const f = files.get(url);
+      return howRead(readPage(f && existsSync(f) ? read(f) : ''));
+    };
     const putBack = (c) => {
       if (c.before === null) rmSync(c.file, { force: true });
       else writeFileSync(c.file, c.before);
@@ -317,6 +417,15 @@ const commands = {
       const isNew = c.before === null;
       let text = c.after;
       const bad = [];
+      const added = newVendor(c);
+      if (added)
+        bad.push(
+          ...pagesMissing(added.list, how).map((why) => ({
+            key: c.file,
+            what: nameOf(c),
+            why,
+          })),
+        );
       for (const x of c.changes) {
         const what = `${nameOf(c)}, ${fieldLabel(x.field)}`;
         // A new profile's own words, and what it leaves "not verified", replace nothing that is published.
@@ -353,6 +462,14 @@ const commands = {
           bad.push({ key: c.file, what: nameOf(c), why: e.message });
         }
       }
+      if (added && !bad.length) {
+        try {
+          text = settle(added, text, answers, dropped, nameOf(c));
+          keep(added, today, how);
+        } catch (e) {
+          bad.push({ key: c.file, what: nameOf(c), why: e.message });
+        }
+      }
       if (bad.length) {
         held.push(...bad);
         putBack(c);
@@ -366,6 +483,51 @@ const commands = {
     console.log(JSON.stringify(report));
   },
 };
+
+const PARENT = 'sovereignty.parent_jurisdiction';
+/** Who you sign with and the owner's country stand or fall together: a new vendor shows both, or neither. */
+function settle(v, text, answers, dropped, name) {
+  const why =
+    v.company.map((i) => answers?.[i.key]?.why).find(Boolean) ??
+    (v.company.length ? '' : 'no row in data/companies.yaml');
+  const gone =
+    (parse(text).sovereignty?.parent_jurisdiction ?? 'unknown') === 'unknown';
+  if (!why && !gone) return text;
+  if (v.company.length)
+    writeFileSync(COMPANIES, withoutVendor(read(COMPANIES), v.slug));
+  if (gone) return text;
+  dropped.push({
+    key: `${v.slug}#${PARENT}`,
+    what: `${name}, the company you sign with and its owner`,
+    why,
+  });
+  return dropAnswer(text, PARENT);
+}
+
+/** The reading of its pages goes on record. "We looked and found none" is only said when we looked everywhere. */
+function keep(v, today, how) {
+  const head = read(COVERAGE).match(/^(#.*\n)*/)[0];
+  const pages = record(
+    parse(read(COVERAGE)).pages ?? {},
+    today,
+    Object.fromEntries(v.pages.map((u) => [u, how(u)])),
+  );
+  const sorted = Object.fromEntries(
+    Object.entries(pages).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  writeFileSync(
+    COVERAGE,
+    head + stringify({ pages: sorted }, { lineWidth: 0 }),
+  );
+  if (!mayNotState(v.slug, today) && existsSync(NO_EVIDENCE))
+    writeFileSync(NO_EVIDENCE, withoutVendor(read(NO_EVIDENCE), v.slug));
+  const f = '.autopilot-commits.json';
+  if (!existsSync(f)) return;
+  const list = JSON.parse(read(f));
+  const at = list.find((c) => c.paths?.some((p) => p.includes(v.slug)));
+  if (at) at.paths = [...new Set([...at.paths, COVERAGE])];
+  writeFileSync(f, JSON.stringify(list));
+}
 
 /** The public change log and the desks' queues say nothing about a change that was put back. */
 function tidy(base, files) {
@@ -407,7 +569,9 @@ function tidy(base, files) {
   );
   for (const f of [
     'data/no-evidence.yaml',
-    ...(profileGone ? ['docs/CANDIDATES.md'] : []),
+    ...(profileGone
+      ? ['docs/CANDIDATES.md', COMPANIES, MUST_READ, COVERAGE]
+      : []),
   ]) {
     const t = was(base, f);
     if (t !== null && existsSync(f)) writeFileSync(f, t);

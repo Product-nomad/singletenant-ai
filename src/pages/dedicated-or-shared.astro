@@ -7,8 +7,12 @@ import { formatVerified } from '../lib/dates.mjs';
 import { sharedPartsSchema } from '../lib/schema.mjs';
 import {
   CELL_KEY,
+  COREWEAVE_LEFT_OUT,
+  GAPS_MEAN,
   LEFT_OUT,
+  LEFT_OUT_WHY,
   loadSharedParts,
+  NOT_SHARED,
   OVERVIEW_INTRO,
   OVERVIEW_NOTES,
   OVERVIEW_PATH,
@@ -49,7 +53,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
       <h1 class="m-0 mb-4">{o.headline}</h1>
       <p class="lead">{OVERVIEW_INTRO}</p>
       <p class="lead" data-basis>{o.basis}</p>
-      <p class="lead">{o.gaps} That means we found no public answer. <strong>It doesn't mean shared.</strong></p>
+      <p class="lead">{o.gaps} {GAPS_MEAN} <strong>{NOT_SHARED}</strong></p>
 
       <h2 id="key">What the words mean</h2>
       <dl class="key">
@@ -89,12 +93,11 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
       <h2 id="read">How to read this</h2>
       <ul>
         {OVERVIEW_NOTES.map((n) => <li>{n}</li>)}
-        <li>We re-read the sources every month. If one has changed, the answer says "Being re-checked" until it is settled.</li>
         <li>Work for a vendor, or know a public source? <a href="/corrections/#form">Send it to us</a>.</li>
       </ul>
 
       <h2 id="left-out">Vendors left out</h2>
-      <p>This page compares one kind of product: the vendor runs a model for you, on capacity set aside for you. These vendors sell something else.</p>
+      <p>{LEFT_OUT_WHY}</p>
       <ul>
         {LEFT_OUT.map((g) => (
           <li>
@@ -103,7 +106,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
             ))}: {g.why}
           </li>
         ))}
-        <li><a href="/vendors/coreweave/#shared-parts">CoreWeave's Kubernetes service</a>: a different product, so its answers are on CoreWeave's own page only.</li>
+        <li><a href="/vendors/coreweave/#shared-parts">CoreWeave's Kubernetes service</a>: {COREWEAVE_LEFT_OUT}</li>
       </ul>
     </div>
   </section>
@@ -164,6 +167,7 @@ const kind = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, '-');
   }
 
   [data-kind='not-stated'],
+  [data-kind='not-verified'],
   [data-kind='being-re-checked'] {
     color: var(--color-mute);
     font-weight: 400;

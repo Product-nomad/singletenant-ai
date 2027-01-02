@@ -5,6 +5,7 @@
 // Progressive enhancement: the full table renders statically; the filter
 // bar ships `hidden` and is revealed by the enhancement script. With JS
 // disabled the reader gets the complete matrix, never a broken filter.
+import { topWords } from '../lib/companies.mjs';
 import {
   alternateNames,
   CATEGORY_LABELS,
@@ -263,7 +264,7 @@ const pricingLabel = (model: string) =>
               )}
               {data.sovereignty.parent_jurisdiction !== 'unknown' && (
                 <span class="jurisdiction">
-                  ({jurisdictionName(data.sovereignty.parent_jurisdiction)} parent)
+                  ({topWords(data.company, data.sovereignty.parent_jurisdiction)})
                 </span>
               )}
               {data.sovereign_for.length > 0 && (
@@ -281,7 +282,8 @@ const pricingLabel = (model: string) =>
   <p class="matrix-note">
     Three separate facts: <strong>category</strong> is how the service is
     delivered; <strong>parent jurisdiction</strong> is the country whose law
-    governs the parent company; <strong>data residency</strong> is whether the
+    governs the parent company, or the company you sign with where no parent is
+    named; <strong>data residency</strong> is whether the
     vendor commits to keeping data in a chosen region, graded Contractual,
     Stated or Not verified. A region in one country does not change the
     parent's jurisdiction. "Sovereign for" is recorded only where parent,

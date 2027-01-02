@@ -34,6 +34,10 @@ export const FINDINGS = {
     'needs-source',
     'The linked page says nothing that settles it.',
   ],
+  'not-settled': [
+    'needs-source',
+    'Our readings of the source do not agree, so this is not settled. We read it again in our daily check, and an answer that still can’t be settled shows as “Not verified”.',
+  ],
   'no-match': [
     'needs-source',
     'We could not match the report to a fact on that page.',

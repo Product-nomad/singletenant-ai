@@ -3,6 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { companiesSchema } from '../schemas/company.mjs';
+import { blogNote, blogStatementsSchema } from './blog-statements.mjs';
 import { changesSchema, settledCause } from './changes.mjs';
 
 const read = (name) => {
@@ -16,7 +18,32 @@ export const loadChanges = () =>
     .map((r) => ({ ...r, cause: settledCause(r) }));
 
 /** Certificates looked for on a vendor's site and not found (data/no-evidence.yaml). */
-export const loadNoEvidence = () => read('data/no-evidence.yaml') ?? [];
+/** Answers two tries couldn't settle (data/unsettled.yaml, written by the daily check): shown as "Not verified". */
+export const loadUnsettled = () => read('data/unsettled.yaml') ?? [];
+
+/** Agreements named only on a vendor's own blog (data/blog-statements.yaml): shown, never counted as an answer. */
+export const loadBlogStatements = () =>
+  blogStatementsSchema.parse(read('data/blog-statements.yaml') ?? []);
+
+/** Who a customer signs with and who owns that company, for every vendor (data/companies.yaml). */
+export const loadCompanies = () =>
+  companiesSchema.parse(read('data/companies.yaml') ?? []);
+
+/** What we looked for and couldn't confirm, each with the day its question opened. */
+export const loadNoEvidence = () => [
+  ...loadUnsettled().map((u) => ({
+    vendor: u.vendor,
+    field: u.field,
+    cert: u.field.startsWith('compliance.') ? u.field.slice(11) : undefined,
+    looked: u.since,
+  })),
+  ...(read('data/no-evidence.yaml') ?? []).map((l) => {
+    const blog = loadBlogStatements().find(
+      (b) => b.vendor === l.vendor && b.cert === l.cert,
+    );
+    return blog ? { ...l, note: blogNote(blog) } : l;
+  }),
+];
 
 /** Pages we couldn't read (data/unread-pages.yaml): a gap of ours, never "Not stated". */
 export const loadUnreadPages = () => read('data/unread-pages.yaml') ?? [];
