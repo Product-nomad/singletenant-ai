@@ -62,7 +62,7 @@ sources:
     verified: "2027-01-02"
   - field: notes
     url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
-    verified: "2027-01-01"
+    verified: "2027-01-02"
   - field: notes
     url: https://aws.amazon.com/bedrock/faqs/
     verified: "2026-12-05"
