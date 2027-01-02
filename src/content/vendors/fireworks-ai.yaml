@@ -42,6 +42,12 @@ sources:
     url: https://fireworks.ai/terms-of-service
     verified: "2026-12-24"
   - field: notes
+    url: https://fireworks.ai/security
+    verified: "2027-01-02"
+  - field: notes
+    url: https://trust.fireworks.ai/faqs
+    verified: "2027-01-02"
+  - field: notes
     url: https://docs.fireworks.ai/deployments/regions
     verified: "2026-12-05"
   - field: notes
@@ -124,8 +130,10 @@ isolation:
 notes: >-
   On-demand deployments run on dedicated GPUs with region selection (US,
   Europe, APAC). Enterprise accounts can enforce US-only inference
-  account-wide, a product setting rather than a contract term. The trust
-  centre says a BAA can be provided to eligible customers on request.
+  account-wide, a product setting rather than a contract term. Its two
+  statements on a HIPAA agreement (BAA) differ: its security page says one is
+  available to all customers, its trust centre that eligible customers can
+  request one. Ask which applies to you.
   ISO 27701/42001 also claimed.
 
 featured: false

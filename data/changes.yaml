@@ -1,6 +1,17 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2027-01-02-fireworks-ai-notes
+  date: 2027-01-02
+  type: corrected
+  vendor: fireworks-ai
+  field: notes
+  old: On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. The trust centre says a BAA can be provided to eligible customers on request. ISO 27701/42001 also claimed.
+  new: "On-demand deployments run on dedicated GPUs with region selection (US, Europe, APAC). Enterprise accounts can enforce US-only inference account-wide, a product setting rather than a contract term. Its two statements on a HIPAA agreement (BAA) differ: its security page says one is available to all customers, its trust centre that eligible customers can request one. Ask which applies to you. ISO 27701/42001 also claimed."
+  source_url: https://trust.fireworks.ai/faqs
+  reason: Our note said Fireworks AI gives eligible customers a HIPAA agreement on request. That is what its trust centre says. Its security page says one is available to all customers, so the note now gives both.
+  cause: record
+  commit: null
 - id: 2027-01-02-exoscale-notes
   date: 2027-01-02
   type: corrected
