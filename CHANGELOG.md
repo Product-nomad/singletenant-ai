@@ -4,6 +4,7 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 ## New vendors faster, at the same standard (branch `feat/catch-up`)
 
+- 2027-01-02: The methodology page describes the readers as they are now: two separate readings by the same model, neither shown our answer, and what that can't catch.
 - 2027-01-02: A new vendor no longer needs anyone to add it to the dedicated-or-shared page or to two tests by hand; that page says we haven't read its pages for the table yet. Found by building the whole site with a rehearsed vendor in it.
 - 2027-01-02: The page reader no longer marks a page "not read in full" because of the cookie settings box of CookieYes, which several waiting vendors use.
 - 2027-01-02: The page reader can list a page's links to contracts, security, prices and regions (`render-text.mjs --links`), so the desk finds a vendor's pages instead of guessing them. Two private rehearsals had given up too early. Oracle and IBM go last of the first twelve, because their own pages don't all open for us.

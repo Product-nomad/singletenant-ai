@@ -158,9 +158,21 @@ const LAST_UPDATED = '2027-01-01';
             in, fill in forms or get round blocks.
           </li>
           <li>
-            <strong>Two readings.</strong> When we re-read a vendor in full, a
-            second reader who can't see our answers reads the same sources. Where
-            the two differ, we go back to the source to settle it.
+            <strong>Two separate readings.</strong> Each answer is read twice by
+            Claude Sonnet, an AI model. Both readings get the same questions and
+            the same full pages. Neither sees the other, or what we publish now,
+            and each has to quote the page. We date or change an answer only when
+            both give it. Where they differ, our answer stays and is read again.
+            If two tries about a week apart don't settle it, it reads "Not
+            verified", with the question to ask the vendor.
+          </li>
+          <li>
+            <strong>What that can't catch.</strong> The same model does both
+            readings, so they can share a blind spot. That is why past mistakes
+            are kept as a test, and a new version of the readers goes live only
+            if it makes no kind of mistake more often. A report sent through the
+            corrections form is first compared with our answer by a smaller
+            Claude model (Haiku), then read by Sonnet, which isn't shown it.
           </li>
         </ul>
 
@@ -327,7 +339,7 @@ const LAST_UPDATED = '2027-01-01';
           Nobody reviews or approves individual changes before they go live;
           automated checks decide. From 1 January 2027 a daily run re-reads
           the source pages with the oldest check dates, so each fact is
-          re-read about every six weeks. A fact last checked 60 days ago or
+          re-read before it is 60 days old. A fact last checked 60 days ago or
           more reads "Being re-checked" until it has been (see
           <a href="/editorial-policy/#cadence">how often things are checked</a>).
           The same rules as above apply: a fact is published only after its primary
