@@ -30,7 +30,8 @@ export const compareTitle = (a, b) => {
 // (hyperscaler products are named for their provisioned unit).
 const TYPE_PHRASE = {
   'dedicated-gpu': 'dedicated GPU',
-  'managed-selfhost': 'managed self-host',
+  'managed-selfhost': 'managed model hosting',
+  'self-hosted-software': 'self-hosted software',
 };
 
 /** @param {any} d */

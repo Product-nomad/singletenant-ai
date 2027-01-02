@@ -2,9 +2,15 @@ slug: coreweave
 name: CoreWeave
 url: https://www.coreweave.com
 category: dedicated-gpu
-tagline: Bare-metal GPU cloud with single-tenant Kubernetes nodes, per-GPU-hour pricing
+tagline: Bare-metal GPU cloud with single-tenant Kubernetes nodes, priced per instance-hour
 
 sources:
+  - field: tagline
+    url: https://docs.coreweave.com/products/cks
+    verified: "2027-01-02"
+  - field: category
+    url: https://www.coreweave.com/security
+    verified: "2027-01-02"
   - field: category
     url: https://docs.coreweave.com/products/cks
     verified: "2026-12-12"
@@ -13,10 +19,10 @@ sources:
     verified: "2026-12-12"
   - field: tagline
     url: https://www.coreweave.com/security
-    verified: "2026-12-12"
+    verified: "2027-01-02"
   - field: tagline
     url: https://www.coreweave.com/pricing
-    verified: "2026-12-12"
+    verified: "2027-01-02"
   - field: deployment_models
     url: https://www.coreweave.com/pricing
     verified: "2026-12-12"

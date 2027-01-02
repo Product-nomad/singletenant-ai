@@ -3,7 +3,7 @@ name: Azure OpenAI Provisioned Throughput (PTU)
 short_name: Azure OpenAI PTU
 url: https://azure.microsoft.com
 category: hyperscaler-dedicated
-tagline: Dedicated PTU capacity for Foundry Models with hourly or reserved billing
+tagline: Reserved Foundry Models capacity in PTUs, billed hourly or by reservation
 
 sources:
   - field: category
@@ -14,7 +14,7 @@ sources:
     verified: "2026-12-05"
   - field: tagline
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
-    verified: "2026-12-05"
+    verified: "2027-01-02"
   - field: deployment_models
     url: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/provisioned-throughput-billing
     verified: "2026-12-05"

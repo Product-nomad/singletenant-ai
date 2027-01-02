@@ -6,6 +6,9 @@ tagline: Inference platform with dedicated deployments, self-hosted and hybrid o
 
 sources:
   - field: category
+    url: https://docs.baseten.co/hosting-options/cloud
+    verified: "2027-01-02"
+  - field: category
     url: https://www.baseten.co/
     verified: "2026-12-12"
   - field: category

@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.6.0",
+    "date": "2027-01-02",
+    "summary": "The category filter accepts self-hosted-software, and says what each category code means. Two codes are described more exactly; none was removed or renamed.",
+    "tools": {
+      "build_shortlist": "d0549868a66d8f8830dcf3fc147b8d15f4153ba5f8043888f8ceb4f449db7321",
+      "compare_vendors": "ce14ce1d3b1706579739c1a929db1c03542738bb75b16166d475b6b30edec3db",
+      "get_changes": "9414f79b10850beaed7aca12c54e557b4f87c22d5c8b32dfdeb96b9ca2e5c38f",
+      "get_vendor": "7d2c5abc2956f64ee92dc51de2aabc9c79c9439f5ca858ba333e5137064e2f9b",
+      "search_vendors": "f6e25ee32b8124b9d5706485b47bd0ea09db9bfae58dca8d93ba71bd831d8399"
+    }
+  },
+  {
     "version": "1.5.0",
     "date": "2026-12-31",
     "summary": "All vendor tools: an answer we last checked 60 days ago or more is left out until it is re-checked, marked being_rechecked.",

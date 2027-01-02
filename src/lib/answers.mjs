@@ -10,6 +10,7 @@ import {
   ISOLATION_LEVELS,
 } from '../schemas/enums.mjs';
 import { isRegionCode } from '../schemas/jurisdictions.mjs';
+import { CATEGORY_MEANINGS } from './labels.mjs';
 import { isMarketingPage } from './source-kind.mjs';
 
 const RESIDENCY = 'sovereignty.data_residency_guarantee';
@@ -129,7 +130,7 @@ export function question(field, value) {
   if (field === PARENT)
     return 'The country where the parent company is incorporated, as a two-letter ISO code (a US state counts as US), or unknown.';
   if (field === 'category')
-    return "The kind of offering: hyperscaler-dedicated = reserved or provisioned capacity in a large cloud's AI service; dedicated-gpu = GPUs or endpoints rented on demand from a GPU cloud; managed-selfhost = the vendor runs models for you on dedicated infrastructure.";
+    return `The kind of offering: ${CATEGORIES.map((c) => `${c} = ${CATEGORY_MEANINGS[c]}`).join('; ')}. Where a vendor sells several, judge the most dedicated one its pages describe. The names are only codes: go by what each one means.`;
   if (field === 'isolation')
     return 'The most isolated option documented for this product: reserved-throughput (capacity held for one customer, hardware not described) < dedicated-gpus (the GPUs serve only you) < dedicated-nodes (whole servers or bare-metal nodes run only your work; words must cover the server or all the hardware, and if nodes can be virtual machines, the machine underneath) < isolated-network (your own dedicated deployment has its own network segment or private endpoint; a private connection to a service other customers also use is not this) < customer-vpc (runs inside a cloud account you control) < on-premises (hardware you own or lease). unknown if none. Options in alpha or preview do not count.';
   if (field === 'pricing')

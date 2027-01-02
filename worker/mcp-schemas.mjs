@@ -3,6 +3,7 @@
 // Output objects are open, like /data/vendors.schema.json, so fields can be added without breaking a client.
 import { z } from 'zod';
 import { CATEGORIES, CERT_SCOPES, CERTS, EVIDENCE_LEVELS, ISOLATION_LEVELS } from '../src/schemas/enums.mjs';
+import { CATEGORY_MEANINGS } from '../src/lib/labels.mjs';
 import { DATA_REGIONS } from '../src/lib/shortlist.mjs';
 import { AREAS, BLOCS, COUNTRIES, jurisdictionName } from '../src/schemas/jurisdictions.mjs';
 import { FILTERS, LIST_VENDORS_TIP, quote } from './mcp-tools.mjs';
@@ -43,7 +44,7 @@ const slug = (name) =>
     .max(80);
 
 export const searchInput = args({
-  category: option('category', CATEGORIES).optional().describe('How the service is delivered'),
+  category: option('category', CATEGORIES).optional().describe(`How the service is delivered. Codes, not descriptions: ${CATEGORIES.map((c) => `${c} = ${CATEGORY_MEANINGS[c]}`).join('; ')}`),
   isolation: option('isolation level', ISOLATION_LEVELS).optional().describe('Most isolated option documented (exact level)'),
   region: option('region', REGIONS, named)
     .optional()

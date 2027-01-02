@@ -4,8 +4,21 @@ import { jurisdictionName } from '../schemas/jurisdictions.mjs';
 
 export const CATEGORY_LABELS = {
   'dedicated-gpu': 'Dedicated GPU',
-  'hyperscaler-dedicated': 'Hyperscaler dedicated',
-  'managed-selfhost': 'Managed self-host',
+  'hyperscaler-dedicated': 'Hyperscaler provisioned throughput',
+  'managed-selfhost': 'Managed model hosting',
+  'self-hosted-software': 'Self-hosted software',
+};
+
+// What puts a product in a group. Both readers of the fact check, the data page and the MCP server use these words.
+export const CATEGORY_MEANINGS = {
+  'hyperscaler-dedicated':
+    "throughput you buy or reserve in a large cloud's AI service; the vendor doesn't say any hardware is yours alone",
+  'dedicated-gpu':
+    "GPUs that no other customer shares, rented as machines or under a model endpoint; the pages must say it of the GPUs, servers or capacity (an endpoint or 'infrastructure' called dedicated isn't enough), and other kinds of chip don't count",
+  'managed-selfhost':
+    "the vendor runs models for you as a managed service, and its pages don't say you get GPUs of your own",
+  'self-hosted-software':
+    "software you run yourself, on hardware or a cloud you choose; the vendor doesn't run it for you",
 };
 
 export const CERT_LABELS = {

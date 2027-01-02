@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Every tagline and category matches its sources (branch `fix/group-and-taglines`)
+
+- 2027-01-02: The group `hyperscaler-dedicated` is shown as "Hyperscaler provisioned throughput" and `managed-selfhost` as "Managed model hosting". New group `self-hosted-software`. Codes and addresses are unchanged. One set of meanings (`CATEGORY_MEANINGS`) is used by both readers, the data page and the MCP server.
+- 2027-01-02: NVIDIA NIM, Infercom and OVHcloud change group; five taglines are corrected. A test stops reserved throughput being called dedicated, private or isolated.
+- 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code.
+
 ## NHS guide: a deadline that has passed (branch `content/nhs-date`)
 
 - 2027-01-01: The NHS guide said some bodies "must" publish an interim security assessment by 31 December 2026. It now says they had to, and to ask for the result. The toolkit's page still states the date.

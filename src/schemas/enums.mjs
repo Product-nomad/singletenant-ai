@@ -1,10 +1,12 @@
 // Enumerations of the vendor schema, with no imports so the edge Worker (worker/) can bundle them.
 // src/schemas/vendor.mjs re-exports them, so this file is the one place they are defined.
 
+// What each group means is in src/lib/labels.mjs. The slugs are addresses and data values, so they stay when a label is corrected.
 export const CATEGORIES = [
   'dedicated-gpu',
   'hyperscaler-dedicated',
   'managed-selfhost',
+  'self-hosted-software',
 ];
 
 export const CERTS = [

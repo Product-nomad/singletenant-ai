@@ -8,9 +8,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
+import { question } from '../src/lib/answers.mjs';
 import {
   alternateNames,
   CATEGORY_LABELS,
+  CATEGORY_MEANINGS,
   CERT_LABELS,
   DEPLOYMENT_LABELS,
   displayName,
@@ -118,4 +120,35 @@ test('a name a product carried in between stays findable', () => {
     renameLine({ from: 'Old X', to: 'New X' }),
     'Old X is now New X',
   );
+});
+
+// Simon, 2 Jan 2027: reserved capacity was called dedicated on pages whose sources never say so.
+const SEPARATE = /dedicated|single-tenant|private|isolated/i;
+const profiles = vendors.map((v) => v.data);
+
+test('reserved throughput is never called dedicated, private or isolated', () => {
+  assert.doesNotMatch(CATEGORY_LABELS['hyperscaler-dedicated'], SEPARATE);
+  const reserved = profiles.filter(
+    (v) => v.isolation?.level === 'reserved-throughput',
+  );
+  assert.ok(reserved.length > 2);
+  for (const v of reserved) {
+    assert.doesNotMatch(v.tagline, SEPARATE, v.slug);
+    assert.notEqual(v.category, 'dedicated-gpu', v.slug);
+  }
+});
+
+test('every group has one meaning, and both readers are asked with it', () => {
+  assert.deepEqual(
+    Object.keys(CATEGORY_MEANINGS).sort(),
+    [...CATEGORIES].sort(),
+  );
+  for (const [slug, means] of Object.entries(CATEGORY_MEANINGS))
+    assert.ok(question('category').includes(`${slug} = ${means}`), slug);
+});
+
+test('only software the customer runs is in the self-hosted group', () => {
+  const nim = profiles.find((v) => v.slug === 'nvidia-nim');
+  assert.equal(nim.category, 'self-hosted-software');
+  assert.ok(!nim.deployment_models.includes('dedicated-endpoints'));
 });
