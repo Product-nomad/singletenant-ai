@@ -245,10 +245,10 @@ const fmtUnknown = (val: string | boolean) => {
             </table>
           )
         }
-        {onBlog.map((b) => (
+        {onBlog.map((b: ReturnType<typeof loadBlogStatements>[number]) => (
           <div class="mt-4 text-sm" id={`blog-${b.cert.toLowerCase().replace(/_/g, '-')}`}>
             <p class="m-0">
-              <strong>{CERT_LABELS[b.cert]}: {BLOG_ONLY}</strong>, {blogDate(b)}. Not a contract term, and not counted as an answer on this site.
+              <strong>{CERT_LABELS[b.cert as keyof typeof CERT_LABELS]}: {BLOG_ONLY}</strong>, {blogDate(b)}. Not a contract term, and not counted as an answer on this site.
               <EvidenceLink url={b.url} />
             </p>
             <blockquote class="my-2 pl-3" style="border-left: 2px solid var(--color-rule); color: var(--color-ink-soft);">{b.quote}</blockquote>

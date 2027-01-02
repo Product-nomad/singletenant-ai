@@ -23,7 +23,10 @@ export const blogStatementsSchema = z.array(
   }),
 );
 
-/** A vendor's rows, without those its record now answers from a page that can prove it. */
+/**
+ * A vendor's rows, without those its record now answers from a page that can prove it.
+ * @param {import('astro/zod').z.infer<typeof blogStatementsSchema>} rows @param {string} slug @param {{ cert: string }[]} compliance
+ */
 export const blogStatementsFor = (rows, slug, compliance) =>
   rows.filter(
     (r) => r.vendor === slug && !compliance.some((c) => c.cert === r.cert),
