@@ -29,4 +29,9 @@ test('no page claims a person reviews or approves changes', () => {
 test('the policy states the 48-hour hold and the 60-day limit the build enforces', () => {
   assert.match(page('editorial-policy'), /waits at least 48 hours in public/);
   assert.match(page('editorial-policy'), /The limit is 60 days/);
+  for (const p of ['editorial-policy', 'methodology']) {
+    assert.match(page(p), /"Being\s+re-checked"/);
+    assert.match(page(p), /more\s+than a third of all facts/);
+    assert.doesNotMatch(page(p), /can't be updated while/);
+  }
 });
