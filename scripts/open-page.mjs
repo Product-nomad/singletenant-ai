@@ -41,7 +41,7 @@ async function readAll([
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG']);
   // Cookie settings are about the website, not the service, and differ by the visitor's country (30 Dec 2026).
   const COOKIES =
-    '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root, #ccc';
+    '#onetrust-consent-sdk, #CybotCookiebotDialog, #usercentrics-root, #ccc, .cky-modal, .cky-consent-container';
   const INLINE = /^(inline|contents|ruby)/;
   // All text by block, whether it shows or not.
   const everything = () => {

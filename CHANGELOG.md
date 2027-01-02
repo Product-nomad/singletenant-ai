@@ -4,6 +4,7 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 
 ## New vendors faster, at the same standard (branch `feat/catch-up`)
 
+- 2027-01-02: The page reader no longer marks a page "not read in full" because of the cookie settings box of CookieYes, which several waiting vendors use.
 - 2027-01-02: The page reader can list a page's links to contracts, security, prices and regions (`render-text.mjs --links`), so the desk finds a vendor's pages instead of guessing them. Two private rehearsals had given up too early. Oracle and IBM go last of the first twelve, because their own pages don't all open for us.
 - 2027-01-02: Vendors waiting to be assessed are taken in the order buyers are most likely to compare them, two a day until the list is clear. Seven well-known hosts we had missed are on it.
 - 2027-01-02: A new vendor is published only when the pages where it would say each thing were found and read to the end, and two separate blind readings gave the same answers. Anything else shows "Not verified".
