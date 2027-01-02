@@ -9,6 +9,10 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · Every rewrite is given the reasons its last draft was turned down. The quality check stays just as strict. Box: `last_draft.py` (vpc-config #37).
+- **2027-01-02** · The group `dedicated-gpu` is shown as "Dedicated hardware": GPUs or other AI chips that no other customer shares. Infercom belongs in it. Codes and addresses stay. `src/lib/labels.mjs`, PR #160.
+- **2027-01-02** · Amazon Bedrock is described in Amazon's own wording everywhere: you buy (provision) throughput. We don't say it is reserved, because its pages don't. Isolation level `provisioned-throughput`, PR #160.
+- **2027-01-02** · On slow pages the reader waits until every panel has opened. If one won't, the page is recorded as not read in full, and nothing on it may be called "not stated". `scripts/open-page.mjs`.
 - **2027-01-02** · Taglines and groups say only what the vendor's own pages say about that product. Reserved capacity is never called dedicated,
   private or isolated. A group's name can be corrected; its address stays. These are fact fixes, so the ranking freeze doesn't hold them, but they
   take the usual two readers, 48 hours and corrections log. `src/lib/labels.mjs`, `tests/labels.test.mjs`.

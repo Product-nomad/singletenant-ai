@@ -10,6 +10,11 @@ User-visible and governance changes, newest first. Site data changes (vendor fac
 - 2027-01-02: New lowest isolation level, `provisioned-throughput`, for Amazon Bedrock: its pages say you buy throughput, not that capacity is reserved. The profile, six comparisons, two guides and the data files agree, and a test keeps them so.
 - 2027-01-02: MCP server 1.6.0: the category filter accepts `self-hosted-software` and explains each code; the isolation filter accepts `provisioned-throughput`.
 
+## The page reader waits for slow panels (branch `fix/reader-waits-for-panels`)
+
+- 2027-01-02: The reader clicked on after a fixed 120 ms. On a slow page it missed panels that answered later, and when a button led to another page it could blame and skip the wrong one, without saying so. It now waits until each panel has opened and its text has stopped coming, and knows which click left the page.
+- 2027-01-02: A panel that won't open, and whose text isn't in the page, marks the page "not read in full", so no job can record "not stated" from it. The first line names the panels.
+
 ## The fact check says why an answer isn't confirmed (branch `fix/say-why-not-confirmed`)
 
 - 2027-01-02: The daily report keeps two lists apart: `split`, where the two readers found different answers, and `unbacked`, where a source doesn't state our answer or some of our words.
