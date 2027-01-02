@@ -14,7 +14,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test } from 'node:test';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
+import { KINDS } from '../src/lib/coverage.mjs';
 import { pagesBlock, readPage } from '../src/lib/page-text.mjs';
 import {
   fitItems,
@@ -225,33 +226,175 @@ test('our own words, a price sheet row and the dedicated-or-shared answers never
   assert.deepEqual(files.map(s.read), was);
 });
 
-test('a new profile keeps only what the second reader also found; without a reading it is not published', () => {
-  const NEW = 'src/content/vendors/newco.yaml';
+const NEW = 'src/content/vendors/newco.yaml';
+const WORDS =
+  'data stays in SOC 2 ISO 27001 DPA business associate server, Newco Ltd registered in England';
+/** A new vendor as the desk leaves it: its profile, the pages to read, and who you sign with. */
+function newco({ list, company = true } = {}) {
+  const s = site();
   const body = readFileSync(F, 'utf8')
     .replace('slug: civo', 'slug: newco')
     .replace(/^name: .*/m, 'name: Newco');
-  const v = parse(body);
-  const page = `HTTP 200 https://x · read by chromium\n\n${JSON.stringify(v)} data stays in SOC 2 ISO 27001 DPA business associate server`;
-  const cert = v.compliance[0].cert;
-  const s = site();
   s.write(NEW, body);
-  s.second(page, (i) => ({
-    answer: i.field === `compliance.${cert}` ? 'absent' : i.to,
-    quote: 'data stays in SOC 2 ISO 27001 DPA business associate server',
-  }));
-  const r = s.enforce();
-  assert.deepEqual(r.held, []);
-  assert.deepEqual(
-    r.dropped.map((d) => d.key),
-    [`${NEW}#compliance.${cert}`],
+  const at = (k) => [`https://newco.example/${k}`];
+  const row = list ?? Object.fromEntries(KINDS.map((k) => [k, at(k)]));
+  s.write(
+    'data/must-read.yaml',
+    `${s.read('data/must-read.yaml')}${stringify({ newco: row })}`,
   );
-  const now = parse(s.read(NEW));
-  assert.ok(!now.compliance.some((c) => c.cert === cert));
-  assert.ok(!now.sources.some((x) => x.field === `compliance.${cert}`));
-  const t = site();
-  t.write(NEW, body);
-  assert.ok(t.enforce().held.length > 0);
-  assert.ok(!existsSync(join(t.dir, NEW)));
+  if (company)
+    s.write(
+      'data/companies.yaml',
+      `${s.read('data/companies.yaml')}${stringify([
+        {
+          vendor: 'newco',
+          checked: '2027-01-05',
+          signs_with: [
+            {
+              name: 'Newco Ltd',
+              country: 'GB',
+              basis: 'registered',
+              url: at('terms')[0],
+              quote: 'Newco Ltd registered in England',
+            },
+          ],
+          owner: null,
+          looked: [
+            { what: 'its terms', url: at('terms')[0] },
+            {
+              what: 'the register',
+              url: 'https://search.gleif.org/#/record/X',
+            },
+          ],
+        },
+      ])}`,
+    );
+  s.write(
+    'data/no-evidence.yaml',
+    `${s.read('data/no-evidence.yaml')}- { vendor: newco, cert: SOC2_TYPE2, looked: "2027-01-05", where: ["${at('trust')[0]}"] }\n`,
+  );
+  s.write(
+    '.autopilot-commits.json',
+    JSON.stringify([
+      {
+        message: 'x',
+        paths: [NEW, 'data/must-read.yaml', 'data/companies.yaml'],
+      },
+    ]),
+  );
+  return s;
+}
+const page = (s) =>
+  `HTTP 200 https://x · read by chromium\n\n${JSON.stringify(parse(s.read(NEW)))} ${WORDS}`;
+const agree = (i) => ({ answer: i.to, quote: WORDS });
+const now = (s) => parse(s.read(NEW));
+const rows = (s, f) => parse(s.read(f)).filter((r) => r.vendor === 'newco');
+
+test('a new vendor is published when its pages were read in full and two blind readings agree', () => {
+  const s = newco();
+  const { asked, prompt } = s.second(page(s), agree);
+  assert.equal(asked.readings, 2);
+  assert.match(prompt, /Settled examples/); // the rulebook
+  assert.match(
+    prompt,
+    /Newco Ltd, registered in United Kingdom, is the company that customers contract with/,
+  );
+  s.run('ingest', '.verify/out.json', 'again');
+  const r = s.enforce();
+  assert.deepEqual([r.held, r.dropped], [[], []]);
+  assert.equal(now(s).sovereignty.parent_jurisdiction, 'GB');
+  const read = parse(s.read('data/coverage.yaml')).pages;
+  assert.deepEqual(read['https://newco.example/terms'], {
+    on: '2027-01-05',
+    how: 'full',
+  });
+  assert.ok(
+    JSON.parse(s.read('.autopilot-commits.json'))[0].paths.includes(
+      'data/coverage.yaml',
+    ),
+  );
+  assert.equal(rows(s, 'data/no-evidence.yaml').length, 1);
+});
+
+test('one reading is not enough for a new vendor', () => {
+  const s = newco();
+  s.second(page(s), agree);
+  assert.ok(s.enforce().held.length > 0);
+  assert.ok(!existsSync(join(s.dir, NEW)));
+  assert.equal(rows(s, 'data/companies.yaml').length, 0);
+  assert.ok(!('newco' in parse(s.read('data/must-read.yaml'))));
+});
+
+test('what the two readings of a new vendor differ on is "not verified", whichever differs', () => {
+  for (const odd of [0, 1]) {
+    const s = newco();
+    const cert = now(s).compliance[0].cert;
+    const differ = (i) =>
+      i.field === `compliance.${cert}` ? { answer: 'absent' } : agree(i);
+    const { items } = s.second(page(s), odd ? agree : differ);
+    const reply = (f) =>
+      JSON.stringify({
+        subtype: 'success',
+        result: JSON.stringify(items.map((i, n) => ({ id: n + 1, ...f(i) }))),
+      });
+    s.write('.verify/out.json', reply(odd ? differ : agree));
+    s.run('ingest', '.verify/out.json', 'again');
+    const r = s.enforce();
+    assert.deepEqual(r.held, []);
+    assert.deepEqual(
+      r.dropped.map((d) => d.key),
+      [`${NEW}#compliance.${cert}`],
+    );
+    assert.ok(!now(s).compliance.some((c) => c.cert === cert));
+    assert.ok(!now(s).sources.some((x) => x.field === `compliance.${cert}`));
+  }
+});
+
+test('a new vendor waits when a page it needs was not found, not listed or not read to the end', () => {
+  const at = (k) => [`https://newco.example/${k}`];
+  const full = Object.fromEntries(KINDS.map((k) => [k, at(k)]));
+  for (const [list, head, why] of [
+    [{ ...full, terms: [] }, 'read by chromium', /no page found for "terms"/],
+    [
+      { ...full, pricing: undefined },
+      'read by chromium',
+      /says nothing about "pricing"/,
+    ],
+    [full, 'read by chromium · not read in full: x', /wasn't read in full/],
+  ]) {
+    const s = newco({ list });
+    s.second(page(s).replace('read by chromium', head), agree);
+    s.run('ingest', '.verify/out.json', 'again');
+    const r = s.enforce();
+    assert.match(r.held.map((h) => h.why).join('\n'), why);
+    assert.ok(!existsSync(join(s.dir, NEW)));
+  }
+});
+
+test('a missing page of another kind leaves a gap we do not blame on the vendor', () => {
+  const at = (k) => [`https://newco.example/${k}`];
+  const s = newco({
+    list: { ...Object.fromEntries(KINDS.map((k) => [k, at(k)])), regions: [] },
+  });
+  s.second(page(s), agree);
+  s.run('ingest', '.verify/out.json', 'again');
+  assert.deepEqual(s.enforce().held, []);
+  assert.equal(rows(s, 'data/no-evidence.yaml').length, 0);
+});
+
+test('who you sign with and the owner’s country go together when the readings don’t back them', () => {
+  for (const s of [newco(), newco({ company: false })]) {
+    const { items } = s.second(page(s), (i) =>
+      i.field === 'company' ? { answer: 'no', quote: WORDS } : agree(i),
+    );
+    assert.ok(items.length);
+    s.run('ingest', '.verify/out.json', 'again');
+    const r = s.enforce();
+    assert.deepEqual(r.held, []);
+    assert.equal(r.dropped.length, 1);
+    assert.equal(now(s).sovereignty.parent_jurisdiction, 'unknown');
+    assert.equal(rows(s, 'data/companies.yaml').length, 0);
+  }
 });
 
 test('what does not fit one reading waits; a page is never cut, and cannot close its own marker', () => {

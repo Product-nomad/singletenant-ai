@@ -100,7 +100,7 @@ independence.
   - renames and deprecations
 
   Use primary sources: vendor docs, changelogs, pricing and trust pages.
-- **Candidates:** new vendors offering dedicated or isolated LLM inference, UK- or EU-sovereign first. Add one only
+- **Candidates:** new vendors offering dedicated or isolated LLM inference, those buyers are most likely to compare first (Simon, 2 Jan 2027; the site is global). Add one only
   when it qualifies under `/methodology/` and every field can be sourced. The queue, the monthly discovery sweep and
   the rule for inbound listing requests (queued like any lead, no faster or friendlier treatment) are in
   `docs/CANDIDATES.md`.

@@ -16,12 +16,19 @@ import { companiesSchema } from '../src/schemas/company.mjs';
 const rows = loadCompanies();
 const of = (slug) => rows.find((r) => r.vendor === slug);
 
-test('every vendor has both facts', () => {
+test('every vendor has both facts, or shows neither', () => {
+  const all = readVendors();
+  const slugs = all.map((v) => v.slug);
   assert.deepEqual(
-    rows.map((r) => r.vendor).sort(),
-    readVendors()
+    rows.filter((r) => !slugs.includes(r.vendor)).map((r) => r.vendor),
+    [],
+  );
+  assert.deepEqual(
+    all
+      .filter((v) => v.sovereignty.parent_jurisdiction !== 'unknown')
       .map((v) => v.slug)
-      .sort(),
+      .filter((s) => !of(s)),
+    [],
   );
 });
 

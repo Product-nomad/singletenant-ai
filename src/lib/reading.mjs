@@ -90,6 +90,17 @@ export function fingerprint(version = readers().live) {
     .slice(0, 16);
 }
 
+/**
+ * The readers of a new vendor: the live ones, shown the rulebook's definitions (Simon, 2 Jan 2027). Once the weekly test has judged
+ * that version, its verdict counts here too: live if it passed, and back to the live readers if it didn't.
+ */
+export function newVendorReaders() {
+  const { live, new_vendors: v } = readers();
+  if (!v || v === live) return live;
+  const scores = JSON.parse(read('data/reader-score.json')).scores;
+  return scores[fingerprint(v)] ? live : v;
+}
+
 /** docs/RULEBOOK.md: the rulebook on one page, for people. */
 export function rulebookPage(n) {
   const b = rulebook(n);

@@ -9,8 +9,8 @@ const pr = (mergedAt, ...labels) => ({
   labels: labels.map((name) => ({ name })),
 });
 
-test('limits per week are 1 article, 1 brief, 3 vendors, 2 reviews', () => {
-  assert.deepEqual(LIMITS, { article: 1, brief: 1, vendor: 3, review: 2 });
+test('limits per week are 1 article, 1 brief, 14 vendors, 2 reviews', () => {
+  assert.deepEqual(LIMITS, { article: 1, brief: 1, vendor: 14, review: 2 });
 });
 
 test('counting follows the ISO week across the year boundary', () => {
@@ -32,12 +32,12 @@ test('counting follows the ISO week across the year boundary', () => {
   assert.equal(volume(prs, 'vendor', '2027-01-04').count, 1);
 });
 
-test('the 4th vendor of a week is refused', () => {
-  const prs = ['2026-12-21', '2026-12-22', '2026-12-23'].map((d) =>
-    pr(`${d}T09:00:00Z`, 'desk:vendor', 'autopilot-48h'),
+test('the 15th vendor of a week is refused', () => {
+  const prs = Array.from({ length: 14 }, () =>
+    pr('2026-12-22T09:00:00Z', 'desk:vendor', 'autopilot-48h'),
   );
   assert.equal(volume(prs, 'vendor', '2026-12-24').atLimit, true);
-  assert.equal(volume(prs.slice(0, 2), 'vendor', '2026-12-24').atLimit, false);
+  assert.equal(volume(prs.slice(1), 'vendor', '2026-12-24').atLimit, false);
 });
 
 test('unmerged PRs, other labels and plain string labels', () => {

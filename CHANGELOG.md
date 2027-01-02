@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## New vendors faster, at the same standard (branch `feat/catch-up`)
+
+- 2027-01-02: Vendors waiting to be assessed are taken in the order buyers are most likely to compare them, two a day until the list is clear. Seven well-known hosts we had missed are on it.
+- 2027-01-02: A new vendor is published only when the pages where it would say each thing were found and read to the end, and two separate blind readings gave the same answers. Anything else shows "Not verified".
+
 ## Who you sign with, and who owns them (branch `feat/company-and-owner`)
 
 - 2027-01-02: Every profile, comparison, text version and the MCP server now give two separate facts: the company you sign with and its country, and who owns it. "No parent named" comes with the places we looked.
