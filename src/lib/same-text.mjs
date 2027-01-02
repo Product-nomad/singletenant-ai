@@ -125,6 +125,26 @@ export function statements(data, at = 'structured data') {
     : [{ from: `structured data (${at})`, text }];
 }
 
+/** What a page says and its text version may leave out: ways to use the site, and labels of its own layout. */
+export const ONLY_ON_THE_PAGE = [
+  {
+    text: /^(Build a shortlist|Check a claim|Dedicated or shared\?|Compare all vendors in the pilot|The gaps are also on our list)/,
+    why: 'a link to another page of the site',
+  },
+  {
+    text: /^(Work for a vendor, or know a public source\?|Send it to us\.|Each vendor's name links to|The answer to a question above may be in here\.)/,
+    why: 'how to use what is next to it on the page',
+  },
+  {
+    text: /^Each certification shows its evidence level:/,
+    why: 'how to read the badges; the text version explains its own table',
+  },
+  {
+    text: /^The profile keeps its original address\.$/,
+    why: 'about the address, which the text version gives',
+  },
+];
+
 const plain = (t) =>
   t
     .normalize('NFKC')
@@ -149,4 +169,25 @@ export function twinDifferences(path, md, seen) {
         !page.includes(` ${plain(s)} `),
     )
     .map((s) => `${path}: only in the text version: "${s.slice(0, 160)}"`);
+}
+
+/**
+ * The other way round: every sentence a visitor reads in the page is in its text version.
+ * @param {string} path of the text version @param {string} md @param {string[]} blocks the page's paragraphs, cells and list items
+ */
+export function missingFromTwin(path, md, blocks) {
+  const twin = ` ${plain(md.replace(/\]\([^)]*\)/g, ']').replace(/https?:\/\/\S+/g, ' '))} `;
+  return [...new Set(blocks.flatMap((b) => b.split(/(?<=[.!?])\s/)))]
+    .map((s) => s.trim())
+    .filter(
+      (s) =>
+        /[.!?]$/.test(s) &&
+        plain(s).split(' ').length >= 5 &&
+        !ONLY_ON_THE_PAGE.some((a) => a.text.test(s)) &&
+        !twin.includes(` ${plain(s)} `),
+    )
+    .map(
+      (s) =>
+        `${path}: the page says it, the text version doesn't: "${s.slice(0, 160)}"`,
+    );
 }

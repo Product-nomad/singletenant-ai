@@ -61,7 +61,7 @@ const vendorLinks = (list: V[]) =>
                 </dd>
               </>
             )}
-            <dt>{g.isBloc ? `Parent in a ${g.name} member state` : `Parent company in ${g.name}`}</dt>
+            <dt>{g.isBloc ? `Parent, or company where no parent is named, in a ${g.name} member state` : `Parent company, or company where no parent is named, in ${g.name}`}</dt>
             <dd>
               {g.parented.length > 0
                 ? vendorLinks(g.parented).map((l, i) => (

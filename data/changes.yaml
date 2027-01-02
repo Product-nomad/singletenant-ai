@@ -1,6 +1,28 @@
 # Structured change log: one row per changed vendor field, newest first. Generated from the vendor YAML
 # (node scripts/changes.mjs); edit only reason, cause (vendor, record or null) or type to "corrected". Drives /changelog/, /data/changes.json
 # and /data/changes.xml. null means the value couldn't be recovered.
+- id: 2027-01-02-exoscale-notes
+  date: 2027-01-02
+  type: corrected
+  vendor: exoscale
+  field: notes
+  old: Serves Hugging Face models on GPUs dedicated to one customer ("down to logs and GPU memory"), billed per second. Data is stored only in the country you pick. The contracting entity is Akenes SA, Lausanne, part of the A1 Telekom Austria Group. ISO 27001, SOC 2 and C5 reports go to customers; whether they cover this product isn't public.
+  new: Serves Hugging Face models on GPUs dedicated to one customer ("down to logs and GPU memory"), billed per second. Data is stored only in the country you pick. You sign with Akenes SA, Lausanne; América Móvil of Mexico owns it through Telekom Austria. ISO 27001, SOC 2 and C5 reports go to customers; whether they cover this product isn't public.
+  source_url: https://www.exoscale.com/compliance/
+  reason: We said Exoscale's parent company is in Austria. Its parent, Telekom Austria, is itself owned by América Móvil of Mexico, which the company register names as the parent at the top. Every profile now shows who you sign with and who owns that company as two separate facts.
+  cause: record
+  commit: null
+- id: 2027-01-02-exoscale-sovereignty-parent-jurisdiction
+  date: 2027-01-02
+  type: corrected
+  vendor: exoscale
+  field: sovereignty.parent_jurisdiction
+  old: AT
+  new: MX
+  source_url: https://search.gleif.org/#/record/506700B1MXWJD847T776
+  reason: We said Exoscale's parent company is in Austria. Its parent, Telekom Austria, is itself owned by América Móvil of Mexico, which the company register names as the parent at the top. Every profile now shows who you sign with and who owns that company as two separate facts.
+  cause: record
+  commit: null
 - id: 2027-01-01-aws-bedrock-provisioned-notes
   date: 2027-01-01
   type: corrected

@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { companiesSchema } from '../schemas/company.mjs';
 import { blogNote, blogStatementsSchema } from './blog-statements.mjs';
 import { changesSchema, settledCause } from './changes.mjs';
 
@@ -23,6 +24,10 @@ export const loadUnsettled = () => read('data/unsettled.yaml') ?? [];
 /** Agreements named only on a vendor's own blog (data/blog-statements.yaml): shown, never counted as an answer. */
 export const loadBlogStatements = () =>
   blogStatementsSchema.parse(read('data/blog-statements.yaml') ?? []);
+
+/** Who a customer signs with and who owns that company, for every vendor (data/companies.yaml). */
+export const loadCompanies = () =>
+  companiesSchema.parse(read('data/companies.yaml') ?? []);
 
 /** What we looked for and couldn't confirm, each with the day its question opened. */
 export const loadNoEvidence = () => [

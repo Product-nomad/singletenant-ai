@@ -4,6 +4,7 @@
 // Rules (brief, Simon 24 Dec 2026): every fact comes with its evidence level, source URL, check date and profile URL;
 // vendors whose fact is unknown for a filter are returned separately from non-matches; results are in alphabetical
 // order and are never ranked, scored or recommended.
+import { companyWords } from '../src/lib/companies.mjs';
 import { isRechecking, recheckedCerts } from '../src/lib/late.mjs';
 import { buildShortlist, UNKNOWN_NOTE } from '../src/lib/shortlist.mjs';
 import { covers, isRegionCode } from '../src/schemas/jurisdictions.mjs';
@@ -67,7 +68,11 @@ export const vendorFacts = (v) => [
   fact(v, 'isolation', v.isolation.level, UNGRADED, { source_url: v.isolation.evidence_url ?? null, checked: v.isolation.verified ?? null }),
   fact(v, 'deployment_models', v.deployment_models, UNGRADED, sourceFor(v, 'deployment_models')),
   fact(v, 'regions', v.regions, UNGRADED, sourceFor(v, 'regions')),
-  fact(v, 'parent_jurisdiction', v.parent_jurisdiction, UNGRADED, sourceFor(v, 'sovereignty.parent_jurisdiction')),
+  {
+    ...fact(v, 'parent_jurisdiction', v.parent_jurisdiction, UNGRADED, sourceFor(v, 'sovereignty.parent_jurisdiction')),
+    // Two separate facts, as the profile shows them: who you sign with, and who owns that company.
+    ...(v.company && !isLateFact(v, 'parent_jurisdiction') && { scope_note: companyWords(v.company) }),
+  },
   fact(v, 'data_residency', v.data_residency.level, v.data_residency.level === 'unknown' ? 'unknown' : v.data_residency.level, {
     source_url: v.data_residency.evidence_url ?? null,
     checked: v.data_residency.verified ?? null,
@@ -81,6 +86,8 @@ export const vendorFacts = (v) => [
       ...(c.condition && { condition: c.condition }),
     }),
   ),
+  // Only the vendor's blog names it: still unknown, with what the blog says.
+  ...(v.on_blog_only ?? []).map((b) => ({ ...fact(v, `compliance.${b.cert}`, 'unknown', 'unknown', { source_url: null, checked: null }), scope_note: `${b.note} ${b.url}` })),
   ...recheckedCerts(v).map((c) => fact(v, `compliance.${c}`, 'unknown', 'unknown', { source_url: null, checked: null })),
   fact(v, 'pricing.model', v.pricing.model, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),
   fact(v, 'pricing.public', v.pricing.public, UNGRADED, { source_url: v.pricing.evidence_url ?? null, checked: v.pricing.verified ?? null }),

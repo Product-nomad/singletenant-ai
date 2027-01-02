@@ -1,5 +1,11 @@
 ---
 import {
+  OWNED_BY,
+  ownerWords,
+  SIGNS_WITH,
+  signsWords,
+} from '../lib/companies.mjs';
+import {
   CATEGORY_LABELS,
   CERT_LABELS,
   certScopeLabel,
@@ -81,12 +87,19 @@ const rows: Array<{
     get: (d) => evidenceLevelLabel(d.sovereignty.data_residency_guarantee),
   },
   {
-    label: 'Parent jurisdiction',
+    label: SIGNS_WITH,
+    field: 'sovereignty.parent_jurisdiction',
+    get: (d) => (d.company ? signsWords(d.company) : 'unknown'),
+  },
+  {
+    label: OWNED_BY,
     field: 'sovereignty.parent_jurisdiction',
     get: (d) =>
-      d.sovereignty.parent_jurisdiction === 'unknown'
-        ? 'unknown'
-        : jurisdictionName(d.sovereignty.parent_jurisdiction),
+      d.company
+        ? ownerWords(d.company)
+        : d.sovereignty.parent_jurisdiction === 'unknown'
+          ? 'unknown'
+          : jurisdictionName(d.sovereignty.parent_jurisdiction),
   },
   {
     label: 'Sovereign for',

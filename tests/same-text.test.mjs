@@ -9,6 +9,7 @@ import {
   ALLOWED,
   differences,
   figuresNotShown,
+  missingFromTwin,
   statements,
   twinDifferences,
 } from '../src/lib/same-text.mjs';
@@ -132,4 +133,28 @@ test('every allowed difference has its reason, and none could let the notice thr
 test('it runs before every publish, after the build', () => {
   const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
   assert.ok(ci.indexOf('npm run same-text') > ci.indexOf('npm run build'));
+});
+
+test('a caveat on the page that its text version leaves out stops the publish', () => {
+  const page = [
+    'Two answers are "Not stated". Neither is an answer from the vendor.',
+  ];
+  assert.match(
+    missingFromTwin('/x.md', 'Two answers are "Not stated".', page)[0],
+    /Neither is an answer from the vendor/,
+  );
+  assert.deepEqual(
+    missingFromTwin(
+      '/x.md',
+      'Two answers are "Not stated". **Neither** is an [answer](https://x.y/z) from the vendor.',
+      page,
+    ),
+    [],
+  );
+  assert.deepEqual(
+    missingFromTwin('/x.md', '', [
+      'Build a shortlist: say what you need from a host.',
+    ]),
+    [],
+  );
 });

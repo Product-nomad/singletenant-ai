@@ -2,6 +2,7 @@
 // vendor what the published record shows, what is unconfirmed, the source of each fact and the questions to ask. Pure,
 // and used by the browser, the edge Worker and the tests, so the three can't disagree. It never ranks, scores or
 // recommends: vendors are in alphabetical order inside three groups that say only what the evidence covers.
+
 import { CERTS, ISOLATION_LEVELS } from '../schemas/enums.mjs';
 import {
   AREAS,
@@ -10,6 +11,7 @@ import {
   covers,
   jurisdictionName,
 } from '../schemas/jurisdictions.mjs';
+import { companyWords } from './companies.mjs';
 import { CERT_LABELS, evidenceLevelLabel, isolationLabel } from './labels.mjs';
 import { isRechecking, RECHECKING_NOTE, recordWithoutLate } from './late.mjs';
 
@@ -64,9 +66,13 @@ export function requirementLabels(r) {
       `${CERT_LABELS[c]}${r.contract_evidence_only ? ', backed by a certificate, report or contract' : ''}`,
     );
   if (r.parent_jurisdiction)
-    out.push(`Parent company in ${place(r.parent_jurisdiction)}`);
+    out.push(
+      `Parent company, or the company you sign with, in ${place(r.parent_jurisdiction)}`,
+    );
   if (r.avoid_parent_jurisdiction)
-    out.push(`No parent company in ${place(r.avoid_parent_jurisdiction)}`);
+    out.push(
+      `No company you sign with, or parent, in ${place(r.avoid_parent_jurisdiction)}`,
+    );
   if (r.published_prices) out.push('Published prices');
   return out;
 }
@@ -240,7 +246,7 @@ function parent(v, code, avoid) {
   const [url, on] = sourceOf(v, 'sovereignty.parent_jurisdiction');
   return [
     inPlace === avoid ? 'not_met' : 'met',
-    `Parent company in ${place(p)}.`,
+    v.company ? companyWords(v.company) : `Parent company in ${place(p)}.`,
     [cite('not graded', url, on)],
     ask,
   ];

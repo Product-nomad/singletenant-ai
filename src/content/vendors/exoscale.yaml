@@ -46,11 +46,14 @@ sources:
     url: https://www.exoscale.com/dpa/
     verified: "2026-12-19"
   - field: sovereignty.parent_jurisdiction
-    url: https://www.exoscale.com/terms/
-    verified: "2026-12-19"
+    url: https://search.gleif.org/#/record/506700B1MXWJD847T776
+    verified: "2027-01-02"
   - field: sovereignty.parent_jurisdiction
-    url: https://a1.com/imprint/
-    verified: "2026-12-19"
+    url: https://search.gleif.org/#/record/529900KCNFQU5OJH7L33
+    verified: "2027-01-02"
+  - field: notes
+    url: https://search.gleif.org/#/record/506700B1MXWJD847T776
+    verified: "2027-01-02"
   - field: isolation
     url: https://community.exoscale.com/product/concrete-ai/dedicated-inference/overview/
     verified: "2026-12-19"
@@ -120,11 +123,12 @@ pricing:
 # Residency: DPA 11.1 "Processor shall not transfer any Company Data,
 # including Company Personal Data, between countries unless authorized by
 # Company." Parent: the terms name the supplier, Akenes SA (Lausanne), "a
-# subsidiary of the A1 Telekom Austria Group"; A1's imprint gives Telekom
-# Austria AG, registered at the Commercial Court Vienna.
+# subsidiary of the A1 Telekom Austria Group". Corrected 2027-01-02: the
+# company register (GLEIF) gives América Móvil, Mexico, as the ultimate
+# parent of both Akenes SA and Telekom Austria AG.
 sovereignty:
   data_residency_guarantee: contractual
-  parent_jurisdiction: AT
+  parent_jurisdiction: MX
   evidence_url: https://www.exoscale.com/dpa/
   verified: "2026-12-19"
 
@@ -138,8 +142,8 @@ isolation:
 notes: >-
   Serves Hugging Face models on GPUs dedicated to one customer ("down to logs
   and GPU memory"), billed per second. Data is stored only in the country you
-  pick. The contracting entity is Akenes SA, Lausanne, part of the A1 Telekom
-  Austria Group. ISO 27001, SOC 2 and C5 reports go to customers; whether they
-  cover this product isn't public.
+  pick. You sign with Akenes SA, Lausanne; América Móvil of Mexico owns it
+  through Telekom Austria. ISO 27001, SOC 2 and C5 reports go to customers;
+  whether they cover this product isn't public.
 
 featured: false

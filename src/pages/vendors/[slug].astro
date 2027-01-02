@@ -13,12 +13,14 @@ import SourcesList from '../../components/SourcesList.astro';
 import ToolLinks from '../../components/ToolLinks.astro';
 import VerifiedLine from '../../components/VerifiedLine.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import {
-  BLOG_ONLY,
-  blogDate,
-  blogStatementsFor,
-} from '../../lib/blog-statements.mjs';
+import { blogStatementsOn, blogWords } from '../../lib/blog-statements.mjs';
 import { loadBlogStatements } from '../../lib/change-log.mjs';
+import {
+  OWNED_BY,
+  ownerWords,
+  SIGNS_WITH,
+  signsWords,
+} from '../../lib/companies.mjs';
 import { comparePath } from '../../lib/compare.mjs';
 import { formatVerified } from '../../lib/dates.mjs';
 import { guidesCovering } from '../../lib/guides.mjs';
@@ -90,10 +92,7 @@ const or = (field: string, text: string) =>
 const RES = 'sovereignty.data_residency_guarantee';
 const PARENT = 'sovereignty.parent_jurisdiction';
 const lateCerts = recheckedCerts(data);
-const onBlog = blogStatementsFor(loadBlogStatements(), data.slug, [
-  ...data.compliance,
-  ...lateCerts.map((cert: string) => ({ cert })),
-]);
+const onBlog = blogStatementsOn(loadBlogStatements(), data);
 const fmtUnknown = (val: string | boolean) => {
   if (val === 'unknown') return NOT_VERIFIED;
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
@@ -245,20 +244,21 @@ const fmtUnknown = (val: string | boolean) => {
             </table>
           )
         }
-        {onBlog.map((b: ReturnType<typeof loadBlogStatements>[number]) => (
-          <div class="mt-4 text-sm" id={`blog-${b.cert.toLowerCase().replace(/_/g, '-')}`}>
-            <p class="m-0">
-              <strong>{CERT_LABELS[b.cert as keyof typeof CERT_LABELS]}: {BLOG_ONLY}</strong>, {blogDate(b)}. Not a contract term, and not counted as an answer on this site.
-              <EvidenceLink url={b.url} />
-            </p>
-            <blockquote class="my-2 pl-3" style="border-left: 2px solid var(--color-rule); color: var(--color-ink-soft);">{b.quote}</blockquote>
-            <p class="m-0">
-              The post says the agreement leaves out: {b.leaves_out.join('; ')}.
-              {b.since && <Fragment> <a href={b.since.url} rel="noopener">{b.since.says}</a></Fragment>}
-            </p>
-            <p class="m-0 mt-2"><strong>Get it in writing:</strong> ask for the agreement's text, and what it covers today, before you send any health data.</p>
-          </div>
-        ))}
+        {onBlog.map((b: ReturnType<typeof loadBlogStatements>[number]) => {
+          const w = blogWords(b, CERT_LABELS[b.cert as keyof typeof CERT_LABELS]);
+          return (
+            <div class="mt-4 text-sm" id={`blog-${b.cert.toLowerCase().replace(/_/g, '-')}`}>
+              <p class="m-0">
+                <strong>{w.what}</strong>{w.rest} <EvidenceLink url={b.url} />
+              </p>
+              <blockquote class="my-2 pl-3" style="border-left: 2px solid var(--color-rule); color: var(--color-ink-soft);">{b.quote}</blockquote>
+              <p class="m-0">
+                {w.leavesOut}{b.since && <Fragment> <a href={b.since.url} rel="noopener">{b.since.says}</a></Fragment>}
+              </p>
+              <p class="m-0 mt-2"><strong>Get it in writing:</strong> {w.ask}</p>
+            </div>
+          );
+        })}
       </div>
 
       <div>
@@ -276,6 +276,34 @@ const fmtUnknown = (val: string | boolean) => {
               </td>
               <td data-late-from={lateFrom(data, RES)}>{or(RES, evidenceLevelLabel(data.sovereignty.data_residency_guarantee))}</td>
             </tr>
+            {data.company ? (
+              <Fragment>
+                <tr>
+                  <td class="fact-label">{SIGNS_WITH}</td>
+                  <td data-late-from={lateFrom(data, PARENT)}>
+                    {signsWords(data.company)}{' '}
+                    {[...new Set(data.company.signs_with.map((s: { url: string }) => s.url))].map((url: any) => <EvidenceLink url={url} />)}
+                    {' '}<LastVerified date={data.company.checked} />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="fact-label">{OWNED_BY}</td>
+                  <td data-late-from={lateFrom(data, PARENT)}>
+                    {ownerWords(data.company)}{data.company.looked && '.'}{' '}
+                    {data.company.owner && <EvidenceLink url={data.company.owner.url} />}
+                    {data.company.looked && (
+                      <span>
+                        We looked in {data.company.looked.map((l: { what: string; url: string }, i: number, all: unknown[]) => (
+                          <Fragment>{i > 0 && (i === all.length - 1 ? ' and ' : ', ')}<a href={l.url} rel="noopener">{l.what}</a></Fragment>
+                        ))}.
+                      </span>
+                    )}
+                    {data.company.note && <span> {data.company.note}</span>}
+                    {' '}<LastVerified date={data.company.checked} />
+                  </td>
+                </tr>
+              </Fragment>
+            ) : (
             <tr>
               <td class="fact-label">Parent jurisdiction</td>
               <td data-late-from={lateFrom(data, PARENT)}>
@@ -284,6 +312,7 @@ const fmtUnknown = (val: string | boolean) => {
                   : `${jurisdictionName(data.sovereignty.parent_jurisdiction)} (${data.sovereignty.parent_jurisdiction})`)}
               </td>
             </tr>
+            )}
             <tr>
               <td class="fact-label">
                 Sovereign for

@@ -2,6 +2,12 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## Who you sign with, and who owns them (branch `feat/company-and-owner`)
+
+- 2027-01-02: Every profile, comparison, text version and the MCP server now give two separate facts: the company you sign with and its country, and who owns it. "No parent named" comes with the places we looked.
+- 2027-01-02: Corrected: Exoscale's owner at the top is América Móvil of Mexico, through Telekom Austria. We had said Austria.
+- 2027-01-02: The check of what AI tools read now works both ways: a caveat on a page that its text version leaves out stops the publish. It found several, such as the note on agreements only a blog names; the text versions, the dataset and the MCP server now carry them.
+
 ## AI tools read what visitors see (branch `fix/same-for-machines`)
 
 - 2027-01-02: The "daily update is overdue" notice was in every page's HTML, hidden by styling, so an AI tool or search engine could read it as true. It is now added only when the update really is late. The compare page's error message had the same fault.
