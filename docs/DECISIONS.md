@@ -9,6 +9,11 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · Taglines and groups say only what the vendor's own pages say about that product. Reserved capacity is never called dedicated,
+  private or isolated. A group's name can be corrected; its address stays. These are fact fixes, so the ranking freeze doesn't hold them, but they
+  take the usual two readers, 48 hours and corrections log. `src/lib/labels.mjs`, `tests/labels.test.mjs`.
+- **2027-01-02** · Messages keep "the two readers disagreed" apart from "a source doesn't back our wording". When an article is turned down, the
+  message gives its topic and the reason in a few words, and never also says the weekly article is working again. `src/lib/verify-desk.mjs`, vpc-config.
 - **2027-01-01** · No change to a title, an address or what Google can list because of ranking moves, until two weeks after Google's January 2027
   core update finishes. This holds for every job and for interactive sessions. Fixing wrong facts carries on as normal. Google's status page gives the
   end date; while it can't be read, the freeze stays. vpc-config `ranking_freeze.py`.

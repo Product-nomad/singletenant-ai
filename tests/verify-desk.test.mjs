@@ -436,7 +436,7 @@ test('a change stands only when the second reader gives the same answer; otherwi
   }
 });
 
-test('an answer only the second reader confirms keeps its old date, and is listed as a split', () => {
+test('an answer only the second reader confirms keeps its old date, and is listed as not backed', () => {
   const first = judge(
     PLAN,
     [{ id: 'a#0', verdict: 'not_found', reason: 'unsure' }],
@@ -456,8 +456,9 @@ test('an answer only the second reader confirms keeps its old date, and is liste
   assert.ok(alone.unconfirmed.some((u) => u.id === 'a#0'));
   assert.ok(alone.incomplete_units.includes(PLAN.units[0].key), 'read again');
   assert.deepEqual(
-    alone.split.map((s) => [s.first, s.second]),
-    [['no', 'yes']],
+    [alone.split, alone.unbacked.map((u) => u.field)],
+    [[], ['regions']],
+    'one reader says the page does not show it: that is about the source, not two answers',
   );
   const neither = withSecond(PLAN, first, items, () => ({ answer: 'GB' }));
   assert.deepEqual([neither.confirmed, neither.split], [[], []]);
@@ -1022,7 +1023,15 @@ test('an answer is dated only when the first reader and a blind second one both 
     no.split.map((s) => [s.first, s.second]),
     [['yes', 'no']],
   );
-  assert.deepEqual(after({ why: 'no second reading' }).split, []);
+  const silent = after({ why: 'no second reading' });
+  assert.deepEqual([silent.split, silent.unbacked], [[], []]);
+  const gone = after({ answer: 'unknown' });
+  assert.deepEqual(
+    [gone.split, gone.unbacked.map((u) => u.field)],
+    [[], ['public price']],
+    'the second reader finds no answer there',
+  );
+  assert.deepEqual(no.unbacked, [], 'never in both lists');
   assert.match(no.unconfirmed[0].reason, /two readers differ/);
   assert.ok(!no.unconfirmed[0].ours, 'flagged for the discovery desk');
   assert.deepEqual(no.incomplete_units, ['acme#pricing']);

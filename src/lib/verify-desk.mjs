@@ -789,7 +789,9 @@ export function secondItems(planData, report) {
 
 /**
  * The report once the second reader has answered. An answer is confirmed only when both readers give it: one reader's yes,
- * whichever reader it is, leaves the old date (Simon, 1 Jan 2027). `split` lists where they differ. `backing` then holds only the
+ * whichever reader it is, leaves the old date (Simon, 1 Jan 2027). Two lists say why an answer isn't confirmed, and no answer is in
+ * both (Simon, 2 Jan 2027): `split`, where each reader found an answer and the two differ, and `unbacked`, where a reader says the
+ * sources don't state our answer or some of our words. `backing` then holds only the
  * sources both readers quoted: of an answer with a part open, those of the rest, and only if both left the same part open.
  * A change the second doesn't agree with is held: our answer stays. A source comes
  * off an answer only when both readers gave the same answer, read that page in full and took nothing from it.
@@ -798,6 +800,7 @@ export function withSecond(planData, report, items, answerFor) {
   const out = structuredClone(report);
   out.held = [];
   out.split = [];
+  out.unbacked = [];
   out.used = {};
   const agreed = new Set(
     planData.units
@@ -811,6 +814,13 @@ export function withSecond(planData, report, items, answerFor) {
       first,
       second: other,
     });
+  const unbacked = (item, words) =>
+    out.unbacked.push({
+      name: item.name,
+      field: fieldLabel(item.field),
+      words: words ?? [],
+    });
+  const openWhy = new Map(report.unconfirmed.map((u) => [u.id, u.reason]));
   out.first_pass_confirmed = report.confirmed.length;
   const unused = (urls, backing) =>
     urls.filter(
@@ -850,10 +860,15 @@ export function withSecond(planData, report, items, answerFor) {
           // No usable second reading says nothing about the vendor's page: read again in a week, never queued.
           ...(!answered && { ours: true }),
         });
-        if (answered) split(item, 'yes', 'no');
+        if (second.answer && !isGap(second.answer)) split(item, 'yes', 'no');
+        else if (answered) unbacked(item, openParts(item, second));
       }
-    } else if (!why) split(item, 'no', 'yes');
+    }
     const part = report.partial.find((x) => x.id === item.key);
+    if (report.review.some((x) => x.id === item.key)) {
+      if (!why) split(item, 'no', 'yes');
+    } else if (openWhy.has(item.key) && !isOurGap(openWhy.get(item.key)))
+      unbacked(item, part?.parts ?? openParts(item, second));
     if (!part) continue;
     const open = openParts(item, second);
     const both = open && sameParts(part.parts, open);
