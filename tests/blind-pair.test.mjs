@@ -90,6 +90,16 @@ test('a blind reply is judged like the first reader’s: the same, another answe
   assert.equal(report.found.length, 1);
 });
 
+test('one quote, in either form a reader may give it, carries a correction', () => {
+  for (const said of [{ quote: QUOTE }, { quotes: [QUOTE] }]) {
+    const verdicts = asVerdicts(items, [
+      { id: 1, answer: 'dedicated-gpus', ...said },
+    ]).map((r) => ({ ...r, id: 'iso' }));
+    const report = judge({ units, gaps: [] }, verdicts, pageOf);
+    assert.equal(report.proposals.length, 1, JSON.stringify(said));
+  }
+});
+
 test('a blind answer without a quote that is on the page confirms nothing', () => {
   const verdicts = asVerdicts(items, [
     { id: 3, answer: 'dedicated-gpus', quotes: ['words the page never says'] },

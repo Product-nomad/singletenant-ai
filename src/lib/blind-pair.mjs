@@ -37,19 +37,20 @@ export function asVerdicts(items, rows) {
     const row = rows.find((r) => Number(r?.id) === n + 1);
     if (!row) return [];
     const id = item.as;
-    const { quotes, note } = row;
+    const { quote, quotes, note } = row; // either form, as the judge reads them
+    const said = { quote, quotes };
     const notFound = {
       id,
       verdict: 'not_found',
       reason: String(note ?? 'the pages do not settle it'),
     };
     if (item.statement) {
-      if (row.answer === 'yes') return [{ id, verdict: 'confirmed', quotes }];
+      if (row.answer === 'yes') return [{ id, verdict: 'confirmed', ...said }];
       if (row.answer !== 'no') return [notFound];
       return [
         row.missing?.length
-          ? { id, verdict: 'partly', quotes, missing: row.missing }
-          : { id, verdict: 'differs', quotes, reason: String(note ?? '') },
+          ? { id, verdict: 'partly', ...said, missing: row.missing }
+          : { id, verdict: 'differs', ...said, reason: String(note ?? '') },
       ];
     }
     const answer = readAnswer(item.field, row.answer);
@@ -57,12 +58,12 @@ export function asVerdicts(items, rows) {
     if (typeof id === 'string')
       return nothing
         ? []
-        : [{ id, verdict: 'found', answer: row.answer, quotes }];
+        : [{ id, verdict: 'found', answer: row.answer, ...said }];
     if (nothing) return [notFound];
     return [
       answer === answerOf(item.field, item.value)
-        ? { id, verdict: 'confirmed', quotes }
-        : { id, verdict: 'differs', answer: row.answer, quotes, reason: '' },
+        ? { id, verdict: 'confirmed', ...said }
+        : { id, verdict: 'differs', answer: row.answer, ...said, reason: '' },
     ];
   });
 }
