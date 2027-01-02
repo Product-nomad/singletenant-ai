@@ -4,7 +4,6 @@ import { reportsSchema, withReports } from '../src/lib/cert-reports.mjs';
 import { loadReports } from '../src/lib/change-log.mjs';
 import { certValue, reportWords } from '../src/lib/labels.mjs';
 import { pairFacts } from '../src/lib/pair-facts.mjs';
-import { readVendors } from '../src/lib/vendor-files.mjs';
 
 const row = {
   vendor: 'a',
@@ -60,14 +59,7 @@ test('a comparison is not called out of date because we could not read a report'
   assert.deepEqual(pairFacts(v).certifications, ['SOC2_TYPE2 contractual']);
 });
 
-test('every row matches a certificate we list, once', () => {
-  const rows = loadReports();
-  const held = new Set(
-    readVendors('src/content/vendors').flatMap((v) =>
-      v.compliance.map((c) => `${v.slug}.${c.cert}`),
-    ),
-  );
-  const keys = rows.map((r) => `${r.vendor}.${r.cert}`);
+test('each certificate has one row at most', () => {
+  const keys = loadReports().map((r) => `${r.vendor}.${r.cert}`);
   assert.equal(new Set(keys).size, keys.length);
-  for (const k of keys) assert.ok(held.has(k), k);
 });

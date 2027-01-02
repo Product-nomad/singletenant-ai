@@ -279,7 +279,7 @@ export const vendorMarkdown = (
     '',
     '## Compliance',
     '',
-    "Evidence levels: Contractual (contract terms, or a certificate or audit report) or Stated (the vendor's own pages).",
+    "Evidence levels: Contractual (contract terms, or a certificate or audit report we opened), Report on request (the vendor offers it and we haven't seen it) or Stated by the vendor (its own pages, nothing more).",
     '',
     bySection('Compliance').length
       ? factTable(bySection('Compliance'))
