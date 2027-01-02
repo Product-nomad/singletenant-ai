@@ -9,6 +9,15 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · Next four releases, one a week at most, in this order, after the 12 vendors that passed the first check are live (planned dates; each moves if those 12 do):
+  1. **Audit by harm, 18 January.** The 20 random facts stay as the fair measure. Separately every high-harm fact is checked each month: agreements, data location, ownership,
+  certificates, isolation. Two rates, never mixed, and how many errors could have misled a purchase. January's audit is left as it is.
+  2. **Certificates, 25 January.** Issuer, dates, company and product covered, and whether we've seen the report; "not stated" where the vendor doesn't say.
+  3. **New comparisons, 1 February.** Subcontractors, uptime promise and credits, minimum commitment, data transfer fees, exit and deletion terms. Every vendor filled by about 15 February.
+  4. **Buyer summary on each vendor page, 15 February.** Built only from our checked answers: proven, still open, contract gaps. No scores, no recommendations.
+  Same proof rules, the 30% weekly share, no new keys. New comparisons add no page for Google while the ranking freeze lasts. This lifts the feature pause for these four.
+- **2027-01-02** · A job is late only if a run was due by its own schedule and didn't finish. New, paused, waiting for allowance, repaired and waiting, or nothing to publish
+  never calls Simon; neither does a first failure the box can retry. vpc-config PR #45.
 - **2027-01-02** · A certificate shows "Report on request, not seen by us" only when the vendor offers a way to get the report, with how, and the report's type and date
   only if the vendor states them. If it only claims it: "Stated by the vendor". "Contractual" needs a report we opened or a public register. `data/cert-reports.yaml`, from PR #170.
 - **2027-01-02** · Clear the queue of vendors faster, at the same standard: from the first run that works (Tuesday 5 January is the test) the discovery desk runs every
