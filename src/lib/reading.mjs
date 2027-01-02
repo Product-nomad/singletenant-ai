@@ -70,6 +70,10 @@ const FIELDS = [
   ...CERTS.map((c) => `compliance.${c}`),
 ];
 
+/** Both readers blind, on the second reader's model and questions? */
+export const blindSeats = (version = readers().live) =>
+  readers().versions[version]?.seats === 'blind';
+
 /** Everything a version's readers are told. Any change to it is a new fingerprint, and a new fingerprint needs a score. */
 export function fingerprint(version = readers().live) {
   const all = [
@@ -77,6 +81,7 @@ export function fingerprint(version = readers().live) {
     read('ops/prompts/verify-second.md'),
     readingRules(FIELDS, version),
     ...FIELDS.map((f) => question(f)),
+    ...(blindSeats(version) ? ['both seats blind, claude-sonnet-5-5'] : []),
   ];
   return createHash('sha256')
     .update(all.join('\n\0'))

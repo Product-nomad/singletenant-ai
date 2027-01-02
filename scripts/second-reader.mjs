@@ -228,7 +228,23 @@ const commands = {
   },
 
   ask(today) {
-    const { items, pages } = json(ITEMS);
+    const { items, pages, all } = json(ITEMS);
+    // Both seats blind (src/lib/blind-pair.mjs): the same prompt, read a second time.
+    if (all) {
+      const ask = read(at('ask1.txt'));
+      save(ASKED, { items: all, waiting: [] });
+      writeFileSync(at('ask2.txt'), ask);
+      console.log(
+        JSON.stringify({
+          model: 'sonnet',
+          cap: secondCap(ask.length, all.length),
+          chars: ask.length,
+          items: all.length,
+          waiting: 0,
+        }),
+      );
+      return;
+    }
     const files = new Map(pages.map((p) => [p.url, p.text_file]));
     const cache = new Map();
     const pageOf = (url) => {

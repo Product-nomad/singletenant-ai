@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isGap } from '../src/lib/answers.mjs';
+import { asVerdicts } from '../src/lib/blind-pair.mjs';
 import { loadChanges, loadNoEvidence } from '../src/lib/change-log.mjs';
 import {
   fill,
@@ -33,6 +34,7 @@ import {
   setId,
 } from '../src/lib/reader-score.mjs';
 import {
+  blindSeats,
   fingerprint,
   readers,
   readingRules,
@@ -119,8 +121,13 @@ const commands = {
         PAGES,
       }),
     );
+    const second = { ask: 'ask2.txt', model: 'sonnet' };
     console.log(
       JSON.stringify({
+        first: blindSeats(version)
+          ? second
+          : { ask: 'ask1.txt', model: 'haiku' },
+        second,
         fingerprint: fingerprint(version),
         chars: PAGES.length,
         cases: items.length,
@@ -139,8 +146,19 @@ const commands = {
       console.error('fewer than two whole runs: no score');
       process.exit(1);
     }
+    const claims = plan.units.flatMap((u) => u.claims.map((c) => c.id));
+    const as = (id) =>
+      claims.includes(id)
+        ? claims.indexOf(id) + 1
+        : `g${plan.gaps.findIndex((g) => g.id === id) + 1}`;
+    const blind = items.map((i) => ({ ...i, as: as(i.id) }));
     const first = pairs.map(([a]) =>
-      firstAnswers(cases, plan, a, (pg) => pageAt(pg.url)),
+      firstAnswers(
+        cases,
+        plan,
+        blindSeats(version) ? asVerdicts(blind, a) : a,
+        (pg) => pageAt(pg.url),
+      ),
     );
     const second = pairs.map(([, rows]) => blindAnswers(items)(rows));
     const taught = Object.keys(readers().rulebooks).flatMap((n) =>
