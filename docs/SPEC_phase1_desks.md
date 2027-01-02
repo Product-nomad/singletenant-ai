@@ -257,8 +257,8 @@ week.
 
 ### 5.3 Spend cap
 
-**Replaced on 1 January 2027 by the limits in `OWNERSHIP.md`** ($40 and $32 on the Claude meter, $5 of real money, a pause at 80% of the
-weekly Claude limit). What follows is the December plan, kept for the record.
+**Replaced on 1 and 2 January 2027 by the limits in `OWNERSHIP.md`** (30% of the weekly Claude limit, a pause at 80% of it, $5 a month of
+real money). What follows is the December plan, kept for the record.
 
 The cap is $20 a month across all autonomous runs, Claude and DataForSEO together (decision 10.1, 12 Dec). It is
 enforced by `spend.py` since 12 Dec.

@@ -19,7 +19,7 @@ model (ADR 2026-11-24 in `DECISIONS.md`).
 | Saturday 07:40 (last run 19 Dec 2026) | `apply` | Retired after 19 Dec (Phase 1 desks spec). Weekly research and apply, the rotation re-verify of the 4 profiles with the oldest `last_verified` (7, with a $7 budget, while any profile is 45+ days old), search tightening, PRs, then the digest in the watch Doc. |
 | Off since 24 Dec 2026 (was first Saturday 09:40) | `monthly` | Timer disabled, code kept (Simon). Content and SEO review, the 45-day re-verification sweep, metrics, outreach drafts, stage gates. |
 | Wednesday 12:40 | `growth` | Growth desk (Simon, 24 Dec 2026; first run 6 January 2027). Weekly and free: Search Console and Bing figures from the Thursday snapshot's read-only copy, AI agent and MCP requests, corrections. Once a month it judges last month's actions, then one Sonnet call without tools ($0.40 cap) picks at most three from numbered lists: improve a published article or guide (`retrofit`, 48h PR), choose the next backlog topic (`article`), or assess a vendor sooner (`discovery`; timing only, never the outcome). An approach that failed twice is dropped. It writes no promotion (Simon, 1 January 2027). It edits nothing itself. Kill switch `.autopilot-paused-growth`. |
-| Sunday 12:40 | `score` | The weekly test of the readers (Simon, 2 Jan 2027; "Better readers" below). Opens the pages where vendors would say it, turns new corrections into test cases, and once a month scores a waiting version, or the live one, on the test set (Haiku $0.20 and Sonnet $0.50 caps a reading, three readings each). It changes data files only, on the low route. Kill switch `.autopilot-paused-score`. |
+| Sunday 12:40 | `score` | The weekly test of the readers (Simon, 2 Jan 2027; "Better readers" below). Opens the pages where vendors would say it, turns new corrections into test cases, and scores a waiting version (at most one a week), or the live one once a month, on the test set (Haiku $0.20 and Sonnet $0.50 caps a reading, three readings each). It changes data files only, on the low route. Kill switch `.autopilot-paused-score`. |
 | 3rd of the month 08:10 (tried daily to the 10th until published) | `audit` | Accuracy audit (since 24 Dec 2026): 20 facts drawn with the month as seed; a fresh Haiku session sees only each claim and the whole text of its pages (at most three readings; facts whose pages don't fit are left out that month) and must quote the page; anything unsupported gets one Sonnet reading ($0.20 a reading, $0.30 for the second). Results go to `/accuracy/` on the low route; failures are listed for correction and in the digest. `scripts/accuracy-audit.mjs`. Target since 24 Dec 2026: under 5% of the month's facts need correcting (`errorRate`; wrong facts and wrong sources, not scope-only changes). `accuracy-audit.mjs settle` closes failures the desks have dealt with, daily and free. |
 | 4th of the month 08:40 | `ai-report` | Free AI-traffic report (private, since 24 Dec 2026; replaced the citation tracker the same day): Cloudflare requests by named AI user agent, the pages they fetch most, `.md` and markdown-negotiated responses, `llms.txt`, data files and `/mcp` traffic, as daily averages against the 17 to 23 Dec baseline (vpc-config `ai_report.py`, `baseline-ai-2026-12-24.json`; report in vpc-config `reports/singletenant-ai-traffic/`, headline in the digest). Bot visits are not citations, and the report says so. Search Console Generative AI data is not available through the API, so it is not included; the report reminds Simon to check Bing Webmaster Tools AI Performance and the Search Console Generative AI report by hand. No model calls, no cost. |
 | Mondays 04:17 (GitHub Actions) | `archive.yml` | Internet Archive copies of evidence pages (archive.org refuses this box). The daily health run merges the artifact into `data/archive.yaml` and reconciles `data/changes.yaml` with git history (vpc-config `data-sync.sh`), in one low-route PR. |
@@ -51,9 +51,9 @@ so changing one is a reviewed change.
 desk's commit (the box's `answers_gate`, and `corrections.py`): it lists the changed answers, asks a reader who sees neither value, and
 puts back whatever isn't confirmed. The owner log and the Friday digest name what was put back.
 
-**The month's money** (Simon, 24 Dec 2026): each desk has a share, and the shares add up to the $32 line, so facts, corrections
-and the audit can't be crowded out. The raise of 1 January 2027 went to fact checks and corrections; articles kept their share. A desk that has used its share waits for the 1st; the verification desk spreads its share
-over the month. vpc-config `platform/config.json` `month_plan`, enforced by the gate.
+**The runs' share of the week** (Simon, 2 Jan 2027): all automatic runs together may use 30% of the weekly Claude limit. There is no
+monthly amount and no share for each desk. vpc-config `platform/config.json` `week_budget_percent`, enforced by the gate; `month_plan`
+there is what each desk usually uses, for the digest to compare with.
 
 ## Citation tracker (paused)
 
@@ -123,9 +123,8 @@ the PR's `gates` check is `SUCCESS`. Because the repo is public, nothing secret 
 - The label `autopilot-hold` on a PR stops the autopilot touching that PR.
 - A file `.autopilot-paused-<desk>` (for example `.autopilot-paused-verify`), in the same places, pauses one desk or run
   only (vpc-config `desk-lib.sh`, `desk_paused`).
-- **Limits (Simon, 1 January 2027):** no Claude step starts if it could take the month past $32 on the meter ($40 is the cap) or
-  its desk past its share; real money has its own $5; and nothing starts from 80% of the weekly Claude limit until that
-  resets. Free checks carry on (`desk-lib.sh` `spend_paused`, vpc-config `platform/README.md`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
+- **Limits (Simon, 2 January 2027):** no Claude step starts if it could take the automatic runs past 30% of the weekly Claude limit, or
+  from 80% of the week until it resets; real money has its own $5 a month. Free checks carry on (`desk-lib.sh` `spend_paused`, vpc-config `platform/README.md`). Per Simon's 19 Dec decision, work that would trip the pause moves to an interactive session.
 
 ## Guardrails on the headless run
 

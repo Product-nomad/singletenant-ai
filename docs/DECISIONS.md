@@ -9,6 +9,9 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · The automatic runs may use up to 30% of Simon's weekly Claude subscription. This replaces the $40 a month on the meter, its
+  stop at $32, each desk's share and the fact check's 5%. Not asked to change, so kept: each step's own cap, the pause at 80% of the week, and $5 a month of real money.
+- **2027-01-02** · A repaired job stays quiet until its next scheduled run. Simon is told only if that run fails or doesn't start.
 - **2027-01-02** · We stop fixing answers one by one and make the readers measurably better: a frozen rulebook, a test set of real past cases
   with some hidden, scores that keep missed, overclaimed, wrong kind and wrong-but-agreed apart, and one release a week at most. New mistakes become
   test cases first, and nothing goes live if overclaims rise. Seriously misleading facts can go sooner. `ops/README.md`, "Better readers".
