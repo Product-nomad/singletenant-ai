@@ -9,6 +9,8 @@ Format: `- **YYYY-MM-DD** · the decision. Where it is applied.`
 
 ## Log
 
+- **2027-01-02** · What an AI tool or search engine reads must be what a visitor sees. Every page is read both ways before every publish (`npm run same-text`),
+  and a difference not allowed by name, with its reason, in `src/lib/same-text.mjs` stops it. A notice is written into a page only when it is true.
 - **2027-01-02** · An agreement a vendor names only on its own blog is shown as "Stated on the vendor's blog", with the post's date, what it leaves out and
   "get it in writing". It never counts as contractual, or as an answer anywhere (`data/blog-statements.yaml`; first: Modal, HIPAA).
 - **2027-01-02** · The second reader's model (Sonnet) sits in both seats of the daily fact check, as two separate blind readings: it passed the version

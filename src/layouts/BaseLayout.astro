@@ -129,12 +129,8 @@ const socialTitle = ogTitle ?? titleWithBrand;
           title="singletenant.ai" href="/rss.xml" />
     <slot name="head" />
   </head>
-  <body class="grain">
+  <body class="grain" data-late-bar={nextLate && addDays(nextLate, 1)}>
     <Header />
-    <p class="late-bar" data-late-bar={nextLate && addDays(nextLate, 1)} hidden>
-      This site's daily update is overdue. Some answers and counts here may rest on checks more than 60 days old, so confirm
-      them with the vendor.
-    </p>
     <main>
       <slot />
     </main>

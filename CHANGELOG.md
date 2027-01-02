@@ -2,6 +2,11 @@
 
 User-visible and governance changes, newest first. Site data changes (vendor facts, verification dates) live in the public `/changelog/` page from v2; this file tracks the project itself.
 
+## AI tools read what visitors see (branch `fix/same-for-machines`)
+
+- 2027-01-02: The "daily update is overdue" notice was in every page's HTML, hidden by styling, so an AI tool or search engine could read it as true. It is now added only when the update really is late. The compare page's error message had the same fault.
+- 2027-01-02: Before every publish, each page is read twice, as an AI tool reads it and as a visitor sees it. Any difference that could mislead stops the publish (`npm run same-text`).
+
 ## What a vendor says only on its blog (branch `feat/vendor-blog`)
 
 - 2027-01-02: A profile now shows an agreement that the vendor names only on its own blog, with the post's date, what the agreement leaves out, and the advice to get it in writing. It is never counted as an answer. First: Modal's HIPAA agreement.

@@ -45,3 +45,6 @@ jobs:
       - run: npm run linkcheck
       - run: npm run csp-check
       - run: npm run md-parity
+      - run: npm run same-text # what an AI tool reads is what a visitor sees, on every page
+        env:
+          RENDER_CHANNEL: chrome
